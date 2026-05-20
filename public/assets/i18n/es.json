@@ -1,0 +1,158 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "products": "Productos",
+    "testimonials": "Testimonios",
+    "services": "Servicios"
+  },
+  "hero": {
+    "title": "Soluciones integrales de vidrio y aluminio para Ancash",
+    "subtitle": "En Vidrieria Alpamayo trabajamos con precisión en cada proyecto. Desde ventanas europeas hasta particiones de vidrio, ofrecemos calidad que perdura. Nuestro equipo técnico maneja todo, de la medición en sitio hasta la instalación final.",
+    "explore": "Explorar",
+    "contact": "Contactar",
+    "tabs": {
+      "residential": "Residencial",
+      "commercial": "Comercial",
+      "industrial": "Industrial",
+      "services": "Servicios"
+    }
+  },
+  "european": {
+    "title": "Vidrio y aluminio europeo",
+    "subtitle": "Cada proyecto requiere atención y detalles. Ofrecemos soluciones personalizadas que combinan estética con funcionalidad, garantizando la más alta calidad en cada instalación."
+  },
+  "process": {
+    "label": "Instalación",
+    "title": "De la medición al acabado final",
+    "description": "Nuestro equipo lleva cada proyecto desde el diseño inicial hasta su instalación y acabado final. Trabajamos en residencias, comercios e industrias en toda la región.",
+    "cards": {
+      "shower": {
+        "title": "Mamparas de vidrio",
+        "description": "Diseño elegante y funcional para baños modernos"
+      },
+      "windows": {
+        "title": "Ventanas europeas",
+        "description": "Aislamiento térmico y acústico superior"
+      },
+      "readMore": "Ver +"
+    }
+  },
+  "services": {
+    "label": "Servicios",
+    "title": "Más allá de lo básico",
+    "description": "Ofrecemos una amplia gama de productos y servicios para hacer tu proyecto realidad.",
+    "items": {
+      "windows": {
+        "title": "Vidrio cortado a la medida",
+        "description": "Cortamos vidrio según tus especificaciones exactas"
+      },
+      "custom": {
+        "title": "Venta mayorista",
+        "description": "Precios especiales para constructoras y distribuidores"
+      },
+      "pricing": {
+        "title": "Aluminio europeo",
+        "description": "Materiales de primera calidad importados"
+      },
+      "measure": {
+        "title": "Vidrio curvado a medida",
+        "description": "Tecnología avanzada para diseños únicos"
+      }
+    }
+  },
+  "materials": {
+    "label": "Productos",
+    "title": "Policarbonato y acero inoxidable",
+    "features": {
+      "polycarbonate": {
+        "title": "Policarbonato",
+        "description": "Ligero, resistente y con excelente aislamiento"
+      },
+      "steel": {
+        "title": "Acero inoxidable",
+        "description": "Durabilidad extrema, elegancia atemporal y bajo mantenimiento"
+      }
+    },
+    "contact": "Consultar",
+    "viewMore": "Ver +"
+  },
+  "quality": {
+    "label": "Garantía",
+    "title": "Sistemas europeos que se ven bien",
+    "cards": {
+      "precision": {
+        "title": "Sin errores de cálculo",
+        "description": "Diseño asistido",
+        "badge": "Precisión milimétrica"
+      },
+      "installation": {
+        "title": "Instalación profesional",
+        "badge": "Instalación profesional"
+      },
+      "materials": {
+        "title": "Materiales certificados",
+        "badge": "Materiales certificados"
+      },
+      "warranty": {
+        "title": "Garantía extendida",
+        "badge": "Garantía extendida"
+      }
+    }
+  },
+  "quote": {
+    "title": "Solicita tu cotización hoy",
+    "subtitle": "Nos pondremos en contacto. Nuestro equipo analizará tu proyecto",
+    "contact": "Contactar",
+    "more": "Conocer"
+  },
+  "newsletter": {
+    "title": "Mantente informado",
+    "subtitle": "Recibe novedades sobre soluciones en vidrio, aluminio y nuestras promociones",
+    "placeholder": "Introduce tu email",
+    "submit": "Suscribir",
+    "privacy": "Al suscribirte, aceptas nuestra política de privacidad"
+  },
+  "finalCta": {
+    "title": "Construimos para que dure",
+    "contact": "Contactar",
+    "services": "Conocer servicios"
+  },
+  "footer": {
+    "columns": {
+      "products": {
+        "title": "Productos",
+        "windows": "Ventanas",
+        "doors": "Mamparas de baño",
+        "facades": "Fachadas",
+        "railing": "Barandas"
+      },
+      "services": {
+        "title": "Servicios",
+        "cutting": "Corte de vidrio",
+        "custom": "Trabajos a medida",
+        "installation": "Instalación",
+        "design": "Diseño"
+      },
+      "materials": {
+        "title": "Materiales",
+        "tempered": "Vidrio templado",
+        "laminated": "Vidrio laminado",
+        "aluminum": "Aluminio europeo",
+        "steel": "Acero inoxidable"
+      },
+      "company": {
+        "title": "Empresa",
+        "about": "Sobre nosotros",
+        "projects": "Proyectos",
+        "testimonials": "Testimonios",
+        "contact": "Contacto"
+      },
+      "legal": {
+        "title": "Legal",
+        "privacy": "Política de privacidad",
+        "terms": "Términos y condiciones",
+        "cookies": "Política de cookies"
+      }
+    }
+  }
+}
