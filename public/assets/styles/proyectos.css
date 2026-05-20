@@ -1,0 +1,78 @@
+/* ============================================================
+   PROYECTOS.CSS — Projects page specific styles
+   ============================================================ */
+
+/* ── PROJECTS LIST ──────────────────────────────────────────── */
+.projects-list-section { padding: 72px 0; }
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.project-row {
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: box-shadow var(--transition);
+}
+.project-row:hover { box-shadow: var(--shadow-md); }
+.project-row .proj-img { width: 100%; aspect-ratio: 16/6; }
+.project-row .proj-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+}
+.project-row .proj-info h3 { font-size: 1rem; font-weight: 700; }
+.project-row .proj-info p { font-size: .82rem; color: var(--c-gray-500); margin-top: .2rem; }
+.proj-link {
+  font-size: .82rem; font-weight: 600; color: var(--c-gray-500);
+  display: flex; align-items: center; gap: 4px;
+  transition: color var(--transition);
+}
+.proj-link:hover { color: var(--c-dark); }
+.proj-link::after { content: ' →'; }
+.projects-list-footer { margin-top: 2rem; text-align: center; }
+
+/* ── PROJECT FILTER ─────────────────────────────────────────── */
+.project-filter { background: var(--c-gray-100); padding: 72px 0; }
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+.filter-card {
+  background: var(--c-dark);
+  color: var(--c-white);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.75rem;
+  transition: transform var(--transition);
+}
+.filter-card:hover { transform: translateY(-2px); }
+.filter-card .fc-icon {
+  width: 40px; height: 40px;
+  border: 1.5px solid rgba(255,255,255,.2);
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.25rem;
+  font-size: 1.1rem;
+}
+.filter-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: .5rem; }
+.filter-card p { font-size: .82rem; color: rgba(255,255,255,.6); line-height: 1.6; margin-bottom: 1.25rem; }
+.fc-link {
+  font-size: .8rem; font-weight: 600; color: rgba(255,255,255,.5);
+  display: flex; align-items: center; gap: 4px;
+  transition: color var(--transition);
+}
+.fc-link:hover { color: var(--c-white); }
+.fc-link::after { content: ' →'; }
+
+/* ── RESPONSIVE ─────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .filter-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .filter-grid { grid-template-columns: 1fr; }
+}

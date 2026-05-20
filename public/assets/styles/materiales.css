@@ -1,0 +1,83 @@
+/* ============================================================
+   MATERIALES.CSS — Materials page specific styles
+   ============================================================ */
+
+/* ── WHY ALPAMAYO ───────────────────────────────────────────── */
+.why-alpamayo { padding: 72px 0; }
+.why-alpamayo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+.why-alpamayo-card {
+  background: var(--c-dark);
+  color: var(--c-white);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.75rem;
+}
+.why-alpamayo-card .wac-icon {
+  width: 40px; height: 40px;
+  background: var(--c-red);
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.25rem;
+  color: var(--c-white);
+}
+.why-alpamayo-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; }
+.why-alpamayo-card p { font-size: .85rem; color: rgba(255,255,255,.65); line-height: 1.6; margin-bottom: 1.25rem; }
+.why-alpamayo-card .card-links { display: flex; gap: 1rem; }
+.why-alpamayo-card .card-links a {
+  font-size: .8rem; font-weight: 600; color: rgba(255,255,255,.5);
+  transition: color var(--transition);
+}
+.why-alpamayo-card .card-links a:hover { color: var(--c-white); }
+
+/* ── FAQ ────────────────────────────────────────────────────── */
+.faq-section { background: var(--c-gray-100); padding: 72px 0; }
+.faq-list {
+  margin-top: 2rem;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.faq-item { border-bottom: 1px solid var(--c-border); }
+.faq-item:first-child { border-top: 1px solid var(--c-border); }
+.faq-question {
+  width: 100%;
+  text-align: left;
+  padding: 1.1rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--c-dark);
+  background: none;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+.faq-question:hover { color: var(--c-red); }
+.faq-icon {
+  width: 20px; height: 20px;
+  border: 1.5px solid var(--c-border);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: .9rem;
+  transition: transform var(--transition);
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+.faq-answer-inner { padding-bottom: 1.1rem; font-size: .88rem; color: var(--c-gray-500); line-height: 1.7; }
+.faq-item.open .faq-answer { max-height: 300px; }
+.faq-contact-cta { margin-top: 2.5rem; text-align: center; }
+.faq-contact-cta p { font-size: .9rem; color: var(--c-gray-500); margin-bottom: 1rem; }
+
+/* ── RESPONSIVE ─────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .why-alpamayo-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .why-alpamayo-grid { grid-template-columns: 1fr; }
+}

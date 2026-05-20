@@ -1,0 +1,83 @@
+/* ============================================================
+   PROYECTO-DETALLE.CSS — Project detail page specific styles
+   ============================================================ */
+
+/* ── DETAIL HERO ────────────────────────────────────────────── */
+.detail-hero { background: var(--c-wine); padding: 80px 0; color: var(--c-white); text-align: center; }
+.detail-hero .hero-meta {
+  font-size: .75rem; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: .75rem;
+}
+.detail-hero h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  margin-bottom: .75rem;
+}
+.detail-hero p { font-size: .95rem; color: rgba(255,255,255,.75); max-width: 560px; margin: 0 auto; }
+
+/* ── DETAIL NEEDS ───────────────────────────────────────────── */
+.detail-needs { padding: 72px 0; }
+.detail-needs h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1.25rem; }
+.detail-needs p { font-size: .95rem; color: var(--c-gray-500); line-height: 1.8; max-width: 800px; }
+
+/* ── IMAGE GRID ─────────────────────────────────────────────── */
+.detail-img-grid { padding: 0 0 72px; }
+.img-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.img-span { grid-column: 1 / -1; aspect-ratio: 16/7; border-radius: var(--radius-lg); overflow: hidden; }
+.img-half { aspect-ratio: 4/3; border-radius: var(--radius-lg); overflow: hidden; }
+
+/* ── SPECS TABLE ────────────────────────────────────────────── */
+.detail-specs { background: var(--c-gray-100); padding: 56px 0; }
+.specs-table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+.specs-table th {
+  background: var(--c-dark); color: var(--c-white);
+  padding: .75rem 1rem; text-align: left;
+  font-size: .78rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+}
+.specs-table td { padding: .75rem 1rem; font-size: .88rem; border-bottom: 1px solid var(--c-border); }
+.specs-table tr:last-child td { border-bottom: none; }
+
+/* ── VIDEO ──────────────────────────────────────────────────── */
+.detail-video { padding: 72px 0; text-align: center; }
+.video-container {
+  width: 100%; max-width: 780px; margin: 0 auto;
+  aspect-ratio: 16/9; border-radius: var(--radius-lg); overflow: hidden;
+  background: var(--c-dark); display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.video-play {
+  width: 64px; height: 64px;
+  background: rgba(255,255,255,.15);
+  border: 2px solid rgba(255,255,255,.4);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--c-white); font-size: 1.4rem;
+  transition: var(--transition);
+}
+.video-container:hover .video-play { background: rgba(255,255,255,.25); }
+
+/* ── MATERIALS SECTION ──────────────────────────────────────── */
+.detail-materials-section { background: var(--c-wine); padding: 72px 0; color: var(--c-white); }
+.detail-materials-section h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1.25rem; }
+.detail-materials-section p { font-size: .9rem; color: rgba(255,255,255,.75); line-height: 1.7; }
+
+/* ── GALLERY ────────────────────────────────────────────────── */
+.detail-gallery { padding: 72px 0; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.gallery-thumb { aspect-ratio: 1; border-radius: var(--radius-md); overflow: hidden; }
+
+/* ── RESPONSIVE ─────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .img-grid-2 { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .specs-table { font-size: .8rem; }
+  .specs-table th, .specs-table td { padding: .6rem .75rem; }
+}
