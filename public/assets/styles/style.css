@@ -162,16 +162,10 @@ input, textarea, select { font-family: inherit; }
   flex-shrink: 0;
 }
 .nav-logo-icon {
-  width: 36px; height: 36px;
-  background: var(--c-dark);
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
   border-radius: var(--radius-sm);
-  display: flex; align-items: center; justify-content: center;
-}
-.nav-logo-icon span {
-  color: var(--c-white);
-  font-size: .7rem;
-  font-weight: 800;
-  letter-spacing: -.02em;
 }
 .nav-logo-text { line-height: 1.15; }
 .nav-logo-text .vidrieria { font-size: .75rem; font-weight: 500; color: var(--c-gray-700); }
