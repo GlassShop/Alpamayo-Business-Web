@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vidriería Alpamayo — Soluciones en vidrio y aluminio a medida</title>
+  <meta name="description" content="Vidriería Alpamayo: mamparas, ventanas, fachadas y policarbonato. Cotiza hoy.">
+  <link rel="icon" type="image/png" href="public/assets/images/logo.png">
+  <link rel="stylesheet" href="public/assets/styles/style.css">
+  <link rel="stylesheet" href="public/assets/styles/index.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     HEADER (shared component)
+═══════════════════════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="container">
+    <nav class="nav">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-icon"><span>VA</span></div>
+        <div class="nav-logo-text">
+          <div class="vidrieria">Vidriería</div>
+          <div class="alpamayo">Alpamayo</div>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="index.html" class="active">Inicio</a>
+        <a href="public/assets/html/nosotros.html">Nosotros</a>
+        <a href="public/assets/html/materiales.html">Materiales</a>
+        <a href="#contacto">Contacto</a>
+        <span class="nav-dropdown">
+          <a href="public/assets/html/proyectos.html">Proyectos</a>
+          <div class="dropdown-menu">
+            <a href="public/assets/html/proyectos.html">Todos los proyectos</a>
+            <a href="public/assets/html/proyectos.html#residencial">Residencial</a>
+            <a href="public/assets/html/proyectos.html#corporativo">Corporativo</a>
+          </div>
+        </span>
+      </div>
+
+      <div class="nav-cta">
+        <a href="#cotizar" class="btn-cotizar">Cotizar</a>
+        <a href="#contacto" class="btn-asesor">Asesor</a>
+      </div>
+
+      <button class="nav-toggle" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile nav overlay -->
+<nav class="mobile-nav">
+  <a href="index.html" class="active">Inicio</a>
+  <a href="public/assets/html/nosotros.html">Nosotros</a>
+  <a href="public/assets/html/materiales.html">Materiales</a>
+  <a href="#contacto">Contacto</a>
+  <a href="public/assets/html/proyectos.html">Proyectos</a>
+  <div class="mobile-cta">
+    <a href="#cotizar" class="btn btn-secondary">Cotizar</a>
+    <a href="#contacto" class="btn btn-primary">Hablar con un asesor</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════════════════ -->
+<section class="hero-gray" id="inicio">
+  <div class="container">
+    <div class="hero-inner">
+      <span class="hero-label">Inicio</span>
+      <h1>Soluciones en vidrio y aluminio a medida</h1>
+      <p>Desde mamparas hasta fachadas: diseñamos, fabricamos e instalamos con precisión milimétrica. Más de 20 años sirviendo a Ancash y Lima.</p>
+      <div class="hero-buttons">
+        <a href="#cotizar" class="btn btn-primary">Cotizar</a>
+        <a href="public/assets/html/materiales.html" class="btn btn-secondary">Explorar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     LO QUE BUSCAS HOY
+═══════════════════════════════════════════════════════════ -->
+<section class="what-you-need">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Inicio</span>
+      <h2 class="section-title">Lo que buscas hoy</h2>
+      <p class="section-subtitle">Mamparas, espejos, etc. Énfasis en policarbonato y aluminio.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="solution-card fade-up">
+        <div class="card-img img-ph"></div>
+        <div class="card-body">
+          <span class="card-label">Residencial</span>
+          <h3>Soluciones para el hogar</h3>
+          <p>Duchas modernas, ventanas con aislamiento y mamparas de baño fabricadas a tu medida.</p>
+          <a href="public/assets/html/proyectos.html#residencial" class="link-arrow">Explorar</a>
+        </div>
+      </div>
+
+      <div class="solution-card fade-up">
+        <div class="card-img img-ph"></div>
+        <div class="card-body">
+          <span class="card-label">Corporativo</span>
+          <h3>Soluciones corporativas</h3>
+          <p>Fachadas de muro cortina, divisiones de oficina y policarbonato estructural para empresas.</p>
+          <a href="public/assets/html/proyectos.html#corporativo" class="link-arrow">Explorar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     POR QUÉ ELEGIRNOS
+═══════════════════════════════════════════════════════════ -->
+<section class="why-choose">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Nosotros</span>
+      <h2 class="section-title">Por qué elegir Vidriería Alpamayo</h2>
+      <p class="section-subtitle">Cada proyecto lleva nuestra firma de precisión y calidad garantizada.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card fade-up">
+        <div class="why-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+        </div>
+        <h3>Precisión láser en cada medida</h3>
+        <p>Cortamos con tecnología CNC. Sin milímetros de error, sin retrabajo.</p>
+        <a href="public/assets/html/nosotros.html" class="link-arrow">Saber más</a>
+      </div>
+
+      <div class="why-card fade-up">
+        <div class="why-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Garantía de instalación completa</h3>
+        <p>Nuestro equipo técnico cubre todo: de la medición al acabado final con garantía escrita.</p>
+        <a href="public/assets/html/nosotros.html" class="link-arrow">Saber más</a>
+      </div>
+
+      <div class="why-card fade-up">
+        <div class="why-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>Variedad de materiales disponibles</h3>
+        <p>Stock permanente de vidrio, aluminio y policarbonato en todas las medidas y acabados.</p>
+        <a href="public/assets/html/materiales.html" class="link-arrow">Saber más</a>
+      </div>
+
+      <div class="why-card fade-up">
+        <div class="why-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Cumplimiento estricto de plazos</h3>
+        <p>Entregamos en los tiempos pactados. Tu obra no se detiene por demoras nuestras.</p>
+        <a href="public/assets/html/nosotros.html" class="link-arrow">Saber más</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MATERIALES
+═══════════════════════════════════════════════════════════ -->
+<section class="materials-catalog" id="materiales">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Catálogo</span>
+      <h2 class="section-title">Materiales</h2>
+      <p class="section-subtitle">Vidrio templado, aluminio de primera y policarbonato en stock.</p>
+    </div>
+
+    <div class="mat-grid">
+      <div class="mat-card fade-up">
+        <div class="mat-img img-ph"></div>
+        <div class="mat-body">
+          <div class="mat-info"><h4>Vidrio templado</h4><p>6mm · 8mm · 10mm</p></div>
+          <a href="#cotizar" class="btn btn-sm btn-secondary">Cotizar</a>
+        </div>
+      </div>
+      <div class="mat-card fade-up">
+        <div class="mat-img img-ph"></div>
+        <div class="mat-body">
+          <div class="mat-info"><h4>Vidrio arenado</h4><p>4mm · 6mm</p></div>
+          <a href="#cotizar" class="btn btn-sm btn-secondary">Cotizar</a>
+        </div>
+      </div>
+      <div class="mat-card fade-up">
+        <div class="mat-img img-ph"></div>
+        <div class="mat-body">
+          <div class="mat-info"><h4>Vidrio crudo</h4><p>3mm · 4mm · 6mm</p></div>
+          <a href="#cotizar" class="btn btn-sm btn-secondary">Cotizar</a>
+        </div>
+      </div>
+      <div class="mat-card fade-up">
+        <div class="mat-img img-ph"></div>
+        <div class="mat-body">
+          <div class="mat-info"><h4>Aluminio natural</h4><p>Perfiles estándar</p></div>
+          <a href="#cotizar" class="btn btn-sm btn-secondary">Cotizar</a>
+        </div>
+      </div>
+      <div class="mat-card fade-up">
+        <div class="mat-img img-ph"></div>
+        <div class="mat-body">
+          <div class="mat-info"><h4>Aluminio anodizado</h4><p>Negro · Bronce · Plata</p></div>
+          <a href="#cotizar" class="btn btn-sm btn-secondary">Cotizar</a>
+        </div>
+      </div>
+      <div class="mat-card fade-up">
+        <div class="mat-img img-ph"></div>
+        <div class="mat-body">
+          <div class="mat-info"><h4>Policarbonato transparente</h4><p>4mm · 6mm · 8mm</p></div>
+          <a href="#cotizar" class="btn btn-sm btn-secondary">Cotizar</a>
+        </div>
+      </div>
+      <div class="mat-card fade-up">
+        <div class="mat-img img-ph"></div>
+        <div class="mat-body">
+          <div class="mat-info"><h4>Policarbonato grafito</h4><p>4mm · 6mm · 8mm</p></div>
+          <a href="#cotizar" class="btn btn-sm btn-secondary">Cotizar</a>
+        </div>
+      </div>
+      <div class="mat-card fade-up">
+        <div class="mat-img img-ph"></div>
+        <div class="mat-body">
+          <div class="mat-info"><h4>Equipo pasante</h4><p>Accesorios · Herrajes</p></div>
+          <a href="#cotizar" class="btn btn-sm btn-secondary">Cotizar</a>
+        </div>
+      </div>
+      <div class="mat-card fade-up">
+        <div class="mat-img img-ph"></div>
+        <div class="mat-body">
+          <div class="mat-info"><h4>Vidrio laminado</h4><p>4+4 · 6+6 · 8+8</p></div>
+          <a href="#cotizar" class="btn btn-sm btn-secondary">Cotizar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="catalog-footer">
+      <a href="public/assets/html/materiales.html">Ver catálogo completo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CASOS DE ÉXITO
+═══════════════════════════════════════════════════════════ -->
+<section class="cases-section" id="proyectos">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Cases</span>
+      <h2 class="section-title">Casos de éxito ejecutados</h2>
+      <p class="section-subtitle">Proyectos residenciales y corporativos que dejaron huella.</p>
+    </div>
+
+    <div class="cases-list">
+      <div class="case-card fade-up">
+        <div class="case-img img-ph"></div>
+        <div class="case-footer">
+          <div class="case-info">
+            <h3>Edificio empresarial muro cortina</h3>
+            <p>Fachada de vidrio templado con perfiles de aluminio extruido</p>
+          </div>
+          <a href="public/assets/html/proyecto-detalle.html" class="case-link">Ver proyecto</a>
+        </div>
+      </div>
+
+      <div class="case-card fade-up">
+        <div class="case-img img-ph"></div>
+        <div class="case-footer">
+          <div class="case-info">
+            <h3>Residencia techo policarbonato</h3>
+            <p>Cobertura liviana con aluminio estructural y policarbonato UV</p>
+          </div>
+          <a href="public/assets/html/proyecto-detalle.html" class="case-link">Ver proyecto</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem;text-align:center;">
+      <a href="public/assets/html/proyectos.html" class="btn btn-secondary">Ver todos los proyectos</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     BRANDS STRIP
+═══════════════════════════════════════════════════════════ -->
+<div class="brands-strip">
+  <div class="container">
+    <div class="brands-inner">
+      <span class="brand-logo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        Webflow
+      </span>
+      <span class="brand-logo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+        Balume
+      </span>
+      <span class="brand-logo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="20" height="20" rx="4"/></svg>
+        Mobile
+      </span>
+      <span class="brand-logo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        Webflow
+      </span>
+      <span class="brand-logo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+        Balume
+      </span>
+      <span class="brand-logo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="20" height="20" rx="4"/></svg>
+        Mobile
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     COTIZA AHORA
+═══════════════════════════════════════════════════════════ -->
+<section class="quote-strip" id="contacto">
+  <div class="container">
+    <div class="quote-strip-inner">
+      <div>
+        <span class="section-label">Empresa</span>
+        <h2 class="section-title">Cotiza ahora</h2>
+        <p class="section-subtitle">Cuéntanos sobre tu proyecto y recibe un presupuesto en 24 horas.</p>
+
+        <div class="quote-contact-grid">
+          <div class="contact-item">
+            <h5>Correo</h5>
+            <a href="mailto:info@alpamayo.com">info@alpamayo.com</a>
+          </div>
+          <div class="contact-item">
+            <h5>Teléfono</h5>
+            <a href="tel:+51987654321">+51 987 654 321</a>
+          </div>
+          <div class="contact-item">
+            <h5>Taller</h5>
+            <p>Av. Industrial Lima 3era</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-map img-ph"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FORMULARIO DE COTIZACIÓN
+═══════════════════════════════════════════════════════════ -->
+<section class="quote-form-section" id="cotizar">
+  <div class="container">
+    <div class="quote-form-inner">
+      <div>
+        <div class="section-header">
+          <span class="section-label">Acción</span>
+          <h2 class="section-title">Envía tu cotización</h2>
+          <p class="section-subtitle">Llena el formulario y recibe un presupuesto en menos de 24 horas.</p>
+        </div>
+
+        <form data-quote-form>
+          <div class="form-group">
+            <label for="nombre">Nombre completo *</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Correo electrónico *</label>
+            <input type="email" id="email" name="email" placeholder="correo@empresa.com" required>
+          </div>
+          <div class="form-group">
+            <label for="telefono">Teléfono de contacto</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="+51 999 000 000">
+          </div>
+          <div class="form-group">
+            <label for="tipo">Tipo de proyecto *</label>
+            <select id="tipo" name="tipo" required>
+              <option value="">Selecciona un tipo</option>
+              <option>Mampara de baño</option>
+              <option>Ventana con aluminio</option>
+              <option>Muro cortina</option>
+              <option>Techo de policarbonato</option>
+              <option>Espejo decorativo</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mensaje">Describe tu proyecto *</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Dimensiones aproximadas, material preferido, fecha estimada..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Enviar cotización</button>
+        </form>
+      </div>
+
+      <div class="quote-form-image img-ph"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════════════════════════════ -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="testi-inner">
+      <div>
+        <div class="testi-brand">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <span>Webflow</span>
+        </div>
+
+        <div class="testi-items">
+          <div class="testi-item active">
+            <p class="testi-quote">"La precisión en sus cortes nos ahorró semanas en obra. Cada pieza encajó a la primera. Es exactamente como debería ser."</p>
+            <div class="testi-author">
+              <div class="testi-avatar img-ph"></div>
+              <div>
+                <div class="testi-name">Carlos Mendoza</div>
+                <div class="testi-title-text">Gerente, Constructora Lima</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-controls">
+          <div class="testi-dots">
+            <button class="testi-dot active testi-prev" aria-label="Anterior"></button>
+            <button class="testi-dot" aria-label="Punto 2"></button>
+            <button class="testi-dot" aria-label="Punto 3"></button>
+            <button class="testi-dot" aria-label="Punto 4"></button>
+          </div>
+          <div class="testi-arrows">
+            <button class="testi-arrow testi-prev">←</button>
+            <button class="testi-arrow testi-next">→</button>
+          </div>
+        </div>
+
+        <a href="public/assets/html/proyectos.html" class="testi-read-more">Leer caso</a>
+      </div>
+
+      <div class="testi-right">
+        <p>Vidriería Alpamayo lleva más de 20 años en el mercado. Conocemos el vidrio, el aluminio y las expectativas del cliente a fondo.</p>
+        <a href="public/assets/html/nosotros.html" class="link-arrow" style="color:rgba(255,255,255,.7);">Conocer el equipo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="vidrieria-sub">Vidriería</div>
+        <div class="alpamayo-logo">Alpamayo</div>
+        <div class="slogan">Precisión en vidrio y aluminio desde 1995</div>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook">Fb</a>
+          <a href="#" aria-label="Instagram">Ig</a>
+          <a href="#" aria-label="X / Twitter">X</a>
+          <a href="#" aria-label="YouTube">YT</a>
+          <a href="#" aria-label="LinkedIn">Li</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Inicio</h5>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="public/assets/html/nosotros.html">Nosotros</a></li>
+          <li><a href="public/assets/html/materiales.html">Materiales</a></li>
+          <li><a href="public/assets/html/proyectos.html">Proyectos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Propiedades</h5>
+        <ul>
+          <li><a href="public/assets/html/materiales.html">Catálogo</a></li>
+          <li><a href="public/assets/html/proyectos.html">Portfolio</a></li>
+          <li><a href="#cotizar">Cotizar</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Nosotros</h5>
+        <ul>
+          <li><a href="public/assets/html/nosotros.html">Historia</a></li>
+          <li><a href="public/assets/html/nosotros.html#equipo">Equipo</a></li>
+          <li><a href="public/assets/html/nosotros.html#valores">Valores</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Novedades</h5>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Noticias</a></li>
+          <li><a href="#">Novedades</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Vidriería Alpamayo. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacidad</a>
+        <a href="#">Reclamaciones</a>
+        <a href="#">Términos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="public/assets/js/main.js"></script>
+<script src="public/assets/js/domain/navigation.js"></script>
+<script src="public/assets/js/domain/quote.js"></script>
+</body>
+</html>

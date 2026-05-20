@@ -1,0 +1,196 @@
+/* ============================================================
+   INDEX.CSS — Home page specific styles
+   ============================================================ */
+
+/* ── BRANDS STRIP ───────────────────────────────────────────── */
+.brands-strip {
+  background: var(--c-gray-100);
+  padding: 20px 0;
+  overflow: hidden;
+}
+.brands-strip .brands-inner {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+.brands-strip .brand-logo {
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--c-gray-500);
+  letter-spacing: .03em;
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  flex-shrink: 0;
+}
+
+/* ── WHAT YOU NEED ──────────────────────────────────────────── */
+.what-you-need { padding: 72px 0; }
+.what-you-need .two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.solution-card {
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: box-shadow var(--transition);
+}
+.solution-card:hover { box-shadow: var(--shadow-md); }
+.solution-card .card-img { aspect-ratio: 16/9; width: 100%; }
+.solution-card .card-body { padding: 1.25rem 1.5rem 1.5rem; }
+.solution-card .card-label {
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--c-gray-500);
+  margin-bottom: .4rem;
+}
+.solution-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .5rem; }
+.solution-card p { font-size: .88rem; color: var(--c-gray-500); margin-bottom: 1rem; }
+
+/* ── WHY CHOOSE ─────────────────────────────────────────────── */
+.why-choose { background: var(--c-gray-100); padding: 72px 0; }
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+.why-card {
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+}
+.why-card .why-icon {
+  width: 40px; height: 40px;
+  background: var(--c-gray-100);
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1rem;
+  color: var(--c-red);
+}
+.why-card h3 { font-size: .95rem; font-weight: 700; margin-bottom: .4rem; }
+.why-card p { font-size: .82rem; color: var(--c-gray-500); line-height: 1.5; }
+.why-card .link-arrow { margin-top: .75rem; font-size: .82rem; }
+
+/* ── CASES SECTION ──────────────────────────────────────────── */
+.cases-section { background: var(--c-gray-100); padding: 72px 0; }
+.cases-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.case-card {
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.case-card .case-img { width: 100%; aspect-ratio: 16/6; }
+.case-card .case-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+}
+.case-card .case-info h3 { font-size: 1rem; font-weight: 700; }
+.case-card .case-info p { font-size: .82rem; color: var(--c-gray-500); margin-top: .2rem; }
+.case-card .case-link {
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--c-gray-500);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: color var(--transition);
+}
+.case-card .case-link:hover { color: var(--c-dark); }
+.case-card .case-link::after { content: ' →'; }
+
+/* ── QUOTE STRIP ────────────────────────────────────────────── */
+.quote-strip { padding: 72px 0; }
+.quote-strip-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+.quote-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+.contact-item h5 {
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--c-gray-500);
+  margin-bottom: .5rem;
+}
+.contact-item p, .contact-item a { font-size: .88rem; color: var(--c-dark); line-height: 1.5; }
+.contact-item a:hover { color: var(--c-red); }
+.quote-map {
+  width: 100%;
+  aspect-ratio: 4/3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--c-border);
+}
+
+/* ── QUOTE FORM ─────────────────────────────────────────────── */
+.quote-form-section { background: var(--c-gray-100); padding: 72px 0; }
+.quote-form-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+.form-group { margin-bottom: 1rem; }
+.form-group label {
+  display: block;
+  font-size: .82rem;
+  font-weight: 500;
+  color: var(--c-gray-700);
+  margin-bottom: .35rem;
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  font-size: .88rem;
+  background: var(--c-white);
+  color: var(--c-dark);
+  transition: border-color var(--transition);
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus { outline: none; border-color: var(--c-red); }
+.form-group textarea { resize: vertical; min-height: 120px; }
+.quote-form-image {
+  width: 100%;
+  aspect-ratio: 4/5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* ── RESPONSIVE ─────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
+  .quote-strip-inner { grid-template-columns: 1fr; }
+  .quote-form-inner { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .what-you-need .two-col { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .quote-contact-grid { grid-template-columns: 1fr; }
+}
