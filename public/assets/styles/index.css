@@ -91,7 +91,10 @@
 .solution-card p { font-size: .88rem; color: var(--c-gray-500); margin-bottom: 1rem; }
 
 /* ── WHY CHOOSE ─────────────────────────────────────────────── */
-.why-choose { background: var(--c-gray-100); padding: 72px 0; }
+.why-choose { background: var(--c-wine); padding: 72px 0; }
+.why-choose .section-label { color: rgba(255, 255, 255, .6); }
+.why-choose .section-title { color: var(--c-white); }
+.why-choose .section-subtitle { color: rgba(255, 255, 255, .75); }
 .why-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
