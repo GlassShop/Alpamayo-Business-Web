@@ -91,7 +91,10 @@
 .solution-card p { font-size: .88rem; color: var(--c-gray-500); margin-bottom: 1rem; }
 
 /* ── WHY CHOOSE ─────────────────────────────────────────────── */
-.why-choose { background: var(--c-gray-100); padding: 72px 0; }
+.why-choose { background: var(--c-wine); padding: 72px 0; }
+.why-choose .section-label { color: rgba(255, 255, 255, .6); }
+.why-choose .section-title { color: var(--c-white); }
+.why-choose .section-subtitle { color: rgba(255, 255, 255, .75); }
 .why-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -114,6 +117,124 @@
 .why-card h3 { font-size: .95rem; font-weight: 700; margin-bottom: .4rem; }
 .why-card p { font-size: .82rem; color: var(--c-gray-500); line-height: 1.5; }
 .why-card .link-arrow { margin-top: .75rem; font-size: .82rem; }
+
+/* ── PAYMENTS STRIP ──────────────────────────────────────────── */
+.payments-strip {
+  background: var(--c-gray-100);
+  padding: 36px 0;
+  overflow: hidden;
+}
+.payments-label {
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--c-gray-500);
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.payments-track-wrapper {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+.payments-track {
+  display: flex;
+  align-items: center;
+  gap: 3.5rem;
+  width: max-content;
+  animation: brands-marquee 18s linear infinite;
+}
+
+.payment-logo-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 140px;
+  height: 52px;
+}
+.payment-logo-item img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  opacity: 1;
+  transition: transform .2s;
+}
+.payment-logo-item img:hover { transform: translateY(-2px); }
+
+/* BBVA (670×372, ratio ~1.8:1) */
+.payments-track .payment-logo-item:nth-child(6n+2) {
+  width: 160px;
+  height: 90px;
+}
+/* Interbank (494×505, ratio ~1:1) */
+.payments-track .payment-logo-item:nth-child(6n+3) {
+  width: 110px;
+  height: 112px;
+}
+/* Banco de la Nación (494×505, ratio ~1:1) */
+.payments-track .payment-logo-item:nth-child(6n+4) {
+  width: 110px;
+  height: 112px;
+}
+
+/* ── QUOTE / COTIZA SECTION ─────────────────────────────────── */
+.quote-section { padding: 72px 0 0; }
+.quote-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  padding-bottom: 4rem;
+}
+.quote-left .section-label { display: block; margin-bottom: .5rem; }
+.quote-left .section-title { margin-bottom: .75rem; }
+.quote-sub { font-size: .95rem; color: var(--c-gray-500); max-width: 38ch; }
+.quote-contacts { display: flex; flex-direction: column; gap: 1.75rem; }
+.qc-item { display: flex; align-items: flex-start; gap: 1rem; }
+.qc-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--c-dark);
+}
+.qc-info { display: flex; flex-direction: column; gap: .15rem; }
+.qc-info strong { font-size: .9rem; font-weight: 700; color: var(--c-dark); }
+.qc-info a, .qc-info span {
+  font-size: .85rem;
+  color: var(--c-gray-500);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition);
+}
+.qc-info a:hover { color: var(--c-dark); }
+.qc-info span { text-decoration: none; }
+.quote-map {
+  width: 100%;
+  height: 380px;
+  overflow: hidden;
+  border-radius: 0;
+}
+.quote-map iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: grayscale(1);
+  transition: filter .3s ease;
+}
+.quote-map iframe:hover { filter: grayscale(0); }
+@media (max-width: 768px) {
+  .quote-top { grid-template-columns: 1fr; gap: 2.5rem; }
+  .quote-map { height: 240px; }
+}
 
 /* ── CASES SECTION ──────────────────────────────────────────── */
 .cases-section { background: var(--c-gray-100); padding: 72px 0; }
@@ -158,5 +279,110 @@
 @media (max-width: 768px) {
   .what-you-need .two-col { grid-template-columns: 1fr; }
   .why-grid { grid-template-columns: 1fr; }
-
 }
+
+/* ── MATERIALS COVERFLOW (index only) ────────────────────── */
+.mat-coverflow {
+  position: relative;
+  margin-top: 2rem;
+  padding: 1rem 0 3rem;
+}
+.mcv-stage {
+  perspective: 1200px;
+  height: 390px;
+  position: relative;
+}
+.mcv-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.mcv-item {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 300px;
+  margin-left: -150px;
+  transition: transform 0.45s cubic-bezier(0.25, 0.1, 0.25, 1),
+              opacity 0.45s ease;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+/* Centro */
+.mcv-item[data-pos="0"] {
+  transform: translateX(0) scale(1) rotateY(0deg);
+  opacity: 1;
+  z-index: 3;
+  pointer-events: auto;
+}
+/* Costado izquierdo */
+.mcv-item[data-pos="-1"] {
+  transform: translateX(-88%) scale(0.78) rotateY(42deg);
+  opacity: 0.55;
+  z-index: 2;
+  pointer-events: auto;
+  cursor: pointer;
+}
+/* Costado derecho */
+.mcv-item[data-pos="1"] {
+  transform: translateX(88%) scale(0.78) rotateY(-42deg);
+  opacity: 0.55;
+  z-index: 2;
+  pointer-events: auto;
+  cursor: pointer;
+}
+/* Botones prev / next */
+.mcv-btn {
+  position: absolute;
+  top: calc(50% - 1.75rem);
+  z-index: 10;
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.6rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition), transform var(--transition);
+  color: var(--c-dark);
+}
+.mcv-btn:hover { box-shadow: var(--shadow-md); transform: scale(1.1); }
+.mcv-btn--prev { left: 0; }
+.mcv-btn--next { right: 0; }
+/* Dots */
+.mcv-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+.mcv-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-border);
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  transition: background var(--transition), transform var(--transition);
+}
+.mcv-dot.is-active {
+  background: var(--c-dark);
+  transform: scale(1.3);
+}
+@media (max-width: 768px) {
+  .mcv-stage { height: 350px; }
+  .mcv-item { width: 260px; margin-left: -130px; }
+  .mcv-item[data-pos="-1"],
+  .mcv-item[data-pos="1"] { opacity: 0.35; }
+  .mcv-btn--prev { left: 0.25rem; }
+  .mcv-btn--next { right: 0.25rem; }
+}
+

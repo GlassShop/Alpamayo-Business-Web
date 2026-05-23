@@ -50,6 +50,20 @@
 })();
 
 /* ─────────────────────────────────────────────────────────────
+   HERO SLIDESHOW — Cycles background images every 2 seconds
+───────────────────────────────────────────────────────────── */
+(function initHeroSlideshow() {
+  const slides = document.querySelectorAll('.hero-slide');
+  if (slides.length < 2) return;
+  let current = 0;
+  setInterval(() => {
+    slides[current].classList.remove('active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('active');
+  }, 5000);
+})();
+
+/* ─────────────────────────────────────────────────────────────
    MOBILE MENU
    Controls the open/close state of the mobile navigation panel.
 ───────────────────────────────────────────────────────────── */
@@ -181,4 +195,94 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
   });
 })();
+
+/* ─────────────────────────────────────────────────────────────
+   Materials Coverflow Carousel
+   Centro: tamaño completo. Costados: reducidos y rotados en Y.
+───────────────────────────────────────────────────────────── */
+(function initMaterialsCoverflow() {
+  const track = document.querySelector('.mcv-track');
+  if (!track) return;
+
+  const items    = Array.from(track.querySelectorAll('.mcv-item'));
+  const dotsWrap = document.querySelector('.mcv-dots');
+  const total    = items.length;
+  let current    = 0;
+
+  // Crear dots
+  const dots = items.map((_, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'mcv-dot';
+    btn.setAttribute('aria-label', `Material ${i + 1}`);
+    btn.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(btn);
+    return btn;
+  });
+
+  function update() {
+    items.forEach((item, i) => {
+      item.removeAttribute('data-pos');
+      item.style.zIndex = '';
+      const offset = ((i - current + total) % total);
+      const pos    = offset > total / 2 ? offset - total : offset;
+      if (pos >= -1 && pos <= 1) {
+        item.setAttribute('data-pos', String(pos));
+      }
+    });
+    dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
+  }
+
+  function goTo(index) {
+    current = ((index % total) + total) % total;
+    update();
+  }
+
+  document.querySelector('.mcv-btn--prev')
+    ?.addEventListener('click', () => goTo(current - 1));
+  document.querySelector('.mcv-btn--next')
+    ?.addEventListener('click', () => goTo(current + 1));
+
+  // Clic en tarjeta lateral → avanzar a ella
+  items.forEach((item, i) => {
+    item.addEventListener('click', () => {
+      const pos = item.getAttribute('data-pos');
+      if (pos === '-1' || pos === '1') goTo(i);
+    });
+  });
+
+  // Swipe táctil
+  let startX = 0;
+  track.addEventListener('touchstart', e => {
+    startX = e.touches[0].clientX;
+  }, { passive: true });
+  track.addEventListener('touchend', e => {
+    const diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) goTo(diff > 0 ? current + 1 : current - 1);
+  }, { passive: true });
+
+  update();
+})();
+
+/* ─────────────────────────────────────────────────────────────
+   Scroll To Top
+──────────────────────────────────────────────────────────── */
+(function initScrollTop() {
+  const btn = document.querySelector('.scroll-top');
+  if (!btn) return;
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) {
+      btn.removeAttribute('hidden');
+      requestAnimationFrame(() => btn.classList.add('is-visible'));
+    } else {
+      btn.classList.remove('is-visible');
+      btn.addEventListener('transitionend', () => btn.setAttribute('hidden', ''), { once: true });
+    }
+  }, { passive: true });
+
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+
 
