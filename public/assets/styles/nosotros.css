@@ -1,14 +1,61 @@
-/* ============================================================
-   NOSOTROS.CSS — About page specific styles
-   ============================================================ */
+/* NOSOTROS.CSS — About page specific styles */
 
-/* ── MISSION ────────────────────────────────────────────────── */
+/* TEAM REVEAL */
+.team-reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.team-reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* HERO */
+.hero-wine {
+  position: relative;
+  overflow: hidden;
+}
+.hero-wine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  z-index: 1;
+}
+.hero-wine > .container {
+  position: relative;
+  z-index: 2;
+}
+.hero-slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.hero-slide.active {
+  opacity: 1;
+}
+
+/* MISSION */
 .mission-section { padding: 88px 0; }
 .mission-inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto;
+  gap: 2rem;
 }
 .mission-statement h2 {
   font-size: clamp(1.8rem, 3.5vw, 2.8rem);
@@ -16,7 +63,7 @@
   line-height: 1.15;
 }
 .mission-right p { font-size: .95rem; color: var(--c-gray-500); margin-bottom: 1.5rem; line-height: 1.7; }
-.mission-badges { display: flex; gap: .75rem; flex-wrap: wrap; }
+.mission-badges { display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center; }
 .badge {
   display: inline-flex;
   align-items: center;
@@ -30,112 +77,217 @@
   color: var(--c-gray-700);
 }
 
-/* ── FEATURE ROWS ───────────────────────────────────────────── */
-.features-section { background: var(--c-wine); padding: 72px 0; color: var(--c-white); }
-.feature-row {
+/* FEATURES STICKY SCROLL */
+.features-section { background: var(--c-wine); color: var(--c-white); padding: 0; }
+.features-container {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  align-items: center;
-  padding: 3rem 0;
-  border-bottom: 1px solid rgba(255,255,255,.1);
+  gap: 5rem;
+  align-items: start;
 }
-.feature-row:last-child { border-bottom: none; }
-.feature-row.reverse { direction: rtl; }
-.feature-row.reverse > * { direction: ltr; }
-.feature-text .feat-label {
-  font-size: .72rem;
-  font-weight: 600;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,.5);
-  margin-bottom: .5rem;
+.features-left {
+  position: sticky;
+  top: 72px;
+  min-height: calc(100vh - 72px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 80px 0;
 }
-.feature-text h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: .75rem; }
-.feature-text p { font-size: .9rem; color: rgba(255,255,255,.75); line-height: 1.7; }
-.feature-img { width: 100%; aspect-ratio: 4/3; border-radius: var(--radius-lg); overflow: hidden; }
+.features-left .section-label { color: rgba(255,255,255,.5); }
+.features-left .section-title { color: #fff; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.15; }
+.features-left > p { font-size: .95rem; color: rgba(255,255,255,.7); line-height: 1.7; max-width: 380px; }
+.features-cta { display: flex; align-items: center; gap: 1.25rem; }
+.features-link { color: rgba(255,255,255,.8); font-size: .9rem; font-weight: 600; text-decoration: none; }
+.features-link:hover { color: #fff; }
+/* Progress */
+.features-progress { display: flex; flex-direction: column; gap: .25rem; margin-top: .5rem; }
+.fp-item { display: flex; align-items: center; gap: .75rem; padding: .4rem 0; cursor: pointer; }
+.fp-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.25); transition: background .3s, transform .3s; flex-shrink: 0; }
+.fp-label { font-size: .8rem; color: rgba(255,255,255,.35); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; transition: color .3s; }
+.fp-item.active .fp-dot { background: #fff; transform: scale(1.4); }
+.fp-item.active .fp-label { color: rgba(255,255,255,.9); }
+/* Cards */
+.features-right { padding: 80px 0; display: flex; flex-direction: column; gap: 5rem; }
+.feat-card { opacity: .35; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+.feat-card.active { opacity: 1; transform: translateY(0); }
+.feat-card-img { width: 100%; aspect-ratio: 4/3; border-radius: 16px; background: rgba(255,255,255,.1); overflow: hidden; }
+.feat-card-body { padding: 1.5rem 0 0; }
+.feat-label { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: .5rem; }
+.feat-card-body h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: .75rem; color: #fff; }
+.feat-card-body p { font-size: .9rem; color: rgba(255,255,255,.72); line-height: 1.7; }
 
-/* ── TEAM ───────────────────────────────────────────────────── */
-.team-section { padding: 72px 0; }
+/* TEAM */
+.team-section { padding: 80px 0; background: var(--c-wine); color: var(--c-white); }
+
+/* Header como celda central del grid — ocupa col 2, todas las filas */
+.team-header-cell {
+  grid-column: 2;
+  grid-row: 1 / span 5;
+  position: sticky;
+  top: 50%;
+  transform: translateY(-50%);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+}
+.team-header-cell .section-label { color: rgba(255,255,255,.5); letter-spacing: .08em; }
+.team-header-cell .section-title { color: #fff; font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.15; }
+.team-header-cell .section-subtitle { color: rgba(255,255,255,.65); margin-top: .85rem; font-size: .95rem; line-height: 1.65; }
+
 .team-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
-  margin-top: 2rem;
+  align-items: start;
 }
+/*
+  GRID DE EQUIPO — 3 columnas × 5 filas
+  Col 1 = izquierda | Col 2 = header sticky (fijo) | Col 3 = derecha
+  Para mover una card: cambia grid-column (1, 2 ó 3) y grid-row (1–5).
+  Dos cards NO pueden compartir la misma celda.
+*/
+
+/* nth-child(2) → Carlos Mendoza      | col 1 · fila 1 */
+.team-grid .team-card:nth-child(2) { grid-column: 1; grid-row: 1; }
+/* nth-child(3) → Patricia Ruiz       | col 3 · fila 1 (+nudge abajo) */
+.team-grid .team-card:nth-child(3) { grid-column: 3; grid-row: 1; margin-top: 3rem; }
+/* nth-child(4) → Roberto Flores      | col 2 · fila 2 (+nudge izquierda) */
+.team-grid .team-card:nth-child(4) { grid-column: 2; grid-row: 2; transform: translateX(-15rem); }
+/* nth-child(5) → Daniela Soto        | col 1 · fila 3 */
+.team-grid .team-card:nth-child(5) { grid-column: 1; grid-row: 3; }
+/* nth-child(6) → Miguel Quispe       | col 3 · fila 3 */
+.team-grid .team-card:nth-child(6) { grid-column: 3; grid-row: 3; margin-top: -3rem; }
+/* nth-child(7) → Sofía Gutierrez     | col 2 · fila 4 */
+.team-grid .team-card:nth-child(7) { grid-column: 2; grid-row: 4; transform: translateX(15rem); }
+/* nth-child(8) → Andrés Paredes      | col 1 · fila 5 */
+.team-grid .team-card:nth-child(8) { grid-column: 1; grid-row: 5; margin-top: -3rem; }
+/* nth-child(9) → Valeria Torres      | col 3 · fila 5 */
+.team-grid .team-card:nth-child(9) { grid-column: 3; grid-row: 5; }
 .team-card {
-  border: 1px solid var(--c-border);
+  border: none;
   border-radius: var(--radius-lg);
-  padding: 1.5rem;
+  overflow: hidden;
+  padding: 0;
   text-align: center;
+  transition: border-color .25s;
+  max-width: 260px;
+  width: 100%;
+  margin: 0 auto;
 }
+.team-card:hover { border-color: transparent; }
 .team-avatar {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  margin: 0 auto 1rem;
-  background: var(--c-gray-300);
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 0;
+  margin: 0;
+  background: rgba(255,255,255,.1);
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--c-white);
-  overflow: hidden;
 }
-.team-card h4 { font-size: .95rem; font-weight: 700; }
-.team-card .team-role { font-size: .8rem; color: var(--c-gray-500); margin-top: .2rem; margin-bottom: 1rem; }
-.team-social { display: flex; justify-content: center; gap: .5rem; }
+.team-card h4 { font-size: 1rem; font-weight: 700; color: #fff; margin-top: 1.25rem; padding: 0 1.5rem; }
+.team-card .team-role { font-size: .8rem; color: rgba(255,255,255,.5); margin-top: .25rem; margin-bottom: .75rem; padding: 0 1.5rem; }
+.team-card .team-desc { font-size: .85rem; color: rgba(255,255,255,.7); line-height: 1.6; margin-bottom: 1.1rem; padding: 0 1.5rem; }
+.team-social { display: flex; justify-content: center; gap: .5rem; padding: 0 1.5rem 1.5rem; }
 .team-social a {
-  width: 28px; height: 28px;
-  border: 1px solid var(--c-border);
+  width: 32px; height: 32px;
+  border: 1px solid rgba(255,255,255,.2);
   border-radius: var(--radius-sm);
   display: flex; align-items: center; justify-content: center;
-  color: var(--c-gray-500);
-  font-size: .75rem;
+  color: rgba(255,255,255,.55);
   transition: var(--transition);
 }
-.team-social a:hover { border-color: var(--c-dark); color: var(--c-dark); }
+.team-social a:hover { border-color: rgba(255,255,255,.7); color: #fff; }
 
-/* ── HIRING ─────────────────────────────────────────────────── */
+/* HIRING */
 .hiring-section { background: var(--c-gray-100); padding: 48px 0; text-align: center; }
 .hiring-section h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: .5rem; }
 .hiring-section p { font-size: .9rem; color: var(--c-gray-500); margin-bottom: 1.5rem; }
 
-/* ── STATS ──────────────────────────────────────────────────── */
-.stats-section { padding: 64px 0; }
+/* STATS */
+.stats-section { padding: 80px 0; }
 .stats-inner {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 2rem;
   text-align: center;
+  margin-top: 3rem;
 }
+
+/* Anillo SVG */
+.stat-ring-wrap {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  margin: 0 auto 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.stat-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ring-bg {
+  fill: none;
+  stroke: #6B131333;
+  stroke-width: 10;
+}
+.ring-fill {
+  fill: none;
+  stroke: var(--c-wine);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 263.89;
+  stroke-dashoffset: var(--d, 263.89);
+  animation: ring-draw 1.4s cubic-bezier(.4, 0, .2, 1) both;
+}
+@keyframes ring-draw {
+  from { stroke-dashoffset: 263.89; }
+  to   { stroke-dashoffset: var(--d); }
+}
+.stat-ring-num {
+  position: relative;
+  z-index: 1;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--c-dark);
+  line-height: 1;
+}
+
 .stat-item .stat-label {
   font-size: .72rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: var(--c-gray-500);
-  margin-bottom: .5rem;
-}
-.stat-item .stat-number {
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  font-weight: 800;
-  line-height: 1;
   color: var(--c-dark);
-  margin-bottom: .4rem;
+  margin-bottom: .35rem;
 }
 .stat-item .stat-desc { font-size: .85rem; color: var(--c-gray-500); }
 
-/* ── RESPONSIVE ─────────────────────────────────────────────── */
+/* RESPONSIVE */
 @media (max-width: 900px) {
   .stats-inner { grid-template-columns: repeat(2, 1fr); }
-  .team-grid { grid-template-columns: repeat(2, 1fr); }
   .mission-inner { grid-template-columns: 1fr; }
+  .features-container { gap: 3rem; }
+  /* En tablet: header fila completa, grid 2 cols, placement resetado */
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .team-header-cell { grid-column: 1 / -1; grid-row: auto; margin-bottom: 1rem; position: static; align-self: auto; transform: none; }
+  .team-grid .team-card { grid-column: auto; grid-row: auto; }
 }
 @media (max-width: 768px) {
   .stats-inner { grid-template-columns: 1fr 1fr; }
   .team-grid { grid-template-columns: 1fr; }
-  .feature-row,
-  .feature-row.reverse { grid-template-columns: 1fr; direction: ltr; }
+  .features-container { grid-template-columns: 1fr; }
+  .features-left { position: static; min-height: auto; padding: 48px 0 24px; }
+  .features-right { padding: 0 0 48px; gap: 3rem; }
+  .feat-card { opacity: 1; transform: none; }
 }
