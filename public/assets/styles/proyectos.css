@@ -1,8 +1,6 @@
-/* ============================================================
-   PROYECTOS.CSS — Projects page specific styles
-   ============================================================ */
+/* PROYECTOS.CSS — Projects page specific styles */
 
-/* ── PROJECTS LIST ──────────────────────────────────────────── */
+/* PROJECTS LIST */
 .projects-list-section { padding: 72px 0; }
 .projects-list {
   display: flex;
@@ -35,7 +33,7 @@
 .proj-link::after { content: ' →'; }
 .projects-list-footer { margin-top: 2rem; text-align: center; }
 
-/* ── PROJECT FILTER ─────────────────────────────────────────── */
+/* PROJECT FILTER */
 .project-filter { background: var(--c-gray-100); padding: 72px 0; }
 .filter-grid {
   display: grid;
@@ -69,7 +67,7 @@
 .fc-link:hover { color: var(--c-white); }
 .fc-link::after { content: ' →'; }
 
-/* ── RESPONSIVE ─────────────────────────────────────────────── */
+/* RESPONSIVE */
 @media (max-width: 900px) {
   .filter-grid { grid-template-columns: repeat(2, 1fr); }
 }

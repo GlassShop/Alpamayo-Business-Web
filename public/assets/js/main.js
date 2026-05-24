@@ -10,13 +10,6 @@
  * @author FulLHous
  */
 
-/* ─────────────────────────────────────────────────────────────
-   HEADER — Scroll behaviour
-   Adds the `.scrolled` class when the user scrolls past 10 px
-   and hides the header (`.hidden`) on downward scroll,
-   revealing it again on upward scroll.
-───────────────────────────────────────────────────────────── */
-
 /**
  * Initialises the dynamic scroll behaviour of the site header.
  *
@@ -49,9 +42,14 @@
   }, { passive: true });
 })();
 
-/* ─────────────────────────────────────────────────────────────
-   HERO SLIDESHOW — Cycles background images every 2 seconds
-───────────────────────────────────────────────────────────── */
+/**
+ * Initialises the hero background image slideshow.
+ *
+ * Cycles through `.hero-slide` elements by toggling the `active` class
+ * every 5000 ms. Requires at least two slide elements to run.
+ *
+ * @returns {void}
+ */
 (function initHeroSlideshow() {
   const slides = document.querySelectorAll('.hero-slide');
   if (slides.length < 2) return;
@@ -62,11 +60,6 @@
     slides[current].classList.add('active');
   }, 5000);
 })();
-
-/* ─────────────────────────────────────────────────────────────
-   MOBILE MENU
-   Controls the open/close state of the mobile navigation panel.
-───────────────────────────────────────────────────────────── */
 
 /**
  * Initialises the mobile navigation menu.
@@ -99,12 +92,6 @@
   });
 })();
 
-/* ─────────────────────────────────────────────────────────────
-   SMOOTH SCROLL — Internal anchor links
-   Intercepts clicks on `<a href="#…">` and animates scrolling
-   while accounting for the fixed header height.
-───────────────────────────────────────────────────────────── */
-
 /**
  * Height in pixels of the fixed header, subtracted from the
  * target position when calculating the smooth scroll destination.
@@ -125,12 +112,6 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
   });
 });
-
-/* ─────────────────────────────────────────────────────────────
-   FADE-UP — Entrance animations via Intersection Observer
-   Adds the `visible` class to `.fade-up` elements as they
-   enter the viewport, triggering the CSS transition.
-───────────────────────────────────────────────────────────── */
 
 /**
  * Initialises fade-up entrance animations using
@@ -163,12 +144,6 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   fadeElements.forEach(el => observer.observe(el));
 })();
 
-/* ─────────────────────────────────────────────────────────────
-   FAQ — Accordion
-   Allows exclusive open/close of FAQ items:
-   only one item can be open at a time.
-───────────────────────────────────────────────────────────── */
-
 /**
  * Initialises the accordion behaviour for the FAQ section.
  *
@@ -196,10 +171,15 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   });
 })();
 
-/* ─────────────────────────────────────────────────────────────
-   Materials Coverflow Carousel
-   Centro: tamaño completo. Costados: reducidos y rotados en Y.
-───────────────────────────────────────────────────────────── */
+/**
+ * Initialises the materials coverflow carousel.
+ *
+ * Renders a 3-item coverflow layout where the centre card is full-size
+ * and adjacent cards are scaled and rotated. Supports dot navigation,
+ * previous/next arrow buttons, side-card click-to-focus, and touch swipe.
+ *
+ * @returns {void}
+ */
 (function initMaterialsCoverflow() {
   const track = document.querySelector('.mcv-track');
   if (!track) return;
@@ -209,7 +189,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   const total    = items.length;
   let current    = 0;
 
-  // Crear dots
+  // Create navigation dots
   const dots = items.map((_, i) => {
     const btn = document.createElement('button');
     btn.className = 'mcv-dot';
@@ -242,7 +222,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   document.querySelector('.mcv-btn--next')
     ?.addEventListener('click', () => goTo(current + 1));
 
-  // Clic en tarjeta lateral → avanzar a ella
+  // Click on a side card to navigate to it
   items.forEach((item, i) => {
     item.addEventListener('click', () => {
       const pos = item.getAttribute('data-pos');
@@ -250,7 +230,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
   });
 
-  // Swipe táctil
+  // Touch swipe
   let startX = 0;
   track.addEventListener('touchstart', e => {
     startX = e.touches[0].clientX;
@@ -263,9 +243,15 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   update();
 })();
 
-/* ─────────────────────────────────────────────────────────────
-   Scroll To Top
-──────────────────────────────────────────────────────────── */
+/**
+ * Initialises the scroll-to-top button.
+ *
+ * Shows the button by removing the `hidden` attribute and adding `is-visible`
+ * once the user scrolls past 400 px. Hides it again on scroll up.
+ * Clicking the button smoothly scrolls the page back to the top.
+ *
+ * @returns {void}
+ */
 (function initScrollTop() {
   const btn = document.querySelector('.scroll-top');
   if (!btn) return;

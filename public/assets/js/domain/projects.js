@@ -10,10 +10,6 @@
  * @author FulLHous
  */
 
-/* ─────────────────────────────────────────────────────────────
-   DATA TYPES
-───────────────────────────────────────────────────────────── */
-
 /**
  * Category of a project.
  *
@@ -30,12 +26,6 @@
  * @property {ProjectCategory} category - Category the project belongs to.
  * @property {string}          href     - Relative path to the project detail page.
  */
-
-/* ─────────────────────────────────────────────────────────────
-   ProjectsDomain — Data module
-   Provides read-only access to the project catalogue with
-   query methods.
-───────────────────────────────────────────────────────────── */
 
 /**
  * Project portfolio data module.
@@ -107,12 +97,6 @@ const ProjectsDomain = (() => {
 
   return { getAll, getByCategory };
 })();
-
-/* ─────────────────────────────────────────────────────────────
-   initProjectFilter — Portfolio filter system
-   Controls the filter buttons and re-renders the project list
-   based on the selected category.
-───────────────────────────────────────────────────────────── */
 
 /**
  * Initialises the project filter system on the projects page.

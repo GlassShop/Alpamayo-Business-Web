@@ -1,8 +1,6 @@
-/* ============================================================
-   INDEX.CSS — Home page specific styles
-   ============================================================ */
+/* INDEX.CSS — Home page specific styles */
 
-/* ── BRANDS STRIP ───────────────────────────────────────────── */
+/* BRANDS STRIP */
 .brands-strip {
   background: var(--c-gray-100);
   padding: 36px 0;
@@ -61,7 +59,7 @@
   to   { transform: translateX(-25%); }
 }
 
-/* ── WHAT YOU NEED ──────────────────────────────────────────── */
+/* WHAT YOU NEED */
 .what-you-need { padding: 72px 0; }
 .what-you-need .two-col {
   display: grid;
@@ -90,7 +88,7 @@
 .solution-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .5rem; }
 .solution-card p { font-size: .88rem; color: var(--c-gray-500); margin-bottom: 1rem; }
 
-/* ── WHY CHOOSE ─────────────────────────────────────────────── */
+/* WHY CHOOSE */
 .why-choose { background: var(--c-wine); padding: 72px 0; }
 .why-choose .section-label { color: rgba(255, 255, 255, .6); }
 .why-choose .section-title { color: var(--c-white); }
@@ -118,7 +116,7 @@
 .why-card p { font-size: .82rem; color: var(--c-gray-500); line-height: 1.5; }
 .why-card .link-arrow { margin-top: .75rem; font-size: .82rem; }
 
-/* ── PAYMENTS STRIP ──────────────────────────────────────────── */
+/* PAYMENTS STRIP */
 .payments-strip {
   background: var(--c-gray-100);
   padding: 36px 0;
@@ -181,7 +179,7 @@
   height: 112px;
 }
 
-/* ── QUOTE / COTIZA SECTION ─────────────────────────────────── */
+/* QUOTE / COTIZA SECTION */
 .quote-section { padding: 72px 0 0; }
 .quote-top {
   display: grid;
@@ -236,7 +234,7 @@
   .quote-map { height: 240px; }
 }
 
-/* ── CASES SECTION ──────────────────────────────────────────── */
+/* CASES SECTION */
 .cases-section { background: var(--c-gray-100); padding: 72px 0; }
 .cases-list {
   display: flex;
@@ -271,7 +269,7 @@
 .case-card .case-link:hover { color: var(--c-dark); }
 .case-card .case-link::after { content: ' →'; }
 
-/* ── RESPONSIVE ─────────────────────────────────────────────── */
+/* RESPONSIVE */
 @media (max-width: 900px) {
   .why-grid { grid-template-columns: repeat(2, 1fr); }
 
@@ -281,7 +279,7 @@
   .why-grid { grid-template-columns: 1fr; }
 }
 
-/* ── MATERIALS COVERFLOW (index only) ────────────────────── */
+/* MATERIALS COVERFLOW (index only) */
 .mat-coverflow {
   position: relative;
   margin-top: 2rem;
