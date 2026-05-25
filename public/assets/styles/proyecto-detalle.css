@@ -16,7 +16,7 @@
 /* DETAIL NEEDS */
 .detail-needs { padding: 72px 0; }
 .detail-needs h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1.25rem; }
-.detail-needs p { font-size: .95rem; color: var(--c-gray-500); line-height: 1.8; max-width: 800px; }
+.detail-needs p { font-size: .95rem; color: rgba(150, 150, 150, 0.82); line-height: 1.8; max-width: 800px; }
 
 /* IMAGE GRID */
 .detail-img-grid { padding: 0 0 72px; }
@@ -25,7 +25,7 @@
 .img-half { aspect-ratio: 4/3; border-radius: var(--radius-lg); overflow: hidden; }
 
 /* SPECS TABLE */
-.detail-specs { background: var(--c-gray-100); padding: 56px 0; }
+.detail-specs { background: #161616; border-top: 1px solid rgba(255,255,255,0.07); border-bottom: 1px solid rgba(255,255,255,0.07); padding: 56px 0; }
 .specs-table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
 .specs-table th {
   background: var(--c-dark); color: var(--c-white);

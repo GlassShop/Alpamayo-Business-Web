@@ -69,12 +69,12 @@
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
-  background: var(--c-gray-100);
-  border: 1px solid var(--c-border);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-full);
   font-size: .8rem;
   font-weight: 600;
-  color: var(--c-gray-700);
+  color: rgba(210, 210, 210, 0.85);
 }
 
 /* FEATURES STICKY SCROLL */
@@ -206,9 +206,9 @@
 .team-social a:hover { border-color: rgba(255,255,255,.7); color: #fff; }
 
 /* HIRING */
-.hiring-section { background: var(--c-gray-100); padding: 48px 0; text-align: center; }
-.hiring-section h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: .5rem; }
-.hiring-section p { font-size: .9rem; color: var(--c-gray-500); margin-bottom: 1.5rem; }
+.hiring-section { background: #161616; border-top: 1px solid rgba(255,255,255,0.07); padding: 48px 0; text-align: center; }
+.hiring-section h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: .5rem; color: rgba(235,235,235,0.95); }
+.hiring-section p { font-size: .9rem; color: rgba(145, 145, 145, 0.80); margin-bottom: 1.5rem; }
 
 /* STATS */
 .stats-section { padding: 80px 0; }
@@ -259,7 +259,7 @@
   z-index: 1;
   font-size: 1.35rem;
   font-weight: 800;
-  color: var(--c-dark);
+  color: rgba(235, 235, 235, 0.95);
   line-height: 1;
 }
 
@@ -268,10 +268,10 @@
   font-weight: 700;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: var(--c-dark);
+  color: rgba(200, 200, 200, 0.88);
   margin-bottom: .35rem;
 }
-.stat-item .stat-desc { font-size: .85rem; color: var(--c-gray-500); }
+.stat-item .stat-desc { font-size: .85rem; color: rgba(140, 140, 140, 0.78); }
 
 /* RESPONSIVE */
 @media (max-width: 900px) {
