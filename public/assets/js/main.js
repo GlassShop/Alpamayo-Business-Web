@@ -271,4 +271,196 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   });
 })();
 
+/**
+ * Initialises the interactive grid spotlight effect.
+ *
+ * On `.grid-section` elements, tracks the mouse position and updates
+ * CSS custom properties `--spotlight-x` / `--spotlight-y` so that a
+ * radial-gradient overlay follows the cursor, creating a subtle lighting
+ * effect on the grid background.
+ *
+ * @returns {void}
+ */
+(function initGridSpotlight() {
+  const sections = document.querySelectorAll('.grid-section');
+  if (!sections.length) return;
 
+  sections.forEach(section => {
+    section.addEventListener('mousemove', e => {
+      const rect = section.getBoundingClientRect();
+      section.style.setProperty('--spotlight-x', `${e.clientX - rect.left}px`);
+      section.style.setProperty('--spotlight-y', `${e.clientY - rect.top}px`);
+      section.style.setProperty('--spotlight-opacity', '1');
+    }, { passive: true });
+
+    section.addEventListener('mouseleave', () => {
+      section.style.setProperty('--spotlight-opacity', '0');
+    }, { passive: true });
+  });
+})();
+
+/**
+ * Dispara la animación de apertura de vidrio en la primera sección blanca.
+ *
+ * Dos paneles translúcidos cubren la sección al cargar; cuando el usuario
+ * baja del hero y la sección entra en el viewport, los paneles se separan
+ * con un destello central, revelando el contenido como si el vidrio se abriera.
+ *
+ * @returns {void}
+ */
+(function initGlassReveal() {
+  const reveal = document.querySelector('.glass-reveal');
+  if (!reveal) return;
+  const section = reveal.closest('section');
+  if (!section) return;
+
+  const trigger = () => {
+    setTimeout(() => {
+      reveal.classList.add('is-revealed');
+      // Oculta el wrapper completamente tras la animación
+      reveal.addEventListener('transitionend', () => {
+        reveal.classList.add('is-done');
+      }, { once: true });
+    }, 80);
+  };
+
+  // Si ya está visible al cargar (ej. refresh mid-scroll), actívalo de inmediato
+  const rect = section.getBoundingClientRect();
+  if (rect.top < window.innerHeight * 0.9) {
+    trigger();
+    return;
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      trigger();
+      observer.unobserve(section);
+    }
+  }, { threshold: 0.12 });
+
+  observer.observe(section);
+})();
+
+/**
+ * Anima las tarjetas "fragmento de vidrio roto" en "Lo que buscas hoy".
+ * Los dos shard-wrap parten de una posición casi unida (como una pieza entera)
+ * y se separan rotando al entrar en el viewport, como vidrio que se rompe.
+ *
+ * @returns {void}
+ */
+(function initShatterCards() {
+  const scene = document.querySelector('.shatter-scene');
+  if (!scene) return;
+
+  const trigger = () => {
+    setTimeout(() => {
+      scene.classList.add('is-revealed');
+    }, 100);
+  };
+
+  // Si ya está visible al cargar (refresh mid-scroll), actívalo de inmediato
+  if (scene.getBoundingClientRect().top < window.innerHeight * 0.88) {
+    trigger();
+    return;
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      trigger();
+      observer.unobserve(scene);
+    }
+  }, { threshold: 0.18 });
+
+  observer.observe(scene);
+})();
+
+/* ─── Glass Crack — grietas en canvas al hacer click ─── */
+(function initGlassCrack() {
+  const section = document.querySelector('.what-you-need.grid-section');
+  const canvas  = section ? section.querySelector('.glass-crack-canvas') : null;
+  if (!section || !canvas) return;
+
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width  = section.offsetWidth;
+    canvas.height = section.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  /* Línea con micro-jitter para simular fractura irregular */
+  function jitterLine(x1, y1, x2, y2, segs) {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    const dx = x2 - x1, dy = y2 - y1;
+    for (let i = 1; i < segs; i++) {
+      const t = i / segs;
+      ctx.lineTo(
+        x1 + dx * t + (Math.random() - 0.5) * 3.5,
+        y1 + dy * t + (Math.random() - 0.5) * 3.5
+      );
+    }
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+  }
+
+  /* Brazo de grieta recursivo con bifurcaciones */
+  function crack(x, y, angle, len, depth) {
+    if (len < 6 || depth > 5) return;
+
+    const a   = angle + (Math.random() - 0.5) * 0.42;
+    const ex  = x + Math.cos(a) * len;
+    const ey  = y + Math.sin(a) * len;
+    const alp = Math.max(0.07, 0.75 - depth * 0.13);
+
+    ctx.strokeStyle = `rgba(188, 220, 255, ${alp})`;
+    ctx.lineWidth   = Math.max(0.25, 1.5 - depth * 0.24);
+    ctx.shadowColor = `rgba(130, 185, 255, ${alp * 0.55})`;
+    ctx.shadowBlur  = depth < 2 ? 3 : 1;
+
+    jitterLine(x, y, ex, ey, Math.max(2, Math.ceil(len / 18)));
+
+    /* Bifurcación aleatoria */
+    if (depth < 4 && Math.random() < 0.58) {
+      const sign = Math.random() < 0.5 ? 1 : -1;
+      crack(ex, ey,
+        a + sign * (0.45 + Math.random() * 0.65),
+        len * (0.35 + Math.random() * 0.30),
+        depth + 1
+      );
+    }
+    /* Continúa el brazo principal */
+    crack(ex, ey, a, len * (0.72 + Math.random() * 0.14), depth + 1);
+  }
+
+  /* Punto de impacto: brazos radiales + glow */
+  function impact(x, y) {
+    const arms      = 5 + Math.floor(Math.random() * 4);
+    const baseAngle = Math.random() * Math.PI * 2;
+
+    ctx.save();
+    for (let i = 0; i < arms; i++) {
+      const angle = baseAngle + (i / arms) * Math.PI * 2;
+      crack(x, y, angle, 60 + Math.random() * 90, 0);
+    }
+    ctx.shadowBlur = 0;
+
+    /* Halo luminoso en el punto de impacto */
+    const g = ctx.createRadialGradient(x, y, 0, x, y, 9);
+    g.addColorStop(0,    'rgba(230, 245, 255, 0.95)');
+    g.addColorStop(0.35, 'rgba(155, 205, 255, 0.60)');
+    g.addColorStop(1,    'rgba(100, 170, 255, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  section.addEventListener('click', function (e) {
+    if (e.target.closest('.solution-card')) return; /* no afectar las cards */
+    const rect = section.getBoundingClientRect();
+    impact(e.clientX - rect.left, e.clientY - rect.top);
+  });
+})();

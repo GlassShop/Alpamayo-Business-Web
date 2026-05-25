@@ -64,27 +64,47 @@
 </nav>
 
 <!-- HERO -->
-<section class="hero-gray" id="inicio">
-  <div class="hero-slides">
-    <div class="hero-slide active"></div>
-    <div class="hero-slide"></div>
-    <div class="hero-slide"></div>
-  </div>
+<section class="hero-main" id="inicio">
+  <div class="hero-bg"></div>
   <div class="container">
     <div class="hero-inner">
-      <span class="hero-label">Inicio</span>
-      <h1>Soluciones en vidrio y aluminio a medida</h1>
-      <p>Desde mamparas hasta fachadas: diseñamos, fabricamos e instalamos con precisión milimétrica. Más de 20 años sirviendo a Ancash y Lima.</p>
-      <div class="hero-buttons">
-        <a href="#cotizar" class="btn btn-primary">Cotizar</a>
-          <a href="public/assets/html/materiales.html" class="btn btn-outline-white">Explorar</a>
+
+      <!-- Texto izquierda -->
+      <div class="hero-text">
+        <span class="hero-label">Vidriera &amp; Aluminio</span>
+        <h1>Soluciones en<br><em>vidrio y aluminio</em><br>a medida</h1>
+        <p>Desde mamparas hasta fachadas: diseñamos, fabricamos e instalamos con precisión milimétrica. Más de 20 años sirviendo a Ancash y Lima.</p>
+        <div class="hero-buttons">
+          <a href="#cotizar" class="btn btn-primary">Cotizar ahora</a>
+          <a href="public/assets/html/proyectos.html" class="btn btn-outline-white">Ver proyectos</a>
+        </div>
       </div>
+
+      <!-- Derecha: stats flotantes en glassmorphism -->
+      <div class="hero-visual">
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="stat-number">20+</span>
+            <span class="stat-label">Años de experiencia</span>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-number">500+</span>
+            <span class="stat-label">Proyectos completados</span>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Garantía en instalación</span>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
 
 <!-- LO QUE BUSCAS HOY -->
-<section class="what-you-need">
+<section class="what-you-need grid-section">
+  <canvas class="glass-crack-canvas" aria-hidden="true"></canvas>
   <div class="container">
     <div class="section-header centered">
       <span class="section-label">Inicio</span>
@@ -92,30 +112,38 @@
       <p class="section-subtitle">Mamparas, ventanas, espejos, etc. Además de policarbonato, aluminio, accesorios y más.</p>
     </div>
 
-    <div class="two-col">
-      <div class="solution-card fade-up">
-        <div class="card-img">
-          <img src="public/assets/images/home/search-now/residential/shower.jpg" alt="Soluciones residenciales" loading="lazy">
-        </div>
-        <div class="card-body">
-          <span class="card-label">Residencial</span>
-          <h3>Soluciones para el hogar</h3>
-          <p>Duchas modernas, ventanas con aislamiento y mamparas de baño fabricadas a tu medida.</p>
-          <a href="public/assets/html/proyectos.html#residencial" class="link-arrow">Explorar</a>
+    <div class="two-col shatter-scene">
+
+      <!-- Fragmento izquierdo — Residencial -->
+      <div class="shard-wrap" data-shard="left">
+        <div class="solution-card">
+          <div class="card-img">
+            <img src="public/assets/images/home/search-now/residential/shower.jpg" alt="Soluciones residenciales" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="card-label">Residencial</span>
+            <h3>Soluciones para el hogar</h3>
+            <p>Duchas modernas, ventanas con aislamiento y mamparas de baño fabricadas a tu medida.</p>
+            <a href="public/assets/html/proyectos.html#residencial" class="link-arrow">Explorar</a>
+          </div>
         </div>
       </div>
 
-      <div class="solution-card fade-up">
-        <div class="card-img">
-          <img src="public/assets/images/home/search-now/corporate/curtain-wall.jpg" alt="Soluciones corporativas" loading="lazy">
-        </div>
-        <div class="card-body">
-          <span class="card-label">Corporativo</span>
-          <h3>Soluciones corporativas</h3>
-          <p>Fachadas de muro cortina, divisiones de oficina y policarbonato estructural para empresas.</p>
-          <a href="public/assets/html/proyectos.html#corporativo" class="link-arrow">Explorar</a>
+      <!-- Fragmento derecho — Corporativo -->
+      <div class="shard-wrap" data-shard="right">
+        <div class="solution-card">
+          <div class="card-img">
+            <img src="public/assets/images/home/search-now/corporate/curtain-wall.jpg" alt="Soluciones corporativas" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="card-label">Corporativo</span>
+            <h3>Soluciones corporativas</h3>
+            <p>Fachadas de muro cortina, divisiones de oficina y policarbonato estructural para empresas.</p>
+            <a href="public/assets/html/proyectos.html#corporativo" class="link-arrow">Explorar</a>
+          </div>
         </div>
       </div>
+
     </div>
   </div>
 </section>
@@ -196,7 +224,7 @@
 </section>
 
 <!-- MATERIALES -->
-<section class="materials-catalog" id="materiales">
+<section class="materials-catalog grid-section" id="materiales">
   <div class="container">
     <div class="section-header centered">
       <span class="section-label">Catálogo</span>
@@ -306,7 +334,7 @@
 </section>
 
 <!-- FAQ -->
-<section class="faq-section">
+<section class="faq-section grid-section">
   <div class="container">
     <div class="section-header centered">
       <span class="section-label">Dudas</span>
@@ -426,7 +454,7 @@
 </section>
 
 <!-- COTIZA -->
-<section class="quote-section" id="cotizar">
+<section class="quote-section grid-section" id="cotizar">
   <div class="container">
     <div class="quote-top">
 

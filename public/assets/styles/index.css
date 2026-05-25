@@ -2,7 +2,9 @@
 
 /* BRANDS STRIP */
 .brands-strip {
-  background: var(--c-gray-100);
+  background: #161616;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   padding: 36px 0;
   overflow: hidden;
 }
@@ -11,7 +13,7 @@
   font-weight: 600;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--c-gray-500);
+  color: rgba(130, 130, 130, 0.65);
   text-align: center;
   margin-bottom: 1.5rem;
 }
@@ -61,32 +63,257 @@
 
 /* WHAT YOU NEED */
 .what-you-need { padding: 72px 0; }
+
+/* Hereda el dark gradient del grid-section base — sin override de fondo */
+.what-you-need.grid-section {
+  /* grid de líneas blancas y spotlight rojo del base grid-section son suficientes */
+}
+/* Sin override de spotlight — usa el rojo del base */
+.what-you-need.grid-section::before { }
+/* Sin override de planos — usa los sutiles blancos del base */
+.what-you-need.grid-section::after  { }
+/* Textos — heredan los colores blancos del base section-header */
+.what-you-need .section-label    { color: rgba(180, 180, 180, 0.60); }
+.what-you-need .section-title    { color: rgba(245, 245, 245, 0.97); }
+.what-you-need .section-subtitle { color: rgba(155, 155, 155, 0.75); }
+/* Cursor crosshair — insinúa interactividad en el fondo */
+.what-you-need.grid-section      { cursor: crosshair; }
+.what-you-need .solution-card    { cursor: default; }
+
+/* Canvas de grietas — detrás del contenido, solo visible en el fondo */
+.what-you-need.grid-section > .glass-crack-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: block;
+  z-index: 0;
+}
+
 .what-you-need .two-col {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
   margin-top: 2rem;
 }
+
+/* ═══════════════════════════════════════════════════════════
+   GLASS SLAB + SHATTER CARDS
+   Las dos tarjetas son fragmentos de un mismo panel de vidrio.
+   El contenedor actúa como la placa entera antes de la rotura.
+   ═══════════════════════════════════════════════════════════ */
+
+/* — Placa de vidrio compartida — charcoal oscuro */
+.what-you-need .shatter-scene {
+  gap: 8px;
+  padding: 14px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(
+    148deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.03) 55%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 12px 52px rgba(0, 0, 0, 0.60),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Canto superior — filo blanco del slab */
+.shatter-scene::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 8%; right: 8%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.50) 28%,
+    rgba(255, 255, 255, 0.90) 50%,
+    rgba(255, 255, 255, 0.50) 72%,
+    transparent
+  );
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.30);
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Grieta luminosa — visible antes del reveal */
+.shatter-scene::after {
+  content: '';
+  position: absolute;
+  top: 5%; bottom: 5%;
+  left: calc(50% - 1px);
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(210, 210, 210, 0.88) 16%,
+    rgba(255, 255, 255, 0.96) 50%,
+    rgba(210, 210, 210, 0.88) 84%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 10px rgba(255, 255, 255, 0.55),
+    0 0 24px rgba(255, 255, 255, 0.18);
+  z-index: 4;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.5s ease 0.6s;
+}
+.shatter-scene.is-revealed::after { opacity: 0; }
+
+/* — Fragmentos — */
+.shard-wrap {
+  will-change: transform, opacity;
+  transition:
+    transform 1.15s cubic-bezier(0.65, 0.02, 0.1, 1),
+    opacity   0.45s ease;
+  opacity: 0;
+}
+
+/* Fractura izquierda: 3 quiebres controlados — vidrio laminado */
+.shard-wrap[data-shard="left"] {
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    98% 26%,
+    100% 51%,
+    96% 76%,
+    100% 100%,
+    0% 100%
+  );
+  transform: translateX(4px) rotate(0.2deg);
+}
+
+/* Fractura derecha: espejo exacto del quiebre */
+.shard-wrap[data-shard="right"] {
+  clip-path: polygon(
+    0% 0%, 100% 0%, 100% 100%, 0% 100%,
+    4% 76%,
+    0% 51%,
+    2% 26%
+  );
+  transform: translateX(-4px) rotate(-0.2deg);
+}
+
+/* Estado revelado: los fragmentos se separan con rotación suave */
+.shatter-scene.is-revealed .shard-wrap { opacity: 1; }
+.shatter-scene.is-revealed .shard-wrap[data-shard="left"] {
+  transform: translateX(-11px) translateY(7px) rotate(-1.7deg);
+}
+.shatter-scene.is-revealed .shard-wrap[data-shard="right"] {
+  transform: translateX(11px) translateY(-7px) rotate(1.7deg);
+}
+
+/* Accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  .shard-wrap { transition-duration: 0.01ms; }
+}
+
+/* Mobile: sin efecto, tarjetas normales */
+@media (max-width: 768px) {
+  .what-you-need .shatter-scene {
+    gap: 1.5rem;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+  }
+  .shatter-scene::before,
+  .shatter-scene::after { display: none; }
+  .shard-wrap[data-shard] {
+    clip-path: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ── Glassmorphism cards — charcoal glass UI ── */
 .solution-card {
-  border: 1px solid var(--c-border);
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  transition: box-shadow var(--transition);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 0 28px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition:
+    box-shadow   0.30s ease,
+    border-color 0.30s ease,
+    transform    0.30s ease;
 }
-.solution-card:hover { box-shadow: var(--shadow-md); }
-.solution-card .card-img { aspect-ratio: 16/9; width: 100%; overflow: hidden; border-radius: var(--radius-md) var(--radius-md) 0 0; }
+.solution-card:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 0 40px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transform: translateY(-3px);
+}
+
+/* Imagen — ratio 3:2 + overlay navy */
+.solution-card .card-img {
+  position: relative;
+  aspect-ratio: 3/2;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+.solution-card .card-img::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 62%;
+  background: linear-gradient(
+    to top,
+    rgba(8, 8, 8, 0.65) 0%,
+    rgba(12, 12, 12, 0.20) 58%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
 .solution-card .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.solution-card .card-body { padding: 1.25rem 1.5rem 1.5rem; }
-.solution-card .card-label {
-  font-size: .72rem;
-  font-weight: 600;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--c-gray-500);
-  margin-bottom: .4rem;
+
+/* Cuerpo — interior oscuro con canto sutil */
+.solution-card .card-body {
+  padding: 1.5rem 1.75rem 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 0%, transparent 30%);
 }
-.solution-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .5rem; }
-.solution-card p { font-size: .88rem; color: var(--c-gray-500); margin-bottom: 1rem; }
+
+/* Label — rojo acento de identidad de marca */
+.solution-card .card-label {
+  display: block;
+  font-size: .70rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(204, 60, 50, 0.95);
+  margin-bottom: .45rem;
+}
+.solution-card h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-bottom: .45rem;
+  color: rgba(235, 235, 235, 0.97);
+}
+.solution-card p {
+  font-size: .86rem;
+  color: rgba(155, 155, 155, 0.82);
+  margin-bottom: 1.1rem;
+  line-height: 1.65;
+}
+.what-you-need .link-arrow       { color: rgba(200, 200, 200, 0.85); }
+.what-you-need .link-arrow:hover { color: rgba(240, 240, 240, 1.00); }
+
 
 /* WHY CHOOSE */
 .why-choose { background: var(--c-wine); padding: 72px 0; }
@@ -99,26 +326,28 @@
   gap: 1.25rem;
 }
 .why-card {
-  background: var(--c-white);
-  border: 1px solid var(--c-border);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: var(--radius-lg);
   padding: 1.5rem;
 }
 .why-card .why-icon {
   width: 40px; height: 40px;
-  background: var(--c-gray-100);
+  background: rgba(204, 34, 34, 0.15);
   border-radius: var(--radius-md);
   display: flex; align-items: center; justify-content: center;
   margin-bottom: 1rem;
   color: var(--c-red);
 }
-.why-card h3 { font-size: .95rem; font-weight: 700; margin-bottom: .4rem; }
-.why-card p { font-size: .82rem; color: var(--c-gray-500); line-height: 1.5; }
-.why-card .link-arrow { margin-top: .75rem; font-size: .82rem; }
+.why-card h3 { font-size: .95rem; font-weight: 700; margin-bottom: .4rem; color: rgba(235, 235, 235, 0.95); }
+.why-card p { font-size: .82rem; color: rgba(150, 150, 150, 0.80); line-height: 1.5; }
+.why-card .link-arrow { margin-top: .75rem; font-size: .82rem; color: rgba(200, 200, 200, 0.75); }
 
 /* PAYMENTS STRIP */
 .payments-strip {
-  background: var(--c-gray-100);
+  background: #161616;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   padding: 36px 0;
   overflow: hidden;
 }
@@ -127,7 +356,7 @@
   font-weight: 600;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--c-gray-500);
+  color: rgba(140, 140, 140, 0.65);
   text-align: center;
   margin-bottom: 1.5rem;
 }
@@ -190,30 +419,30 @@
 }
 .quote-left .section-label { display: block; margin-bottom: .5rem; }
 .quote-left .section-title { margin-bottom: .75rem; }
-.quote-sub { font-size: .95rem; color: var(--c-gray-500); max-width: 38ch; }
+.quote-sub { font-size: .95rem; color: rgba(150, 150, 150, 0.75); max-width: 38ch; }
 .quote-contacts { display: flex; flex-direction: column; gap: 1.75rem; }
 .qc-item { display: flex; align-items: flex-start; gap: 1rem; }
 .qc-icon {
   width: 2.5rem;
   height: 2.5rem;
-  border: 1px solid var(--c-border);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: var(--c-dark);
+  color: rgba(210, 210, 210, 0.80);
 }
 .qc-info { display: flex; flex-direction: column; gap: .15rem; }
-.qc-info strong { font-size: .9rem; font-weight: 700; color: var(--c-dark); }
+.qc-info strong { font-size: .9rem; font-weight: 700; color: rgba(230, 230, 230, 0.92); }
 .qc-info a, .qc-info span {
   font-size: .85rem;
-  color: var(--c-gray-500);
+  color: rgba(145, 145, 145, 0.78);
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color var(--transition);
 }
-.qc-info a:hover { color: var(--c-dark); }
+.qc-info a:hover { color: rgba(230, 230, 230, 0.95); }
 .qc-info span { text-decoration: none; }
 .quote-map {
   width: 100%;
@@ -235,7 +464,7 @@
 }
 
 /* CASES SECTION */
-.cases-section { background: var(--c-gray-100); padding: 72px 0; }
+.cases-section { background: #161616; border-top: 1px solid rgba(255,255,255,0.07); padding: 72px 0; }
 .cases-list {
   display: flex;
   flex-direction: column;
@@ -243,8 +472,8 @@
   margin-top: 2rem;
 }
 .case-card {
-  background: var(--c-white);
-  border: 1px solid var(--c-border);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: var(--radius-lg);
   overflow: hidden;
 }
@@ -255,18 +484,18 @@
   align-items: center;
   padding: 1.25rem 1.5rem;
 }
-.case-card .case-info h3 { font-size: 1rem; font-weight: 700; }
-.case-card .case-info p { font-size: .82rem; color: var(--c-gray-500); margin-top: .2rem; }
+.case-card .case-info h3 { font-size: 1rem; font-weight: 700; color: rgba(235, 235, 235, 0.95); }
+.case-card .case-info p { font-size: .82rem; color: rgba(145, 145, 145, 0.80); margin-top: .2rem; }
 .case-card .case-link {
   font-size: .82rem;
   font-weight: 600;
-  color: var(--c-gray-500);
+  color: rgba(155, 155, 155, 0.75);
   display: flex;
   align-items: center;
   gap: 4px;
   transition: color var(--transition);
 }
-.case-card .case-link:hover { color: var(--c-dark); }
+.case-card .case-link:hover { color: rgba(230, 230, 230, 0.95); }
 .case-card .case-link::after { content: ' →'; }
 
 /* RESPONSIVE */
@@ -336,8 +565,8 @@
   position: absolute;
   top: calc(50% - 1.75rem);
   z-index: 10;
-  background: var(--c-white);
-  border: 1px solid var(--c-border);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 50%;
   width: 2.5rem;
   height: 2.5rem;
@@ -347,11 +576,11 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.40);
   transition: box-shadow var(--transition), transform var(--transition);
-  color: var(--c-dark);
+  color: rgba(220, 220, 220, 0.85);
 }
-.mcv-btn:hover { box-shadow: var(--shadow-md); transform: scale(1.1); }
+.mcv-btn:hover { box-shadow: 0 4px 18px rgba(0,0,0,0.55); transform: scale(1.1); }
 .mcv-btn--prev { left: 0; }
 .mcv-btn--next { right: 0; }
 /* Dots */
@@ -365,14 +594,14 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--c-border);
+  background: rgba(255, 255, 255, 0.25);
   cursor: pointer;
   border: none;
   padding: 0;
   transition: background var(--transition), transform var(--transition);
 }
 .mcv-dot.is-active {
-  background: var(--c-dark);
+  background: rgba(220, 220, 220, 0.90);
   transform: scale(1.3);
 }
 @media (max-width: 768px) {
