@@ -187,7 +187,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   const items    = Array.from(track.querySelectorAll('.mcv-item'));
   const dotsWrap = document.querySelector('.mcv-dots');
   const total    = items.length;
-  let current    = 0;
+  let current    = Math.floor(total / 2);
 
   // Create navigation dots
   const dots = items.map((_, i) => {
@@ -239,6 +239,16 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     const diff = startX - e.changedTouches[0].clientX;
     if (Math.abs(diff) > 40) goTo(diff > 0 ? current + 1 : current - 1);
   }, { passive: true });
+
+  // Autoplay every 3 s — pause only when hovering the cards stage
+  let autoTimer = setInterval(() => goTo(current + 1), 4500);
+  const stage = track.closest('.mcv-stage');
+  if (stage) {
+    stage.addEventListener('mouseenter', () => clearInterval(autoTimer));
+    stage.addEventListener('mouseleave', () => {
+      autoTimer = setInterval(() => goTo(current + 1), 4500);
+    });
+  }
 
   update();
 })();
@@ -374,22 +384,124 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   observer.observe(scene);
 })();
 
+/* ─── Cards why-choose — card completa clickeable ─── */
+(function initWcCardClick() {
+  document.querySelectorAll('.wc-card').forEach(function (card) {
+    const link = card.querySelector('.wc-link');
+    if (!link) return;
+    card.addEventListener('click', function (e) {
+      // Si el click fue directo sobre el link, el browser lo maneja solo
+      if (e.target.closest('.wc-link')) return;
+      window.location.href = link.getAttribute('href');
+    });
+  });
+})();
+
 /* ─── Glass Crack — grietas en canvas al hacer click ─── */
 (function initGlassCrack() {
-  const section = document.querySelector('.what-you-need.grid-section');
-  const canvas  = section ? section.querySelector('.glass-crack-canvas') : null;
-  if (!section || !canvas) return;
+  /* Aplica el efecto a TODAS las secciones que tengan un .glass-crack-canvas */
+  document.querySelectorAll('.glass-crack-canvas').forEach(function (canvas) {
+    const section = canvas.closest('section') || canvas.parentElement;
+    if (!section) return;
+
+    const ctx = canvas.getContext('2d');
+
+    function resize() {
+      canvas.width  = section.offsetWidth;
+      canvas.height = section.offsetHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    /* Línea con micro-jitter para simular fractura irregular */
+    function jitterLine(x1, y1, x2, y2, segs) {
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      const dx = x2 - x1, dy = y2 - y1;
+      for (let i = 1; i < segs; i++) {
+        const t = i / segs;
+        ctx.lineTo(
+          x1 + dx * t + (Math.random() - 0.5) * 3.5,
+          y1 + dy * t + (Math.random() - 0.5) * 3.5
+        );
+      }
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    }
+
+    /* Brazo de grieta recursivo con bifurcaciones */
+    function crack(x, y, angle, len, depth) {
+      if (len < 6 || depth > 5) return;
+
+      const a   = angle + (Math.random() - 0.5) * 0.42;
+      const ex  = x + Math.cos(a) * len;
+      const ey  = y + Math.sin(a) * len;
+      const alp = Math.max(0.07, 0.75 - depth * 0.13);
+
+      ctx.strokeStyle = `rgba(188, 220, 255, ${alp})`;
+      ctx.lineWidth   = Math.max(0.25, 1.5 - depth * 0.24);
+      ctx.shadowColor = `rgba(130, 185, 255, ${alp * 0.55})`;
+      ctx.shadowBlur  = depth < 2 ? 3 : 1;
+
+      jitterLine(x, y, ex, ey, Math.max(2, Math.ceil(len / 18)));
+
+      if (depth < 4 && Math.random() < 0.58) {
+        const sign = Math.random() < 0.5 ? 1 : -1;
+        crack(ex, ey,
+          a + sign * (0.45 + Math.random() * 0.65),
+          len * (0.35 + Math.random() * 0.30),
+          depth + 1
+        );
+      }
+      crack(ex, ey, a, len * (0.72 + Math.random() * 0.14), depth + 1);
+    }
+
+    /* Punto de impacto: brazos radiales + glow */
+    function impact(x, y) {
+      const arms      = 5 + Math.floor(Math.random() * 4);
+      const baseAngle = Math.random() * Math.PI * 2;
+
+      ctx.save();
+      for (let i = 0; i < arms; i++) {
+        const angle = baseAngle + (i / arms) * Math.PI * 2;
+        crack(x, y, angle, 60 + Math.random() * 90, 0);
+      }
+      ctx.shadowBlur = 0;
+
+      const g = ctx.createRadialGradient(x, y, 0, x, y, 9);
+      g.addColorStop(0,    'rgba(230, 245, 255, 0.95)');
+      g.addColorStop(0.35, 'rgba(155, 205, 255, 0.60)');
+      g.addColorStop(1,    'rgba(100, 170, 255, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, 9, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    section.addEventListener('click', function (e) {
+      if (e.target.closest('.syn-card')) return;
+      const rect = section.getBoundingClientRect();
+      impact(e.clientX - rect.left, e.clientY - rect.top);
+    });
+  });
+})();
+
+/* ─── Glass Crack global — vidrio roto en todo el body al hacer click ─── */
+(function initBodyGlassCrack() {
+  const canvas = document.getElementById('body-crack-canvas');
+  if (!canvas) return;
 
   const ctx = canvas.getContext('2d');
+  let resetTimer = null;
 
   function resize() {
-    canvas.width  = section.offsetWidth;
-    canvas.height = section.offsetHeight;
+    canvas.width  = document.documentElement.scrollWidth;
+    canvas.height = document.documentElement.scrollHeight;
   }
   resize();
   window.addEventListener('resize', resize, { passive: true });
 
-  /* Línea con micro-jitter para simular fractura irregular */
   function jitterLine(x1, y1, x2, y2, segs) {
     ctx.beginPath();
     ctx.moveTo(x1, y1);
@@ -405,10 +517,8 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     ctx.stroke();
   }
 
-  /* Brazo de grieta recursivo con bifurcaciones */
   function crack(x, y, angle, len, depth) {
     if (len < 6 || depth > 5) return;
-
     const a   = angle + (Math.random() - 0.5) * 0.42;
     const ex  = x + Math.cos(a) * len;
     const ey  = y + Math.sin(a) * len;
@@ -421,7 +531,6 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
     jitterLine(x, y, ex, ey, Math.max(2, Math.ceil(len / 18)));
 
-    /* Bifurcación aleatoria */
     if (depth < 4 && Math.random() < 0.58) {
       const sign = Math.random() < 0.5 ? 1 : -1;
       crack(ex, ey,
@@ -430,37 +539,53 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         depth + 1
       );
     }
-    /* Continúa el brazo principal */
     crack(ex, ey, a, len * (0.72 + Math.random() * 0.14), depth + 1);
   }
 
-  /* Punto de impacto: brazos radiales + glow */
   function impact(x, y) {
-    const arms      = 5 + Math.floor(Math.random() * 4);
+    const arms      = 6 + Math.floor(Math.random() * 5);
     const baseAngle = Math.random() * Math.PI * 2;
 
     ctx.save();
     for (let i = 0; i < arms; i++) {
       const angle = baseAngle + (i / arms) * Math.PI * 2;
-      crack(x, y, angle, 60 + Math.random() * 90, 0);
+      crack(x, y, angle, 70 + Math.random() * 100, 0);
     }
     ctx.shadowBlur = 0;
 
-    /* Halo luminoso en el punto de impacto */
-    const g = ctx.createRadialGradient(x, y, 0, x, y, 9);
+    const g = ctx.createRadialGradient(x, y, 0, x, y, 10);
     g.addColorStop(0,    'rgba(230, 245, 255, 0.95)');
     g.addColorStop(0.35, 'rgba(155, 205, 255, 0.60)');
     g.addColorStop(1,    'rgba(100, 170, 255, 0)');
     ctx.fillStyle = g;
     ctx.beginPath();
-    ctx.arc(x, y, 9, 0, Math.PI * 2);
+    ctx.arc(x, y, 10, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
   }
 
-  section.addEventListener('click', function (e) {
-    if (e.target.closest('.solution-card')) return; /* no afectar las cards */
-    const rect = section.getBoundingClientRect();
-    impact(e.clientX - rect.left, e.clientY - rect.top);
+  function scheduleReset() {
+    if (resetTimer) clearTimeout(resetTimer);
+    resetTimer = setTimeout(function () {
+      // Fade out suave
+      canvas.classList.remove('is-cracked');
+      canvas.addEventListener('transitionend', function handler() {
+        canvas.removeEventListener('transitionend', handler);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        resetTimer = null;
+      });
+    }, 2000);
+  }
+
+  document.addEventListener('click', function (e) {
+    // No disparar si el click fue sobre un elemento interactivo o en el hero/footer
+    if (e.target.closest('a, button, input, textarea, select, label, [role="button"], .syn-card, .wc-card, .mcv-item, .faq-question, .nav-toggle, .hero-main, .site-footer')) return;
+
+    // Mostrar canvas si estaba oculto
+    canvas.classList.add('is-cracked');
+    // Dibujar grieta en coordenadas de página (se queda pegada al contenido al hacer scroll)
+    impact(e.pageX, e.pageY);
+    // Reiniciar el temporizador de 2 segundos
+    scheduleReset();
   });
 })();
