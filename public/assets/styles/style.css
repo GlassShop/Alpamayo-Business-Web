@@ -548,6 +548,9 @@ input, textarea, select { font-family: inherit; }
 .materials-catalog {
   padding: 88px 0 100px;
 }
+.materials-catalog .section-label {
+  color: #CC2222;
+}
 .mat-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
