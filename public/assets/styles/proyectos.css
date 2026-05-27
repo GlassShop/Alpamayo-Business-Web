@@ -1,8 +1,6 @@
-/* ============================================================
-   PROYECTOS.CSS — Projects page specific styles
-   ============================================================ */
+/* PROYECTOS.CSS — Projects page specific styles */
 
-/* ── PROJECTS LIST ──────────────────────────────────────────── */
+/* PROJECTS LIST */
 .projects-list-section { padding: 72px 0; }
 .projects-list {
   display: flex;
@@ -27,16 +25,16 @@
 .project-row .proj-info h3 { font-size: 1rem; font-weight: 700; }
 .project-row .proj-info p { font-size: .82rem; color: var(--c-gray-500); margin-top: .2rem; }
 .proj-link {
-  font-size: .82rem; font-weight: 600; color: var(--c-gray-500);
+  font-size: .82rem; font-weight: 600; color: rgba(150, 150, 150, 0.78);
   display: flex; align-items: center; gap: 4px;
   transition: color var(--transition);
 }
-.proj-link:hover { color: var(--c-dark); }
+.proj-link:hover { color: rgba(230, 230, 230, 0.95); }
 .proj-link::after { content: ' →'; }
 .projects-list-footer { margin-top: 2rem; text-align: center; }
 
-/* ── PROJECT FILTER ─────────────────────────────────────────── */
-.project-filter { background: var(--c-gray-100); padding: 72px 0; }
+/* PROJECT FILTER */
+.project-filter { background: #161616; border-top: 1px solid rgba(255,255,255,0.07); padding: 72px 0; }
 .filter-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -69,7 +67,7 @@
 .fc-link:hover { color: var(--c-white); }
 .fc-link::after { content: ' →'; }
 
-/* ── RESPONSIVE ─────────────────────────────────────────────── */
+/* RESPONSIVE */
 @media (max-width: 900px) {
   .filter-grid { grid-template-columns: repeat(2, 1fr); }
 }
