@@ -20,7 +20,21 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(0,0,0,.45);
+  background:
+    linear-gradient(to bottom,
+      rgba(7, 7, 7, 0.18) 0%,
+      rgba(7, 7, 7, 0.06) 22%,
+      rgba(7, 7, 7, 0.20) 62%,
+      rgba(7, 7, 7, 0.92) 100%
+    ),
+    linear-gradient(108deg,
+      rgba(74, 13, 13, 0.26) 0%,
+      transparent 42%
+    ),
+    radial-gradient(ellipse 70% 55% at 28% 52%,
+      rgba(107, 19, 19, 0.13) 0%,
+      transparent 64%
+    );
   z-index: 1;
 }
 .hero-wine > .container {
@@ -40,10 +54,12 @@
   object-fit: cover;
   object-position: center;
   opacity: 0;
-  transition: opacity 1s ease;
+  transform: scale(1.06);
+  transition: opacity 1.5s ease, transform 9s cubic-bezier(.25,.46,.45,.94);
 }
 .hero-slide.active {
   opacity: 1;
+  transform: scale(1);
 }
 
 /* MISSION */
@@ -78,7 +94,7 @@
 }
 
 /* FEATURES STICKY SCROLL */
-.features-section { background: var(--c-wine); color: var(--c-white); padding: 0; }
+.features-section { background: transparent; color: var(--c-white); padding: 0; }
 .features-container {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -110,16 +126,55 @@
 .fp-item.active .fp-label { color: rgba(255,255,255,.9); }
 /* Cards */
 .features-right { padding: 80px 0; display: flex; flex-direction: column; gap: 5rem; }
-.feat-card { opacity: .35; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+.feat-card {
+  opacity: .35;
+  transform: translateY(16px);
+  transition: opacity .5s ease, transform .5s ease;
+  background:
+    linear-gradient(148deg,
+      rgba(255, 255, 255, 0.050) 0%,
+      rgba(255, 255, 255, 0.015) 100%
+    );
+  border: 1px solid rgba(255, 255, 255, 0.072);
+  border-radius: 20px;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 14px 50px rgba(0, 0, 0, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.058);
+}
 .feat-card.active { opacity: 1; transform: translateY(0); }
-.feat-card-img { width: 100%; aspect-ratio: 4/3; border-radius: 16px; background: rgba(255,255,255,.1); overflow: hidden; }
-.feat-card-body { padding: 1.5rem 0 0; }
+.feat-card-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  border-radius: 0;
+  background:
+    linear-gradient(158deg,
+      rgba(107, 19, 19, 0.30) 0%,
+      rgba(18,  6,  6, 0.60) 100%
+    );
+  border-bottom: 1px solid rgba(255, 255, 255, 0.058);
+  overflow: hidden;
+  position: relative;
+}
+.feat-card-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(138deg,
+    rgba(255, 255, 255, 0.048) 0%,
+    transparent 52%
+  );
+  pointer-events: none;
+}
+.feat-card-body { padding: 1.5rem 1.5rem 1.75rem; }
 .feat-label { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: .5rem; }
 .feat-card-body h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: .75rem; color: #fff; }
 .feat-card-body p { font-size: .9rem; color: rgba(255,255,255,.72); line-height: 1.7; }
 
 /* TEAM */
-.team-section { padding: 80px 0; background: var(--c-wine); color: var(--c-white); }
+.team-section { padding: 80px 0; background: transparent; color: var(--c-white); }
 
 /* Header como celda central del grid — ocupa col 2, todas las filas */
 .team-header-cell {
@@ -134,6 +189,7 @@
   align-items: center;
   text-align: center;
   padding: 2rem 1.5rem;
+  z-index: 10;
 }
 .team-header-cell .section-label { color: rgba(255,255,255,.5); letter-spacing: .08em; }
 .team-header-cell .section-title { color: #fff; font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.15; }
@@ -169,23 +225,51 @@
 /* nth-child(9) → Valeria Torres      | col 3 · fila 5 */
 .team-grid .team-card:nth-child(9) { grid-column: 3; grid-row: 5; }
 .team-card {
-  border: none;
-  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(148deg,
+      rgba(255, 255, 255, 0.058) 0%,
+      rgba(255, 255, 255, 0.018) 50%,
+      rgba(255, 255, 255, 0.040) 100%
+    );
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  border-radius: 20px;
   overflow: hidden;
   padding: 0;
   text-align: center;
-  transition: border-color .25s;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 10px 42px rgba(0, 0, 0, 0.55),
+    inset 0  1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28);
   max-width: 260px;
   width: 100%;
   margin: 0 auto;
+  transition:
+    translate          0.45s cubic-bezier(.25,.46,.45,.94),
+    box-shadow         0.45s ease,
+    border-color       0.45s ease;
 }
-.team-card:hover { border-color: transparent; }
+.team-card:hover {
+  translate: 0 -7px;
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 30px 72px rgba(0, 0, 0, 0.68),
+    0  0  38px rgba(107, 19, 19, 0.15),
+    inset 0  1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+}
 .team-avatar {
   width: 100%;
   aspect-ratio: 4 / 3;
   border-radius: 0;
   margin: 0;
-  background: rgba(255,255,255,.1);
+  background:
+    linear-gradient(158deg,
+      rgba(107, 19, 19, 0.28) 0%,
+      rgba(22,  8,  8, 0.52) 100%
+    );
+  border-bottom: 1px solid rgba(255, 255, 255, 0.065);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -204,11 +288,6 @@
   transition: var(--transition);
 }
 .team-social a:hover { border-color: rgba(255,255,255,.7); color: #fff; }
-
-/* HIRING */
-.hiring-section { background: #161616; border-top: 1px solid rgba(255,255,255,0.07); padding: 48px 0; text-align: center; }
-.hiring-section h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: .5rem; color: rgba(235,235,235,0.95); }
-.hiring-section p { font-size: .9rem; color: rgba(145, 145, 145, 0.80); margin-bottom: 1.5rem; }
 
 /* STATS */
 .stats-section { padding: 80px 0; }
@@ -273,6 +352,43 @@
 }
 .stat-item .stat-desc { font-size: .85rem; color: rgba(140, 140, 140, 0.78); }
 
+/* CTA */
+.cta-section {
+  padding: 72px 0 120px;
+  text-align: center;
+  overflow: hidden;
+}
+.cta-section .section-label {
+  color: #CC2222;
+  font-size: 0.80rem;
+  font-weight: 700;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 1.25rem;
+}
+.cta-section h2 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: rgba(242, 242, 242, 0.97);
+  margin: 0 auto 1.25rem;
+  max-width: 600px;
+}
+.cta-section p {
+  font-size: 1.05rem;
+  color: rgba(158, 158, 158, 0.85);
+  max-width: 460px;
+  margin: 0 auto 2.75rem;
+  line-height: 1.72;
+}
+.cta-section .btn-group {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
 /* RESPONSIVE */
 @media (max-width: 900px) {
   .stats-inner { grid-template-columns: repeat(2, 1fr); }
@@ -290,4 +406,221 @@
   .features-left { position: static; min-height: auto; padding: 48px 0 24px; }
   .features-right { padding: 0 0 48px; gap: 3rem; }
   .feat-card { opacity: 1; transform: none; }
+}
+
+
+/* ════════════════════════════════════════════════════════════════════
+   ATMOSPHERIC BACKGROUND SYSTEM
+   Cinematic luxury ambience — Vidriería Alpamayo / Nosotros
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── Page base — inherits cinematic background from style.css ── */
+
+/* ── Fixed atmosphere container ─────────────────────────────────── */
+.page-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Layer 1 — atm-base removed: body background from style.css is used instead */
+
+/* Layer 2 — Wine-red top-left glow (anchors hero atmosphere) */
+.atm-glow-tl {
+  position: absolute;
+  top:  -28vh;
+  left: -22vw;
+  width:  95vw;
+  height: 95vh;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 40% 40%,
+    rgba(107, 19, 19, 0.30) 0%,
+    rgba( 74, 13, 13, 0.12) 45%,
+    transparent 68%
+  );
+  filter: blur(80px);
+}
+
+/* Layer 3 — Wine-red mid-right glow (depth while scrolling) */
+.atm-glow-mr {
+  position: absolute;
+  top:  40%;
+  right: -28vw;
+  width:  80vw;
+  height: 72vh;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 55% 45%,
+    rgba(107, 19, 19, 0.20) 0%,
+    rgba(204, 34, 34, 0.04) 45%,
+    transparent 68%
+  );
+  filter: blur(100px);
+  transform: translateY(-50%);
+}
+
+/* Layer 4 — Deep warm bottom glow (warms CTA / stats zone) */
+.atm-glow-bl {
+  position: absolute;
+  bottom: 8%;
+  left:    0%;
+  width:   100vw;
+  height:  85vh;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 60%,
+    rgba(107, 19, 19, 0.22) 0%,
+    rgba( 74, 13, 13, 0.08) 50%,
+    transparent 72%
+  );
+  filter: blur(90px);
+}
+
+/* Layer 5 — Cinematic vignette (darkens edges, focuses center) */
+.atm-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 115% 115% at 50% 50%,
+    transparent 30%,
+    rgba( 5, 2, 2, 0.52) 68%,
+    rgba( 3, 1, 1, 0.90) 100%
+  );
+}
+
+/* Layer 6 — Architectural glass reflection lines — removed: caused visible dividers at scroll positions */
+
+/* Layer 7 — Film-grain texture (tactile depth, premium feel) */
+.atm-grain {
+  position: absolute;
+  inset: -50%;
+  width:  200%;
+  height: 200%;
+  opacity: 0.020;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  animation: atm-grain-shift 14s steps(1) infinite;
+}
+@keyframes atm-grain-shift {
+  0%  { transform: translate(  0px,   0px); }
+  10% { transform: translate( -6px,  -8px); }
+  20% { transform: translate(-16px,   3px); }
+  30% { transform: translate(  8px, -12px); }
+  40% { transform: translate( -4px,   7px); }
+  50% { transform: translate(-12px,  -5px); }
+  60% { transform: translate( 15px,   9px); }
+  70% { transform: translate(-10px,   4px); }
+  80% { transform: translate( 12px, -14px); }
+  90% { transform: translate(-14px,   6px); }
+  100%{ transform: translate(  0px,   0px); }
+}
+
+/* ── Section stacking — all sections sit above fixed atmosphere ── */
+.hero-wine,
+.mission-section,
+.features-section,
+.team-section,
+.stats-section,
+.cta-section,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── HERO — cinematic luminance rising from below + side accent ── */
+.hero-wine::before {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: -10%;
+  right: -10%;
+  height: 68%;
+  background:
+    linear-gradient(to top,
+      rgba(7, 7, 7, 0.98) 0%,
+      rgba(7, 7, 7, 0.72) 18%,
+      rgba(74, 13, 13, 0.30) 44%,
+      transparent 100%
+    ),
+    linear-gradient(to right,
+      rgba(7, 7, 7, 0.38) 0%,
+      transparent 28%
+    );
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ── MISSION — ambient left-side red pulse ──────────────────── */
+.mission-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 65% 75% at -8% 50%,
+    rgba(107, 19, 19, 0.16) 0%,
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+/* ── FEATURES — glass light across dark panels ─────────────── */
+.features-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 55% at 105% 15%,
+      rgba(255, 255, 255, 0.035) 0%,
+      transparent 56%
+    ),
+    radial-gradient(ellipse 65% 55% at  -5% 88%,
+      rgba(255, 255, 255, 0.028) 0%,
+      transparent 54%
+    ),
+    radial-gradient(ellipse 55% 40% at 50% 50%,
+      rgba(107, 19, 19, 0.06) 0%,
+      transparent 68%
+    );
+  pointer-events: none;
+}
+
+/* ── TEAM — top-right glass sheen on wine background ────────── */
+.team-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 40% at 105% 0%,
+    rgba(255, 255, 255, 0.022) 0%,
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+/* ── STATS — warm luminance rising from the ring grid ────────── */
+.stats-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 90%,
+      rgba(107, 19, 19, 0.18) 0%,
+      transparent 62%
+    ),
+    radial-gradient(ellipse 55% 45% at 50% 50%,
+      rgba( 74, 13, 13, 0.07) 0%,
+      transparent 65%
+    );
+  pointer-events: none;
+}
+
+/* ── CTA — cinematic central glow, emotional final scene ────── */
+.cta-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 50%,
+      rgba(107, 19, 19, 0.18) 0%,
+      rgba( 74, 13, 13, 0.07) 55%,
+      transparent 78%
+    );
+  pointer-events: none;
 }
