@@ -562,20 +562,42 @@ input, textarea, select { font-family: inherit; }
   position: relative;
   border-radius: 22px;
   overflow: hidden;
-  background: rgba(0, 0, 0, 0.04);
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  box-shadow:
-    0 4px 20px rgba(0, 0, 0, 0.10),
-    0 1px 4px rgba(0, 0, 0, 0.06);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(215, 238, 255, 0.40) 50%,
+      rgba(255, 255, 255, 0.65) 100%
+    );
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
   transition:
     box-shadow   0.45s ease,
     border-color 0.35s ease;
 }
+/* Reflejo diagonal que barre la card en hover */
+.mat-card::before {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: -75%;
+  width: 40%;
+  height: 220%;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.40) 50%,
+    transparent 65%
+  );
+  transform: skewX(-10deg);
+  transition: left 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
+  pointer-events: none;
+  z-index: 4;
+}
+.mat-card:hover::before { left: 130%; }
 .mat-card:hover {
-  border-color: rgba(0, 0, 0, 0.20);
-  box-shadow:
-    0 12px 36px rgba(0, 0, 0, 0.14),
-    0 0   24px rgba(204, 34, 34, 0.08);
+  border-color: rgba(204, 34, 34, 0.20);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1.00);
 }
 
 /* Image */
@@ -609,36 +631,24 @@ input, textarea, select { font-family: inherit; }
 
 /* Cinematic gradient overlay */
 .mat-card__overlay {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(
-      to top,
-      rgba(0, 0, 0, 0.92) 0%,
-      rgba(0, 0, 0, 0.52) 32%,
-      rgba(0, 0, 0, 0.10) 58%,
-      transparent 78%
-    ),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.30) 0%, transparent 22%);
-  pointer-events: none;
-  z-index: 1;
+  display: none;
 }
 
 /* Top glass shine edge */
 .mat-card__shine {
   position: absolute;
   top: 0;
-  left: 12%; right: 12%;
-  height: 1px;
+  left: 0; right: 0;
+  height: 2px;
   background: linear-gradient(
     to right,
-    transparent,
-    rgba(255, 255, 255, 0.30) 30%,
-    rgba(255, 255, 255, 0.55) 50%,
-    rgba(255, 255, 255, 0.30) 70%,
-    transparent
+    transparent 5%,
+    rgba(200, 230, 255, 0.55) 25%,
+    rgba(255, 255, 255, 1.00) 50%,
+    rgba(200, 230, 255, 0.55) 75%,
+    transparent 95%
   );
-  box-shadow: 0 0 8px rgba(255, 255, 255, 0.10);
+  box-shadow: 0 0 14px rgba(180, 220, 255, 0.45);
   z-index: 3;
   pointer-events: none;
 }
@@ -657,16 +667,27 @@ input, textarea, select { font-family: inherit; }
 }
 .mat-card:hover::after { opacity: 1; }
 
-/* Info panel — overlaid on image bottom */
+/* Info panel — glassmorphism blanco como hero-stat */
 .mat-card__info {
   position: absolute;
   bottom: 0; left: 0; right: 0;
-  padding: 1.6rem 1.5rem 1.75rem;
+  padding: 2rem 1.25rem 1.3rem;
   z-index: 2;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.80) 28%,
+    rgba(255, 255, 255, 0.92) 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 0 0 22px 22px;
   transform: translateY(4px);
   transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
-.mat-card:hover .mat-card__info { transform: translateY(0); }
+.mat-card:hover .mat-card__info {
+  transform: translateY(0);
+}
 
 .mat-card__label {
   display: block;
@@ -674,19 +695,19 @@ input, textarea, select { font-family: inherit; }
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(204, 34, 34, 0.82);
+  color: #CC2222;
   margin-bottom: 0.35rem;
 }
 .mat-card__title {
   font-size: 1.05rem;
   font-weight: 700;
-  color: rgba(242, 242, 242, 0.97);
+  color: #111111;
   line-height: 1.25;
   margin-bottom: 0.28rem;
 }
 .mat-card__spec {
   font-size: 0.73rem;
-  color: rgba(138, 138, 138, 0.82);
+  color: rgba(30, 30, 30, 0.55);
   letter-spacing: 0.04em;
 }
 
@@ -726,23 +747,34 @@ input, textarea, select { font-family: inherit; }
 }
 .faq-list { max-width: 820px; margin: 3.5rem auto 0; display: flex; flex-direction: column; gap: 1.25rem; position: relative; z-index: 1; }
 .faq-item {
-  background: #FFFFFF;
-  border: 1.5px solid #EBEBEB;
-  box-shadow:
-    0 2px 14px rgba(0, 0, 0, 0.06),
-    0 1px 4px rgba(0, 0, 0, 0.04);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(220, 240, 255, 0.42) 50%,
+      rgba(255, 255, 255, 0.70) 100%
+    );
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
   position: relative;
 }
 .faq-item::before {
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0;
-  height: 2.5px;
+  height: 2px;
   border-radius: 22px 22px 0 0;
-  background: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.06) 38%, rgba(0,0,0,0.10) 50%, rgba(0,0,0,0.06) 62%, transparent 100%);
-  opacity: 0.60;
+  background: linear-gradient(
+    90deg,
+    transparent 5%,
+    rgba(200, 230, 255, 0.55) 28%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(200, 230, 255, 0.55) 72%,
+    transparent 95%
+  );
+  box-shadow: 0 0 10px rgba(180, 220, 255, 0.35);
   pointer-events: none;
   z-index: 2;
 }
@@ -756,24 +788,28 @@ input, textarea, select { font-family: inherit; }
   opacity: 0;
 }
 .faq-item.open {
-  border-color: rgba(204,34,34,0.30);
-  box-shadow:
-    0 4px 24px rgba(0,0,0,0.08),
-    0 0 16px rgba(204,34,34,0.06);
-  background: #FFFFFF;
-}
-.faq-item:hover {
-  background: #FAFAFA;
   border-color: rgba(204, 34, 34, 0.22);
   box-shadow:
-    0 4px 18px rgba(0,0,0,0.08),
-    0 0 12px rgba(204,34,34,0.05);
+    0 0 18px rgba(204, 34, 34, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 1.00);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.86) 0%,
+      rgba(210, 235, 255, 0.50) 50%,
+      rgba(255, 255, 255, 0.78) 100%
+    );
 }
-.faq-item.open {
-  border-color: rgba(204,34,34,0.30);
-  box-shadow:
-    0 4px 24px rgba(0,0,0,0.08),
-    0 0 16px rgba(204,34,34,0.06);
+.faq-item:hover {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.84) 0%,
+      rgba(215, 238, 255, 0.48) 50%,
+      rgba(255, 255, 255, 0.76) 100%
+    );
+  border-color: rgba(204, 34, 34, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1.00);
 }
 .faq-question {
   width: 100%;

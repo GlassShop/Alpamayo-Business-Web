@@ -384,6 +384,41 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   observer.observe(scene);
 })();
 
+/**
+ * Crossfade entre building.jpg (continuación del hero) y building-01.png
+ * al scrollear fuera del hero. Ambas imágenes son capas fijas; la primera
+ * se disuelve mientras la segunda aparece, creando una transición cinema.
+ *
+ * @returns {void}
+ */
+(function initBuildingReveal() {
+  const elFrom = document.querySelector('.building-from');
+  const elTo   = document.querySelector('.building-reveal');
+  const hero   = document.querySelector('.hero-main');
+  if (!elFrom || !elTo || !hero) return;
+
+  const FROM_MAX = 0.25;  // building.jpg — imagen del hero
+  const TO_MAX   = 0.18;  // building-01.png — destino del crossfade
+  let rafId = null;
+
+  function update() {
+    rafId = null;
+    const heroBottom = hero.getBoundingClientRect().bottom;
+    const heroHeight = hero.offsetHeight || 1;
+    // 0 → hero visible; 1 → hero completamente fuera del viewport
+    const progress = 1 - Math.max(0, Math.min(1, heroBottom / heroHeight));
+
+    elFrom.style.setProperty('--brv-from-opacity', ((1 - progress) * FROM_MAX).toFixed(3));
+    elTo.style.setProperty(  '--brv-opacity',      (progress        * TO_MAX  ).toFixed(3));
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!rafId) rafId = requestAnimationFrame(update);
+  }, { passive: true });
+
+  update();
+})();
+
 /* ─── Cards why-choose — card completa clickeable ─── */
 (function initWcCardClick() {
   document.querySelectorAll('.wc-card').forEach(function (card) {
