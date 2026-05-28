@@ -172,63 +172,69 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 })();
 
 /**
- * Initialises the materials coverflow carousel.
+ * Initialises the materials flat-slider carousel.
  *
- * Renders a 3-item coverflow layout where the centre card is full-size
- * and adjacent cards are scaled and rotated. Supports dot navigation,
- * previous/next arrow buttons, side-card click-to-focus, and touch swipe.
+ * Shows 4 cards at once (3 on tablet, 2 on mobile, 1 on small mobile).
+ * Supports prev/next buttons, dot navigation, and touch swipe.
  *
  * @returns {void}
  */
 (function initMaterialsCoverflow() {
-  const track = document.querySelector('.mcv-track');
+  const track    = document.querySelector('.mcv-track');
   if (!track) return;
 
-  const items    = Array.from(track.querySelectorAll('.mcv-item'));
+  const stage    = track.closest('.mcv-stage');
   const dotsWrap = document.querySelector('.mcv-dots');
+  const items    = Array.from(track.querySelectorAll('.mcv-item'));
   const total    = items.length;
-  let current    = Math.floor(total / 2);
+  let current    = 0;
 
-  // Create navigation dots
-  const dots = items.map((_, i) => {
-    const btn = document.createElement('button');
-    btn.className = 'mcv-dot';
-    btn.setAttribute('aria-label', `Material ${i + 1}`);
-    btn.addEventListener('click', () => goTo(i));
-    dotsWrap.appendChild(btn);
-    return btn;
-  });
+  function visibleCount() {
+    const w = window.innerWidth;
+    if (w <= 480) return 1;
+    if (w <= 768) return 2;
+    if (w <= 1024) return 3;
+    return 4;
+  }
 
   function update() {
-    items.forEach((item, i) => {
-      item.removeAttribute('data-pos');
-      item.style.zIndex = '';
-      const offset = ((i - current + total) % total);
-      const pos    = offset > total / 2 ? offset - total : offset;
-      if (pos >= -1 && pos <= 1) {
-        item.setAttribute('data-pos', String(pos));
-      }
-    });
-    dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
+    const visible  = visibleCount();
+    const maxIndex = Math.max(0, total - visible);
+    current        = Math.min(current, maxIndex);
+
+    // Compute pixel offset using the first item's rendered width + gap (20px)
+    const itemW = items[0] ? items[0].offsetWidth : 0;
+    const gap   = parseFloat(getComputedStyle(track).gap) || 20;
+    track.style.transform = `translateX(-${current * (itemW + gap)}px)`;
+
+    if (dotsWrap) {
+      Array.from(dotsWrap.querySelectorAll('.mcv-dot'))
+        .forEach((d, i) => d.classList.toggle('is-active', i === current));
+    }
   }
 
   function goTo(index) {
-    current = ((index % total) + total) % total;
+    const visible  = visibleCount();
+    const maxIndex = Math.max(0, total - visible);
+    current = Math.max(0, Math.min(index, maxIndex));
     update();
+  }
+
+  // Dots
+  if (dotsWrap) {
+    items.forEach((_, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'mcv-dot';
+      btn.setAttribute('aria-label', `Material ${i + 1}`);
+      btn.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(btn);
+    });
   }
 
   document.querySelector('.mcv-btn--prev')
     ?.addEventListener('click', () => goTo(current - 1));
   document.querySelector('.mcv-btn--next')
     ?.addEventListener('click', () => goTo(current + 1));
-
-  // Click on a side card to navigate to it
-  items.forEach((item, i) => {
-    item.addEventListener('click', () => {
-      const pos = item.getAttribute('data-pos');
-      if (pos === '-1' || pos === '1') goTo(i);
-    });
-  });
 
   // Touch swipe
   let startX = 0;
@@ -240,15 +246,8 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     if (Math.abs(diff) > 40) goTo(diff > 0 ? current + 1 : current - 1);
   }, { passive: true });
 
-  // Autoplay every 3 s — pause only when hovering the cards stage
-  let autoTimer = setInterval(() => goTo(current + 1), 4500);
-  const stage = track.closest('.mcv-stage');
-  if (stage) {
-    stage.addEventListener('mouseenter', () => clearInterval(autoTimer));
-    stage.addEventListener('mouseleave', () => {
-      autoTimer = setInterval(() => goTo(current + 1), 4500);
-    });
-  }
+  // Recalculate on resize
+  window.addEventListener('resize', () => update(), { passive: true });
 
   update();
 })();
@@ -262,6 +261,25 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
  *
  * @returns {void}
  */
+(function initFaqMore() {
+  const btn      = document.querySelector('.faq-more-btn');
+  if (!btn) return;
+  const hidden   = Array.from(document.querySelectorAll('.faq-item--hidden'));
+
+  btn.addEventListener('click', () => {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    if (expanded) {
+      hidden.forEach(el => el.classList.remove('is-visible'));
+      btn.setAttribute('aria-expanded', 'false');
+      btn.childNodes[0].textContent = 'Ver más preguntas';
+    } else {
+      hidden.forEach(el => el.classList.add('is-visible'));
+      btn.setAttribute('aria-expanded', 'true');
+      btn.childNodes[0].textContent = 'Ver menos';
+    }
+  });
+})();
+
 (function initScrollTop() {
   const btn = document.querySelector('.scroll-top');
   if (!btn) return;
