@@ -1100,3 +1100,92 @@
 
 
 
+
+
+/* ── Scattered background images ──────────────────────────────────────────
+   Cuatro imágenes del portfolio dispersas y borrosas como textura de fondo.
+   position:fixed → quedan fijas mientras el usuario hace scroll (depth real).
+   z-index:-2     → por debajo de TODO el contenido de la página.
+   ─────────────────────────────────────────────────────────────────────── */
+.bg-scatter {
+  position: relative;
+  width: 100%;
+  height: 0;          /* no ocupa espacio en el flujo */
+  overflow: visible;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bg-scatter__img {
+  position: absolute;
+  object-fit: cover;
+  border-radius: 20px;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* 01 — zona inicial (Lo que buscas / empresas), lateral izquierdo */
+.bg-scatter__img:nth-child(1) {
+  top: 80px;
+  left: -80px;
+  width: 400px;
+  aspect-ratio: 4/3;
+  transform: rotate(-11deg);
+  opacity: 0.25;
+  filter: blur(1px) brightness(2.2) saturate(0.3);
+}
+
+/* 02 — zona Por qué elegirnos, lateral derecho */
+.bg-scatter__img:nth-child(2) {
+  top: 900px;
+  right: -100px;
+  width: 460px;
+  aspect-ratio: 4/3;
+  transform: rotate(9deg);
+  opacity: 0.22;
+  filter: blur(1px) brightness(2.2) saturate(0.3);
+}
+
+/* 03 — zona Materiales, lateral izquierdo */
+.bg-scatter__img:nth-child(3) {
+  top: 1900px;
+  left: 2%;
+  width: 340px;
+  aspect-ratio: 3/4;
+  transform: rotate(-6deg);
+  opacity: 0.24;
+  filter: blur(1px) brightness(2.2) saturate(0.3);
+}
+
+/* 04 — zona FAQ / Cotiza, lateral derecho */
+.bg-scatter__img:nth-child(4) {
+  top: 2900px;
+  right: -60px;
+  width: 480px;
+  aspect-ratio: 4/3;
+  transform: rotate(13deg);
+  opacity: 0.22;
+  filter: blur(1px) brightness(2.2) saturate(0.3);
+}
+
+/* 05 — zona Cotiza ahora / Aceptamos pagos con, lateral derecho */
+.bg-scatter__img:nth-child(5) {
+  top: 3800px;
+  right: -70px;
+  width: 420px;
+  aspect-ratio: 4/3;
+  transform: rotate(-10deg);
+  opacity: 0.23;
+  filter: blur(1px) brightness(2.2) saturate(0.3);
+}
+
+/* 06 — zona FAQ, lateral izquierdo */
+.bg-scatter__img:nth-child(6) {
+  top: 2800px;
+  left: -80px;
+  width: 400px;
+  aspect-ratio: 4/3;
+  transform: rotate(-12deg);
+  opacity: 0.22;
+  filter: blur(1px) brightness(2.2) saturate(0.3);
+}
