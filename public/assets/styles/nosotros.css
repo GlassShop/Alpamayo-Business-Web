@@ -1,5 +1,23 @@
 /* NOSOTROS.CSS — About page specific styles */
 
+/* ── Títulos al mismo formato que el index ──────────────────────────────── */
+.section-label {
+  color: rgba(204, 34, 34, 0.85);
+  letter-spacing: .18em;
+  font-size: .72rem;
+}
+
+.section-title,
+.mission-statement h2,
+.cta-section h2 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: rgba(245, 245, 245, 0.97);
+}
+/* ──────────────────────────────────────────────────────────────────────── */
+
 /* TEAM REVEAL */
 .team-reveal {
   opacity: 0;
@@ -14,6 +32,9 @@
 /* HERO */
 .hero-wine {
   position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
   overflow: hidden;
 }
 .hero-wine::after {
@@ -21,19 +42,23 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(to bottom,
-      rgba(7, 7, 7, 0.18) 0%,
-      rgba(7, 7, 7, 0.06) 22%,
-      rgba(7, 7, 7, 0.20) 62%,
-      rgba(7, 7, 7, 0.92) 100%
+    linear-gradient(
+      to right,
+      rgba(8, 3, 1, 0.65) 0%,
+      rgba(8, 3, 1, 0.45) 32%,
+      rgba(5, 0, 0, 0.22) 60%,
+      rgba(0, 0, 0, 0.06) 82%,
+      transparent 100%
     ),
-    linear-gradient(108deg,
-      rgba(74, 13, 13, 0.26) 0%,
-      transparent 42%
-    ),
-    radial-gradient(ellipse 70% 55% at 28% 52%,
-      rgba(107, 19, 19, 0.13) 0%,
-      transparent 64%
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.42) 0%,
+      transparent 22%,
+      transparent 46%,
+      rgba(0, 0, 0, 0.40) 65%,
+      rgba(0, 0, 0, 0.62) 80%,
+      rgba(0, 0, 0, 0.82) 92%,
+      rgba(0, 0, 0, 0.92) 100%
     );
   z-index: 1;
 }
@@ -41,45 +66,245 @@
   position: relative;
   z-index: 2;
 }
-.hero-slides {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
+.hero-wine .hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 3rem;
+  padding: 82px 0 100px;
 }
-.hero-slide {
+.hero-wine .hero-text {
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-4rem);
+}
+.hero-wine .hero-attrs {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  align-items: flex-end;
+  transform: translateX(3rem);
+}
+.hero-wine .hero-attr {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  padding: .9rem 1.5rem;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  width: 260px;
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  transition:
+    background    0.30s ease,
+    border-color  0.30s ease,
+    transform     0.30s ease,
+    box-shadow    0.30s ease;
+  position: relative;
+  overflow: hidden;
+}
+/* Escalonado: cada par de tarjetas se desplaza a la derecha */
+.hero-wine .hero-attr:nth-child(even) {
+  margin-right: -1.5rem;
+}
+.hero-wine .hero-attr::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, rgba(204,34,34,0.60), transparent);
+  opacity: 0;
+  transition: opacity 0.30s ease;
+}
+.hero-wine .hero-attr:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+  transform: translateX(-6px);
+  box-shadow:
+    0 14px 42px rgba(0, 0, 0, 0.45),
+    0 0 20px rgba(204, 34, 34, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+.hero-wine .hero-attr:hover::before {
+  opacity: 1;
+}
+.hero-wine .hero-attr__num {
+  font-size: .60rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: rgba(204, 34, 34, 0.75);
+  flex-shrink: 0;
+  line-height: 1;
+}
+.hero-wine .hero-attr__icon {
+  color: rgba(200, 200, 200, 0.65);
+  flex-shrink: 0;
+  transition: color 0.30s ease;
+}
+.hero-wine .hero-attr:hover .hero-attr__icon {
+  color: rgba(255, 255, 255, 0.90);
+}
+.hero-wine .attr-text {
+  display: block;
+  font-size: .82rem;
+  font-weight: 600;
+  color: rgba(220, 220, 220, 0.88);
+  letter-spacing: .02em;
+  line-height: 1.3;
+}
+.hero-wine .hero-label {
+  display: block;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(204, 34, 34, 0.85);
+  margin-bottom: 1.2rem;
+}
+.hero-wine h1 {
+  font-size: clamp(3rem, 6.5vw, 5.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin-bottom: 1.4rem;
+  letter-spacing: -.02em;
+  text-align: left;
+}
+.hero-wine h1 .hero-accent {
+  color: rgba(204, 34, 34, 0.90);
+}
+.hero-wine .hero-text p {
+  font-size: 1rem;
+  color: rgba(165, 165, 165, 0.85);
+  margin-bottom: 2.4rem;
+  line-height: 1.72;
+  max-width: 430px;
+}
+.hero-wine .hero-buttons {
+  display: flex;
+  gap: .85rem;
+  flex-wrap: wrap;
+}
+.hero-bg-img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
-  opacity: 0;
-  transform: scale(1.06);
-  transition: opacity 1.5s ease, transform 9s cubic-bezier(.25,.46,.45,.94);
-}
-.hero-slide.active {
-  opacity: 1;
-  transform: scale(1);
+  z-index: 0;
 }
 
 /* MISSION */
-.mission-section { padding: 88px 0; }
-.mission-inner {
+.mission-section { height: 200vh; position: relative; }
+.mission-section > .section-top-fade {
+  position: absolute;
+  top: -70px; left: 0; right: 0;
+  height: 220px;
+  background: linear-gradient(
+    to bottom,
+    transparent               0%,
+    rgba(0, 0, 0, 0.45)      28%,
+    rgba(0, 0, 0, 0.75)      52%,
+    rgba(0, 0, 0, 0.40)      76%,
+    transparent              100%
+  );
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 25%, black 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 25%, black 62%, transparent 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+/* MISSION — sticky como unidad, NO columnas individuales */
+.mission-container {
+  position: sticky;
+  top: 72px;
+  height: calc(100vh - 72px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+.mission-left {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  max-width: 720px;
-  margin: 0 auto;
-  gap: 2rem;
+  justify-content: center;
+  gap: 1.5rem;
 }
-.mission-statement h2 {
-  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+.mission-left p {
+  font-size: .95rem;
+  color: rgba(255, 255, 255, 0.70);
+  line-height: 1.75;
+  max-width: 380px;
+}
+.mission-stats {
+  display: flex;
+  gap: 2.5rem;
+}
+.mission-stat {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding-left: 1rem;
+  border-left: 2px solid rgba(204, 34, 34, 0.80);
+}
+.mstat-num {
+  font-size: 1.5rem;
   font-weight: 800;
-  line-height: 1.15;
+  color: var(--c-white);
+  line-height: 1;
 }
-.mission-right p { font-size: .95rem; color: var(--c-gray-500); margin-bottom: 1.5rem; line-height: 1.7; }
-.mission-badges { display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center; }
+.mstat-label {
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: rgba(255, 255, 255, 0.45);
+}
+/* Cards derecha */
+.mission-right {
+  display: flex;
+  align-items: center;
+}
+/* Apilado CSS grid — ambas imágenes en la misma celda */
+.mission-crossfade {
+  display: grid;
+  width: 100%;
+}
+.mission-img-block {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+.mission-img-block.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.mission-img-label {
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: rgba(204, 34, 34, 0.85);
+}
+.mission-plain-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  display: block;
+}
+
 .badge {
   display: inline-flex;
   align-items: center;
@@ -111,7 +336,6 @@
   gap: 1.5rem;
   padding: 80px 0;
 }
-.features-left .section-label { color: rgba(255,255,255,.5); }
 .features-left .section-title { color: #fff; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.15; }
 .features-left > p { font-size: .95rem; color: rgba(255,255,255,.7); line-height: 1.7; max-width: 380px; }
 .features-cta { display: flex; align-items: center; gap: 1.25rem; }
@@ -191,7 +415,6 @@
   padding: 2rem 1.5rem;
   z-index: 10;
 }
-.team-header-cell .section-label { color: rgba(255,255,255,.5); letter-spacing: .08em; }
 .team-header-cell .section-title { color: #fff; font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.15; }
 .team-header-cell .section-subtitle { color: rgba(255,255,255,.65); margin-top: .85rem; font-size: .95rem; line-height: 1.65; }
 
@@ -291,6 +514,7 @@
 
 /* STATS */
 .stats-section { padding: 80px 0; }
+.stats-section .section-title { font-size: clamp(1.4rem, 2.5vw, 2rem); }
 .stats-inner {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -368,9 +592,9 @@
   margin-bottom: 1.25rem;
 }
 .cta-section h2 {
-  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.15;
   color: rgba(242, 242, 242, 0.97);
   margin: 0 auto 1.25rem;
   max-width: 600px;
@@ -528,25 +752,7 @@
 
 /* ── HERO — cinematic luminance rising from below + side accent ── */
 .hero-wine::before {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  left: -10%;
-  right: -10%;
-  height: 68%;
-  background:
-    linear-gradient(to top,
-      rgba(7, 7, 7, 0.98) 0%,
-      rgba(7, 7, 7, 0.72) 18%,
-      rgba(74, 13, 13, 0.30) 44%,
-      transparent 100%
-    ),
-    linear-gradient(to right,
-      rgba(7, 7, 7, 0.38) 0%,
-      transparent 28%
-    );
-  z-index: 3;
-  pointer-events: none;
+  display: none;
 }
 
 /* ── MISSION — ambient left-side red pulse ──────────────────── */

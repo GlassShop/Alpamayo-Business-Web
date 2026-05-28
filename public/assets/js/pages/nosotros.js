@@ -11,6 +11,38 @@
  */
 
 /**
+ * Mission image crossfade — plano → resultado conforme el usuario hace scroll.
+ * Ambas imágenes están apiladas (CSS grid-area 1/1). Al superar el 50% de
+ * progreso dentro de la sección, se intercambia la clase `active`.
+ */
+(function initMissionCrossfade() {
+  const section = document.querySelector('.mission-section');
+  const blocks  = Array.from(document.querySelectorAll('.mission-img-block'));
+  if (!section || blocks.length < 2) return;
+
+  // Estado inicial
+  blocks[0].classList.add('active');
+
+  function onScroll() {
+    const rect     = section.getBoundingClientRect();
+    const sectionH = section.offsetHeight;
+    const scrolled = -rect.top;                                    // px scrolleados dentro de la sección
+    const progress = scrolled / (sectionH - window.innerHeight);   // 0 → 1
+
+    if (progress < 0.5) {
+      blocks[0].classList.add('active');
+      blocks[1].classList.remove('active');
+    } else {
+      blocks[0].classList.remove('active');
+      blocks[1].classList.add('active');
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll(); // estado inicial en caso de reload mid-page
+})();
+
+/**
  * Initialises the team card scroll-reveal animation.
  *
  * Uses {@link IntersectionObserver} to add the `show` class to each
@@ -35,25 +67,7 @@
 })();
 
 /**
- * Initialises the hero background image slideshow.
- *
- * Cycles through `.hero-slide` elements by toggling the `active` class
- * every 5000 ms. Requires at least two slide elements to run.
- *
- * @returns {void}
- */
-(function initHeroSlideshow() {
-  var slides = Array.from(document.querySelectorAll('.hero-slide'));
-  if (!slides.length) return;
-  var current = 0;
-  setInterval(function () {
-    slides[current].classList.remove('active');
-    current = (current + 1) % slides.length;
-    slides[current].classList.add('active');
-  }, 5000);
-})();
 
-/**
  * Initialises the feature section sticky-scroll with dot indicator sync.
  *
  * Observes each `.feat-card` element. When a card reaches 50% visibility,
