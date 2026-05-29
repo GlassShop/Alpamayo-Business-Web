@@ -43,25 +43,6 @@
 })();
 
 /**
- * Initialises the hero background image slideshow.
- *
- * Cycles through `.hero-slide` elements by toggling the `active` class
- * every 5000 ms. Requires at least two slide elements to run.
- *
- * @returns {void}
- */
-(function initHeroSlideshow() {
-  const slides = document.querySelectorAll('.hero-slide');
-  if (slides.length < 2) return;
-  let current = 0;
-  setInterval(() => {
-    slides[current].classList.remove('active');
-    current = (current + 1) % slides.length;
-    slides[current].classList.add('active');
-  }, 5000);
-})();
-
-/**
  * Initialises the mobile navigation menu.
  *
  * - Toggles the `open` / `active` classes when the hamburger button is pressed.
@@ -608,35 +589,3 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   });
 })();
 
-/* ─── Contact form — index.html ─── */
-(function initContactForm() {
-  const form = document.getElementById('contact-form');
-  if (!form) return;
-
-  const success = form.querySelector('.cf-success');
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-
-    const name  = form.querySelector('#cf-name').value.trim();
-    const email = form.querySelector('#cf-email').value.trim();
-    const phone = form.querySelector('#cf-phone').value.trim();
-    const msg   = form.querySelector('#cf-msg').value.trim();
-
-    if (!name || !email || !msg) return;
-
-    const body = encodeURIComponent(
-      'Nombre: ' + name + '\nTeléfono: ' + (phone || '—') + '\n\n' + msg
-    );
-    window.open(
-      'mailto:vidrieriaalpamayo@gmail.com?subject=Contacto%20desde%20la%20web%20%E2%80%94%20' +
-      encodeURIComponent(name) + '&body=' + body,
-      '_blank'
-    );
-
-    form.querySelectorAll('.cf-group, .cf-row, .cf-footer').forEach(function (el) {
-      el.style.display = 'none';
-    });
-    if (success) success.removeAttribute('hidden');
-  });
-})();
