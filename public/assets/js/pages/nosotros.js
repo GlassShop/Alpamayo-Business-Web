@@ -92,3 +92,37 @@
   }, { threshold: 0.5 });
   cards.forEach(c => obs.observe(c));
 })();
+
+/**
+ * Stats counter — cuenta desde 0 hasta el valor objetivo con ease-out cúbico.
+ * Se dispara una sola vez cuando la sección entra al viewport (30%).
+ */
+(function initStatsCounter() {
+  const section = document.querySelector('.stats-section');
+  const inner   = document.querySelector('.stats-inner');
+  if (!section || !inner) return;
+
+  function countUp(el) {
+    const target   = +el.dataset.target;
+    const duration = 1500;
+    const start    = performance.now();
+    (function step(now) {
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3); // ease-out cúbico
+      el.textContent = Math.round(eased * target);
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target;
+    })(start);
+  }
+
+  let fired = false;
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting || fired) return;
+      fired = true;
+      inner.classList.add('visible');
+      document.querySelectorAll('.stat-count').forEach(countUp);
+    });
+  }, { threshold: 0.25 });
+  obs.observe(section);
+})();

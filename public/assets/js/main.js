@@ -607,3 +607,36 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     scheduleReset();
   });
 })();
+
+/* ─── Contact form — index.html ─── */
+(function initContactForm() {
+  const form = document.getElementById('contact-form');
+  if (!form) return;
+
+  const success = form.querySelector('.cf-success');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const name  = form.querySelector('#cf-name').value.trim();
+    const email = form.querySelector('#cf-email').value.trim();
+    const phone = form.querySelector('#cf-phone').value.trim();
+    const msg   = form.querySelector('#cf-msg').value.trim();
+
+    if (!name || !email || !msg) return;
+
+    const body = encodeURIComponent(
+      'Nombre: ' + name + '\nTeléfono: ' + (phone || '—') + '\n\n' + msg
+    );
+    window.open(
+      'mailto:vidrieriaalpamayo@gmail.com?subject=Contacto%20desde%20la%20web%20%E2%80%94%20' +
+      encodeURIComponent(name) + '&body=' + body,
+      '_blank'
+    );
+
+    form.querySelectorAll('.cf-group, .cf-row, .cf-footer').forEach(function (el) {
+      el.style.display = 'none';
+    });
+    if (success) success.removeAttribute('hidden');
+  });
+})();

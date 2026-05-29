@@ -266,14 +266,16 @@ input, textarea, select { font-family: inherit; }
 }
 .dropdown-menu {
   position: absolute;
-  top: calc(100% + 12px);
+  top: 100%;
   left: 0;
   min-width: 180px;
-  background: #2A0505;
-  border: 1px solid rgba(160, 40, 40, 0.40);
+  background: rgba(14, 10, 10, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
   border-radius: var(--radius-md);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
-  padding: .5rem 0;
+  padding: 12px 0 .4rem;
   opacity: 0;
   pointer-events: none;
   transform: translateY(-6px);
@@ -288,11 +290,13 @@ input, textarea, select { font-family: inherit; }
 }
 .dropdown-menu a {
   display: block;
-  padding: .55rem 1rem;
+  padding: .6rem 1.1rem;
   font-size: .85rem;
-  color: rgba(255, 210, 200, 0.85);
+  color: rgba(255, 255, 255, 0.72);
+  transition: background var(--transition), color var(--transition);
 }
-.dropdown-menu a:hover { background: rgba(180, 40, 40, 0.28); color: rgba(255, 255, 255, 1); }
+.dropdown-menu a + a { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.dropdown-menu a:hover { background: rgba(204, 34, 34, 0.18); color: rgba(255, 255, 255, 1); }
 
 .nav-cta { display: flex; align-items: center; gap: .75rem; flex-shrink: 0; }
 .nav-cta .btn-asesor {
@@ -982,31 +986,24 @@ input, textarea, select { font-family: inherit; }
   gap: 1.1rem;
 }
 
-.footer-brand-logo {
+.footer-brand-wordmark {
   display: flex;
-  align-items: center;
-  gap: .65rem;
+  flex-direction: column;
+  line-height: 1.0;
 }
 
-.footer-logo-icon {
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
-  border-radius: var(--radius-sm);
-  opacity: .92;
-}
-
-.footer-logo-text { line-height: 1.15; }
-.footer-logo-text .vidrieria {
-  font-size: .72rem;
-  font-weight: 500;
-  color: rgba(255, 200, 190, 0.60);
-}
-.footer-logo-text .alpamayo {
-  font-size: .95rem;
+.footer-brand-wordmark .vidrieria {
+  font-size: 2.6rem;
   font-weight: 800;
   color: rgba(255, 255, 255, 0.92);
-  letter-spacing: -.01em;
+  letter-spacing: -.02em;
+}
+
+.footer-brand-wordmark .alpamayo {
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: -.02em;
 }
 
 .footer-brand .slogan {
@@ -1014,6 +1011,14 @@ input, textarea, select { font-family: inherit; }
   color: rgba(180, 160, 155, 0.70);
   line-height: 1.55;
   max-width: 240px;
+}
+
+.footer-brand-logo-img {
+  width: 72px;
+  height: auto;
+  object-fit: contain;
+  opacity: .55;
+  margin-top: .4rem;
 }
 
 /* Iconos sociales */
