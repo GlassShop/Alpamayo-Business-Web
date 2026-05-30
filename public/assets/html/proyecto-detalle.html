@@ -7,11 +7,24 @@
   <meta name="description" content="Caso de estudio: La Molina Residence — fachada de vidrio templado con perfiles de aluminio.">
   <link rel="icon" type="image/png" href="../images/logo.png">
   <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="../styles/proyectos.css">
   <link rel="stylesheet" href="../styles/proyecto-detalle.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
+
+<!-- ATMOSPHERIC BACKGROUND -->
+<div class="page-atmosphere" aria-hidden="true">
+  <div class="atm-glow-tl"></div>
+  <div class="atm-glow-mr"></div>
+  <div class="atm-glow-bl"></div>
+  <div class="atm-vignette"></div>
+  <div class="atm-grain"></div>
+</div>
+
+<!-- BUILDING-PLAN PARALLAX BACKDROP -->
+<div class="projects-backdrop" aria-hidden="true" style="background-image:url('../images/project/hero/building-plan.png')"></div>
 
 <!-- HEADER -->
 <header class="site-header">
@@ -62,17 +75,23 @@
 
 <!-- HERO -->
 <section class="detail-hero">
+  <div class="hero-slides" aria-hidden="true">
+    <div class="hero-slide active" style="background-image:url('../images/project/hero/building.jpg')"></div>
+  </div>
   <div class="container">
-    <p class="hero-meta">Completado en 2023 · Diseño residencial de lujo · Gestión y supervisión especializada</p>
-    <h1>La Molina residence</h1>
-    <p>Fachada de vidrio templado con perfiles de aluminio anodizado y sistema de mamparas interiores de alto rendimiento.</p>
+    <div class="hero-inner">
+      <a href="proyectos.html" class="detail-back">&#8592; Proyectos</a>
+      <p class="hero-meta">Completado en 2023 · Diseño residencial de lujo · Gestión y supervisión especializada</p>
+      <h1>La Molina <span class="text-accent">Residence</span></h1>
+      <p>Fachada de vidrio templado con perfiles de aluminio anodizado y sistema de mamparas interiores de alto rendimiento.</p>
+    </div>
   </div>
 </section>
 
 <!-- NECESIDADES -->
-<section class="detail-needs">
+<section class="detail-needs fade-up">
   <div class="container">
-    <h2>Lo que el cliente necesitaba</h2>
+    <h2>Lo que el cliente <span class="text-accent">necesitaba</span></h2>
     <p>La familia propietaria de la residencia de La Molina buscaba maximizar el ingreso de luz natural sin comprometer su privacidad ni la seguridad. El proyecto contemplaba una fachada posterior completamente vidriada con apertura hacia el jardín, además de divisiones interiores que permitieran flexibilidad sin perder la sensación de amplitud.</p>
     <p style="margin-top:1rem">El desafío técnico principal residía en la pendiente irregular del terreno y en la necesidad de integrar el sistema de fachada con el techo de policarbonato del área de comedor exterior. Todo el conjunto debía mantener coherencia estética y resistencia estructural ante la humedad de la zona.</p>
     <p style="margin-top:1rem">Tras la visita técnica y el levantamiento en campo, nuestro equipo diseñó un sistema modular que permitió instalar todo en tres fases sin afectar la ocupación parcial del inmueble. La familia pudo habitar la vivienda durante gran parte del proceso de instalación.</p>
@@ -80,7 +99,7 @@
 </section>
 
 <!-- IMÁGENES -->
-<section class="detail-img-grid">
+<section class="detail-img-grid fade-up">
   <div class="container">
     <div class="img-grid-2">
       <div class="img-span img-ph"></div>
@@ -91,7 +110,7 @@
 </section>
 
 <!-- SPECS -->
-<section class="detail-specs">
+<section class="detail-specs fade-up">
   <div class="container">
     <div class="section-header">
       <span class="section-label">Datos del proyecto</span>
@@ -139,11 +158,11 @@
 </section>
 
 <!-- VIDEO -->
-<section class="detail-video">
+<section class="detail-video fade-up">
   <div class="container">
     <div class="section-header centered">
       <span class="section-label">Proceso</span>
-      <h2 class="section-title">La instalación paso a paso</h2>
+      <h2 class="section-title">La instalación <span class="text-accent">paso a paso</span></h2>
     </div>
     <div class="video-container">
       <button class="video-play" aria-label="Reproducir video">▶</button>
@@ -152,60 +171,22 @@
 </section>
 
 <!-- MATERIALES -->
-<section class="detail-materials-section">
+<section class="detail-materials-section fade-up">
   <div class="container">
-    <span class="section-label" style="color:rgba(255,255,255,.5)">Especificaciones</span>
-    <h2>Materiales y sistemas</h2>
+    <span class="section-label">Especificaciones</span>
+    <h2>Materiales y <span class="text-accent">sistemas</span></h2>
     <p>La fachada principal utiliza vidrio templado de 10mm con un sistema de fijación puntual sobre estructura de aluminio 6063-T5. Las mamparas interiores combinan vidrio laminado 6+6 con perfiles de aluminio negro anodizado.</p>
     <p style="margin-top:1rem">El techo de la zona exterior incorpora policarbonato alveolar de 8mm con protección UV coextruida. La estructura de soporte fue fabricada en aluminio extruido con perforaciones de drenaje para mantenimiento autónomo.</p>
     <p style="margin-top:1rem">Todos los herrajes utilizados son de acero inoxidable 316, elegido por su resistencia a la humedad ambiente de La Molina. Los selladores son tipo neutro para compatibilidad con el aluminio anodizado.</p>
   </div>
 </section>
 
-<!-- CLIENT VOICES -->
-<section class="testimonials-section">
-  <div class="container">
-    <div class="testi-inner">
-      <div>
-        <div class="testi-brand">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-          <span>Webflow</span>
-        </div>
-        <p class="testi-quote">"El equipo de Alpamayo entendió exactamente lo que queríamos. El resultado superó nuestras expectativas y entregaron sin retrasos."</p>
-        <div class="testi-author">
-          <div class="testi-avatar img-ph"></div>
-          <div>
-            <div class="testi-name">Familia Quispe-Mendoza</div>
-            <div class="testi-title-text">Propietarios, Webflow</div>
-          </div>
-        </div>
-        <div class="testi-controls">
-          <div class="testi-dots">
-            <button class="testi-dot active"></button>
-            <button class="testi-dot"></button>
-          </div>
-          <div class="testi-arrows">
-            <button class="testi-arrow testi-prev">←</button>
-            <button class="testi-arrow testi-next">→</button>
-          </div>
-        </div>
-        <a href="proyectos.html" class="testi-read-more">Leer más casos</a>
-      </div>
-
-      <div class="testi-right">
-        <p>Cada opinión de cliente representa un proyecto entregado con la calidad que prometemos desde el primer contacto.</p>
-        <a href="proyectos.html" class="link-arrow" style="color:rgba(255,255,255,.7)">Ver todos los proyectos</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- GALERÍA -->
-<section class="detail-gallery">
+<section class="detail-gallery fade-up">
   <div class="container">
     <div class="section-header">
       <span class="section-label">Galería del proyecto</span>
-      <h2 class="section-title">Explora la transformación</h2>
+      <h2 class="section-title">Explora la <span class="text-accent">transformación</span></h2>
       <p class="section-subtitle">Desliza para ver el proceso de principio a fin.</p>
     </div>
     <div class="gallery-grid">
@@ -222,9 +203,9 @@
 </section>
 
 <!-- CTA -->
-<section class="cta-section">
+<section class="cta-section fade-up">
   <div class="container">
-    <h2>¿Listo para transformar tu espacio?</h2>
+    <h2>¿Listo para transformar <span class="text-accent">tu espacio?</span></h2>
     <p>Recibe una cotización personalizada de Vidriería Alpamayo y da el primer paso hoy. Contamos con el equipo para hacerlo posible.</p>
     <div class="btn-group">
       <a href="../../../index.html#cotizar" class="btn btn-primary">Cotizar</a>
@@ -316,5 +297,19 @@
 
 <script src="../js/main.js"></script>
 <script src="../js/domain/navigation.js"></script>
+<script>
+(function(){
+  var backdrop = document.querySelector('.projects-backdrop');
+  var hero = document.querySelector('.detail-hero');
+  if (!backdrop || !hero) return;
+  function onScroll() {
+    var heroH = hero.offsetHeight;
+    var progress = Math.min(Math.max(window.scrollY / heroH, 0), 1);
+    backdrop.style.opacity = progress;
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>
