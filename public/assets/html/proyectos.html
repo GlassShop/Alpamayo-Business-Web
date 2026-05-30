@@ -5,13 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Proyectos — Vidriería Alpamayo</title>
   <meta name="description" content="Portfolio de obras: fachadas, mamparas, techos y más. Descubre nuestros casos de éxito.">
-  <link rel="icon" type="image/png" href="../images/logo.png">
+  <link rel="icon" type="image/png" href="../images/branding/logo.png">
   <link rel="stylesheet" href="../styles/style.css">
   <link rel="stylesheet" href="../styles/proyectos.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
+
+<!-- ATMOSPHERIC BACKGROUND -->
+<div class="page-atmosphere" aria-hidden="true">
+  <div class="atm-glow-tl"></div>
+  <div class="atm-glow-mr"></div>
+  <div class="atm-glow-bl"></div>
+  <div class="atm-vignette"></div>
+  <div class="atm-grain"></div>
+</div>
+
+<!-- BUILDING-PLAN PARALLAX BACKDROP -->
+<div class="projects-backdrop" aria-hidden="true" style="background-image:url('../images/project/hero/building-plan.png')"></div>
 
 <!-- HEADER -->
 <header class="site-header">
@@ -53,7 +65,7 @@
 <nav class="mobile-nav">
   <a href="../../../index.html">Inicio</a>
   <a href="nosotros.html">Nosotros</a>
-  <a href="proyectos.html">Proyectos</a>
+  <a href="proyectos.html" class="active">Proyectos</a>
   <div class="mobile-cta">
     <a href="../../../index.html#cotizar" class="btn btn-secondary">Cotizar</a>
     <a href="https://wa.me/51960389601" target="_blank" rel="noopener" class="btn btn-primary">Hablar con un asesor</a>
@@ -62,14 +74,18 @@
 
 <!-- HERO -->
 <section class="hero-gray">
+  <div class="hero-slides" aria-hidden="true">
+    <div class="hero-slide active" style="background-image:url('../images/project/hero/building.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('../images/project/hero/building.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('../images/project/hero/building.jpg')"></div>
+  </div>
   <div class="container">
     <div class="hero-inner">
-      <span class="hero-label">Portfolio</span>
       <h1>Proyectos ejecutados</h1>
       <p>Descubre nuestra experiencia en soluciones de vidrio y aluminio tanto en espacios residenciales como corporativos.</p>
       <div class="hero-buttons">
-        <a href="../../../index.html#cotizar" class="btn btn-primary">Cotizar</a>
-        <a href="https://wa.me/51960389601" target="_blank" rel="noopener" class="btn btn-secondary">Contactar</a>
+        <a href="../../../index.html#cotizar" class="btn btn-primary">Cotizar ahora</a>
+        <a href="https://wa.me/51960389601" target="_blank" rel="noopener" class="btn btn-outline-white">Contactar</a>
       </div>
     </div>
   </div>
@@ -79,104 +95,99 @@
 <section class="projects-list-section" id="obras">
   <div class="container">
     <div class="section-header">
-      <span class="section-label">Proyectos</span>
-      <h2 class="section-title">Obras realizadas</h2>
-      <p class="section-subtitle">Cada proyecto cuenta una historia de precisión.</p>
+      <span class="section-label">Portfolio</span>
+      <h2 class="section-title">Obras <span class="text-accent">realizadas.</span></h2>
+      <p class="section-subtitle">Cada proyecto cuenta una historia de precisión y dedicación.</p>
     </div>
 
-    <div data-projects-list class="projects-list">
-      <!-- Rendered by projects.js domain module -->
+    <!-- Tabs de filtro inline -->
+    <div class="proj-tabs" role="tablist">
+      <button class="proj-tab active" data-filter="all" role="tab">Todos</button>
+      <button class="proj-tab" data-filter="corporativo" role="tab">Corporativo</button>
+      <button class="proj-tab" data-filter="residencial" role="tab">Residencial</button>
+    </div>
+
+    <div data-projects-list class="projects-grid">
+
+      <div class="proj-card fade-up" data-category="corporativo">
+        <div class="proj-thumb">
+          <img src="../images/project/portfolio/muro-cortina-comercial.jpg" alt="Muro cortina comercial" loading="lazy">
+        </div>
+        <div class="proj-body">
+          <span class="proj-cat">Corporativo</span>
+          <h3 class="proj-title">Muro cortina comercial</h3>
+          <p class="proj-desc">Fachada de vidrio templado con perfiles de aluminio</p>
+          <a href="proyecto-muro-cortina.html" class="proj-link">Ver detalles →</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade-up" data-category="residencial">
+        <div class="proj-thumb">
+          <img src="../images/project/portfolio/residential/pinar.jpg" alt="Fachada en aluminio negro anodizado — El Pinar" loading="lazy">
+        </div>
+        <div class="proj-body">
+          <span class="proj-cat">Residencial</span>
+          <h3 class="proj-title">Fachada en aluminio negro anodizado</h3>
+          <span class="proj-location">El Pinar, Huaraz</span>
+          <p class="proj-desc">Ventanas de perfil negro mate en casa de dos pisos con terraza y barandal integrado al diseño</p>
+          <a href="proyecto-el-pinar.html" class="proj-link">Ver detalles →</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade-up hidden" data-category="residencial">
+        <div class="proj-thumb">
+          <img src="../images/project/portfolio/residential/shilla-01.jpg" alt="Mamparas y ventanas panorámicas — Shilla" loading="lazy">
+        </div>
+        <div class="proj-body">
+          <span class="proj-cat">Residencial</span>
+          <h3 class="proj-title">Mamparas deslizantes y ventanas panorámicas</h3>
+          <span class="proj-location">Shilla, Ancash</span>
+          <p class="proj-desc">Instalación de sistema de mamparas corredizas y ventanas con perfiles de aluminio blanco en obra</p>
+          <a href="proyecto-shilla-mamparas.html" class="proj-link">Ver detalles →</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade-up hidden" data-category="residencial">
+        <div class="proj-thumb">
+          <img src="../images/project/portfolio/residential/shilla-02.jpg" alt="Frente vidriado con vista a la Cordillera Blanca — Shilla" loading="lazy">
+        </div>
+        <div class="proj-body">
+          <span class="proj-cat">Residencial</span>
+          <h3 class="proj-title">Frente vidriado con vista a la Cordillera</h3>
+          <span class="proj-location">Shilla, Ancash</span>
+          <p class="proj-desc">Mamparas panorámicas corredizas con marco negro y techo de madera, reflejando la Cordillera Blanca</p>
+          <a href="proyecto-shilla-fachada.html" class="proj-link">Ver detalles →</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade-up hidden" data-category="residencial">
+        <div class="proj-thumb">
+          <img src="../images/project/portfolio/residential/confra-sur.jpg" alt="Ventanas de aluminio en edificio multifamiliar — Confraternidad Sur" loading="lazy">
+        </div>
+        <div class="proj-body">
+          <span class="proj-cat">Residencial</span>
+          <h3 class="proj-title">Ventanas en edificio multifamiliar</h3>
+          <span class="proj-location">Confraternidad Sur, Huaraz</span>
+          <p class="proj-desc">Fabricación e instalación de ventanas de aluminio en todos los pisos de edificio de 6 plantas</p>
+          <a href="proyecto-confra-sur.html" class="proj-link">Ver detalles →</a>
+        </div>
+      </div>
+
     </div>
 
     <div class="projects-list-footer">
-      <a href="#" class="btn btn-secondary">Ver todo</a>
+      <button id="btn-ver-mas" class="btn btn-outline-white">Ver más proyectos</button>
     </div>
   </div>
 </section>
-
-<!-- FILTROS -->
-<section class="project-filter">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-label">Filtrar</span>
-      <h2 class="section-title">Explora por tipo de proyecto</h2>
-      <p class="section-subtitle">Selecciona el segmento que te interesa y descubre nuestras soluciones.</p>
-    </div>
-
-    <div class="filter-grid">
-      <div class="filter-card fade-up" id="residencial">
-        <div class="fc-icon">🏠</div>
-        <h3>Proyectos residenciales</h3>
-        <p>Mamparas, espejos y techos para el hogar.</p>
-        <a href="#obras" class="fc-link" data-filter="residencial">Ver</a>
-      </div>
-
-      <div class="filter-card fade-up" id="corporativo">
-        <div class="fc-icon">🏢</div>
-        <h3>Soluciones corporativas</h3>
-        <p>Muros cortina y divisiones de oficina.</p>
-        <a href="#obras" class="fc-link" data-filter="corporativo">Ver</a>
-      </div>
-
-      <div class="filter-card fade-up">
-        <div class="fc-icon">🔲</div>
-        <h3>Todos nuestros trabajos</h3>
-        <p>Residencial, corporativo y comercio en un lugar.</p>
-        <a href="#obras" class="fc-link" data-filter="all">Ver</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TESTIMONIAL -->
-<section class="testimonials-section">
-  <div class="container">
-    <div class="testi-inner">
-      <div>
-        <div class="testi-brand">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-          <span>Webflow</span>
-        </div>
-        <p class="testi-quote">"Entregaron exacto a tiempo y el acabado fue impecable. No hay margen de error cuando confías en Vidriería Alpamayo."</p>
-        <div class="testi-author">
-          <div class="testi-avatar img-ph"></div>
-          <div>
-            <div class="testi-name">Carlos Mendez</div>
-            <div class="testi-title-text">Gerente, Constructora Lima</div>
-          </div>
-        </div>
-        <div class="testi-controls">
-          <div class="testi-dots">
-            <button class="testi-dot active"></button>
-            <button class="testi-dot"></button>
-            <button class="testi-dot"></button>
-          </div>
-          <div class="testi-arrows">
-            <button class="testi-arrow testi-prev">←</button>
-            <button class="testi-arrow testi-next">→</button>
-          </div>
-        </div>
-        <a href="proyecto-detalle.html" class="testi-read-more">Leer caso</a>
-      </div>
-
-      <div class="testi-right">
-        <p>Construimos relaciones a largo plazo. Más del 90% de nuestros clientes corporativos repiten con nosotros en su siguiente obra.</p>
-        <a href="nosotros.html" class="link-arrow" style="color:rgba(255,255,255,.7)">Conocer el equipo</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA PROYECTO -->
 <section class="cta-section">
   <div class="container">
-    <h2>Haz realidad tu proyecto</h2>
-    <p>Contáctanos hoy y recibe una cotización sin compromiso en menos de veinticuatro horas.</p>
+    <h2>Haz realidad<br><span class="text-accent">tu proyecto.</span></h2>
+    <p>Contáctanos hoy y recibe una cotización sin compromiso en menos de 24 horas.</p>
     <div class="btn-group">
-      <a href="../../../index.html#cotizar" class="btn btn-primary">Cotizar</a>
-      <a href="https://wa.me/51960389601" target="_blank" rel="noopener" class="btn btn-secondary">Contactar</a>
+      <a href="../../../index.html#cotizar" class="btn btn-primary">Solicitar cotización</a>
+      <a href="https://wa.me/51960389601" target="_blank" rel="noopener" class="btn btn-outline-white">Hablar con un asesor</a>
     </div>
-    <div class="cta-image img-ph"></div>
   </div>
 </section>
 
@@ -199,9 +210,6 @@
           </a>
           <a href="#" aria-label="TikTok" target="_blank" rel="noopener">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
-          </a>
-          <a href="#" aria-label="YouTube" target="_blank" rel="noopener">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58a2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
           </a>
           <a href="https://wa.me/51960389601" aria-label="WhatsApp" target="_blank" rel="noopener">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 32 32"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.472 2.027 7.775L0 32l8.437-2.01A15.934 15.934 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0Zm8.27 22.516c-.344.968-2.01 1.853-2.76 1.97-.75.118-1.687.167-2.72-.17-.628-.205-1.434-.48-2.464-.94-4.33-1.87-7.155-6.24-7.37-6.53-.213-.29-1.74-2.313-1.74-4.41 0-2.1 1.1-3.13 1.49-3.554.39-.425.852-.532 1.136-.532.283 0 .567.003.815.014.262.012.614-.1.96.733.355.852 1.208 2.948 1.313 3.163.106.213.177.463.035.744-.142.284-.213.46-.425.71-.213.25-.448.558-.638.75-.213.213-.435.443-.187.87.248.425 1.104 1.82 2.37 2.947 1.628 1.454 3.002 1.904 3.428 2.117.425.213.673.178.92-.107.25-.284 1.065-1.243 1.35-1.668.283-.425.567-.354.956-.213.39.142 2.48 1.17 2.905 1.383.425.213.708.32.814.496.107.177.107 1.02-.237 1.987Z"/></svg>
@@ -250,7 +258,7 @@
     </div>
 
     <div class="footer-bottom">
-      <p>© 2026 Vidriería Alpamayo. All rights reserved.</p>
+      <p>© 2026 Vidriería Alpamayo. Todos los derechos reservados.</p>
       <div class="footer-bottom-links">
         <a href="#">Privacidad</a>
         <a href="#">Reclamaciones</a>
@@ -263,5 +271,54 @@
 <script src="../js/main.js"></script>
 <script src="../js/domain/navigation.js"></script>
 <script src="../js/domain/projects.js"></script>
+<script>
+  (function initBackdrop() {
+    const backdrop = document.querySelector('.projects-backdrop');
+    const heroSlides = document.querySelector('.hero-slides');
+    const hero = document.querySelector('.hero-gray');
+    if (!backdrop || !hero) return;
+
+    function update() {
+      const heroH  = hero.offsetHeight;
+      const scrollY = window.scrollY;
+      const progress = Math.min(Math.max(scrollY / heroH, 0), 1);
+
+      if (heroSlides) heroSlides.style.opacity = 1 - progress;
+      backdrop.style.opacity = progress;
+
+      if (progress > 0) {
+        backdrop.classList.add('is-visible');
+      } else {
+        backdrop.classList.remove('is-visible');
+      }
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  })();
+
+  (function initVerMas() {
+    const btn = document.getElementById('btn-ver-mas');
+    if (!btn) return;
+    var expanded = false;
+    btn.addEventListener('click', function () {
+      expanded = !expanded;
+      const cards = document.querySelectorAll('.proj-card.hidden, .proj-card.reveal');
+      if (expanded) {
+        document.querySelectorAll('.proj-card.hidden').forEach(function (card) {
+          card.classList.remove('hidden');
+          card.classList.add('reveal');
+        });
+        btn.textContent = 'Ver menos';
+      } else {
+        document.querySelectorAll('.proj-card.reveal').forEach(function (card) {
+          card.classList.remove('reveal');
+          card.classList.add('hidden');
+        });
+        btn.textContent = 'Ver más proyectos';
+      }
+    });
+  })();
+</script>
 </body>
 </html>

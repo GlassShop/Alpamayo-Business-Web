@@ -199,6 +199,9 @@ input, textarea, select { font-family: inherit; }
 .section-header.centered { text-align: center; }
 .section-header.centered .section-subtitle { margin-left: auto; margin-right: auto; }
 
+/* Accent red span — shared across all pages (same as index accents) */
+.text-accent { color: var(--c-red); }
+
 /* HEADER */
 .site-header {
   position: fixed;
@@ -362,9 +365,6 @@ input, textarea, select { font-family: inherit; }
   opacity: 0;
   transition: opacity 0.8s ease;
 }
-.hero-slide:nth-child(1) { background-image: url('../images/home/hero/building.jpg'); }
-.hero-slide:nth-child(2) { background-image: url('../images/home/hero/partitions.jpg'); }
-.hero-slide:nth-child(3) { background-image: url('../images/home/hero/shower.jpg'); }
 .hero-slide.active { opacity: 1; }
 .hero-gray::before {
   content: '';
@@ -401,7 +401,6 @@ input, textarea, select { font-family: inherit; }
 .hero-bg {
   position: absolute;
   inset: 0;
-  background-image: url('../images/home/hero/house.png');
   background-size: cover;
   background-position: center;
   z-index: 0;
@@ -1239,4 +1238,58 @@ input, textarea, select { font-family: inherit; }
    ─────────────────────────────────────────────────────────────── */
 @media (hover: none) and (pointer: coarse) {
   body { background-attachment: scroll; }
+}
+
+/* ═══════════════════════════════════════════════
+   FADE-UP ENTRANCE ANIMATION (shared) */
+.fade-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .55s ease, transform .55s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE NAV open state */
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 4, 4, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 850;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+.mobile-nav.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.mobile-nav a {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.90);
+  letter-spacing: .02em;
+  transition: color var(--transition);
+}
+.mobile-nav a.active,
+.mobile-nav a:hover { color: #ff3333; }
+.mobile-nav .mobile-cta {
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+  margin-top: 1rem;
+  width: 220px;
+}
+.mobile-nav .mobile-cta .btn {
+  justify-content: center;
+  width: 100%;
 }
