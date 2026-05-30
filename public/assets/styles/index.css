@@ -901,6 +901,206 @@
   .quote-map { height: 240px; }
 }
 
+/* ═══════════════════════════════════════════════════
+   CONTACT SECTION — #contacto
+   ═══════════════════════════════════════════════════ */
+.contact-section { padding: 100px 0 110px; }
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 5.5rem;
+  align-items: start;
+}
+
+/* -- Info izquierda -- */
+.contact-label {
+  display: block;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(204, 34, 34, 0.85);
+  margin-bottom: .85rem;
+}
+.contact-title {
+  font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.07;
+  letter-spacing: -.025em;
+  color: rgba(245, 245, 245, 0.97);
+  text-transform: uppercase;
+  margin: 0 0 1.25rem;
+}
+.contact-title__accent {
+  display: block;
+  color: rgba(204, 34, 34, 0.90);
+}
+.contact-desc {
+  font-size: .97rem;
+  color: rgba(158, 158, 158, 0.80);
+  line-height: 1.72;
+  max-width: 40ch;
+  margin-bottom: 2.25rem;
+}
+
+/* -- Canales de contacto -- */
+.contact-channels { display: flex; flex-direction: column; gap: .75rem; }
+.contact-channel {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .95rem 1.2rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.07);
+  background: rgba(255,255,255,.035);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color .28s ease, background .28s ease, transform .28s ease;
+}
+a.contact-channel:hover {
+  border-color: rgba(255,255,255,.16);
+  background: rgba(255,255,255,.07);
+  transform: translateX(4px);
+}
+.contact-channel--wa {
+  border-color: rgba(37,211,102,.2);
+  background: rgba(37,211,102,.045);
+}
+.contact-channel--wa:hover {
+  border-color: rgba(37,211,102,.45);
+  background: rgba(37,211,102,.1);
+}
+.contact-channel--static { cursor: default; }
+.channel-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.10);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  color: rgba(255,255,255,.80);
+}
+.contact-channel--wa .channel-icon { color: #25d366; background: rgba(37,211,102,.1); border-color: rgba(37,211,102,.2); }
+.channel-body {
+  display: flex;
+  flex-direction: column;
+  gap: .1rem;
+  flex: 1;
+  min-width: 0;
+}
+.channel-body strong {
+  font-size: .88rem;
+  font-weight: 700;
+  color: rgba(235, 235, 235, 0.95);
+}
+.channel-body span {
+  font-size: .8rem;
+  color: rgba(145, 145, 145, 0.78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.channel-arrow {
+  color: rgba(255,255,255,.25);
+  flex-shrink: 0;
+  transition: color .28s ease, transform .28s ease;
+}
+a.contact-channel:hover .channel-arrow {
+  color: rgba(255,255,255,.7);
+  transform: translateX(3px);
+}
+
+/* -- Formulario derecha -- */
+.contact-form-wrap {
+  background: linear-gradient(145deg, rgba(255,255,255,.055) 0%, rgba(255,255,255,.018) 100%);
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 20px;
+  padding: 2.5rem 2.25rem;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.contact-form { display: flex; flex-direction: column; gap: 1.35rem; }
+.cf-group { display: flex; flex-direction: column; gap: .45rem; }
+.cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.cf-group label {
+  font-size: .8rem;
+  font-weight: 600;
+  color: rgba(200, 200, 200, 0.85);
+  letter-spacing: .02em;
+}
+.cf-optional { font-weight: 400; color: rgba(140,140,140,.7); }
+.cf-group input,
+.cf-group textarea {
+  width: 100%;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 10px;
+  padding: .72rem 1rem;
+  font-size: .92rem;
+  font-family: inherit;
+  color: rgba(235, 235, 235, 0.95);
+  outline: none;
+  transition: border-color .25s ease, background .25s ease, box-shadow .25s ease;
+  resize: none;
+  box-sizing: border-box;
+}
+.cf-group input::placeholder,
+.cf-group textarea::placeholder { color: rgba(120,120,120,.65); }
+.cf-group input:focus,
+.cf-group textarea:focus {
+  border-color: rgba(204,34,34,.5);
+  background: rgba(255,255,255,.08);
+  box-shadow: 0 0 0 3px rgba(204,34,34,.08);
+}
+.cf-footer {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+.cf-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .8rem 1.8rem;
+  background: rgba(204,34,34,.88);
+  border: none;
+  border-radius: 10px;
+  font-size: .92rem;
+  font-weight: 700;
+  font-family: inherit;
+  color: #fff;
+  cursor: pointer;
+  transition: background .25s ease, transform .22s ease, box-shadow .25s ease;
+}
+.cf-submit:hover {
+  background: rgba(204,34,34,1);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(204,34,34,.28);
+}
+.cf-submit:active { transform: translateY(0); }
+.cf-note {
+  font-size: .78rem;
+  color: rgba(130,130,130,.7);
+  margin: 0;
+}
+.cf-success {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .9rem 1.2rem;
+  border-radius: 10px;
+  background: rgba(37,211,102,.1);
+  border: 1px solid rgba(37,211,102,.25);
+  color: rgba(37,211,102,.9);
+  font-size: .9rem;
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .cf-row { grid-template-columns: 1fr; }
+}
+
 /* CASES SECTION */
 .cases-section { background: #161616; border-top: 1px solid rgba(255,255,255,0.07); padding: 72px 0; }
 .cases-list {
@@ -1100,3 +1300,114 @@
 
 
 
+
+
+/* ── Scattered background images ──────────────────────────────────────────
+   Imágenes del portfolio dispersas con efecto de flotación suave.
+   --base-rot → rotación base de cada imagen, usada dentro del @keyframes
+   para que la animación mantenga la inclinación mientras flota.
+   ─────────────────────────────────────────────────────────────────────── */
+
+@keyframes float-scatter {
+  0%   { transform: translateY(0px)    rotate(var(--base-rot)); }
+  30%  { transform: translateY(-18px)  rotate(calc(var(--base-rot) + 1.4deg)); }
+  65%  { transform: translateY(-9px)   rotate(calc(var(--base-rot) - 1deg)); }
+  100% { transform: translateY(0px)    rotate(var(--base-rot)); }
+}
+
+.bg-scatter {
+  position: relative;
+  width: 100%;
+  height: 0;
+  overflow: visible;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bg-scatter__img {
+  position: absolute;
+  object-fit: cover;
+  border-radius: 20px;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+  animation: float-scatter var(--float-dur, 8s) ease-in-out var(--float-delay, 0s) infinite;
+}
+
+/* 01 — zona inicial, lateral izquierdo */
+.bg-scatter__img:nth-child(1) {
+  --base-rot: -11deg;
+  --float-dur: 7.5s;
+  --float-delay: 0s;
+  top: 80px;
+  left: -80px;
+  width: 400px;
+  aspect-ratio: 4/3;
+  opacity: 0.25;
+  filter: blur(1px) brightness(2.2) saturate(0.3);
+}
+
+/* 02 — zona Por qué elegirnos, lateral derecho */
+.bg-scatter__img:nth-child(2) {
+  --base-rot: 9deg;
+  --float-dur: 9.2s;
+  --float-delay: -3.1s;
+  top: 900px;
+  right: -100px;
+  width: 460px;
+  aspect-ratio: 4/3;
+  opacity: 0.22;
+  filter: blur(1px) brightness(2.2) saturate(0.3);
+}
+
+/* 03 — zona Materiales, lateral izquierdo */
+.bg-scatter__img:nth-child(3) {
+  --base-rot: -6deg;
+  --float-dur: 8.4s;
+  --float-delay: -1.7s;
+  top: 1900px;
+  left: 2%;
+  width: 340px;
+  aspect-ratio: 3/4;
+  opacity: 0.24;
+  filter: blur(1px) brightness(2.2) saturate(0.3);
+}
+
+/* 04 — zona FAQ / Cotiza, lateral derecho */
+.bg-scatter__img:nth-child(4) {
+  --base-rot: 13deg;
+  --float-dur: 10.6s;
+  --float-delay: -4.8s;
+  top: 2900px;
+  right: -60px;
+  width: 480px;
+  aspect-ratio: 4/3;
+  opacity: 0.22;
+  filter: blur(1px) brightness(2.2) saturate(0.3);
+}
+
+/* 05 — zona Cotiza ahora / Pagos, lateral derecho */
+.bg-scatter__img:nth-child(5) {
+  --base-rot: -10deg;
+  --float-dur: 8.8s;
+  --float-delay: -2.3s;
+  top: 3800px;
+  right: -70px;
+  width: 420px;
+  aspect-ratio: 4/3;
+  opacity: 0.23;
+  filter: blur(1px) brightness(2.2) saturate(0.3);
+}
+
+/* 06 — zona FAQ, lateral izquierdo */
+.bg-scatter__img:nth-child(6) {
+  --base-rot: -12deg;
+  --float-dur: 11.2s;
+  --float-delay: -6s;
+  top: 2800px;
+  left: -80px;
+  width: 400px;
+  aspect-ratio: 4/3;
+  opacity: 0.22;
+  filter: blur(1px) brightness(2.2) saturate(0.3);
+}

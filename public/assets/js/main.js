@@ -43,25 +43,6 @@
 })();
 
 /**
- * Initialises the hero background image slideshow.
- *
- * Cycles through `.hero-slide` elements by toggling the `active` class
- * every 5000 ms. Requires at least two slide elements to run.
- *
- * @returns {void}
- */
-(function initHeroSlideshow() {
-  const slides = document.querySelectorAll('.hero-slide');
-  if (slides.length < 2) return;
-  let current = 0;
-  setInterval(() => {
-    slides[current].classList.remove('active');
-    current = (current + 1) % slides.length;
-    slides[current].classList.add('active');
-  }, 5000);
-})();
-
-/**
  * Initialises the mobile navigation menu.
  *
  * - Toggles the `open` / `active` classes when the hamburger button is pressed.
@@ -607,3 +588,4 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     scheduleReset();
   });
 })();
+

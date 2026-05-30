@@ -48,6 +48,7 @@ const ProjectsDomain = (() => {
       desc: 'Fachada de vidrio templado con perfiles de aluminio',
       category: 'corporativo',
       href: 'proyecto-detalle.html',
+      image: '../images/project/portfolio/muro-cortina-comercial.jpg',
     },
     {
       id: 'mamparas-residenciales',
@@ -55,6 +56,7 @@ const ProjectsDomain = (() => {
       desc: 'Divisiones de vidrio laminado para espacios modernos',
       category: 'residencial',
       href: 'proyecto-detalle.html',
+      image: '../images/project/portfolio/mamparas-residenciales.jpg',
     },
     {
       id: 'techo-policarbonato',
@@ -62,6 +64,7 @@ const ProjectsDomain = (() => {
       desc: 'Cobertura liviana con estructura de aluminio',
       category: 'residencial',
       href: 'proyecto-detalle.html',
+      image: '../images/project/portfolio/techo-policarbonato.jpg',
     },
     {
       id: 'edificio-empresarial',
@@ -69,6 +72,7 @@ const ProjectsDomain = (() => {
       desc: 'Sistema de celosía de vidrio y aluminio extruido',
       category: 'corporativo',
       href: 'proyecto-detalle.html',
+      image: '../images/project/portfolio/edificio-empresarial.jpg',
     },
   ];
 
@@ -113,50 +117,26 @@ const ProjectsDomain = (() => {
  * @returns {void}
  */
 (function initProjectFilter() {
-  /** @type {NodeListOf<HTMLElement>} */
-  const filterBtns = document.querySelectorAll('[data-filter]');
-  /** @type {HTMLElement|null} */
-  const projectsList = document.querySelector('[data-projects-list]');
-  if (!filterBtns.length || !projectsList) return;
+  const tabBtns = document.querySelectorAll('.proj-tab');
+  const cards   = document.querySelectorAll('[data-projects-list] .proj-card');
+  if (!tabBtns.length || !cards.length) return;
 
-  /**
-   * Generates and renders project cards for the given category.
-   *
-   * @param {ProjectCategory|'all'} category - Category of projects to display.
-   * @returns {void}
-   */
-  function renderProjects(category) {
-    const projects = ProjectsDomain.getByCategory(category);
-
-    projectsList.innerHTML = projects.map(project => `
-      <div class="project-row fade-up">
-        <div class="proj-img img-ph"></div>
-        <div class="proj-footer">
-          <div class="proj-info">
-            <h3>${project.title}</h3>
-            <p>${project.desc}</p>
-          </div>
-          <a href="${project.href}" class="proj-link">Ver detalles</a>
-        </div>
-      </div>
-    `).join('');
-
-    // Trigger fade-up animation on the next render cycle
-    requestAnimationFrame(() => {
-      projectsList.querySelectorAll('.fade-up').forEach(card => {
-        card.classList.add('visible');
-      });
+  function filterCards(category) {
+    cards.forEach(card => {
+      const match = category === 'all' || card.dataset.category === category;
+      card.style.display = match ? '' : 'none';
     });
   }
 
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderProjects(btn.dataset.filter);
+  tabBtns.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const category = tab.dataset.filter;
+      tabBtns.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      filterCards(category);
     });
   });
 
-  // Initial render showing all projects
-  renderProjects('all');
+  // Show all on load
+  filterCards('all');
 })();
