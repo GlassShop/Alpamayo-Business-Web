@@ -33,9 +33,12 @@
   var images  = [];
   var current = 0;
 
-  /* ── Construir lista de imágenes ── */
-  function buildList() {
-    images = Array.from(document.querySelectorAll('.lightbox-trigger')).map(function (img) {
+  /* ── Construir lista de imágenes (filtrada por grupo si aplica) ── */
+  function buildList(group) {
+    var selector = group
+      ? '.lightbox-trigger[data-lightbox-group="' + group + '"]'
+      : '.lightbox-trigger:not([data-lightbox-group])';
+    images = Array.from(document.querySelectorAll(selector)).map(function (img) {
       return { src: img.src, alt: img.alt || '' };
     });
   }
@@ -78,8 +81,8 @@
   }
 
   /* ── Abrir / cerrar ── */
-  function open(index) {
-    buildList();
+  function open(index, group) {
+    buildList(group);
     buildThumbs();
     show(index);
     lb.style.display = 'flex';
@@ -95,8 +98,12 @@
   /* ── Disparadores ── */
   document.addEventListener('click', function (e) {
     if (e.target.classList.contains('lightbox-trigger')) {
-      var triggers = Array.from(document.querySelectorAll('.lightbox-trigger'));
-      open(triggers.indexOf(e.target));
+      var group = e.target.dataset.lightboxGroup || null;
+      var selector = group
+        ? '.lightbox-trigger[data-lightbox-group="' + group + '"]'
+        : '.lightbox-trigger:not([data-lightbox-group])';
+      var triggers = Array.from(document.querySelectorAll(selector));
+      open(triggers.indexOf(e.target), group);
     }
   });
 

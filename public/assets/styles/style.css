@@ -156,10 +156,10 @@ input, textarea, select { font-family: inherit; }
 
 .btn-secondary {
   background: transparent;
-  color: var(--c-dark);
+  color: var(--c-white);
   border: 1.5px solid var(--c-border);
 }
-.btn-secondary:hover { background: var(--c-gray-100); }
+.btn-secondary:hover { background: rgba(255, 255, 255, .12); }
 
 .btn-white { background: var(--c-white); color: var(--c-dark); }
 .btn-white:hover { background: var(--c-gray-100); }
