@@ -23,14 +23,14 @@
   document.body.appendChild(modal);
 
   /* ── Referencias ── */
-  var lb      = modal;
-  var lbImg   = document.getElementById('lb-img');
+  var lb = modal;
+  var lbImg = document.getElementById('lb-img');
   var lbClose = document.getElementById('lb-close');
-  var lbPrev  = document.getElementById('lb-prev');
-  var lbNext  = document.getElementById('lb-next');
+  var lbPrev = document.getElementById('lb-prev');
+  var lbNext = document.getElementById('lb-next');
   var lbThumbs = document.getElementById('lb-thumbs');
 
-  var images  = [];
+  var images = [];
   var current = 0;
 
   /* ── Construir lista de imágenes (filtrada por grupo si aplica) ── */
@@ -60,8 +60,8 @@
 
   function updateThumbs() {
     Array.from(lbThumbs.children).forEach(function (th, i) {
-      th.style.border   = i === current ? '2px solid #fff' : '2px solid rgba(255,255,255,0.25)';
-      th.style.opacity  = i === current ? '1' : '0.5';
+      th.style.border = i === current ? '2px solid #fff' : '2px solid rgba(255,255,255,0.25)';
+      th.style.opacity = i === current ? '1' : '0.5';
     });
   }
 
@@ -115,9 +115,9 @@
   /* ── Teclado ── */
   document.addEventListener('keydown', function (e) {
     if (lb.style.display !== 'flex') return;
-    if (e.key === 'Escape')      close();
-    if (e.key === 'ArrowLeft')   show(current - 1);
-    if (e.key === 'ArrowRight')  show(current + 1);
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
   });
 
   /* ── Swipe móvil ── */

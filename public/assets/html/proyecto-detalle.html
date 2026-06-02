@@ -5,73 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>La Molina Residence — Vidriería Alpamayo</title>
   <meta name="description" content="Caso de estudio: La Molina Residence — fachada de vidrio templado con perfiles de aluminio.">
-  <link rel="icon" type="image/png" href="../images/logo.png">
-  <link rel="stylesheet" href="../styles/style.css">
-  <link rel="stylesheet" href="../styles/proyectos.css">
-  <link rel="stylesheet" href="../styles/proyecto-detalle.css">
+  <link rel="icon" type="image/png" href="../images/branding/logo.png">
+  <link rel="stylesheet" href="../styles/shared/site.css">
+  <link rel="stylesheet" href="../styles/pages/proyectos.css">
+  <link rel="stylesheet" href="../styles/pages/proyecto-detalle.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-
-<!-- ATMOSPHERIC BACKGROUND -->
-<div class="page-atmosphere" aria-hidden="true">
-  <div class="atm-glow-tl"></div>
-  <div class="atm-glow-mr"></div>
-  <div class="atm-glow-bl"></div>
-  <div class="atm-vignette"></div>
-  <div class="atm-grain"></div>
-</div>
-
-<!-- BUILDING-PLAN PARALLAX BACKDROP -->
-<div class="projects-backdrop" aria-hidden="true" style="background-image:url('../images/project/hero/building-plan.png')"></div>
-
 <!-- HEADER -->
-<header class="site-header">
-  <div class="container">
-    <nav class="nav">
-      <a href="../../../index.html" class="nav-logo">
-        <img src="../images/branding/logo.png" alt="Vidriería Alpamayo" class="nav-logo-icon">
-        <div class="nav-logo-text">
-          <div class="vidrieria">Vidriería</div>
-          <div class="alpamayo">Alpamayo</div>
-        </div>
-      </a>
-
-      <div class="nav-links">
-        <a href="../../../index.html">Inicio</a>
-        <a href="nosotros.html">Nosotros</a>
-        <span class="nav-dropdown">
-          <a href="proyectos.html" class="active">Proyectos</a>
-          <div class="dropdown-menu">
-            <a href="proyectos.html">Todos los proyectos</a>
-            <a href="proyectos.html#residencial">Residencial</a>
-            <a href="proyectos.html#corporativo">Corporativo</a>
-          </div>
-        </span>
-      </div>
-
-      <div class="nav-cta">
-        <a href="../../../index.html#cotizar" class="btn-cotizar">Cotizar</a>
-        <a href="https://wa.me/51960389601" target="_blank" rel="noopener" class="btn-asesor">Asesor</a>
-      </div>
-
-      <button class="nav-toggle" aria-label="Menú">
-        <span></span><span></span><span></span>
-      </button>
-    </nav>
-  </div>
-</header>
-
-<nav class="mobile-nav">
-  <a href="../../../index.html">Inicio</a>
-  <a href="nosotros.html">Nosotros</a>
-  <a href="proyectos.html">Proyectos</a>
-  <div class="mobile-cta">
-    <a href="../../../index.html#cotizar" class="btn btn-secondary">Cotizar</a>
-    <a href="https://wa.me/51960389601" target="_blank" rel="noopener" class="btn btn-primary">Hablar con un asesor</a>
-  </div>
-</nav>
+<div data-site-component="header"></div>
 
 <!-- HERO -->
 <section class="detail-hero">
@@ -109,99 +52,6 @@
   </div>
 </section>
 
-<!-- SPECS -->
-<section class="detail-specs fade-up">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-label">Datos del proyecto</span>
-      <h2 class="section-title">Ficha técnica</h2>
-    </div>
-    <table class="specs-table">
-      <thead>
-        <tr>
-          <th>Uso</th>
-          <th>Madre</th>
-          <th>Fecha</th>
-          <th>Status</th>
-          <th>Área</th>
-          <th>Sistema</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Residencial</td>
-          <td>Cliente privado</td>
-          <td>Mar – Jun 2023</td>
-          <td>Completado</td>
-          <td>420 m²</td>
-          <td>Fachada modular</td>
-        </tr>
-        <tr>
-          <td>Divisiones int.</td>
-          <td>Diseñador externo</td>
-          <td>Abr – Jun 2023</td>
-          <td>Completado</td>
-          <td>180 m²</td>
-          <td>Mamparas laminadas</td>
-        </tr>
-        <tr>
-          <td>Techo exterior</td>
-          <td>Constructora local</td>
-          <td>May – Jun 2023</td>
-          <td>Completado</td>
-          <td>95 m²</td>
-          <td>Policarbonato UV</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<!-- VIDEO -->
-<section class="detail-video fade-up">
-  <div class="container">
-    <div class="section-header centered">
-      <span class="section-label">Proceso</span>
-      <h2 class="section-title">La instalación <span class="text-accent">paso a paso</span></h2>
-    </div>
-    <div class="video-container">
-      <button class="video-play" aria-label="Reproducir video">▶</button>
-    </div>
-  </div>
-</section>
-
-<!-- MATERIALES -->
-<section class="detail-materials-section fade-up">
-  <div class="container">
-    <span class="section-label">Especificaciones</span>
-    <h2>Materiales y <span class="text-accent">sistemas</span></h2>
-    <p>La fachada principal utiliza vidrio templado de 10mm con un sistema de fijación puntual sobre estructura de aluminio 6063-T5. Las mamparas interiores combinan vidrio laminado 6+6 con perfiles de aluminio negro anodizado.</p>
-    <p style="margin-top:1rem">El techo de la zona exterior incorpora policarbonato alveolar de 8mm con protección UV coextruida. La estructura de soporte fue fabricada en aluminio extruido con perforaciones de drenaje para mantenimiento autónomo.</p>
-    <p style="margin-top:1rem">Todos los herrajes utilizados son de acero inoxidable 316, elegido por su resistencia a la humedad ambiente de La Molina. Los selladores son tipo neutro para compatibilidad con el aluminio anodizado.</p>
-  </div>
-</section>
-
-<!-- GALERÍA -->
-<section class="detail-gallery fade-up">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-label">Galería del proyecto</span>
-      <h2 class="section-title">Explora la <span class="text-accent">transformación</span></h2>
-      <p class="section-subtitle">Desliza para ver el proceso de principio a fin.</p>
-    </div>
-    <div class="gallery-grid">
-      <div class="gallery-thumb img-ph"></div>
-      <div class="gallery-thumb img-ph"></div>
-      <div class="gallery-thumb img-ph"></div>
-      <div class="gallery-thumb img-ph"></div>
-      <div class="gallery-thumb img-ph"></div>
-      <div class="gallery-thumb img-ph"></div>
-      <div class="gallery-thumb img-ph"></div>
-      <div class="gallery-thumb img-ph"></div>
-    </div>
-  </div>
-</section>
-
 <!-- CTA -->
 <section class="cta-section fade-up">
   <div class="container">
@@ -216,101 +66,10 @@
 </section>
 
 <!-- FOOTER -->
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <div class="footer-brand-wordmark">
-          <span class="vidrieria">Vidriería</span>
-          <span class="alpamayo">Alpamayo</span>
-        </div>
-        <div class="slogan">Precisión en vidrio y aluminio desde 1995</div>
-        <div class="footer-social">
-          <a href="#" aria-label="Facebook" target="_blank" rel="noopener">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-          </a>
-          <a href="#" aria-label="Instagram" target="_blank" rel="noopener">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
-          </a>
-          <a href="#" aria-label="TikTok" target="_blank" rel="noopener">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
-          </a>
-          <a href="#" aria-label="YouTube" target="_blank" rel="noopener">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58a2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
-          </a>
-          <a href="https://wa.me/51960389601" aria-label="WhatsApp" target="_blank" rel="noopener">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 32 32"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.472 2.027 7.775L0 32l8.437-2.01A15.934 15.934 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0Zm8.27 22.516c-.344.968-2.01 1.853-2.76 1.97-.75.118-1.687.167-2.72-.17-.628-.205-1.434-.48-2.464-.94-4.33-1.87-7.155-6.24-7.37-6.53-.213-.29-1.74-2.313-1.74-4.41 0-2.1 1.1-3.13 1.49-3.554.39-.425.852-.532 1.136-.532.283 0 .567.003.815.014.262.012.614-.1.96.733.355.852 1.208 2.948 1.313 3.163.106.213.177.463.035.744-.142.284-.213.46-.425.71-.213.25-.448.558-.638.75-.213.213-.435.443-.187.87.248.425 1.104 1.82 2.37 2.947 1.628 1.454 3.002 1.904 3.428 2.117.425.213.673.178.92-.107.25-.284 1.065-1.243 1.35-1.668.283-.425.567-.354.956-.213.39.142 2.48 1.17 2.905 1.383.425.213.708.32.814.496.107.177.107 1.02-.237 1.987Z"/></svg>
-          </a>
-        </div>
-        <img src="../images/branding/logo-dark.png" alt="Vidriería Alpamayo" class="footer-brand-logo-img">
-      </div>
+<div data-site-component="footer"></div>
 
-      <div class="footer-col">
-        <h5>Navegación</h5>
-        <ul>
-          <li><a href="../../../index.html">Inicio</a></li>
-          <li><a href="nosotros.html">Nosotros</a></li>
-          <li><a href="proyectos.html">Proyectos</a></li>
-          <li><a href="../../../index.html#cotizar">Cotizar</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h5>Inicio</h5>
-        <ul>
-          <li><a href="../../../index.html#inicio">Hero</a></li>
-          <li><a href="../../../index.html#materiales">Materiales</a></li>
-          <li><a href="../../../index.html#proyectos">Proyectos</a></li>
-          <li><a href="../../../index.html#cotizar">Cotizar</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h5>Nosotros</h5>
-        <ul>
-          <li><a href="nosotros.html">Historia</a></li>
-          <li><a href="nosotros.html#equipo">Equipo</a></li>
-          <li><a href="nosotros.html#valores">Valores</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h5>Proyectos</h5>
-        <ul>
-          <li><a href="proyectos.html">Todos los proyectos</a></li>
-          <li><a href="proyectos.html#residencial">Residencial</a></li>
-          <li><a href="proyectos.html#corporativo">Corporativo</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p>© 2026 Vidriería Alpamayo. All rights reserved.</p>
-      <div class="footer-bottom-links">
-        <a href="#">Privacidad</a>
-        <a href="#">Reclamaciones</a>
-        <a href="#">Términos</a>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<script src="../js/main.js"></script>
-<script src="../js/domain/navigation.js"></script>
-<script src="../js/domain/gallery.js"></script>
-<script>
-(function(){
-  var backdrop = document.querySelector('.projects-backdrop');
-  var hero = document.querySelector('.detail-hero');
-  if (!backdrop || !hero) return;
-  function onScroll() {
-    var heroH = hero.offsetHeight;
-    var progress = Math.min(Math.max(window.scrollY / heroH, 0), 1);
-    backdrop.style.opacity = progress;
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-})();
-</script>
+<script src="../js/shared/components.js"></script>
+<script src="../js/features/gallery.js"></script>
+<script src="../js/pages/project-detail.js"></script>
 </body>
 </html>

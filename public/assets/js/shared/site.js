@@ -1,11 +1,11 @@
 /**
- * @fileoverview Shared infrastructure for Vidriería Alpamayo.
+ * @fileoverview Shared site behaviours for Vidriería Alpamayo.
  *
  * Registers and manages global UI behaviours:
  * header hide-on-scroll, mobile menu, smooth anchor scrolling,
  * fade-up entrance animations, and FAQ accordion.
  *
- * @module main
+ * @module shared/site
  * @version 1.0.0
  * @author FulLHous
  */
@@ -19,7 +19,16 @@
  *
  * @returns {void}
  */
-(function initHeaderScroll() {
+function onSiteShellReady(callback) {
+  if (document.documentElement.dataset.siteShellReady === 'true' || !document.querySelector('[data-site-shell]')) {
+    callback();
+    return;
+  }
+
+  document.addEventListener('site:shell-ready', callback, { once: true });
+}
+
+onSiteShellReady(function initHeaderScroll() {
   /** @type {HTMLElement|null} */
   const header = document.querySelector('.site-header');
   if (!header) return;
@@ -40,7 +49,7 @@
 
     lastScrollY = currentScrollY;
   }, { passive: true });
-})();
+});
 
 /**
  * Initialises the mobile navigation menu.
@@ -51,7 +60,7 @@
  *
  * @returns {void}
  */
-(function initMobileNav() {
+onSiteShellReady(function initMobileNav() {
   /** @type {HTMLButtonElement|null} */
   const toggleBtn = document.querySelector('.nav-toggle');
   /** @type {HTMLElement|null} */
@@ -71,7 +80,7 @@
       document.body.style.overflow = '';
     });
   });
-})();
+});
 
 /**
  * Height in pixels of the fixed header, subtracted from the
@@ -81,15 +90,17 @@
  */
 const HEADER_OFFSET = 72;
 
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', e => {
-    /** @type {HTMLElement|null} */
-    const target = document.querySelector(anchor.getAttribute('href'));
-    if (!target) return;
-    e.preventDefault();
-    window.scrollTo({
-      top: target.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET,
-      behavior: 'smooth',
+onSiteShellReady(function initSmoothAnchors() {
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', e => {
+      /** @type {HTMLElement|null} */
+      const target = document.querySelector(anchor.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      window.scrollTo({
+        top: target.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET,
+        behavior: 'smooth',
+      });
     });
   });
 });
@@ -105,7 +116,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
  *
  * @returns {void}
  */
-(function initFadeUp() {
+onSiteShellReady(function initFadeUp() {
   /** @type {NodeListOf<HTMLElement>} */
   const fadeElements = document.querySelectorAll('.fade-up');
   if (!fadeElements.length) return;
@@ -123,7 +134,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
 
   fadeElements.forEach(el => observer.observe(el));
-})();
+});
 
 /**
  * Initialises the accordion behaviour for the FAQ section.
@@ -135,7 +146,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
  *
  * @returns {void}
  */
-(function initFAQ() {
+onSiteShellReady(function initFAQ() {
   document.querySelectorAll('.faq-question').forEach(questionBtn => {
     questionBtn.addEventListener('click', () => {
       /** @type {HTMLElement|null} */
@@ -150,7 +161,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       if (!wasOpen) item.classList.add('open');
     });
   });
-})();
+});
 
 /**
  * Initialises the materials flat-slider carousel.
@@ -160,7 +171,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
  *
  * @returns {void}
  */
-(function initMaterialsCoverflow() {
+onSiteShellReady(function initMaterialsCoverflow() {
   const track    = document.querySelector('.mcv-track');
   if (!track) return;
 
@@ -231,7 +242,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   window.addEventListener('resize', () => update(), { passive: true });
 
   update();
-})();
+});
 
 /**
  * Initialises the scroll-to-top button.
@@ -242,7 +253,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
  *
  * @returns {void}
  */
-(function initFaqMore() {
+onSiteShellReady(function initFaqMore() {
   const btn      = document.querySelector('.faq-more-btn');
   if (!btn) return;
   const hidden   = Array.from(document.querySelectorAll('.faq-item--hidden'));
@@ -259,9 +270,9 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       btn.childNodes[0].textContent = 'Ver menos';
     }
   });
-})();
+});
 
-(function initScrollTop() {
+onSiteShellReady(function initScrollTop() {
   const btn = document.querySelector('.scroll-top');
   if (!btn) return;
 
@@ -278,7 +289,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   btn.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
-})();
+});
 
 /**
  * Initialises the interactive grid spotlight effect.
@@ -290,7 +301,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
  *
  * @returns {void}
  */
-(function initGridSpotlight() {
+onSiteShellReady(function initGridSpotlight() {
   const sections = document.querySelectorAll('.grid-section');
   if (!sections.length) return;
 
@@ -306,7 +317,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       section.style.setProperty('--spotlight-opacity', '0');
     }, { passive: true });
   });
-})();
+});
 
 /**
  * Dispara la animación de apertura de vidrio en la primera sección blanca.
@@ -317,7 +328,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
  *
  * @returns {void}
  */
-(function initGlassReveal() {
+onSiteShellReady(function initGlassReveal() {
   const reveal = document.querySelector('.glass-reveal');
   if (!reveal) return;
   const section = reveal.closest('section');
@@ -348,7 +359,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   }, { threshold: 0.12 });
 
   observer.observe(section);
-})();
+});
 
 /**
  * Anima las tarjetas "fragmento de vidrio roto" en "Lo que buscas hoy".
@@ -357,7 +368,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
  *
  * @returns {void}
  */
-(function initShatterCards() {
+onSiteShellReady(function initShatterCards() {
   const scene = document.querySelector('.shatter-scene');
   if (!scene) return;
 
@@ -381,10 +392,10 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   }, { threshold: 0.18 });
 
   observer.observe(scene);
-})();
+});
 
 /* ─── Cards why-choose — card completa clickeable ─── */
-(function initWcCardClick() {
+onSiteShellReady(function initWcCardClick() {
   document.querySelectorAll('.wc-card').forEach(function (card) {
     const link = card.querySelector('.wc-link');
     if (!link) return;
@@ -394,10 +405,10 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       window.location.href = link.getAttribute('href');
     });
   });
-})();
+});
 
 /* ─── Glass Crack — grietas en canvas al hacer click ─── */
-(function initGlassCrack() {
+onSiteShellReady(function initGlassCrack() {
   /* Aplica el efecto a TODAS las secciones que tengan un .glass-crack-canvas */
   document.querySelectorAll('.glass-crack-canvas').forEach(function (canvas) {
     const section = canvas.closest('section') || canvas.parentElement;
@@ -484,7 +495,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       impact(e.clientX - rect.left, e.clientY - rect.top);
     });
   });
-})();
+});
 
 /* ─── Glass Crack global — vidrio roto en todo el body al hacer click ─── */
 (function initBodyGlassCrack() {

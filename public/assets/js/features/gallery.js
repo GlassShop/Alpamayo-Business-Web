@@ -5,7 +5,7 @@
  * and injects a toggle button only when there are more than 8 thumbnails.
  * Just add images to .gallery-grid and this module handles the rest.
  *
- * @module gallery
+ * @module features/gallery
  */
 (function initGallery() {
   var grid = document.querySelector('.gallery-grid');
