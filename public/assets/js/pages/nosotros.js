@@ -60,7 +60,7 @@
       if (!entry.isIntersecting) return;
       obs.unobserve(entry.target);
       // Delay ensures the browser paints opacity:0 before the transition starts
-      setTimeout(function () { entry.target.classList.add('show'); }, (cards.indexOf(entry.target) % 2) * 130);
+      setTimeout(function () { entry.target.classList.add('show'); }, cards.indexOf(entry.target) * 150);
     });
   }, { threshold: 0.12 });
   cards.forEach(function (c) { obs.observe(c); });

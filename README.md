@@ -48,23 +48,24 @@ business-web/
         │   ├── proyectos.html        # Portfolio
         │   └── proyecto-detalle.html # Single project detail
         ├── styles/
-        │   ├── style.css             # Shared design system (variables, reset, header, footer, hero, buttons)
-        │   ├── index.css             # Home page styles
-        │   ├── nosotros.css          # About page styles
-        │   ├── proyectos.css         # Portfolio page styles
-        │   └── proyecto-detalle.css  # Project detail page styles
-        ├── js/
-        │   ├── main.js               # Shared behaviour (scroll, mobile nav, slideshow, fade-up, FAQ, carousel, scroll-to-top)
-        │   ├── domain/
-        │   │   ├── navigation.js     # Active link highlighting
-        │   │   ├── projects.js       # Portfolio data catalogue & filter system
-        │   │   └── quote.js          # Quote form validation & feedback
+        │   ├── shared/
+        │   │   └── site.css          # Shared design system (variables, reset, layout, header, footer, buttons)
         │   └── pages/
-        │       └── nosotros.js       # About page: team reveal, hero slideshow, feature sticky-scroll
-        ├── i18n/
-        │   ├── i18n.js               # I18n class — async JSON loader + DOM translator
-        │   ├── es.json               # Spanish strings
-        │   └── en.json               # English strings
+        │       ├── index.css         # Home page styles
+        │       ├── nosotros.css      # About page styles
+        │       ├── proyectos.css     # Portfolio page styles
+        │       └── proyecto-detalle.css # Project detail page styles
+        ├── js/
+        │   ├── shared/
+        │   │   ├── site.js           # Shared behaviour (scroll, mobile nav, fade-up, FAQ, carousel, scroll-to-top)
+        │   │   └── navigation.js     # Active link highlighting
+        │   ├── features/
+        │   │   ├── gallery.js        # Gallery toggle for project detail pages
+        │   │   └── lightbox.js       # Reusable lightbox for project galleries
+        │   └── pages/
+        │       ├── nosotros.js       # About page: team reveal, sticky-scroll, counters
+        │       ├── proyectos.js      # Projects page: filter tabs, backdrop, show more
+        │       └── project-detail.js # Project detail pages: backdrop fade
         └── images/
             ├── branding/             # Logo, isotipo, favicons
             ├── common/               # Shared icons and global backgrounds
@@ -109,9 +110,8 @@ python3 -m http.server 5500
 ## Asset Conventions
 
 - All images live under `public/assets/images/` following the folder structure above.
-- CSS custom properties are declared in `style.css` (`--c-wine`, `--c-red`, `--c-dark`, `--radius-*`, etc.) and consumed across all stylesheets.
-- JavaScript modules follow the IIFE pattern and are fully documented with JSDoc (English).
-- i18n keys use dot-notation (e.g. `home.hero.title`). Mark elements with `data-i18n` or `data-i18n-placeholder`.
+- CSS custom properties are declared in `styles/shared/site.css` (`--c-wine`, `--c-red`, `--c-dark`, `--radius-*`, etc.) and consumed across page stylesheets.
+- JavaScript modules are organised by responsibility under `js/shared`, `js/features`, and `js/pages`, using the IIFE pattern with JSDoc.
 - Section comments in CSS use the format `/* Section Name */`. Section comments in HTML use `<!-- Section Name -->`.
 
 ---

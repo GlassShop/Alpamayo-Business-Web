@@ -6,60 +6,15 @@
   <title>Vidriería Alpamayo</title>
   <meta name="description" content="Vidriería Alpamayo: mamparas, ventanas, fachadas y policarbonato. Cotiza hoy.">
   <link rel="icon" type="image/png" href="public/assets/images/branding/logo.png">
-  <link rel="stylesheet" href="public/assets/styles/style.css">
-  <link rel="stylesheet" href="public/assets/styles/index.css">
+  <link rel="stylesheet" href="public/assets/styles/shared/site.css">
+  <link rel="stylesheet" href="public/assets/styles/pages/index.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
 <!-- HEADER (shared component) -->
-<header class="site-header">
-  <div class="container">
-    <nav class="nav">
-      <a href="index.html" class="nav-logo">
-        <img src="public/assets/images/branding/logo.png" alt="Vidriería Alpamayo" class="nav-logo-icon">
-        <div class="nav-logo-text">
-          <div class="vidrieria">Vidriería</div>
-          <div class="alpamayo">Alpamayo</div>
-        </div>
-      </a>
-
-      <div class="nav-links">
-        <a href="index.html" class="active">Inicio</a>
-        <a href="public/assets/html/nosotros.html">Nosotros</a>
-        <span class="nav-dropdown">
-          <a href="public/assets/html/proyectos.html">Proyectos</a>
-          <div class="dropdown-menu">
-            <a href="public/assets/html/proyectos.html">Todos los proyectos</a>
-            <a href="public/assets/html/proyectos.html#residencial">Residencial</a>
-            <a href="public/assets/html/proyectos.html#corporativo">Corporativo</a>
-          </div>
-        </span>
-      </div>
-
-      <div class="nav-cta">
-        <a href="#cotizar" class="btn-cotizar">Cotizar</a>
-        <a href="https://wa.me/51960389601" target="_blank" rel="noopener" class="btn-asesor">Asesor</a>
-      </div>
-
-      <button class="nav-toggle" aria-label="Menú">
-        <span></span><span></span><span></span>
-      </button>
-    </nav>
-  </div>
-</header>
-
-<!-- Mobile nav overlay -->
-<nav class="mobile-nav">
-  <a href="index.html" class="active">Inicio</a>
-  <a href="public/assets/html/nosotros.html">Nosotros</a>
-  <a href="public/assets/html/proyectos.html">Proyectos</a>
-  <div class="mobile-cta">
-    <a href="#cotizar" class="btn btn-secondary">Cotizar</a>
-    <a href="https://wa.me/51960389601" target="_blank" rel="noopener" class="btn btn-primary">Hablar con un asesor</a>
-  </div>
-</nav>
+<div data-site-component="header"></div>
 
 <!-- HERO -->
 <section class="hero-main" id="inicio">
@@ -120,19 +75,19 @@
 
   <div class="container">
     <div class="wyn-header">
-      <div class="wyn-header__left">
+      <div class="wyn-header__left fade-left">
         <span class="wyn-label">Ecosistema de Soluciones</span>
         <h2 class="wyn-title">
           Lo que buscas hoy<br>
           <span class="wyn-title__accent">Está aquí.</span>
         </h2>
       </div>
-      <div class="wyn-header__right">
+      <div class="wyn-header__right fade-right">
         <p class="wyn-desc">Transformamos requerimientos técnicos en estructuras de cristal de alta fidelidad, asegurando la integridad estructural y estética en cada ensamble.</p>
       </div>
     </div>
 
-    <div class="syn-cards">
+    <div class="syn-cards zoom-in">
 
       <!-- Card 01 — Residencial -->
       <a href="public/assets/html/proyectos.html#residencial" class="syn-card">
@@ -214,10 +169,10 @@
 
   <div class="container">
     <div class="wc-header">
-      <div class="wc-header__right">
+      <div class="wc-header__right fade-right">
         <p class="wc-header__desc">Cada proyecto lleva nuestra firma de precisión y calidad garantizada.</p>
       </div>
-      <div class="wc-header__left">
+      <div class="wc-header__left fade-left">
         <span class="wc-header__label">Nuestra ventaja</span>
         <h2 class="wc-header__title">Por qué<br><span class="wc-header__accent">elegirnos.</span></h2>
       </div>
@@ -226,7 +181,7 @@
     <div class="wc-bento">
 
       <!-- 01 — Precisión milimétrica · tall featured left -->
-      <article class="wc-card wc-card--01 fade-up">
+      <article class="wc-card wc-card--01 fade-up" style="--delay:.05s">
         <span class="wc-bg-num" aria-hidden="true">01</span>
         <div class="wc-card__glow" aria-hidden="true"></div>
         <div class="wc-card__shine" aria-hidden="true"></div>
@@ -249,7 +204,7 @@
       </article>
 
       <!-- 02 — Garantía · wide top-right -->
-      <article class="wc-card wc-card--02 fade-up">
+      <article class="wc-card wc-card--02 fade-up" style="--delay:.20s">
         <span class="wc-bg-num" aria-hidden="true">02</span>
         <div class="wc-card__glow" aria-hidden="true"></div>
         <div class="wc-card__shine" aria-hidden="true"></div>
@@ -271,7 +226,7 @@
       </article>
 
       <!-- 03 — Materiales · bottom center -->
-      <article class="wc-card wc-card--03 fade-up">
+      <article class="wc-card wc-card--03 fade-up" style="--delay:.35s">
         <span class="wc-bg-num" aria-hidden="true">03</span>
         <div class="wc-card__glow" aria-hidden="true"></div>
         <div class="wc-card__shine" aria-hidden="true"></div>
@@ -293,7 +248,7 @@
       </article>
 
       <!-- 04 — Plazos · bottom right -->
-      <article class="wc-card wc-card--04 fade-up">
+      <article class="wc-card wc-card--04 fade-up" style="--delay:.50s">
         <span class="wc-bg-num" aria-hidden="true">04</span>
         <div class="wc-card__glow" aria-hidden="true"></div>
         <div class="wc-card__shine" aria-hidden="true"></div>
@@ -321,7 +276,7 @@
 <section class="materials-catalog grid-section" id="materiales">
   <div class="container">
     <div class="mat-header">
-      <div class="mat-header__left">
+      <div class="mat-header__left fade-up">
         <span class="mat-inv-label">Nuestros Materiales</span>
         <h2 class="mat-main-title">Catálogo de <span class="mat-main-title__accent">Materiales.</span></h2>
       </div>
@@ -487,7 +442,7 @@
 <!-- FAQ -->
 <section class="faq-section grid-section">
   <div class="container">
-    <div class="faq-header">
+    <div class="faq-header fade-up">
       <span class="faq-header__label">Dudas frecuentes</span>
       <h2 class="faq-header__title">Preguntas<br><span class="faq-header__accent">Frecuentes.</span></h2>
       <p class="faq-header__desc">Todo lo que necesitas saber antes de cotizar.</p>
@@ -495,27 +450,27 @@
 
     <div class="faq-list">
 
-      <div class="faq-item">
+      <div class="faq-item fade-up" style="--delay:.10s">
         <button class="faq-question">¿Hacen visita técnica para tomar medidas?</button>
         <div class="faq-answer">Sí. Nuestro equipo se desplaza a tu obra sin costo adicional para proyectos en Huaraz y zonas cercanas. Coordinamos la visita en menos de 48 horas.</div>
       </div>
 
-      <div class="faq-item">
+      <div class="faq-item fade-up" style="--delay:.22s">
         <button class="faq-question">¿Cuánto tiempo tarda la instalación?</button>
         <div class="faq-answer">Depende del proyecto. Una mampara residencial suele instalarse en un día; fachadas o techos de mayor envergadura se coordinan según cronograma acordado contigo.</div>
       </div>
 
-      <div class="faq-item">
+      <div class="faq-item fade-up" style="--delay:.34s">
         <button class="faq-question">¿Qué garantía tienen sus trabajos?</button>
         <div class="faq-answer">Ofrecemos garantía escrita sobre la instalación. Los materiales cuentan además con la garantía del fabricante. Si algo no queda como se pactó, lo corregimos sin costo.</div>
       </div>
 
-      <div class="faq-item faq-item--hidden">
+      <div class="faq-item faq-item--hidden fade-up" style="--delay:.46s">
         <button class="faq-question">¿Trabajan proyectos grandes o solo residencial?</button>
         <div class="faq-answer">Trabajamos desde una mampara de baño hasta muros cortina completos. Atendemos proyectos residenciales, corporativos e industriales con el mismo nivel de exigencia.</div>
       </div>
 
-      <div class="faq-item faq-item--hidden">
+      <div class="faq-item faq-item--hidden fade-up" style="--delay:.58s">
         <button class="faq-question">¿Puedo cotizar sin saber las medidas exactas?</button>
         <div class="faq-answer">Sí. Con una descripción general del espacio te damos un presupuesto referencial. Las medidas exactas las tomamos nosotros en la visita técnica sin compromiso.</div>
       </div>
@@ -579,33 +534,33 @@
   <div class="payments-track-wrapper">
     <div class="payments-track">
       <!-- set 1 -->
-      <div class="payment-logo-item"><img src="public/assets/images/payments/bcp.png"               alt="BCP"></div>
-      <div class="payment-logo-item"><img src="public/assets/images/payments/bbva.png"              alt="BBVA Continental"></div>
-      <div class="payment-logo-item"><img src="public/assets/images/payments/interbank.png"         alt="Interbank"></div>
-      <div class="payment-logo-item"><img src="public/assets/images/payments/banco-de-la-nacion.png" alt="Banco de la Nación"></div>
-      <div class="payment-logo-item"><img src="public/assets/images/payments/yape.png"              alt="Yape"></div>
-      <div class="payment-logo-item"><img src="public/assets/images/payments/plin.png"              alt="Plin"></div>
+      <div class="payment-logo-item"><img src="public/assets/images/home/payments/bcp.png"               alt="BCP"></div>
+      <div class="payment-logo-item"><img src="public/assets/images/home/payments/bbva.png"              alt="BBVA Continental"></div>
+      <div class="payment-logo-item"><img src="public/assets/images/home/payments/interbank.png"         alt="Interbank"></div>
+      <div class="payment-logo-item"><img src="public/assets/images/home/payments/banco-de-la-nacion.png" alt="Banco de la Nación"></div>
+      <div class="payment-logo-item"><img src="public/assets/images/home/payments/yape.png"              alt="Yape"></div>
+      <div class="payment-logo-item"><img src="public/assets/images/home/payments/plin.png"              alt="Plin"></div>
       <!-- set 2 -->
-      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/payments/bcp.png"               alt=""></div>
-      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/payments/bbva.png"              alt=""></div>
-      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/payments/interbank.png"         alt=""></div>
-      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/payments/banco-de-la-nacion.png" alt=""></div>
-      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/payments/yape.png"              alt=""></div>
-      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/payments/plin.png"              alt=""></div>
+      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/home/payments/bcp.png"               alt=""></div>
+      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/home/payments/bbva.png"              alt=""></div>
+      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/home/payments/interbank.png"         alt=""></div>
+      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/home/payments/banco-de-la-nacion.png" alt=""></div>
+      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/home/payments/yape.png"              alt=""></div>
+      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/home/payments/plin.png"              alt=""></div>
       <!-- set 3 -->
-      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/payments/bcp.png"               alt=""></div>
-      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/payments/bbva.png"              alt=""></div>
-      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/payments/interbank.png"         alt=""></div>
-      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/payments/banco-de-la-nacion.png" alt=""></div>
-      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/payments/yape.png"              alt=""></div>
-      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/payments/plin.png"              alt=""></div>
+      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/home/payments/bcp.png"               alt=""></div>
+      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/home/payments/bbva.png"              alt=""></div>
+      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/home/payments/interbank.png"         alt=""></div>
+      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/home/payments/banco-de-la-nacion.png" alt=""></div>
+      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/home/payments/yape.png"              alt=""></div>
+      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/home/payments/plin.png"              alt=""></div>
       <!-- set 4 -->
-      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/payments/bcp.png"               alt=""></div>
-      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/payments/bbva.png"              alt=""></div>
-      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/payments/interbank.png"         alt=""></div>
-      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/payments/banco-de-la-nacion.png" alt=""></div>
-      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/payments/yape.png"              alt=""></div>
-      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/payments/plin.png"              alt=""></div>
+      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/home/payments/bcp.png"               alt=""></div>
+      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/home/payments/bbva.png"              alt=""></div>
+      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/home/payments/interbank.png"         alt=""></div>
+      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/home/payments/banco-de-la-nacion.png" alt=""></div>
+      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/home/payments/yape.png"              alt=""></div>
+      <div class="payment-logo-item" aria-hidden="true"><img src="public/assets/images/home/payments/plin.png"              alt=""></div>
     </div>
   </div>
 </section>
@@ -615,13 +570,13 @@
   <div class="container">
     <div class="quote-top">
 
-      <div class="quote-left">
+      <div class="quote-left fade-up">
         <span class="quote-label">Proyecto</span>
         <h2 class="quote-title">Cotiza<br><span class="quote-title__accent">ahora.</span></h2>
-        <p class="quote-sub">Cuéntanos sobre tu proyecto y recibe un presupuesto en 24 horas</p>
+        <p class="quote-sub">Cuéntanos sobre tu proyecto y recibe un presupuesto en 24 horas</p>
       </div>
 
-      <div class="quote-contacts">
+      <div class="quote-contacts" data-stagger>
         <div class="qc-item">
           <span class="qc-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
@@ -677,84 +632,7 @@
 </section>
 
 <!-- FOOTER -->
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <div class="footer-brand-wordmark">
-          <span class="vidrieria">Vidriería</span>
-          <span class="alpamayo">Alpamayo</span>
-        </div>
-        <div class="slogan">Precisión en vidrio y aluminio desde 1995</div>
-        <div class="footer-social">
-          <a href="#" aria-label="Facebook" target="_blank" rel="noopener">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-          </a>
-          <a href="#" aria-label="Instagram" target="_blank" rel="noopener">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
-          </a>
-          <a href="#" aria-label="TikTok" target="_blank" rel="noopener">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
-          </a>
-          <a href="#" aria-label="YouTube" target="_blank" rel="noopener">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58a2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
-          </a>
-          <a href="#" aria-label="WhatsApp" target="_blank" rel="noopener">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 32 32"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.472 2.027 7.775L0 32l8.437-2.01A15.934 15.934 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0Zm8.27 22.516c-.344.968-2.01 1.853-2.76 1.97-.75.118-1.687.167-2.72-.17-.628-.205-1.434-.48-2.464-.94-4.33-1.87-7.155-6.24-7.37-6.53-.213-.29-1.74-2.313-1.74-4.41 0-2.1 1.1-3.13 1.49-3.554.39-.425.852-.532 1.136-.532.283 0 .567.003.815.014.262.012.614-.1.96.733.355.852 1.208 2.948 1.313 3.163.106.213.177.463.035.744-.142.284-.213.46-.425.71-.213.25-.448.558-.638.75-.213.213-.435.443-.187.87.248.425 1.104 1.82 2.37 2.947 1.628 1.454 3.002 1.904 3.428 2.117.425.213.673.178.92-.107.25-.284 1.065-1.243 1.35-1.668.283-.425.567-.354.956-.213.39.142 2.48 1.17 2.905 1.383.425.213.708.32.814.496.107.177.107 1.02-.237 1.987Z"/></svg>
-          </a>
-        </div>
-        <img src="public/assets/images/branding/logo-dark.png" alt="Vidriería Alpamayo" class="footer-brand-logo-img">
-      </div>
-
-      <div class="footer-col">
-        <h5>Navegación</h5>
-        <ul>
-          <li><a href="index.html">Inicio</a></li>
-          <li><a href="public/assets/html/nosotros.html">Nosotros</a></li>
-          <li><a href="public/assets/html/proyectos.html">Proyectos</a></li>
-          <li><a href="#cotizar">Cotizar</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h5>Inicio</h5>
-        <ul>
-          <li><a href="#inicio">Hero</a></li>
-          <li><a href="#materiales">Materiales</a></li>
-          <li><a href="#proyectos">Proyectos</a></li>
-          <li><a href="#cotizar">Cotizar</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h5>Nosotros</h5>
-        <ul>
-          <li><a href="public/assets/html/nosotros.html">Historia</a></li>
-          <li><a href="public/assets/html/nosotros.html#equipo">Equipo</a></li>
-          <li><a href="public/assets/html/nosotros.html#valores">Valores</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h5>Proyectos</h5>
-        <ul>
-          <li><a href="public/assets/html/proyectos.html">Todos los proyectos</a></li>
-          <li><a href="public/assets/html/proyectos.html#residencial">Residencial</a></li>
-          <li><a href="public/assets/html/proyectos.html#corporativo">Corporativo</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p>© 2026 Vidriería Alpamayo. All rights reserved.</p>
-      <div class="footer-bottom-links">
-        <a href="#">Privacidad</a>
-        <a href="#">Reclamaciones</a>
-        <a href="#">Términos</a>
-      </div>
-    </div>
-  </div>
-</footer>
+<div data-site-component="footer"></div>
 
 <!-- Scroll to top -->
 <button class="scroll-top" aria-label="Volver arriba" hidden>
@@ -772,7 +650,6 @@
 <!-- Canvas global: efecto vidrio roto al hacer click en cualquier parte -->
 <canvas id="body-crack-canvas" aria-hidden="true"></canvas>
 
-<script src="public/assets/js/main.js"></script>
-<script src="public/assets/js/domain/navigation.js"></script>
+<script src="public/assets/js/shared/components.js"></script>
 </body>
 </html>
