@@ -600,3 +600,94 @@ onSiteShellReady(function initGlassCrack() {
   });
 })();
 
+/* ─── Scroll Progress Bar ────────────────────────────────────────────────────
+   Injects a thin red line at the very top of the viewport that grows as the
+   user scrolls down the page, giving a clear reading-progress indicator.
+*/
+(function initScrollProgress() {
+  const bar = document.createElement('div');
+  bar.id = 'scroll-progress';
+  document.body.prepend(bar);
+
+  function update() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = max > 0 ? (window.scrollY / max * 100) + '%' : '0%';
+  }
+
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+
+/* ─── Entrance animation variants observer ───────────────────────────────────
+   Applies the same IntersectionObserver logic used for .fade-up to the new
+   .fade-left, .fade-right, and .zoom-in variants so they trigger on scroll.
+*/
+onSiteShellReady(function initEntranceVariants() {
+  const els = document.querySelectorAll('.fade-left, .fade-right, .zoom-in');
+  if (!els.length) return;
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  els.forEach(el => observer.observe(el));
+});
+
+/* ─── Auto-stagger sibling fade-ups ─────────────────────────────────────────
+   For any container with [data-stagger], iterates its direct children and
+   sets a CSS custom property --delay so the CSS stagger rules have a precise
+   per-element delay rather than relying only on nth-child fallbacks.
+*/
+onSiteShellReady(function initAutoStagger() {
+  document.querySelectorAll('[data-stagger]').forEach(parent => {
+    Array.from(parent.children).forEach((child, i) => {
+      child.style.setProperty('--delay', (i * 0.1) + 's');
+    });
+  });
+});
+
+/* ─── Stat counter animation ─────────────────────────────────────────────────
+   Finds all .stat-number elements, parses their numeric value, and animates
+   them counting up from 0 when they enter the viewport.
+   Supports suffixes like "+" and "%".
+*/
+onSiteShellReady(function initStatCounters() {
+  const stats = document.querySelectorAll('.stat-number');
+  if (!stats.length) return;
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      observer.unobserve(el);
+
+      const text = el.textContent.trim();
+      // Match leading digits and optional suffix (e.g. "20+" → ["20", "+"])
+      const match = text.match(/^(\d+)(\D*)$/);
+      if (!match) return;
+
+      const target   = parseInt(match[1], 10);
+      const suffix   = match[2];
+      const duration = 1400; // ms
+      const start    = performance.now();
+
+      function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        // easeOutExpo curve
+        const eased = progress >= 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+        el.textContent = Math.floor(eased * target) + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.5 });
+
+  stats.forEach(el => observer.observe(el));
+});
+

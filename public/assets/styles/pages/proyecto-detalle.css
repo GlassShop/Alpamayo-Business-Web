@@ -87,6 +87,15 @@
 .img-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
 .img-span { grid-column: 1 / -1; aspect-ratio: 16/7; border-radius: var(--radius-lg); overflow: hidden; }
 .img-half { aspect-ratio: 4/3; border-radius: var(--radius-lg); overflow: hidden; }
+.img-span img,
+.img-half img {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .80s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.img-span:hover img,
+.img-half:hover img { transform: scale(1.04); }
 
 /* ═══════════════════════════════════════════════
    SPECS TABLE */
@@ -159,7 +168,24 @@
   gap: 1rem;
   margin-top: 2rem;
 }
-.gallery-thumb { aspect-ratio: 1; border-radius: var(--radius-md); overflow: hidden; }
+.gallery-thumb { aspect-ratio: 1; border-radius: var(--radius-md); overflow: hidden; position: relative; transition: transform .35s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow .35s ease; }
+.gallery-thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(204, 34, 34, 0.18), rgba(0, 0, 0, 0.42));
+  opacity: 0;
+  transition: opacity .30s ease;
+  pointer-events: none;
+}
+.gallery-thumb:hover {
+  transform: scale(1.04);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), 0 0 0 1.5px rgba(204, 34, 34, 0.40);
+  z-index: 2;
+}
+.gallery-thumb:hover::after { opacity: 1; }
+.gallery-thumb img { transition: transform .60s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.gallery-thumb:hover img { transform: scale(1.08); }
 .gallery-thumb.gallery-hidden { display: none; }
 .gallery-grid.expanded .gallery-thumb.gallery-hidden { display: block; }
 .gallery-ver-mas { display: flex; justify-content: center; margin-top: 2rem; }
@@ -215,4 +241,39 @@
 }
 @media (max-width: 640px) {
   .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ═══════════════════════════════════════════════
+   DETAIL HERO ENTRANCE CASCADE */
+
+@keyframes detail-cascade {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.detail-back {
+  opacity: 0;
+  animation: detail-cascade .55s cubic-bezier(0.22, 0.61, 0.36, 1) .10s forwards;
+}
+.detail-hero .hero-meta {
+  opacity: 0;
+  animation: detail-cascade .55s cubic-bezier(0.22, 0.61, 0.36, 1) .24s forwards;
+}
+.detail-hero h1 {
+  opacity: 0;
+  animation: detail-cascade .75s cubic-bezier(0.22, 0.61, 0.36, 1) .38s forwards;
+}
+.detail-hero p:not(.hero-meta) {
+  opacity: 0;
+  animation: detail-cascade .65s cubic-bezier(0.22, 0.61, 0.36, 1) .56s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detail-back,
+  .detail-hero .hero-meta,
+  .detail-hero h1,
+  .detail-hero p:not(.hero-meta) {
+    opacity: 1 !important;
+    animation: none !important;
+  }
 }

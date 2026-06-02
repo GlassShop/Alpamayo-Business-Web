@@ -239,10 +239,25 @@
 }
 
 .proj-card.hidden { display: none; }
-.proj-card.hidden.reveal { display: block; animation: fadeInUp .45s ease forwards; }
+.proj-card.hidden.reveal { display: block; animation: fadeInUp .50s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; }
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Initial entrance stagger on page load */
+.proj-card { animation: fadeInUp .55s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+.projects-grid .proj-card:nth-child(1) { animation-delay: .10s; }
+.projects-grid .proj-card:nth-child(2) { animation-delay: .22s; }
+.projects-grid .proj-card:nth-child(3) { animation-delay: .34s; }
+.projects-grid .proj-card:nth-child(4) { animation-delay: .46s; }
+.projects-grid .proj-card:nth-child(5) { animation-delay: .58s; }
+.projects-grid .proj-card:nth-child(6) { animation-delay: .70s; }
+.projects-grid .proj-card:nth-child(7) { animation-delay: .82s; }
+.projects-grid .proj-card:nth-child(8) { animation-delay: .94s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .proj-card, .proj-card.hidden.reveal { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
 
 /* Individual project card */
@@ -605,4 +620,39 @@
   .testi-quote { font-size: 1.05rem; }
   .testi-stat-row { grid-template-columns: 1fr 1fr; }
   .cta-section { padding: 72px 0; }
+}
+
+/* ═══════════════════════════════════════════════
+   HERO ENTRANCE CASCADE */
+
+@keyframes proy-cascade {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-gray .hero-label {
+  opacity: 0;
+  animation: proy-cascade .60s cubic-bezier(0.22, 0.61, 0.36, 1) .15s forwards;
+}
+.hero-gray h1 {
+  opacity: 0;
+  animation: proy-cascade .75s cubic-bezier(0.22, 0.61, 0.36, 1) .30s forwards;
+}
+.hero-gray p {
+  opacity: 0;
+  animation: proy-cascade .65s cubic-bezier(0.22, 0.61, 0.36, 1) .48s forwards;
+}
+.hero-gray .hero-buttons {
+  opacity: 0;
+  animation: proy-cascade .60s cubic-bezier(0.22, 0.61, 0.36, 1) .62s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-gray .hero-label,
+  .hero-gray h1,
+  .hero-gray p,
+  .hero-gray .hero-buttons {
+    opacity: 1 !important;
+    animation: none !important;
+  }
 }

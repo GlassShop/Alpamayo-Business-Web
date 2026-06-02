@@ -145,13 +145,26 @@ input, textarea, select { font-family: inherit; }
     0 4px 24px rgba(255, 50, 50, 0.30),
     inset 0 1px 0 rgba(255, 255, 255, 0.18);
   letter-spacing: .04em;
+  position: relative;
+  overflow: hidden;
 }
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -75%;
+  width: 50%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
+  transform: skewX(-20deg);
+  transition: left .55s ease;
+  pointer-events: none;
+}
+.btn-primary:hover::before { left: 150%; }
 .btn-primary:hover {
   background: #e02020;
   box-shadow:
-    0 6px 32px rgba(255, 50, 50, 0.45),
+    0 8px 36px rgba(255, 50, 50, 0.50),
     inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .btn-secondary {
@@ -255,10 +268,20 @@ input, textarea, select { font-family: inherit; }
   color: rgba(255, 218, 208, 0.80);
   transition: color var(--transition);
   padding-bottom: 3px;
-  border-bottom: 2px solid transparent;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0%; height: 2px;
+  background: rgba(255, 255, 255, 0.80);
+  transition: width .28s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 .nav-links a:hover { color: rgba(255, 255, 255, 1); }
-.nav-links a.active { color: rgba(255, 255, 255, 1); border-bottom-color: rgba(255, 255, 255, 0.75); }
+.nav-links a:hover::after { width: 100%; }
+.nav-links a.active { color: rgba(255, 255, 255, 1); }
+.nav-links a.active::after { width: 100%; }
 
 .nav-dropdown { position: relative; }
 .nav-dropdown > a { display: flex; align-items: center; gap: 4px; }
@@ -1302,15 +1325,82 @@ input, textarea, select { font-family: inherit; }
 }
 
 /* ═══════════════════════════════════════════════
-   FADE-UP ENTRANCE ANIMATION (shared) */
+   SCROLL PROGRESS BAR */
+#scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2.5px;
+  width: 0%;
+  background: linear-gradient(to right, #CC2222, #FF6666);
+  box-shadow: 0 0 10px rgba(204, 34, 34, 0.65);
+  z-index: 10000;
+  pointer-events: none;
+  transition: width .05s linear;
+}
+
+/* ═══════════════════════════════════════════════
+   ENTRANCE ANIMATION SYSTEM (shared) */
+
+/* Base: fade-up (original) */
 .fade-up {
   opacity: 0;
   transform: translateY(28px);
-  transition: opacity .55s ease, transform .55s ease;
+  transition: opacity .6s cubic-bezier(0.22, 0.61, 0.36, 1),
+              transform .6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--delay, 0s);
 }
 .fade-up.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Variant: slide from left */
+.fade-left {
+  opacity: 0;
+  transform: translateX(-36px);
+  transition: opacity .65s cubic-bezier(0.22, 0.61, 0.36, 1),
+              transform .65s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--delay, 0s);
+}
+.fade-left.visible { opacity: 1; transform: translateX(0); }
+
+/* Variant: slide from right */
+.fade-right {
+  opacity: 0;
+  transform: translateX(36px);
+  transition: opacity .65s cubic-bezier(0.22, 0.61, 0.36, 1),
+              transform .65s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--delay, 0s);
+}
+.fade-right.visible { opacity: 1; transform: translateX(0); }
+
+/* Variant: zoom in */
+.zoom-in {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity .65s cubic-bezier(0.22, 0.61, 0.36, 1),
+              transform .65s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--delay, 0s);
+}
+.zoom-in.visible { opacity: 1; transform: scale(1); }
+
+/* Stagger: automatic delay on children when parent has [data-stagger] */
+[data-stagger] > *:nth-child(1) { --delay: 0s; }
+[data-stagger] > *:nth-child(2) { --delay: .10s; }
+[data-stagger] > *:nth-child(3) { --delay: .18s; }
+[data-stagger] > *:nth-child(4) { --delay: .26s; }
+[data-stagger] > *:nth-child(5) { --delay: .34s; }
+[data-stagger] > *:nth-child(6) { --delay: .42s; }
+[data-stagger] > *:nth-child(7) { --delay: .50s; }
+[data-stagger] > *:nth-child(8) { --delay: .58s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up, .fade-left, .fade-right, .zoom-in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  #scroll-progress { display: none; }
 }
 
 /* MOBILE NAV open state */
