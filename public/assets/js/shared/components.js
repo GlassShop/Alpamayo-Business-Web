@@ -34,7 +34,7 @@
     const componentUrl = componentUrls[componentName];
     if (!componentUrl) return;
 
-    const response = await fetch(componentUrl);
+    const response = await fetch(componentUrl, { cache: 'no-store' });
     if (!response.ok) {
       throw new Error(`No se pudo cargar el componente ${componentName}`);
     }

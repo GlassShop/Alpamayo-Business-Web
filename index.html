@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vidriería Alpamayo</title>
-  <meta name="description" content="Vidriería Alpamayo: mamparas, ventanas, fachadas y policarbonato. Cotiza hoy.">
+  <title>Vidriería Alpamayo | Distribuidor de Vidrio y Aluminio — Región Áncash</title>
+  <meta name="description" content="Vidriería Alpamayo — Centro de distribución de vidrio, aluminio y accesorios en toda la región Áncash. Stock permanente, venta mayorista, distribución a provincias. Huaraz, Perú.">
+  <meta name="keywords" content="distribuidor vidrio aluminio Huaraz, vidrio templado Áncash, aluminio arquitectónico Huaraz, venta mayorista vidrio, accesorios aluminio Áncash, proveedor vidrio Ancash">
   <link rel="icon" type="image/png" href="public/assets/images/branding/logo.png">
   <link rel="stylesheet" href="public/assets/styles/shared/site.css">
   <link rel="stylesheet" href="public/assets/styles/pages/index.css">
@@ -18,17 +19,22 @@
 
 <!-- HERO -->
 <section class="hero-main" id="inicio">
-  <div class="hero-bg" style="background-image:url('public/assets/images/home/hero/house.png')"></div>
+  <div class="hero-bg" style="background-image:url('public/assets/images/home/hero/unsplash.jpg')"></div>
+  <div class="hero-glare" aria-hidden="true"></div>
   <div class="container">
     <div class="hero-inner">
 
       <!-- Texto izquierda -->
       <div class="hero-text">
-        <h1>Soluciones en<br><em>Vidrio &amp; Aluminio</em></h1>
-        <p>Desde mamparas hasta fachadas: diseñamos, fabricamos e instalamos con precisión milimétrica. Más de 20 años sirviendo a Ancash y Lima.</p>
+        <span class="hero-badge">
+          <span class="hero-badge__dot" aria-hidden="true"></span>
+          Distribuidor regional &middot; Huaraz, Áncash
+        </span>
+        <h1><em>Vidrio y aluminio</em><br>en Áncash.</h1>
+        <p>Stock permanente. Catálogo técnico completo. Distribución a provincias y distritos. Atendemos constructoras, arquitectos, vidrierías e instaladores con la capacidad de un proveedor regional.</p>
         <div class="hero-buttons">
-          <a href="#cotizar" class="btn btn-primary">Cotizar ahora</a>
-          <a href="public/assets/html/proyectos.html" class="btn btn-outline-white">Ver proyectos</a>
+          <a href="#cotizar" class="btn btn-primary">Solicitar cotización mayorista</a>
+          <a href="public/assets/html/productos.html" class="btn btn-outline-dark">Ver catálogo de productos</a>
         </div>
       </div>
 
@@ -36,16 +42,16 @@
       <div class="hero-visual">
         <div class="hero-stats">
           <div class="hero-stat">
+            <span class="stat-number">3</span>
+            <span class="stat-label">Líneas de producto</span>
+          </div>
+          <div class="hero-stat">
             <span class="stat-number">20+</span>
-            <span class="stat-label">Años de experiencia</span>
+            <span class="stat-label">Años abasteciendo Áncash</span>
           </div>
           <div class="hero-stat">
-            <span class="stat-number">500+</span>
-            <span class="stat-label">Proyectos completados</span>
-          </div>
-          <div class="hero-stat">
-            <span class="stat-number">100%</span>
-            <span class="stat-label">Garantía en instalación</span>
+            <span class="stat-number">Áncash</span>
+            <span class="stat-label">Cobertura regional completa</span>
           </div>
         </div>
       </div>
@@ -64,11 +70,10 @@
   <img src="public/assets/images/home/lock-plan.png" class="bg-scatter__img" alt="">
 </div>
 
-<!-- LO QUE BUSCAS HOY -->
-<section class="what-you-need grid-section">
+<!-- A QUIÉN ABASTECEMOS -->
+<section class="what-you-need grid-section" id="clientes">
   <canvas class="glass-crack-canvas" aria-hidden="true"></canvas>
   <div class="syn-glow" aria-hidden="true"></div>
-  <!-- Cinematic seam — blends hero bottom into this section -->
   <div class="section-top-fade" aria-hidden="true"></div>
   <div class="seam-glow"        aria-hidden="true"></div>
   <div class="side-vignette"    aria-hidden="true"></div>
@@ -76,89 +81,97 @@
   <div class="container">
     <div class="wyn-header">
       <div class="wyn-header__left fade-left">
-        <span class="wyn-label">Ecosistema de Soluciones</span>
+        <span class="wyn-label">Clientes estratégicos</span>
         <h2 class="wyn-title">
-          Lo que buscas hoy<br>
-          <span class="wyn-title__accent">Está aquí.</span>
+          Somos el proveedor de<br>
+          <span class="wyn-title__accent">quienes construyen Áncash.</span>
         </h2>
       </div>
       <div class="wyn-header__right fade-right">
-        <p class="wyn-desc">Transformamos requerimientos técnicos en estructuras de cristal de alta fidelidad, asegurando la integridad estructural y estética en cada ensamble.</p>
+        <p class="wyn-desc">Constructoras, arquitectos, ingenieros, vidrierías, instaladores y ferreterías eligen Alpamayo como su fuente principal de abastecimiento. Precio mayorista, stock garantizado, asesoría técnica incluida.</p>
       </div>
     </div>
 
-    <div class="syn-cards zoom-in">
+    <!-- Grid de segmentos B2B -->
+    <div class="client-segments fade-up" data-stagger>
 
-      <!-- Card 01 — Residencial -->
-      <a href="public/assets/html/proyectos.html#residencial" class="syn-card">
-        <div class="syn-card__img">
-          <img src="public/assets/images/home/search-now/residential/shower.jpg" alt="Soluciones residenciales" loading="lazy">
+      <a href="public/assets/html/distribucion.html" class="client-seg-card">
+        <span class="csc-code">01</span>
+        <div class="csc-icon">
+          <!-- Fachada de vidrio / curtain wall -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="17" rx="1"/><line x1="2" y1="22" x2="22" y2="22"/><rect x="7" y="9" width="3" height="4"/><rect x="14" y="9" width="3" height="4"/><rect x="7" y="15" width="3" height="3"/><rect x="14" y="15" width="3" height="3"/><path d="M12 2v3"/><path d="M8 10l1 1" stroke-width="1" opacity="0.4"/><path d="M15 10l1 1" stroke-width="1" opacity="0.4"/></svg>
         </div>
-        <div class="syn-card__overlay"></div>
-        <div class="syn-card__content">
-          <span class="syn-card__num">01</span>
-          <div class="syn-card__bottom">
-            <span class="syn-card__label">Residencial</span>
-            <h3 class="syn-card__title">Soluciones para el hogar</h3>
-            <p class="syn-card__desc">Duchas modernas, ventanas con aislamiento y mamparas de baño fabricadas a tu medida.</p>
-            <span class="syn-card__cta">
-              Explorar
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </span>
-          </div>
-        </div>
-        <div class="syn-card__shine" aria-hidden="true"></div>
+        <span class="csc-title">Constructoras</span>
+        <span class="csc-desc">Abastecimiento continuo para obras de cualquier escala</span>
+        <span class="csc-spec">Factura · Contratos marco · Crédito</span>
+        <span class="csc-arrow">→</span>
       </a>
 
-      <!-- Card 02 — Corporativo -->
-      <a href="public/assets/html/proyectos.html#corporativo" class="syn-card">
-        <div class="syn-card__img">
-          <img src="public/assets/images/home/search-now/corporate/curtain-wall.jpg" alt="Soluciones corporativas" loading="lazy">
+      <a href="public/assets/html/distribucion.html" class="client-seg-card">
+        <span class="csc-code">02</span>
+        <div class="csc-icon">
+          <!-- Compás de arquitecto / dividers -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20L12 3l6 17"/><line x1="8.5" y1="13.5" x2="15.5" y2="13.5"/><line x1="6" y1="20" x2="18" y2="20"/><circle cx="12" cy="5" r="1.5" fill="currentColor" stroke="none"/></svg>
         </div>
-        <div class="syn-card__overlay"></div>
-        <div class="syn-card__content">
-          <span class="syn-card__num">02</span>
-          <div class="syn-card__bottom">
-            <span class="syn-card__label">Corporativo</span>
-            <h3 class="syn-card__title">Soluciones corporativas</h3>
-            <p class="syn-card__desc">Fachadas de muro cortina, divisiones de oficina y policarbonato estructural para empresas.</p>
-            <span class="syn-card__cta">
-              Explorar
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </span>
-          </div>
+        <span class="csc-title">Arquitectos</span>
+        <span class="csc-desc">Catálogo técnico y asesoría especializada</span>
+        <span class="csc-spec">Fichas técnicas · Muestras · Asesoría</span>
+        <span class="csc-arrow">→</span>
+      </a>
+
+      <a href="public/assets/html/distribucion.html" class="client-seg-card">
+        <span class="csc-code">03</span>
+        <div class="csc-icon">
+          <!-- Luna / panel de vidrio con reflejo -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="18" height="20" rx="1.5"/><line x1="3" y1="11" x2="21" y2="11"/><line x1="12" y1="2" x2="12" y2="22"/><path d="M5 4l3 3" stroke-width="1.2" opacity="0.38"/><path d="M14 13l3 3" stroke-width="1.2" opacity="0.38"/></svg>
         </div>
-        <div class="syn-card__shine" aria-hidden="true"></div>
+        <span class="csc-title">Vidrierías</span>
+        <span class="csc-desc">Precios mayoristas y stock disponible inmediatamente</span>
+        <span class="csc-spec">Precio mayorista · Sin mínimo</span>
+        <span class="csc-arrow">→</span>
+      </a>
+
+      <a href="public/assets/html/distribucion.html" class="client-seg-card">
+        <span class="csc-code">04</span>
+        <div class="csc-icon">
+          <!-- Nivel de burbuja / spirit level -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="9" width="22" height="6" rx="2.5"/><circle cx="12" cy="12" r="2"/><line x1="1" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="23" y2="12"/><line x1="7" y1="9" x2="7" y2="15"/><line x1="17" y1="9" x2="17" y2="15"/></svg>
+        </div>
+        <span class="csc-title">Instaladores</span>
+        <span class="csc-desc">Accesorios y materiales para todo tipo de instalación</span>
+        <span class="csc-spec">Stock especializado · Entrega inmediata</span>
+        <span class="csc-arrow">→</span>
+      </a>
+
+      <a href="public/assets/html/distribucion.html" class="client-seg-card">
+        <span class="csc-code">05</span>
+        <div class="csc-icon">
+          <!-- Tuerca hexagonal / hardware bolt -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v8l-7 4-7-4V6l7-4z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <span class="csc-title">Ferreterías</span>
+        <span class="csc-desc">Herrajes, accesorios y componentes para reventa</span>
+        <span class="csc-spec">Herrajes · Complementos · Por lote</span>
+        <span class="csc-arrow">→</span>
+      </a>
+
+      <a href="public/assets/html/distribucion.html" class="client-seg-card">
+        <span class="csc-code">06</span>
+        <div class="csc-icon">
+          <!-- Torre corporativa con ventanas de vidrio -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="19" rx="1"/><line x1="2" y1="22" x2="22" y2="22"/><line x1="12" y1="3" x2="12" y2="22"/><rect x="6" y="6" width="4" height="3" rx=".5"/><rect x="14" y="6" width="4" height="3" rx=".5"/><rect x="6" y="12" width="4" height="3" rx=".5"/><rect x="14" y="12" width="4" height="3" rx=".5"/><rect x="9" y="17" width="6" height="5"/></svg>
+        </div>
+        <span class="csc-title">Empresas</span>
+        <span class="csc-desc">Proyectos corporativos y contratos de abastecimiento</span>
+        <span class="csc-spec">Contratos marco · Factura · Crédito</span>
+        <span class="csc-arrow">→</span>
       </a>
 
     </div>
-  </div>
-</section>
 
-<!--EMPRESAS QUE CONFÍAN EN NOSOTROS -->
-<section class="brands-strip grid-section">
-  <canvas class="glass-crack-canvas" aria-hidden="true"></canvas>
-  <div class="container">
-    <p class="brands-label">Empresas con las cuales trabajamos, colaboramos y confiamos</p>
-  </div>
-  <div class="brands-track-wrapper">
-    <div class="brands-track">
-      <div class="brand-logo"><img src="public/assets/images/home/companie/limatambo.png" alt="Limatambo"></div>
-      <div class="brand-logo brand-logo--sq"><img src="public/assets/images/home/companie/corrales.png" alt="Corrales"></div>
-      <div class="brand-logo brand-logo--sq"><img src="public/assets/images/home/companie/triplex.png" alt="Triplex"></div>
-      <div class="brand-logo brand-logo--sq"><img src="public/assets/images/home/companie/edu.png" alt="Edu"></div>
-      <div class="brand-logo" aria-hidden="true"><img src="public/assets/images/home/companie/limatambo.png" alt=""></div>
-      <div class="brand-logo brand-logo--sq" aria-hidden="true"><img src="public/assets/images/home/companie/corrales.png" alt=""></div>
-      <div class="brand-logo brand-logo--sq" aria-hidden="true"><img src="public/assets/images/home/companie/triplex.png" alt=""></div>
-      <div class="brand-logo brand-logo--sq" aria-hidden="true"><img src="public/assets/images/home/companie/edu.png" alt=""></div>
-      <div class="brand-logo" aria-hidden="true"><img src="public/assets/images/home/companie/limatambo.png" alt=""></div>
-      <div class="brand-logo brand-logo--sq" aria-hidden="true"><img src="public/assets/images/home/companie/corrales.png" alt=""></div>
-      <div class="brand-logo brand-logo--sq" aria-hidden="true"><img src="public/assets/images/home/companie/triplex.png" alt=""></div>
-      <div class="brand-logo brand-logo--sq" aria-hidden="true"><img src="public/assets/images/home/companie/edu.png" alt=""></div>
-      <div class="brand-logo" aria-hidden="true"><img src="public/assets/images/home/companie/limatambo.png" alt=""></div>
-      <div class="brand-logo brand-logo--sq" aria-hidden="true"><img src="public/assets/images/home/companie/corrales.png" alt=""></div>
-      <div class="brand-logo brand-logo--sq" aria-hidden="true"><img src="public/assets/images/home/companie/triplex.png" alt=""></div>
-      <div class="brand-logo brand-logo--sq" aria-hidden="true"><img src="public/assets/images/home/companie/edu.png" alt=""></div>
+    <div class="client-segments__cta fade-up">
+      <a href="public/assets/html/distribucion.html" class="btn btn-primary">Quiero ser cliente mayorista</a>
+      <a href="https://wa.me/51960389601?text=Hola%2C+soy+%5Bempresa%5D+y+necesito+cotizar+materiales+mayoristas." target="_blank" rel="noopener" class="btn btn-outline-dark">Consultar por WhatsApp</a>
     </div>
   </div>
 </section>
@@ -170,7 +183,7 @@
   <div class="container">
     <div class="wc-header">
       <div class="wc-header__right fade-right">
-        <p class="wc-header__desc">Cada proyecto lleva nuestra firma de precisión y calidad garantizada.</p>
+        <p class="wc-header__desc">El proveedor estratégico que tu empresa necesita para crecer sin interrupciones.</p>
       </div>
       <div class="wc-header__left fade-left">
         <span class="wc-header__label">Nuestra ventaja</span>
@@ -180,66 +193,79 @@
 
     <div class="wc-bento">
 
-      <!-- 01 — Precisión milimétrica · tall featured left -->
+      <!-- 01 — Stock permanente · tall featured left -->
       <article class="wc-card wc-card--01 fade-up" style="--delay:.05s">
         <span class="wc-bg-num" aria-hidden="true">01</span>
         <div class="wc-card__glow" aria-hidden="true"></div>
         <div class="wc-card__shine" aria-hidden="true"></div>
         <div class="wc-card__body">
           <div class="wc-icon-wrap">
+            <!-- Estantería de almacén / warehouse rack -->
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="1"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="9"/>
-              <line x1="12" y1="3" x2="12" y2="1"/><line x1="12" y1="23" x2="12" y2="21"/>
-              <line x1="3" y1="12" x2="1" y2="12"/><line x1="23" y1="12" x2="21" y2="12"/>
+              <line x1="2" y1="4" x2="22" y2="4"/>
+              <line x1="2" y1="11" x2="22" y2="11"/>
+              <line x1="2" y1="18" x2="22" y2="18"/>
+              <line x1="5" y1="4" x2="5" y2="22"/>
+              <line x1="19" y1="4" x2="19" y2="22"/>
+              <rect x="7" y="5" width="3" height="6" rx=".5"/>
+              <rect x="12" y="5" width="3" height="6" rx=".5"/>
             </svg>
           </div>
-          <span class="wc-micro">Ingeniería de detalle</span>
-          <h3 class="wc-title">Precisión milimétrica</h3>
-          <p class="wc-desc">Cada medida tomada con exactitud para instalaciones limpias, sin errores ni retrabajos. Nuestros técnicos usan instrumentos de precisión en cada visita para garantizar el ajuste perfecto.</p>
-          <a href="public/assets/html/nosotros.html" class="wc-link">
-            Conocer más
+          <span class="wc-micro">Disponibilidad garantizada</span>
+          <h3 class="wc-title">Stock permanente para tu obra</h3>
+          <p class="wc-desc">Mantenemos inventario activo de vidrios, aluminios por serie y accesorios para que tu cronograma de obra no se detenga. Pedidos listos para entrega inmediata, sin tiempos de espera.</p>
+          <a href="public/assets/html/productos.html" class="wc-link">
+            Ver catálogo
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
         </div>
       </article>
 
-      <!-- 02 — Garantía · wide top-right -->
+      <!-- 02 — Cobertura regional · wide top-right -->
       <article class="wc-card wc-card--02 fade-up" style="--delay:.20s">
         <span class="wc-bg-num" aria-hidden="true">02</span>
         <div class="wc-card__glow" aria-hidden="true"></div>
         <div class="wc-card__shine" aria-hidden="true"></div>
         <div class="wc-card__body">
           <div class="wc-icon-wrap">
+            <!-- Camión de distribución / delivery truck -->
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              <polyline points="9 12 11 14 15 10"/>
+              <rect x="1" y="5" width="14" height="11" rx="1.5"/>
+              <path d="M15 8.5h4l3 3.5v4h-7V8.5z"/>
+              <circle cx="5.5" cy="18.5" r="2"/>
+              <circle cx="18.5" cy="18.5" r="2"/>
+              <line x1="7.5" y1="18.5" x2="16.5" y2="18.5"/>
             </svg>
           </div>
-          <span class="wc-micro">Respaldo profesional</span>
-          <h3 class="wc-title">Garantía de instalación completa</h3>
-          <p class="wc-desc">Nuestro equipo técnico cubre todo: de la medición al acabado final con garantía escrita.</p>
-          <a href="public/assets/html/nosotros.html" class="wc-link">
-            Saber más
+          <span class="wc-micro">Distribución regional</span>
+          <h3 class="wc-title">Cobertura en toda la región Áncash</h3>
+          <p class="wc-desc">No solo atendemos Huaraz. Coordinamos envíos y abastecimiento a provincias y distritos de toda la región Áncash.</p>
+          <a href="public/assets/html/distribucion.html" class="wc-link">
+            Ver cobertura
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
         </div>
       </article>
 
-      <!-- 03 — Materiales · bottom center -->
+      <!-- 03 — Catálogo completo · bottom center -->
       <article class="wc-card wc-card--03 fade-up" style="--delay:.35s">
         <span class="wc-bg-num" aria-hidden="true">03</span>
         <div class="wc-card__glow" aria-hidden="true"></div>
         <div class="wc-card__shine" aria-hidden="true"></div>
         <div class="wc-card__body">
           <div class="wc-icon-wrap">
+            <!-- Ficha técnica de producto / spec sheet -->
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="3" width="20" height="14" rx="2"/>
-              <line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="8" y1="13" x2="16" y2="13"/>
+              <line x1="8" y1="17" x2="12" y2="17"/>
+              <line x1="8" y1="9" x2="11" y2="9"/>
             </svg>
           </div>
-          <span class="wc-micro">Catálogo amplio</span>
-          <h3 class="wc-title">Variedad de materiales disponibles</h3>
-          <p class="wc-desc">Stock permanente de vidrio, aluminio, accesorios y más, con variedad de medidas y acabados.</p>
+          <span class="wc-micro">Catálogo técnico</span>
+          <h3 class="wc-title">Todo en un solo proveedor</h3>
+          <p class="wc-desc">Vidrios, aluminios por serie (S20 a S3821), accesorios y herrajes. El catálogo más completo de la región en un solo punto de abastecimiento.</p>
           <a href="#materiales" class="wc-link">
             Ver catálogo
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -247,22 +273,27 @@
         </div>
       </article>
 
-      <!-- 04 — Plazos · bottom right -->
+      <!-- 04 — Respaldo EDU HOLDING · bottom right -->
       <article class="wc-card wc-card--04 fade-up" style="--delay:.50s">
         <span class="wc-bg-num" aria-hidden="true">04</span>
         <div class="wc-card__glow" aria-hidden="true"></div>
         <div class="wc-card__shine" aria-hidden="true"></div>
         <div class="wc-card__body">
           <div class="wc-icon-wrap">
+            <!-- Columnas clásicas / solidez institucional -->
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              <rect x="2" y="20" width="20" height="2" rx="1"/>
+              <rect x="2" y="2" width="20" height="3" rx="1"/>
+              <rect x="4" y="5" width="3" height="15" rx="1"/>
+              <rect x="10.5" y="5" width="3" height="15" rx="1"/>
+              <rect x="17" y="5" width="3" height="15" rx="1"/>
             </svg>
           </div>
-          <span class="wc-micro">Compromiso real</span>
-          <h3 class="wc-title">Cumplimiento estricto de plazos</h3>
-          <p class="wc-desc">Entregamos en los tiempos pactados. Tu obra no se detiene por demoras nuestras.</p>
+          <span class="wc-micro">Solidez empresarial</span>
+          <h3 class="wc-title">Respaldo estratégico EDU HOLDING</h3>
+          <p class="wc-desc">Operamos con el respaldo de EDU HOLDING, empresa con presencia en Lima. Una alianza que fortalece nuestra capacidad logística y proyección regional.</p>
           <a href="public/assets/html/nosotros.html" class="wc-link">
-            Saber más
+            Conocer más
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
         </div>
@@ -273,6 +304,8 @@
 </section>
 
 <!-- MATERIALES -->
+
+<!-- solo aluminio - vidrios - policarbonato - accesorios (cerraduras, bisagras, etc) --> 
 <section class="materials-catalog grid-section" id="materiales">
   <div class="container">
     <div class="mat-header">
@@ -290,136 +323,175 @@
       <div class="mcv-stage">
         <div class="mcv-track">
 
+          <!-- 01 Vidrios templados -->
           <div class="mcv-item">
             <div class="mat-card">
               <div class="mat-card__img">
                 <img src="public/assets/images/home/materials/tempered-glass.png" alt="Vidrios templados" loading="lazy">
-                <div class="mat-card__overlay" aria-hidden="true"></div>
+                <span class="mat-card__cat">Vidrio</span>
               </div>
-              <div class="mat-card__shine" aria-hidden="true"></div>
-              <div class="mat-card__info">
-                <span class="mat-card__label">Vidrio</span>
+              <div class="mat-card__body">
                 <h4 class="mat-card__title">Vidrios templados</h4>
-                <p class="mat-card__spec">6mm · 8mm · 10mm</p>
+                <div class="mat-card__chips">
+                  <span class="mat-chip">6 mm</span>
+                  <span class="mat-chip">8 mm</span>
+                  <span class="mat-chip">10 mm</span>
+                </div>
               </div>
             </div>
           </div>
 
+          <!-- 02 Vidrios arenados -->
           <div class="mcv-item">
             <div class="mat-card">
-              <div class="mat-card__img img-ph">
-                <div class="mat-card__overlay" aria-hidden="true"></div>
+              <div class="mat-card__img mat-card__img--ph">
+                <svg viewBox="0 0 200 150" fill="none" aria-hidden="true" class="mat-card__ph-svg">
+                  <rect width="200" height="150" fill="url(#ph-g1)"/>
+                  <defs><linearGradient id="ph-g1" x1="0" y1="0" x2="200" y2="150" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#dce8f0"/><stop offset="100%" stop-color="#b8cede"/></linearGradient></defs>
+                  <rect x="28" y="22" width="66" height="106" rx="4" fill="rgba(200,225,245,0.50)" stroke="rgba(160,200,230,0.65)" stroke-width="1.2"/>
+                  <rect x="106" y="22" width="66" height="106" rx="4" fill="rgba(200,225,245,0.50)" stroke="rgba(160,200,230,0.65)" stroke-width="1.2"/>
+                  <line x1="28" y1="54" x2="94" y2="54" stroke="rgba(255,255,255,0.55)" stroke-width="0.9"/>
+                  <line x1="28" y1="86" x2="94" y2="86" stroke="rgba(255,255,255,0.55)" stroke-width="0.9"/>
+                  <line x1="106" y1="54" x2="172" y2="54" stroke="rgba(255,255,255,0.55)" stroke-width="0.9"/>
+                  <line x1="106" y1="86" x2="172" y2="86" stroke="rgba(255,255,255,0.55)" stroke-width="0.9"/>
+                  <path d="M28 22 L60 54" stroke="rgba(255,255,255,0.25)" stroke-width="0.8"/>
+                  <path d="M106 22 L138 54" stroke="rgba(255,255,255,0.25)" stroke-width="0.8"/>
+                </svg>
+                <span class="mat-card__cat">Vidrio</span>
               </div>
-              <div class="mat-card__shine" aria-hidden="true"></div>
-              <div class="mat-card__info">
-                <span class="mat-card__label">Vidrio</span>
+              <div class="mat-card__body">
                 <h4 class="mat-card__title">Vidrios arenados</h4>
-                <p class="mat-card__spec">4mm · 6mm</p>
+                <div class="mat-card__chips">
+                  <span class="mat-chip">4 mm</span>
+                  <span class="mat-chip">6 mm</span>
+                </div>
               </div>
             </div>
           </div>
 
+          <!-- 03 Vidrios insulados -->
           <div class="mcv-item">
             <div class="mat-card">
               <div class="mat-card__img">
                 <img src="public/assets/images/home/materials/insulated-glass.png" alt="Vidrios insulados" loading="lazy">
-                <div class="mat-card__overlay" aria-hidden="true"></div>
+                <span class="mat-card__cat">Vidrio</span>
               </div>
-              <div class="mat-card__shine" aria-hidden="true"></div>
-              <div class="mat-card__info">
-                <span class="mat-card__label">Vidrio</span>
+              <div class="mat-card__body">
                 <h4 class="mat-card__title">Vidrios insulados</h4>
-                <p class="mat-card__spec">12mm · 16mm · 20mm</p>
+                <div class="mat-card__chips">
+                  <span class="mat-chip">12 mm</span>
+                  <span class="mat-chip">16 mm</span>
+                  <span class="mat-chip">20 mm</span>
+                </div>
               </div>
             </div>
           </div>
 
+          <!-- 04 Perfiles comunes -->
           <div class="mcv-item">
             <div class="mat-card">
               <div class="mat-card__img">
-                <img src="public/assets/images/home/materials/common-aluminum.png" alt="Perfiles comunes" loading="lazy">
-                <div class="mat-card__overlay" aria-hidden="true"></div>
+                <img src="public/assets/images/home/materials/common-aluminum.png" alt="Perfiles de aluminio comunes" loading="lazy">
+                <span class="mat-card__cat">Aluminio</span>
               </div>
-              <div class="mat-card__shine" aria-hidden="true"></div>
-              <div class="mat-card__info">
-                <span class="mat-card__label">Aluminio</span>
+              <div class="mat-card__body">
                 <h4 class="mat-card__title">Perfiles comunes</h4>
-                <p class="mat-card__spec">mate · negro · blanco · maderado</p>
+                <div class="mat-card__chips">
+                  <span class="mat-chip">Mate</span>
+                  <span class="mat-chip">Negro</span>
+                  <span class="mat-chip">Blanco</span>
+                  <span class="mat-chip">Maderado</span>
+                </div>
               </div>
             </div>
           </div>
 
+          <!-- 05 Perfiles series -->
           <div class="mcv-item">
             <div class="mat-card">
               <div class="mat-card__img">
-                <img src="public/assets/images/home/materials/aluminum-series.png" alt="Perfiles series" loading="lazy">
-                <div class="mat-card__overlay" aria-hidden="true"></div>
+                <img src="public/assets/images/home/materials/aluminum-series.png" alt="Perfiles aluminio por serie" loading="lazy">
+                <span class="mat-card__cat">Aluminio</span>
               </div>
-              <div class="mat-card__shine" aria-hidden="true"></div>
-              <div class="mat-card__info">
-                <span class="mat-card__label">Aluminio</span>
-                <h4 class="mat-card__title">Perfiles series</h4>
-                <p class="mat-card__spec">negro · mate · maderado · grafito</p>
+              <div class="mat-card__body">
+                <h4 class="mat-card__title">Perfiles por serie</h4>
+                <div class="mat-card__chips">
+                  <span class="mat-chip">S20</span>
+                  <span class="mat-chip">S100</span>
+                  <span class="mat-chip">S3000</span>
+                  <span class="mat-chip">S3821</span>
+                </div>
               </div>
             </div>
           </div>
 
+          <!-- 06 Policarbonatos -->
           <div class="mcv-item">
             <div class="mat-card">
               <div class="mat-card__img">
                 <img src="public/assets/images/home/materials/polycarbonate.png" alt="Policarbonatos" loading="lazy">
-                <div class="mat-card__overlay" aria-hidden="true"></div>
+                <span class="mat-card__cat">Policarbonato</span>
               </div>
-              <div class="mat-card__shine" aria-hidden="true"></div>
-              <div class="mat-card__info">
-                <span class="mat-card__label">Policarbonato</span>
+              <div class="mat-card__body">
                 <h4 class="mat-card__title">Policarbonatos</h4>
-                <p class="mat-card__spec">transparente · lechoso · bronce · más</p>
+                <div class="mat-card__chips">
+                  <span class="mat-chip">Transparente</span>
+                  <span class="mat-chip">Lechoso</span>
+                  <span class="mat-chip">Bronce</span>
+                </div>
               </div>
             </div>
           </div>
 
+          <!-- 07 Paneles compuestos -->
           <div class="mcv-item">
             <div class="mat-card">
               <div class="mat-card__img">
                 <img src="public/assets/images/home/materials/composite-panel.png" alt="Paneles compuestos" loading="lazy">
-                <div class="mat-card__overlay" aria-hidden="true"></div>
+                <span class="mat-card__cat">Panel</span>
               </div>
-              <div class="mat-card__shine" aria-hidden="true"></div>
-              <div class="mat-card__info">
-                <span class="mat-card__label">Panel</span>
+              <div class="mat-card__body">
                 <h4 class="mat-card__title">Paneles compuestos</h4>
-                <p class="mat-card__spec">3mm · 4mm</p>
+                <div class="mat-card__chips">
+                  <span class="mat-chip">3 mm</span>
+                  <span class="mat-chip">4 mm</span>
+                </div>
               </div>
             </div>
           </div>
 
+          <!-- 08 Accesorios y herrajes -->
           <div class="mcv-item">
             <div class="mat-card">
               <div class="mat-card__img">
-                <img src="public/assets/images/home/materials/accessories.png" alt="Equipos pasantes" loading="lazy">
-                <div class="mat-card__overlay" aria-hidden="true"></div>
+                <img src="public/assets/images/home/materials/accessories.png" alt="Accesorios y herrajes" loading="lazy">
+                <span class="mat-card__cat">Herraje</span>
               </div>
-              <div class="mat-card__shine" aria-hidden="true"></div>
-              <div class="mat-card__info">
-                <span class="mat-card__label">Herraje</span>
-                <h4 class="mat-card__title">Equipos pasantes</h4>
-                <p class="mat-card__spec">Accesorios · Herrajes</p>
+              <div class="mat-card__body">
+                <h4 class="mat-card__title">Accesorios y herrajes</h4>
+                <div class="mat-card__chips">
+                  <span class="mat-chip">Bisagras</span>
+                  <span class="mat-chip">Cerraduras</span>
+                  <span class="mat-chip">Pasantes</span>
+                </div>
               </div>
             </div>
           </div>
 
+          <!-- 09 Vidrios laminados -->
           <div class="mcv-item">
             <div class="mat-card">
               <div class="mat-card__img">
                 <img src="public/assets/images/home/materials/laminated-glass.png" alt="Vidrios laminados" loading="lazy">
-                <div class="mat-card__overlay" aria-hidden="true"></div>
+                <span class="mat-card__cat">Vidrio</span>
               </div>
-              <div class="mat-card__shine" aria-hidden="true"></div>
-              <div class="mat-card__info">
-                <span class="mat-card__label">Vidrio</span>
+              <div class="mat-card__body">
                 <h4 class="mat-card__title">Vidrios laminados</h4>
-                <p class="mat-card__spec">4+4 · 6+6 · 8+8</p>
+                <div class="mat-card__chips">
+                  <span class="mat-chip">4+4</span>
+                  <span class="mat-chip">6+6</span>
+                  <span class="mat-chip">8+8</span>
+                </div>
               </div>
             </div>
           </div>
@@ -431,8 +503,8 @@
     </div>
 
     <div class="catalog-footer">
-      <a href="public/assets/html/proyectos.html">
-        Ver proyectos ejecutados
+      <a href="public/assets/html/productos.html">
+        Ver catálogo completo de productos
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" width="13" height="13"><path d="M3 13L13 3M13 3H7M13 3v6"/></svg>
       </a>
     </div>
@@ -445,7 +517,7 @@
     <div class="faq-header fade-up">
       <span class="faq-header__label">Dudas frecuentes</span>
       <h2 class="faq-header__title">Preguntas<br><span class="faq-header__accent">Frecuentes.</span></h2>
-      <p class="faq-header__desc">Todo lo que necesitas saber antes de cotizar.</p>
+      <p class="faq-header__desc">Todo lo que necesitas saber antes de hacer tu pedido mayorista.</p>
     </div>
 
     <div class="faq-list">
@@ -526,6 +598,154 @@
 
 -->
 
+<!-- COBERTURA REGIONAL -->
+<section class="coverage-section grid-section" id="cobertura">
+  <div class="coverage-glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="coverage-inner">
+
+      <!-- LEFT: mapa visual de Áncash -->
+      <div class="coverage-map-col fade-left">
+        <div class="coverage-map-visual">
+          <div class="coverage-map-bg" aria-hidden="true">
+            <svg viewBox="0 0 200 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="ancash-svg">
+              <path d="M80 20 L140 30 L165 70 L160 120 L170 160 L150 200 L130 240 L100 290 L70 260 L50 210 L40 170 L50 130 L40 90 L55 50 Z" fill="rgba(220,38,38,0.12)" stroke="rgba(220,38,38,0.5)" stroke-width="1.5"/>
+              <circle cx="100" cy="140" r="6" fill="#dc2626"/>
+              <circle cx="100" cy="140" r="12" fill="rgba(220,38,38,0.2)" class="coverage-pulse"/>
+              <text x="110" y="144" font-size="9" fill="rgba(255,255,255,0.9)" font-family="Inter,sans-serif" font-weight="600">Huaraz</text>
+              <circle cx="80" cy="80" r="3" fill="rgba(220,38,38,0.7)"/>
+              <circle cx="130" cy="100" r="3" fill="rgba(220,38,38,0.7)"/>
+              <circle cx="60" cy="160" r="3" fill="rgba(220,38,38,0.7)"/>
+              <circle cx="148" cy="170" r="3" fill="rgba(220,38,38,0.7)"/>
+              <circle cx="95" cy="200" r="3" fill="rgba(220,38,38,0.7)"/>
+              <circle cx="115" cy="230" r="3" fill="rgba(220,38,38,0.7)"/>
+              <circle cx="70" cy="115" r="3" fill="rgba(220,38,38,0.7)"/>
+              <circle cx="140" cy="135" r="3" fill="rgba(220,38,38,0.7)"/>
+            </svg>
+          </div>
+          <div class="coverage-badge">
+            <span class="coverage-badge__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            </span>
+            Región Áncash completa
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: info de cobertura -->
+      <div class="coverage-info fade-right">
+        <span class="coverage-label">Distribución en Áncash</span>
+        <h2 class="coverage-title">Llevamos tu pedido<br>a donde tú <em>construyes.</em></h2>
+        <p class="coverage-desc">No importa si tu proyecto está en Huaraz, Recuay, Barranca, Ocros, Pallasca, Casma, Huarmey o cualquier provincia de Áncash: coordinamos el abastecimiento hasta tu obra.</p>
+
+        <ul class="coverage-features" data-stagger>
+          <li class="coverage-feature fade-up">
+            <span class="cf-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            Stock permanente para entrega inmediata
+          </li>
+          <li class="coverage-feature fade-up">
+            <span class="cf-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            Distribución a provincias y distritos de Áncash
+          </li>
+          <li class="coverage-feature fade-up">
+            <span class="cf-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            Abastecimiento para proyectos de gran escala
+          </li>
+          <li class="coverage-feature fade-up">
+            <span class="cf-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            Coordinación logística sin intermediarios
+          </li>
+        </ul>
+
+        <a href="public/assets/html/distribucion.html" class="btn btn-primary">Ver cobertura completa</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ALIANZA EDU HOLDING -->
+<section class="holding-section grid-section section-shimmer" id="alianza">
+  <div class="container">
+    <div class="holding-inner fade-up">
+      <div class="holding-content">
+        <span class="holding-label">Respaldo estratégico</span>
+        <h2 class="holding-title">Operamos con respaldo<br>empresarial desde Lima.</h2>
+        <p class="holding-desc">Vidriería Alpamayo cuenta con la alianza estratégica de <strong>EDU HOLDING</strong>, empresa con presencia empresarial en Lima. Esta alianza fortalece nuestra capacidad de abastecimiento, operación logística y expansión comercial en toda la región Áncash.</p>
+      </div>
+      <div class="holding-brands">
+        <div class="holding-brand holding-brand--main">
+          <img src="public/assets/images/branding/logo.png" alt="Vidriería Alpamayo" class="holding-brand__logo">
+          <span>Vidriería Alpamayo</span>
+          <small>Huaraz, Región Áncash</small>
+        </div>
+        <div class="holding-plus" aria-hidden="true">+</div>
+        <div class="holding-brand">
+          <img src="public/assets/images/home/companie/edu.png" alt="EDU HOLDING" class="holding-brand__logo">
+          <span>EDU HOLDING</span>
+          <small>Presencia empresarial Lima</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTOS — Línea complementaria -->
+<section class="projects-preview grid-section" id="proyectos">
+  <div class="container">
+    <div class="pp-header fade-up">
+      <div class="pp-header__left">
+        <span class="pp-label">Línea de proyectos</span>
+        <h2 class="pp-title">También fabricamos<br><em>e instalamos.</em></h2>
+      </div>
+      <div class="pp-header__right">
+        <p class="pp-desc">Además de la distribución mayorista, desarrollamos proyectos de ventanas, mamparas, fachadas y muro cortina. Materiales + instalación, o solo materiales. Como prefieras.</p>
+        <a href="public/assets/html/proyectos.html" class="pp-link">
+          Ver todos los proyectos
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" width="13" height="13"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="pp-cards" data-stagger>
+      <a href="public/assets/html/proyecto-shilla-fachada.html" class="pp-card fade-up">
+        <div class="pp-card__img">
+          <img src="public/assets/images/project/portfolio/corporate/shilla-facade.jpg" alt="Fachada Shilla" loading="lazy">
+        </div>
+        <div class="pp-card__info">
+          <span class="pp-card__tag">Corporativo · Vidrio templado + Aluminio S62</span>
+          <h4 class="pp-card__title">Fachada integral Hotel Shilla</h4>
+        </div>
+      </a>
+      <a href="public/assets/html/proyecto-confra-sur.html" class="pp-card fade-up">
+        <div class="pp-card__img">
+          <img src="public/assets/images/project/portfolio/corporate/confra-sur.jpg" alt="Proyecto Confra Sur" loading="lazy">
+        </div>
+        <div class="pp-card__info">
+          <span class="pp-card__tag">Residencial · Aluminio S42 + Vidrio laminado</span>
+          <h4 class="pp-card__title">Conjunto residencial Confra Sur</h4>
+        </div>
+      </a>
+      <a href="public/assets/html/proyecto-el-pinar.html" class="pp-card fade-up">
+        <div class="pp-card__img">
+          <img src="public/assets/images/project/portfolio/residential/pinar.jpg" alt="Proyecto El Pinar" loading="lazy">
+        </div>
+        <div class="pp-card__info">
+          <span class="pp-card__tag">Residencial · Mamparas + Ventanas S25</span>
+          <h4 class="pp-card__title">Urbanización El Pinar</h4>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- PAGOS -->
 <section class="payments-strip grid-section">
   <div class="container">
@@ -571,9 +791,9 @@
     <div class="quote-top">
 
       <div class="quote-left fade-up">
-        <span class="quote-label">Proyecto</span>
-        <h2 class="quote-title">Cotiza<br><span class="quote-title__accent">ahora.</span></h2>
-        <p class="quote-sub">Cuéntanos sobre tu proyecto y recibe un presupuesto en 24 horas</p>
+        <span class="quote-label">Distribuidor mayorista</span>
+        <h2 class="quote-title">Solicita tu<br><span class="quote-title__accent">cotización.</span></h2>
+        <p class="quote-sub">¿Tienes un proyecto o necesitas abastecerte? Cuéntanos tu requerimiento y te respondemos con disponibilidad y precio mayorista en menos de 24 horas.</p>
       </div>
 
       <div class="quote-contacts" data-stagger>
