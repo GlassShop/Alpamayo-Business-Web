@@ -1,10 +1,30 @@
 ---
 import '../styles/legacy.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/ui/PageHero.astro';
+import TitleLines from '../components/ui/TitleLines.astro';
+import BandCta from '../components/ui/BandCta.astro';
 import WindowBuilder from '../components/home/WindowBuilder.astro';
+import { waLink } from '../data/empresa';
 ---
 <BaseLayout title="Arma tu ventana: dibujo en vivo y cotización | Vidriería Alpamayo" description="Arma tu ventana, mampara, puerta o muro cortina: elige serie, medidas, hojas, color y vidrio, míralo dibujado y envíalo por WhatsApp.">
-  <PageHero label="Servicios · Arma tu ventana" title="Arma tu ventana y míralo dibujado." lead="Ventana, mampara, puerta o muro cortina. Elige serie, medidas, hojas, color y vidrio. Al final, lo enviamos armado por WhatsApp, o agendas una visita técnica para medir." variant="plain" />
-  <section class="section"><div class="container reveal"><WindowBuilder full /></div></section>
+  <section class="sec">
+    <div class="wrap cabeza">
+      <nav class="crumb fade-in" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <a href="/servicios">Servicios</a> <span>/</span> <b>Arma tu ventana</b></nav>
+      <h1 class="h1"><TitleLines lines={['Arma tu ventana', 'y míralo dibujado.']} /></h1>
+      <p class="lead fade-in">Ventana, mampara, puerta o muro cortina. Elige serie, medidas, hojas, color y vidrio. Al final, lo enviamos armado por WhatsApp, o agendas una visita técnica para medir.</p>
+    </div>
+    <div class="wrap armador rise d3"><WindowBuilder full /></div>
+  </section>
+  <section class="sec">
+    <BandCta title="¿Prefieres que lo midamos nosotros?" lead="Vamos a tu obra, tomamos las medidas y te recomendamos la serie y el vidrio.">
+      <a class="btnr" href={waLink('Hola Alpamayo, quiero agendar una visita técnica. La obra está en: ')} target="_blank" rel="noopener">Agendar una visita</a>
+    </BandCta>
+  </section>
 </BaseLayout>
+<style>
+  .cabeza { padding-bottom: 40px; display: flex; flex-direction: column; gap: 24px; }
+  .crumb a { text-decoration: none; }
+  h1.h1 { font-size: clamp(40px, 6.2vw, 88px); }
+  p.lead { max-width: 640px; }
+  .armador { padding-top: 0; padding-bottom: 0; }
+</style>

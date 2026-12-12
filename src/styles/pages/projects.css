@@ -11,3 +11,6 @@
 .thumb:hover{transform:translateY(-3px)}
 .galnav{all:unset;cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--al-ink);box-shadow:0 10px 24px rgba(0,0,0,.2);transition:background .2s}
 .galnav:hover{background:var(--al-surface)}
+
+.pfeat .lnk,.pcard2 .lnk{transition:translate .35s var(--ease-out)}
+.pfeat:hover .lnk,.pcard2:hover .lnk{translate:6px 0}

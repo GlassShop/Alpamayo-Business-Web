@@ -45,7 +45,7 @@ const taller = [
         <p class="lead rise d3">Empezamos instalando ventanas en Huaraz. Hoy abastecemos de vidrio y aluminio a vidrieros, constructoras e ingenieros de las 20 provincias de la región.</p>
         <div class="stats rise d4">
           <div class="stat r"><b>{empresa.fundada}</b><span>año de fundación</span></div>
-          <div class="stat"><b>{anios} años</b><span>en el rubro</span></div>
+          <div class="stat"><b data-reveal="count">{anios} años</b><span>en el rubro</span></div>
           <div class="stat"><b>2 sedes</b><span>en Huaraz</span></div>
         </div>
       </div>
@@ -175,6 +175,11 @@ const taller = [
   .forma .p { font-size: 15px; }
   .strip { display: flex; gap: 20px; padding: 0 50px; margin-top: 72px; }
   .strip .imgpane { flex: 1; height: 380px; }
+  /* Como en las obras del Inicio: el paño señalado se abre. */
+  @media (min-width: 1025px) and (hover: hover) {
+    .strip .imgpane { transition: flex-grow .7s var(--ease-out); }
+    .strip .imgpane:hover { flex-grow: 2.2; }
+  }
   .note { margin-top: 20px; font-size: 13px; color: var(--al-ink-faint); text-align: center; }
   .edu { background: rgba(255,255,255,.5); scroll-margin-top: 90px; }
   .ally { padding-top: 88px; padding-bottom: 88px; }

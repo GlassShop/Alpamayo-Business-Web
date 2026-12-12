@@ -118,8 +118,15 @@ const FONO = 'M8.8 8.2c.2-.4.5-.4.8-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-
       root.querySelector('[data-msg]')!.textContent = msg;
       root.querySelector<HTMLAnchorElement>('[data-send]')!.href = waLink(msg);
     };
-    tipos.forEach((b) => b.addEventListener('click', () => { tipos.forEach((o) => set(o, o === b)); render(); }));
-    necs.forEach((b) => b.addEventListener('click', () => { set(b, !b.classList.contains('on')); render(); }));
+    // El mensaje "llega" de nuevo cuando cambia una elección (al teclear solo se actualiza).
+    const bubble = root.querySelector<HTMLElement>('.bubble')!;
+    const pop = () => {
+      if (document.documentElement.classList.contains('no-motion')) return;
+      bubble.animate([{ opacity: 0.4, transform: 'translateY(8px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+    };
+    tipos.forEach((b) => b.addEventListener('click', () => { tipos.forEach((o) => set(o, o === b)); render(); pop(); }));
+    necs.forEach((b) => b.addEventListener('click', () => { set(b, !b.classList.contains('on')); render(); pop(); }));
+    form.querySelector('select')!.addEventListener('change', pop);
     form.addEventListener('input', render);
     render();
   });
@@ -147,6 +154,10 @@ const FONO = 'M8.8 8.2c.2-.4.5-.4.8-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-
   .fhead h2 { font-size: clamp(30px, 3.1vw, 44px); }
   .label { font-size: 14px; font-weight: 500; }
   .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chipsel:active { transform: scale(.97); }
+  .bubble { transform-origin: bottom right; }
+  .cpath .arrow { transition: translate .3s var(--ease-out); }
+  .cpath:hover .arrow { translate: 6px 0; }
   .chipsel:focus-visible { outline: 2px solid var(--al-ink); outline-offset: 3px; }
   .chipsel:not(.on) .ck { display: none; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }

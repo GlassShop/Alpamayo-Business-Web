@@ -117,16 +117,34 @@ const wa = waLink(`Hola Alpamayo, vi el proyecto "${o.titulo}" (${o.lugar}) y qu
     const big = root.querySelector<HTMLImageElement>('[data-big]')!;
     const thumbs = [...root.querySelectorAll<HTMLButtonElement>('.thumb')];
     let at = 0;
-    const show = (i: number) => {
+    const quiet = document.documentElement.classList.contains('no-motion');
+    const show = (i: number, dir = Math.sign(i - at)) => {
       at = (i + thumbs.length) % thumbs.length;
       big.src = thumbs[at]!.dataset.src!;
       big.alt = big.alt.replace(/\d+$/, String(at + 1));
-      big.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
+      // La foto entra desde el lado hacia el que se avanza.
+      if (!quiet) big.animate([{ opacity: 0, transform: `translateX(${dir * 36}px) scale(1.02)` }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
       thumbs.forEach((t, n) => { t.classList.toggle('on', n === at); t.setAttribute('aria-pressed', String(n === at)); });
       root.querySelector('[data-count]')!.textContent = `${at + 1} / ${thumbs.length}`;
     };
     thumbs.forEach((t, i) => t.addEventListener('click', () => show(i)));
-    root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => show(at + Number(b.dataset.step))));
+    root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => show(at + Number(b.dataset.step), Number(b.dataset.step))));
+
+    // Flechas del teclado mientras la galería está a la vista, y arrastre con el dedo.
+    const viewer = root.querySelector<HTMLElement>('.viewer')!;
+    const key = (e: KeyboardEvent) => {
+      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      const r = viewer.getBoundingClientRect();
+      if (step && r.top < innerHeight / 2 && r.bottom > innerHeight / 2) show(at + step, step);
+    };
+    document.addEventListener('keydown', key);
+    let from: number | null = null;
+    viewer.addEventListener('pointerdown', (e) => (from = e.pointerType === 'mouse' ? null : e.clientX));
+    viewer.addEventListener('pointerup', (e) => {
+      if (from !== null && Math.abs(e.clientX - from) > 40) show(at + (e.clientX < from ? 1 : -1), e.clientX < from ? 1 : -1);
+      from = null;
+    });
+    return () => document.removeEventListener('keydown', key);
   });
 </script>
 
@@ -159,6 +177,7 @@ const wa = waLink(`Hola Alpamayo, vi el proyecto "${o.titulo}" (${o.lugar}) y qu
   .head > div { display: flex; flex-direction: column; gap: 14px; }
   .count { font-size: 14px; color: var(--al-ink-faint); }
   .viewer { position: relative; height: 620px; border-radius: 20px; overflow: hidden; background: var(--al-ink); }
+  .viewer { touch-action: pan-y; }
   .viewer img { width: 100%; height: 100%; object-fit: cover; }
   .prev { left: 20px; }
   .next { right: 20px; }

@@ -26,7 +26,7 @@ const series = (await getCollection('series')).sort((a, b) => a.data.orden - b.d
         <option>Incoloro 6 mm</option><option>Templado 6 mm</option><option>Templado 8 mm</option><option>Templado 10 mm</option><option>Laminado 6+6 mm</option><option>Insulado 20 mm</option><option>Reflejante bronce</option></select></div>
     </div>
     <div class="wb-view">
-      <div class="wb-svgwrap"><svg data-svg viewBox="0 0 400 300" role="img" aria-label="Dibujo de la ventana"></svg></div>
+      <div class="wb-svgwrap" data-loop><svg data-svg viewBox="0 0 400 300" role="img" aria-label="Dibujo de la ventana"></svg></div>
       <p class="wb-cap mono" data-cap></p>
       <div class="btn-row"><a class="btn btn-primary" data-wa target="_blank" rel="noopener" href={waLink(MENSAJE_COTIZAR)}>Cotizar este proyecto</a><a class="btn btn-secondary" data-visita target="_blank" rel="noopener" href={waLink('Hola Alpamayo, quiero agendar una visita técnica para medir.')}>Agendar visita técnica para medir</a></div>
       <p class="note">Sin precios en pantalla: el precio llega por WhatsApp. Las medidas finales se confirman en obra.</p>
@@ -44,6 +44,10 @@ const series = (await getCollection('series')).sort((a, b) => a.data.orden - b.d
   .sw { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--al-line-strong); margin-right: 8px; flex: none; }
   .wb-view { padding: 28px; background: var(--al-page); display: grid; gap: 18px; align-content: start; }
   .wb-svgwrap { background: linear-gradient(180deg, #fff, #eef1f3); border: 1px solid var(--al-line); border-radius: var(--r-card); padding: 20px; } .wb-svgwrap svg { width: 100%; height: auto; max-height: 380px; }
+  /* Las hojas móviles se abren y cierran solas; al acercar el cursor se quedan quietas para tocarlas. */
+  .wb-svgwrap .leaf.mov { animation: abre 5s var(--ease-in-out, ease-in-out) 1s infinite; }
+  .wb-svgwrap:hover .leaf.mov, .wb-svgwrap:focus-within .leaf.mov { animation-play-state: paused; }
+  @keyframes abre { 0%, 12% { transform: translateX(0); } 40%, 62% { transform: translateX(var(--dx)); } 90%, 100% { transform: translateX(0); } }
   .wb-cap { font-size: 14px; color: var(--al-ink-muted); } .wb-svgwrap .leaf { cursor: pointer; } .wb-svgwrap .leaf:hover rect.gl { fill: #d6e6ec; }
   @media (max-width: 900px) { .wb-in { grid-template-columns: 1fr; } .wb-form { border-right: 0; border-bottom: 1px solid var(--al-line); padding: 20px; } .wb-view { padding: 20px; } }
 </style>

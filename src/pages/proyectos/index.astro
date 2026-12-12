@@ -69,13 +69,15 @@ const d = destacado!.data.obra;
 </BaseLayout>
 
 <script>
-  import { onPage } from '../../scripts/motion';
+  import { onPage, appear } from '../../scripts/motion';
   onPage(() => {
     const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-cat]')];
     buttons.forEach((b) =>
       b.addEventListener('click', () => {
         buttons.forEach((o) => { o.classList.toggle('on', o === b); o.setAttribute('aria-pressed', String(o === b)); });
-        document.querySelectorAll<HTMLElement>('[data-obra]').forEach((el) => (el.hidden = b.dataset.cat !== 'Todas' && el.dataset.obra !== b.dataset.cat));
+        const items = [...document.querySelectorAll<HTMLElement>('[data-obra]')];
+        items.forEach((el) => (el.hidden = b.dataset.cat !== 'Todas' && el.dataset.obra !== b.dataset.cat));
+        appear(items);
       }),
     );
   });

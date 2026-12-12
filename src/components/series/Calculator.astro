@@ -69,7 +69,13 @@ const campos = [
     const values = root.querySelectorAll('tbody .val');
     const render = () => {
       const r = calcular(formulas, size.b, size.a);
-      [...r.cortes.map((c) => num(c.mm, c.mm % 1 ? 1 : 0)), `${num(r.vidrio.ancho)} × ${num(r.vidrio.alto)}`].forEach((v, i) => (values[i]!.textContent = v));
+      [...r.cortes.map((c) => num(c.mm, c.mm % 1 ? 1 : 0)), `${num(r.vidrio.ancho)} × ${num(r.vidrio.alto)}`].forEach((v, i) => {
+        const cell = values[i]!;
+        if (cell.textContent === v) return;
+        cell.textContent = v;
+        // Se marca qué medidas cambiaron con el último toque.
+        if (!document.documentElement.classList.contains('no-motion')) cell.animate([{ color: '#c8101b', transform: 'translateY(4px)' }, { color: getComputedStyle(cell).color, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+      });
       root.querySelector('[data-glass]')!.textContent = `${num(r.vidrio.m2, 2)} m²`;
       root.querySelector('[data-profile-m]')!.textContent = `${num(r.perfilM, 2)} m`;
       // La ventana de "Acabados" muestra la misma medida, en centímetros.

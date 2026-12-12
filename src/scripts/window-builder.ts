@@ -28,13 +28,16 @@ export function mountWB(root: HTMLElement) {
     s += `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="${col}" stroke="${edge}" rx="2"/>`;
     st.hojas.forEach((fija, i) => {
       const lx = x0 + f + i * lw, ly = y0 + f, lh = h - 2 * f, g = f * 0.55;
-      s += `<g class="leaf" data-i="${i}" tabindex="0" role="button" aria-label="Hoja ${i + 1}: ${fija ? 'fija' : 'móvil'}. Tocar para cambiar"><rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" fill="${col}" stroke="${edge}" stroke-width=".8"/><rect class="gl" x="${lx + g}" y="${ly + g}" width="${lw - 2 * g}" height="${lh - 2 * g}" fill="${glass}" stroke="#9fb4bd" stroke-width=".8"/><rect x="${lx + g}" y="${ly + g}" width="${lw - 2 * g}" height="${lh - 2 * g}" fill="url(#gl)" pointer-events="none"/>`;
+      s += `<g class="leaf${fija ? '' : ' mov'}" style="--dx:${(i % 2 ? -1 : 1) * lw * 0.45}px" data-i="${i}" tabindex="0" role="button" aria-label="Hoja ${i + 1}: ${fija ? 'fija' : 'móvil'}. Tocar para cambiar"><rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" fill="${col}" stroke="${edge}" stroke-width=".8"/><rect class="gl" x="${lx + g}" y="${ly + g}" width="${lw - 2 * g}" height="${lh - 2 * g}" fill="${glass}" stroke="#9fb4bd" stroke-width=".8"/><rect x="${lx + g}" y="${ly + g}" width="${lw - 2 * g}" height="${lh - 2 * g}" fill="url(#gl)" pointer-events="none"/>`;
       const cx = lx + lw / 2, cy = ly + lh / 2;
       s += fija ? `<text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="middle" font-family="IBM Plex Mono" font-size="14" fill="#5b6670">F</text>`
         : `<path d="M${cx - 14} ${cy}h28m-9 -7 9 7 -9 7" fill="none" stroke="#1d2327" stroke-width="1.6" transform="${i % 2 ? `rotate(180 ${cx} ${cy})` : ''}"/>`;
       s += '</g>';
     });
-    $('[data-svg]').innerHTML = s;
+    const lienzo = $('[data-svg]');
+    // Un fundido corto para que el cambio se note (no en el primer dibujo).
+    if (lienzo.firstChild && !document.documentElement.classList.contains('no-motion')) lienzo.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
+    lienzo.innerHTML = s;
     const serie = series.find((x) => x.id === st.serie);
     const movil = st.hojas.filter((x) => !x).length;
     const cap = `${st.b} × ${st.a} cm · ${n} ${n === 1 ? 'hoja' : 'hojas'} (${movil} ${movil === 1 ? 'móvil' : 'móviles'}, ${n - movil} ${n - movil === 1 ? 'fija' : 'fijas'}) · ${acab[st.color]?.nombre ?? ''} · ${st.vidrio}`;
