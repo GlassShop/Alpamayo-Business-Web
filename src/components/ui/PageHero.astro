@@ -1,0 +1,17 @@
+---
+interface Props { label: string; title: string; lead?: string; variant?: 'fog' | 'plain' }
+const { label, title, lead, variant = 'fog' } = Astro.props;
+---
+<section class:list={['ph', variant]} data-hero-section>
+  <div class="container ph-in">
+    <div class="ph-tx"><p class="eyebrow">{label}</p><h1>{title}</h1>{lead && <p class="lead">{lead}</p>}<slot name="actions" /></div>
+    <div class="ph-vis"><slot name="visual" /></div>
+  </div>
+</section>
+<style>
+  .ph { padding: calc(var(--header-h) + 64px) 0 72px; background: linear-gradient(180deg, #e9eff2 0%, #f4f5f6 70%, #fff 100%); }
+  .ph.plain { background: #fff; border-bottom: 1px solid var(--al-line); }
+  .ph-in { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; } .ph-in:not(:has(.ph-vis > *)) { grid-template-columns: 1fr; } .ph-in:not(:has(.ph-vis > *)) .ph-vis { display: none; }
+  .ph-tx { display: grid; gap: 22px; justify-items: start; } h1 { font-size: clamp(36px, 4.6vw, 60px); max-width: 18ch; }
+  @media (max-width: 900px) { .ph-in { grid-template-columns: 1fr; } .ph { padding-bottom: 48px; } }
+</style>
