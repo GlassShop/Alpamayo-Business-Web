@@ -293,7 +293,17 @@ const tabs = [
     .pane-p, .pane-p:nth-child(n) { flex: 1; width: auto; height: 260px; margin-top: 0; }
     .name { left: 10px; font-size: 13px; }
     .tabs { border-radius: 16px; }
-    .glass-grid, .series-grid, .extra, .agrid { grid-template-columns: 1fr; }
+    .extra, .agrid { grid-template-columns: 1fr; }
+    .glass-grid, .series-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .gtile { height: 140px; padding: 0 6px; }
+    .gbody { padding: 14px 12px 16px; gap: 8px; }
+    .gbody h3 { font-size: 18px; }
+    .gbody p { font-size: 14px; }
+    .scard { padding: 16px 14px; min-width: 0; }
+    .scard > b { font-size: 26px; overflow-wrap: anywhere; }
+    .uso { font-size: 14px; }
+    .top .mono { font-size: 11px; }
+    .bottom { flex-wrap: wrap; }
     .stats { gap: 24px; }
     .finishes { padding: 24px 16px; }
     .photo { height: 340px; }

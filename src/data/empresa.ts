@@ -12,7 +12,7 @@ export const empresa = {
   region: 'Áncash',
   // [PENDIENTE: horario real del almacén]. Mientras no exista no se publica.
   horario: null as string | null,
-  // Sin URL, el logo se muestra pero no enlaza. [PENDIENTE: URLs de Facebook y TikTok]
+  // Sin URL no se muestra. [PENDIENTE: URLs de Facebook y TikTok]
   redes: [
     { nombre: 'Facebook', url: '' },
     { nombre: 'Instagram', url: 'https://www.instagram.com/vidrieria_alpamayo' },

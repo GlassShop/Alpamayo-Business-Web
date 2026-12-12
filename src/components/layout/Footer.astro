@@ -17,7 +17,8 @@ const iconos: Record<string, string> = {
 };
 const redes = [
   { nombre: 'WhatsApp', url: waLink(MENSAJE_COTIZAR), svg: wa },
-  ...empresa.redes.map((r) => ({ ...r, svg: iconos[r.nombre]! })),
+  // Solo se muestran las redes con enlace.
+  ...empresa.redes.filter((r) => r.url).map((r) => ({ ...r, svg: iconos[r.nombre]! })),
   { nombre: 'Gmail', url: `mailto:${empresa.correo}`, svg: iconos.Gmail! },
 ];
 ---
@@ -29,13 +30,9 @@ const redes = [
       <p class="claim">Vidrio y aluminio por mayor desde {empresa.fundada}.</p>
       <p class="desc">Distribuidor en Huaraz para toda Áncash. Aliado oficial de EDU Holding Group.</p>
       <div class="social">
-        {redes.map((r) =>
-          r.url ? (
-            <a class="fs" href={r.url} target={r.url.startsWith('http') ? '_blank' : undefined} rel="noopener" aria-label={r.nombre}><Fragment set:html={r.svg} /></a>
-          ) : (
-            <span class="fs off" role="img" aria-label={`${r.nombre} (enlace pendiente)`}><Fragment set:html={r.svg} /></span>
-          ),
-        )}
+        {redes.map((r) => (
+          <a class="fs" href={r.url} target={r.url.startsWith('http') ? '_blank' : undefined} rel="noopener" aria-label={r.nombre}><Fragment set:html={r.svg} /></a>
+        ))}
       </div>
     </div>
     {cols.map((c) => (
@@ -78,7 +75,6 @@ const redes = [
   .desc { font-size: 15px; line-height: 1.6; max-width: 320px; }
   .social { display: flex; flex-wrap: wrap; gap: 10px; }
   .social :global(svg) { width: 18px; height: 18px; }
-  .social .off:hover { background: var(--al-surface); border-color: var(--al-line-strong); color: var(--al-ink); transform: none; }
   .col { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
   .head { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--al-ink-faint); }
   .tel { color: var(--al-ink); font-weight: 600; }

@@ -65,9 +65,12 @@ const obras = (await getCollection('proyectos'))
   .photo:focus-within .short { opacity: 0; }
   .photo:focus-within .shade { opacity: 1; }
   @media (max-width: 1024px) {
-    .panes { height: 500px; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; padding: 0 20px 12px; }
-    .solid, .glassy { display: none; }
-    .photo, .panes .photo:hover, .panes .photo.open { flex: 0 0 min(420px, 76vw); scroll-snap-align: start; }
+    .panes { height: 500px; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; padding: 0 16px 12px; }
+    /* Las franjas de remate abren y cierran la fila. */
+    .pane.solid, .pane.glassy { flex: 0 0 18px; }
+    .pane.solid { scroll-snap-align: start; }
+    .pane.glassy { scroll-snap-align: end; }
+    .photo, .panes .photo:hover, .panes .photo.open { flex: 0 0 min(420px, 70vw); scroll-snap-align: start; }
     .panes .photo .info { opacity: 1; transform: skewX(14deg); left: 56px; width: calc(100% - 100px); }
     .panes .photo .short { opacity: 0; }
     .panes .photo .shade { opacity: 1; }
