@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import TitleLines from '../components/ui/TitleLines.astro';
 import ThreadNode from '../components/ui/ThreadNode.astro';
 import BandCta from '../components/ui/BandCta.astro';
-import CutBoard from '../components/ui/CutBoard.astro';
+import CutScene from '../components/ui/CutScene.astro';
 import Faq from '../components/ui/Faq.astro';
 import { faqServicios } from '../data/faq';
 import { waLink } from '../data/empresa';
@@ -14,11 +14,6 @@ const mosaicos = [
   { id: 'corte', foto: 'taller/taller-corte-perfiles.jpg', t: 'Optimización de corte', d: 'Tu plancha, más piezas, menos merma.' },
   { id: 'visita', foto: 'taller/obra-andamio.jpg', t: 'Visita técnica', d: 'Medimos el vano y te recomendamos.' },
   { id: 'fabricacion', foto: 'taller/obra-arco-vidriado.jpg', t: 'Fabricación e instalación', d: 'Ventanas, mamparas y fachadas.' },
-];
-const pasosCorte = [
-  { t: 'Mándanos tu lista', d: 'Medidas de cada pieza y el tipo de vidrio, por WhatsApp.' },
-  { t: 'Armamos el plan de corte', d: 'Nuestro optimizador acomoda las piezas para usar menos planchas.' },
-  { t: 'Cortamos y entregas', d: 'Recoges en almacén o te lo llevamos. Cobramos solo el corte.' },
 ];
 const obras = [
   { t: 'Ventanas', foto: 'obras/shilla-fachada/transformation/inside-01.jpg' },
@@ -64,21 +59,8 @@ const proceso = [
 
   <section class="sec" id="corte">
     <ThreadNode n="01" label="Corte" />
-    <div class="wrap cut">
-      <div class="col">
-        <p class="eyebrow">Optimización de corte</p>
-        <h2 class="h2">Trae tu plancha. La aprovechamos al máximo.</h2>
-        <p class="p">Tú solo nos mandas tu lista de medidas. Nosotros armamos el plan de corte, cortamos y te entregamos las piezas listas.</p>
-        <ol class="steps">
-          {pasosCorte.map((p, i) => <li><span class="n" aria-hidden="true">{i + 1}</span><div><b>{p.t}</b><span class="p">{p.d}</span></div></li>)}
-        </ol>
-        <div class="stats">
-          <div class="stat r"><b>4 → 3</b><span>planchas en el ejemplo</span></div>
-          <div class="stat"><b class="soft">41% → 21%</b><span>de merma</span></div>
-        </div>
-        <a class="btnr start" href={waLink('Hola Alpamayo, quiero optimizar el corte de mi plancha. Mis medidas son: ')} target="_blank" rel="noopener">Enviar mis medidas por WhatsApp</a>
-      </div>
-      <CutBoard />
+    <div class="wrap">
+      <CutScene kicker="Optimización de corte" texto="Tú solo nos mandas tu lista de medidas. Nosotros armamos el plan de corte, cortamos y te entregamos las piezas listas." />
     </div>
   </section>
 
@@ -155,19 +137,10 @@ const proceso = [
   .stile b { position: relative; font-size: 24px; }
   .stile .d { position: relative; font-size: 15px; opacity: .85; margin-top: 6px; }
 
-  .cut { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: center; }
   .visit { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
   .col { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
   .visit .col { gap: 22px; }
-  .start { align-self: flex-start; }
-  .steps { display: flex; flex-direction: column; gap: 18px; padding: 8px 0; }
-  .steps li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; }
-  .steps .n { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--al-brand); color: var(--al-ink-muted); display: flex; align-items: center; justify-content: center; font: 600 14px var(--mono); }
-  .steps div { display: flex; flex-direction: column; gap: 4px; }
-  .steps b { font-size: 19px; }
-  .steps .p { font-size: 15px; }
   .stats { display: flex; gap: 36px; padding: 6px 0; flex-wrap: wrap; }
-  .soft { color: var(--al-ink-muted); }
 
   .frame { position: relative; height: 470px; background: var(--al-ink); border-radius: 20px; overflow: hidden; border: 1px solid var(--al-line); box-shadow: 0 30px 60px rgba(29,35,39,.08); }
   .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }

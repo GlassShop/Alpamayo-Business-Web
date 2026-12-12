@@ -113,6 +113,50 @@ function timelines() {
   }
 }
 
+/** Escena de corte: `--p` va de 0 a 1 y la escena entera se dibuja a partir de él. */
+function cutScene(scene: HTMLElement) {
+  const sheet = scene.querySelector<HTMLElement>('[data-sheet]')!;
+  const laser = scene.querySelector<HTMLElement>('[data-laser]')!;
+  const lines = each('[data-line]', scene);
+  const numbers = each('[data-count-to]', scene);
+  return (p: number) => {
+    scene.style.setProperty('--p', p.toFixed(4));
+    // El láser va en la punta del corte que se está dibujando.
+    const at = (p / 0.6) * lines.length;
+    const line = p > 0 && p < 0.6 ? lines[Math.floor(at)] : undefined;
+    laser.style.opacity = line ? '1' : '0';
+    if (line) {
+      const vertical = line.classList.contains('v');
+      laser.style.left = `${line.offsetLeft + (vertical ? 0 : line.offsetWidth * (at % 1))}px`;
+      laser.style.top = `${line.offsetTop + (vertical ? line.offsetHeight * (at % 1) : 0)}px`;
+    }
+    for (const el of numbers) {
+      const from = Number(el.dataset.countFrom);
+      el.textContent = `${Math.round(from + (Number(el.dataset.countTo) - from) * p)}${el.dataset.unit ?? ''}`;
+    }
+    sheet.dataset.done = String(p >= 1);
+  };
+}
+
+function cuts(scrubbed: boolean) {
+  const observers: IntersectionObserver[] = [];
+  each('[data-cut]').forEach((scene) => {
+    const draw = cutScene(scene);
+    if (scrubbed) return scrub(scene, 'top 80%', 'top 30%', draw);
+    // Celular: sin scrub, se reproduce una vez al entrar.
+    draw(0);
+    const state = { p: 0 };
+    const io = new IntersectionObserver(([e]) => {
+      if (!e?.isIntersecting) return;
+      io.disconnect();
+      gsap.to(state, { p: 1, duration: 2.4, ease: 'none', onUpdate: () => draw(state.p) });
+    }, { threshold: 0.5 });
+    io.observe(scene.querySelector('.board')!);
+    observers.push(io);
+  });
+  return () => observers.forEach((o) => o.disconnect());
+}
+
 /** Hilo rojo: el relleno sigue el avance entre el primer y el último nodo. */
 function thread() {
   const line = document.querySelector<HTMLElement>('.thr');
@@ -155,6 +199,8 @@ onPage(() => {
     });
   });
   media.add('(min-width: 1381px)', thread);
+  media.add('(min-width: 721px)', () => cuts(true));
+  media.add('(max-width: 720px)', () => cuts(false));
   media.add('all', timelines);
 
   // Si cambia el alto de la página (acordeones, filtros, imágenes) se recalculan las posiciones.

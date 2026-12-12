@@ -48,13 +48,7 @@ a:hover{color:var(--al-primary)}
 .btn:hover{background:var(--al-primary-hover);color:var(--al-surface)}
 .ghost{transition:border-color .2s}
 .ghost:hover{border-color:var(--al-ink);color:var(--al-ink)}
-.cut-pc{fill:rgba(255,255,255,.3);stroke:rgba(29,35,39,.6);stroke-width:.6}
-.cut-scrap{fill:url(#cutscrap);stroke:rgba(29,35,39,.3);stroke-width:.6}
 .plan text{fill:rgba(29,35,39,.92);font:500 9px var(--font);text-anchor:middle;dominant-baseline:central}
-.cut-line{fill:none;stroke:var(--al-ink);stroke-width:1.1;stroke-linecap:round;stroke-dasharray:1}
-.cut-head{fill:var(--al-brand)}
-.cut-dim path{fill:none;stroke:rgba(29,35,39,.7);stroke-width:.6}
-.cut-dim text{fill:rgba(29,35,39,.9);font:500 8px var(--font);text-anchor:middle}
 .wscene{position:relative;height:560px;border-radius:16px;overflow:hidden;background-color:#ece9e4;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),linear-gradient(180deg,#f1eee9 0%,#e7e3dd 100%);box-shadow:inset 0 0 120px rgba(80,70,60,.12)}
 .wlight{position:absolute;left:4%;right:4%;top:6%;bottom:8%;background:radial-gradient(60% 55% at 50% 45%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%);pointer-events:none}
 .wreveal{position:absolute;left:9%;right:9%;top:10%;bottom:24%;border-style:solid;border-width:18px 20px 8px 20px;border-color:#c4bdb2 #d7d1c7 #cfc8bd #e3ded6;box-shadow:0 0 0 1px rgba(90,80,70,.12)}
@@ -198,10 +192,6 @@ a:hover{color:var(--al-primary)}
 .cta:active, .outline:active { transform: scale(.97); }
 
 /* Sin movimiento: se muestra el estado final, no el primer fotograma. */
-.no-motion .board .art-cut > g.plan ~ g.plan,
-.no-motion .board .cut-head,
-.no-motion .board .shine,
-.no-motion .board .stacked i + i { display: none; }
 
 /* Entrada de las portadas interiores: una sola vez, al cargar. */
 .ln { display: block; overflow: hidden; padding: .14em 0 .12em; margin: -.14em 0 -.12em; }

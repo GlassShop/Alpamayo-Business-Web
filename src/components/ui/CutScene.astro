@@ -1,0 +1,137 @@
+---
+/**
+ * "Trae tu plancha": texto y escena de corte. El corte es real (src/data/corte-ejemplo.ts) y todo se dibuja
+ * a partir de `--p` (0 → 1). Sin JavaScript o sin movimiento se ve el resultado final.
+ */
+import { corte, PLANCHA } from '../../data/corte-ejemplo';
+import { waLink } from '../../data/empresa';
+interface Props { kicker: string; texto: string; inicio?: boolean }
+const { kicker, texto, inicio = false } = Astro.props;
+/** El Inicio usa su escala de sección; las páginas interiores, la suya. */
+const tipo = inicio ? { kicker: 'home-kicker', titulo: 'home-title', texto: 'home-text' } : { kicker: 'eyebrow', titulo: 'h2', texto: 'p' };
+const pasos = [
+  { t: 'Mándanos tu lista', d: 'Medidas de cada pieza y el tipo de vidrio, por WhatsApp.' },
+  { t: 'Armamos el plan de corte', d: 'Nuestro optimizador acomoda las piezas para usar menos planchas.' },
+  { t: 'Cortamos y entregas', d: 'Recoges en almacén o te lo llevamos. Cobramos solo el corte.' },
+];
+const { muestra, planchas, merma, piezas } = corte;
+const x = (v: number) => (v / muestra.W) * 100;
+const y = (v: number) => (v / muestra.H) * 100;
+/** Cada pieza se aleja del centro al terminar los cortes. */
+const caja = (r: { x: number; y: number; w: number; h: number }) =>
+  `left:${x(r.x)}%;top:${y(r.y)}%;width:${x(r.w)}%;height:${y(r.h)}%;--dx:${((x(r.x + r.w / 2) - 50) / 100 * 22).toFixed(2)};--dy:${((y(r.y + r.h / 2) - 50) / 100 * 16).toFixed(2)}`;
+const grande = muestra.sobrantes.reduce((a, b) => (b.w * b.h > a.w * a.h ? b : a));
+---
+<div class="cut">
+  <div class="col">
+    <p class={tipo.kicker}>{kicker}</p>
+    <h2 class={tipo.titulo}>Trae tu plancha. La aprovechamos al máximo.</h2>
+    <p class={tipo.texto}>{texto}</p>
+    <ol class="steps">
+      {pasos.map((p, i) => <li><span class="n" aria-hidden="true">{i + 1}</span><div><b>{p.t}</b><span>{p.d}</span></div></li>)}
+    </ol>
+    <a class="cta" href={waLink('Hola Alpamayo, quiero optimizar el corte de mi plancha. Mis medidas son: ')} target="_blank" rel="noopener">Enviar mis medidas por WhatsApp</a>
+  </div>
+
+  <div class="scene" data-cut>
+    <div class="board" role="img" aria-label={`Ejemplo de plan de corte: plancha ${muestra.numero} de ${planchas.despues}, ${muestra.piezas.length} piezas y ${muestra.merma} % de merma`}>
+      <span class="dim top">{PLANCHA.ancho} cm</span>
+      <span class="dim side"><span>{PLANCHA.alto} cm</span></span>
+      <div class="sheet" data-sheet>
+        <span class="base"></span>
+        {muestra.sobrantes.map((s) => <span class="waste" style={caja(s)}>{s === grande && <em>merma</em>}</span>)}
+        {muestra.piezas.map((p) => <span class="pz" style={caja(p)}><em>{p.etiqueta}</em></span>)}
+        {muestra.cortes.map((c, i) => (
+          <span
+            class:list={['line', c.vertical ? 'v' : 'h']}
+            data-line
+            style={`left:${x(c.x)}%;top:${y(c.y)}%;${c.vertical ? `height:${y(c.largo)}%` : `width:${x(c.largo)}%`};--i:${i};--n:${muestra.cortes.length}`}
+          ></span>
+        ))}
+        <span class="laser" data-laser></span>
+      </div>
+    </div>
+
+    <div class="under">
+      <dl class="counters">
+        <div><dt>Planchas</dt><dd><s>{planchas.antes}</s> <b data-count-from={planchas.antes} data-count-to={planchas.despues}>{planchas.despues}</b></dd></div>
+        <div><dt>Piezas</dt><dd><b data-count-from="0" data-count-to={piezas}>{piezas}</b></dd></div>
+        <div><dt>Merma</dt><dd><s>{merma.antes} %</s> <b data-count-from={merma.antes} data-count-to={merma.despues} data-unit=" %">{merma.despues} %</b></dd></div>
+      </dl>
+      <div class="ticket">
+        <p><strong>Vidriería Alpamayo</strong> · Plan de corte</p>
+        <dl>
+          <div><dt>Plancha</dt><dd>{PLANCHA.ancho} × {PLANCHA.alto} cm</dd></div>
+          <div><dt>Piezas</dt><dd>{muestra.piezas.length} de {piezas}</dd></div>
+          <div><dt>Merma</dt><dd>{muestra.merma} %</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="note">Ejemplo calculado con una lista de {piezas} piezas. Se muestra la plancha {muestra.numero} de {planchas.despues}.</p>
+  </div>
+</div>
+
+<style>
+  .cut { display: grid; grid-template-columns: .85fr 1.15fr; gap: 56px; align-items: center; }
+  .col { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; }
+  .steps { display: flex; flex-direction: column; gap: 18px; margin: 0; }
+  .steps li { display: flex; gap: 16px; align-items: flex-start; }
+  .steps .n { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--al-line-strong); display: flex; align-items: center; justify-content: center; font: 600 14px var(--mono); }
+  .steps b { display: block; font-size: 17px; }
+  .steps li div span { font-size: 15px; color: var(--al-ink-muted); }
+
+  .scene {
+    --p: 1;
+    /* Tramos de la secuencia: cortes, separación, merma y ticket. */
+    --s: clamp(0, calc((var(--p) - .6) / .15), 1);
+    --w: clamp(0, calc((var(--p) - .75) / .1), 1);
+    --t: clamp(0, calc((var(--p) - .85) / .15), 1);
+    min-width: 0;
+  }
+  .board { position: relative; padding: 30px 8px 8px 34px; }
+  .dim { position: absolute; font: 400 12px var(--mono); color: var(--al-ink-faint); text-align: center; }
+  .dim.top { left: 34px; right: 8px; top: 0; }
+  .dim.top::before { content: ''; position: absolute; left: 0; right: 0; bottom: -7px; height: 7px; border: 1px solid var(--al-line-strong); border-top: 0; border-bottom: 0; background: linear-gradient(var(--al-line-strong), var(--al-line-strong)) 0 3px / 100% 1px no-repeat; }
+  .dim.side { left: 0; top: 30px; bottom: 8px; width: 24px; display: flex; align-items: center; justify-content: center; }
+  .dim.side span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+  .dim.side::after { content: ''; position: absolute; right: -5px; top: 0; bottom: 0; width: 7px; border: 1px solid var(--al-line-strong); border-left: 0; border-right: 0; background: linear-gradient(var(--al-line-strong), var(--al-line-strong)) 3px 0 / 1px 100% no-repeat; }
+  .sheet { position: relative; aspect-ratio: 330 / 214; }
+  .base, .pz { background: linear-gradient(135deg, rgba(220,232,236,.55), rgba(240,246,248,.35)); border: 1px solid var(--al-glass-edge); box-shadow: inset 1px 1px 0 #fff; }
+  .base { position: absolute; inset: 0; box-shadow: inset 1px 1px 0 #fff, 0 30px 60px rgba(29,35,39,.1); opacity: calc(1 - var(--s)); }
+  .pz, .waste { position: absolute; transform: translate(calc(var(--dx) * var(--s) * 1px), calc(var(--dy) * var(--s) * 1px)); }
+  .pz { container-type: size; opacity: var(--s); display: flex; align-items: center; justify-content: center; box-shadow: inset 1px 1px 0 #fff, 0 8px 18px rgba(29,35,39,.08); }
+  .pz em, .waste em { font: 400 11px var(--mono); font-style: normal; white-space: nowrap; }
+  /* Piezas angostas: la medida se escribe de lado para que no se encime. */
+  @container (max-width: 52px) { .pz em { writing-mode: vertical-rl; transform: rotate(180deg); } }
+  .waste { opacity: var(--w); background: repeating-linear-gradient(45deg, var(--al-line-strong) 0 1px, transparent 1px 7px); display: flex; align-items: center; justify-content: center; }
+  .waste em { color: var(--al-ink-muted); background: var(--al-page); padding: 1px 6px; }
+  .line { --q: clamp(0, calc(var(--p) / .6 * var(--n) - var(--i)), 1); position: absolute; background: var(--al-ink); opacity: calc(1 - var(--s)); }
+  .line.h { height: 1px; transform: scaleX(var(--q)); transform-origin: left; }
+  .line.v { width: 1px; transform: scaleY(var(--q)); transform-origin: top; }
+  .laser { position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--al-brand); box-shadow: 0 0 0 4px rgba(236,20,32,.15), 0 0 14px 4px rgba(236,20,32,.45); opacity: 0; }
+
+  .under { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; margin: 26px 8px 0 34px; }
+  .counters { display: flex; gap: 32px; margin: 0; }
+  .counters dt { font: 400 13px var(--mono); color: var(--al-ink-muted); }
+  .counters dd { margin: 0; font-size: 34px; font-weight: 600; white-space: nowrap; }
+  .counters s { font-weight: 400; font-size: 22px; color: var(--al-ink-faint); margin-right: 4px; }
+  .ticket { background: var(--al-surface); border: 1px solid var(--al-line); border-radius: var(--r-card); box-shadow: 0 18px 36px rgba(29,35,39,.1); min-width: 230px; opacity: var(--t); transform: translateY(calc((1 - var(--t)) * 14px)); }
+  .ticket p { padding: 9px 14px; border-bottom: 1px solid var(--al-line); font-size: 13px; }
+  .ticket dl { margin: 0; padding: 8px 14px 10px; font: 400 12.5px var(--mono); }
+  .ticket dl div { display: flex; justify-content: space-between; gap: 18px; padding: 2px 0; }
+  .ticket dt { color: var(--al-ink-muted); }
+  .ticket dd { margin: 0; }
+  .note { margin: 16px 8px 0 34px; font-size: 13px; color: var(--al-ink-faint); }
+
+  @media (max-width: 1024px) { .cut { grid-template-columns: 1fr; gap: 40px; } }
+  @media (max-width: 720px) {
+    .board { padding-left: 24px; padding-right: 0; }
+    .dim.top { left: 24px; right: 0; }
+    .dim.side { width: 16px; top: 30px; }
+    .under, .note { margin-left: 0; margin-right: 0; }
+    .counters { gap: 20px; }
+    .counters dd { font-size: 28px; }
+    .counters s { font-size: 18px; }
+    .ticket { margin-left: auto; }
+  }
+</style>
