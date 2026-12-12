@@ -1,0 +1,49 @@
+---
+import { waLink, MENSAJE_COTIZAR } from '../../data/empresa';
+import { getCollection } from 'astro:content';
+import { acabados } from '../../data/acabados';
+interface Props { full?: boolean }
+const { full = false } = Astro.props;
+const series = (await getCollection('series')).sort((a, b) => a.data.orden - b.data.orden)
+  .map((s) => ({ id: s.id, nombre: s.data.nombre, marca: s.data.marca, uso: s.data.uso, tipo: s.data.tipo, abre: s.data.abre ?? 'fija', acabados: s.data.acabados }));
+---
+<div class="wb card" data-wb data-full={String(full)} data-series={JSON.stringify(series)} data-acabados={JSON.stringify(acabados)}>
+  <div class="wb-in">
+    <div class="wb-form">
+      <fieldset><legend class="label">1 · ¿Qué quieres armar?</legend>
+        <div class="chips" data-tipo role="radiogroup" aria-label="Qué quieres armar">
+          <button type="button" class="chip" role="radio" aria-checked="true" data-v="ventana">Ventana</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-v="mampara">Mampara</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-v="puerta">Puerta</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-v="muro-cortina">Muro cortina</button>
+        </div></fieldset>
+      <div class="field"><label for="wb-serie">2 · Serie (cómo abre)</label><select id="wb-serie" class="select" data-serie></select></div>
+      <div class="wb-two"><div class="field"><label for="wb-b">3 · Ancho (cm)</label><input id="wb-b" class="input" data-b inputmode="numeric" value="180" /></div><div class="field"><label for="wb-a">Alto (cm)</label><input id="wb-a" class="input" data-a inputmode="numeric" value="120" /></div></div>
+      <div class="field"><span class="label">4 · Hojas <small class="muted">(toca una hoja del dibujo para cambiarla entre fija y móvil)</small></span>
+        <div class="stepper"><button type="button" class="chip" data-hm aria-label="Una hoja menos">−</button><output data-hn class="mono">2</output><button type="button" class="chip" data-hp aria-label="Una hoja más">+</button></div></div>
+      <fieldset><legend class="label">5 · Color</legend><div class="chips" data-colores></div></fieldset>
+      <div class="field"><label for="wb-v">6 · Vidrio</label><select id="wb-v" class="select" data-vidrio>
+        <option>Incoloro 6 mm</option><option>Templado 6 mm</option><option>Templado 8 mm</option><option>Templado 10 mm</option><option>Laminado 6+6 mm</option><option>Insulado 20 mm</option><option>Reflejante bronce</option></select></div>
+    </div>
+    <div class="wb-view">
+      <div class="wb-svgwrap"><svg data-svg viewBox="0 0 400 300" role="img" aria-label="Dibujo de la ventana"></svg></div>
+      <p class="wb-cap mono" data-cap></p>
+      <div class="btn-row"><a class="btn btn-primary" data-wa target="_blank" rel="noopener" href={waLink(MENSAJE_COTIZAR)}>Cotizar este proyecto</a><a class="btn btn-secondary" data-visita target="_blank" rel="noopener" href={waLink('Hola Alpamayo, quiero agendar una visita técnica para medir.')}>Agendar visita técnica para medir</a></div>
+      <p class="note">Sin precios en pantalla: el precio llega por WhatsApp. Las medidas finales se confirman en obra.</p>
+    </div>
+  </div>
+</div>
+<script>
+  import { mountWB } from '../../scripts/window-builder';
+  document.addEventListener('astro:page-load', () => document.querySelectorAll<HTMLElement>('[data-wb]').forEach((e) => { if (!e.dataset.ready) { e.dataset.ready = '1'; mountWB(e); } }));
+</script>
+<style is:global>
+  .wb-in { display: grid; grid-template-columns: minmax(320px, 440px) 1fr; } .wb-form { padding: 28px; display: grid; gap: 20px; align-content: start; border-right: 1px solid var(--al-line); }
+  .wb-form fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; } .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .wb-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .stepper { display: flex; align-items: center; gap: 16px; } .stepper output { font-size: 22px; min-width: 24px; text-align: center; }
+  .sw { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--al-line-strong); margin-right: 8px; flex: none; }
+  .wb-view { padding: 28px; background: var(--al-page); display: grid; gap: 18px; align-content: start; }
+  .wb-svgwrap { background: linear-gradient(180deg, #fff, #eef1f3); border: 1px solid var(--al-line); border-radius: var(--r-card); padding: 20px; } .wb-svgwrap svg { width: 100%; height: auto; max-height: 380px; }
+  .wb-cap { font-size: 14px; color: var(--al-ink-muted); } .wb-svgwrap .leaf { cursor: pointer; } .wb-svgwrap .leaf:hover rect.gl { fill: #d6e6ec; }
+  @media (max-width: 900px) { .wb-in { grid-template-columns: 1fr; } .wb-form { border-right: 0; border-bottom: 1px solid var(--al-line); padding: 20px; } .wb-view { padding: 20px; } }
+</style>

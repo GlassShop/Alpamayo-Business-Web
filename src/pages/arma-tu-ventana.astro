@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import WindowBuilder from '../components/home/WindowBuilder.astro';
+---
+<BaseLayout title="Arma tu ventana: dibujo en vivo y cotización | Vidriería Alpamayo" description="Arma tu ventana, mampara, puerta o muro cortina: elige serie, medidas, hojas, color y vidrio, míralo dibujado y envíalo por WhatsApp.">
+  <PageHero label="Servicios · Arma tu ventana" title="Arma tu ventana y míralo dibujado." lead="Ventana, mampara, puerta o muro cortina. Elige serie, medidas, hojas, color y vidrio. Al final, lo enviamos armado por WhatsApp, o agendas una visita técnica para medir." variant="plain" />
+  <section class="section"><div class="container reveal"><WindowBuilder full /></div></section>
+</BaseLayout>
