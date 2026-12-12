@@ -4,7 +4,7 @@ Sitio web de Vidriería Alpamayo (distribuidor mayorista de vidrio y aluminio, H
 El diseño aprobado está en `design/` y las reglas de implementación en [`docs/implementar-diseno.md`](docs/implementar-diseno.md); ambos mandan sobre el plan inicial ([`docs/plan-rediseno-alpamayo.md`](docs/plan-rediseno-alpamayo.md)).
 
 ## Stack
-Astro (salida estática) · TypeScript · CSS propio con variables · Canvas 2D (visor de perfiles) · GSAP (solo en el optimizador) · `@fontsource` (IBM Plex).
+Astro (salida estática) · TypeScript · CSS propio con variables · Canvas 2D (visor de perfiles) · `@fontsource` (IBM Plex).
 
 ## Comandos
 ```bash
