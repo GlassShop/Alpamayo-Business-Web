@@ -31,3 +31,6 @@ Ninguna página escribe cifras a mano: salen de `src/data` y `src/content`.
 
 ## Pendientes del negocio (no publicados hasta confirmarlos)
 Cifra real de proyectos (850+ es `[VERIFICAR]`), marca de VLP46 y VLE47, mes de la alianza con EDU, certificados Qualanod/Qualicoat vigentes, URLs de redes, horario del almacén, enlace oficial y RUC del Libro de Reclamaciones (Indecopi), fotos propias (almacén, camión, perfiles), permiso de clientes para logos o testimonios.
+
+## Créditos de imágenes
+- Foto del nevado Alpamayo (`src/assets/marca/alpamayo.jpg`): Brad Mering, uso libre (Copyrighted free use), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alpamayo.jpg). Los datos viven en `src/data/creditos.ts`.

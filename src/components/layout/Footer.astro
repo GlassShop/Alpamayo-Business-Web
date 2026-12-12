@@ -2,6 +2,8 @@
 import Brand from './Brand.astro';
 import { wa } from '../ui/Icons';
 import { empresa, waLink, mapa, MENSAJE_COTIZAR } from '../../data/empresa';
+import { creditos } from '../../data/creditos';
+const foto = creditos.alpamayo;
 const cols = [
   { titulo: 'PRODUCTOS', links: [['Vidrio', '/productos#vidrio'], ['Aluminio', '/productos#aluminio'], ['Accesorios', '/productos#accesorios'], ['Espejos', '/productos#vidrio'], ['Las 12 series', '/productos#aluminio']] },
   { titulo: 'SERVICIOS', links: [['Optimización de corte', '/servicios#corte'], ['Arma tu ventana', '/arma-tu-ventana'], ['Fabricación e instalación', '/servicios#fabricacion'], ['Distribución', '/distribucion']] },
@@ -59,6 +61,7 @@ const redes = [
         <a class="fl" href="/legal/terminos">Términos y condiciones</a>
         <a class="fl book" href="/legal/reclamaciones"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5.500C4 4.700 4.700 4 5.500 4H11v15H5.500c-.8 0-1.5.3-1.5 1zM20 5.500c0-.8-.7-1.5-1.5-1.5H13v15h5.500c.8 0 1.5.3 1.5 1z"/></svg>Libro de Reclamaciones</a>
       </span>
+      <p class="credit">{foto.que}: {foto.autor}, {foto.licencia}, <a href={foto.url} target="_blank" rel="noopener">{foto.fuente}</a></p>
     </div>
   </div>
 </footer>
@@ -85,6 +88,7 @@ const redes = [
   .fwm { font-size: clamp(64px, 16.1vw, 232px); }
   .legal { position: relative; border-top: 1px solid var(--al-line); background: var(--al-hover); }
   .legal > div { padding-block: 22px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 13px; }
+  .credit { flex-basis: 100%; font-size: 11px; color: var(--al-ink-faint); }
   .links { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
   .links .fl { font-size: 13px; }
   .links .book { display: inline-flex; align-items: center; gap: 8px; color: var(--al-ink); font-weight: 600; border: 1px solid var(--al-line-strong); background: var(--al-surface); padding: 8px 12px; border-radius: 6px; }
