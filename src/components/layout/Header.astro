@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/brand/logo.png';
+import { waLink, MENSAJE_COTIZAR } from '../../data/empresa';
+import { wa } from '../ui/Icons';
+const path = Astro.url.pathname;
+const on = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
+const productos = [['/productos/vidrios', 'Vidrios', 'Templado, laminado, insulado y más'], ['/productos/aluminios', 'Aluminios', 'Series Euro, Hermeti-K y Maderacor'], ['/productos/accesorios', 'Accesorios', 'Perfiles convencionales y herrajes']];
+const servicios = [['/optimizador', 'Optimizador de cortes', 'Aprovecha tu plancha al máximo'], ['/arma-tu-ventana', 'Arma tu ventana', 'Dibujo en vivo y cotización'], ['/calculadora', 'Calculadora de perfiles', 'Cortes por serie'], ['/proyectos', 'Fabricación e instalación', 'Obras reales en Áncash']];
+---
+<header class="hdr" data-header>
+  <div class="container hdr-in">
+    <a href="/" class="brand" aria-label="Vidriería Alpamayo, inicio"><Image src={logo} alt="" height={40} loading="eager" /></a>
+    <nav class="nav" aria-label="Principal" id="nav">
+      <div class="dd" data-dd>
+        <button class="nl" aria-expanded="false" aria-haspopup="true" data-active={on('/productos') || on('/series')}>Productos<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5l4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="panel">{productos.map(([h, t, d]) => <a href={h}><b>{t}</b><span>{d}</span></a>)}<a href="/productos" class="all">Ver todo el catálogo →</a></div>
+      </div>
+      <div class="dd" data-dd>
+        <button class="nl" aria-expanded="false" aria-haspopup="true" data-active={on('/optimizador') || on('/arma-tu-ventana') || on('/calculadora')}>Servicios<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5l4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="panel">{servicios.map(([h, t, d]) => <a href={h}><b>{t}</b><span>{d}</span></a>)}</div>
+      </div>
+      <a class="nl" href="/distribucion" data-active={on('/distribucion')}>Distribución</a>
+      <a class="nl" href="/proyectos" data-active={on('/proyectos')}>Proyectos</a>
+      <a class="nl" href="/nosotros" data-active={on('/nosotros')}>Nosotros</a>
+      <a class="btn btn-primary btn-sm cta-m" href={waLink(MENSAJE_COTIZAR)} target="_blank" rel="noopener"><Fragment set:html={wa} />Cotizar por WhatsApp</a>
+    </nav>
+    <a class="btn btn-primary btn-sm cta-d" href={waLink(MENSAJE_COTIZAR)} target="_blank" rel="noopener">Cotizar</a>
+    <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav" data-burger><span></span><span></span></button>
+  </div>
+  <div class="progress" aria-hidden="true"><i data-progress></i></div>
+</header>
+<style>
+  .hdr { position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--header-h); color: var(--al-ink); background: #fff; border-bottom: 1px solid var(--al-line); transition: background 250ms, color 250ms, box-shadow 250ms, border-color 250ms; }
+  :global(body[data-hero='dark']) .hdr:not(.solid) { background: transparent; color: #fff; border-color: transparent; }
+  :global(body[data-hero='dark']) .hdr:not(.solid) .brand :global(img) { filter: brightness(0) invert(1); }
+  .hdr.solid { box-shadow: 0 4px 18px rgba(29,35,39,.08); }
+  .hdr-in { height: 100%; display: flex; align-items: center; gap: 28px; }
+  .brand { display: flex; align-items: center; margin-right: auto; } .brand :global(img) { height: 36px; width: auto; transition: filter 250ms; }
+  .nav { display: flex; align-items: center; gap: 4px; }
+  .nl { position: relative; background: none; border: 0; padding: 10px 14px; font-size: 15px; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border-radius: 6px; min-height: 44px; }
+  .nl svg { width: 12px; height: 12px; transition: transform var(--t-fast); }
+  .nl::after { content: ''; position: absolute; left: 14px; bottom: 6px; width: 9px; height: 5px; background: var(--al-brand); transform: skewY(-14deg) scaleX(0); transform-origin: left; transition: transform 200ms var(--ease); border-radius: 1px; }
+  .nl:hover::after, .nl[data-active='true']::after { transform: skewY(-14deg) scaleX(1); }
+  .dd { position: relative; }
+  .panel { position: absolute; top: calc(100% + 6px); left: 0; min-width: 300px; background: #fff; color: var(--al-ink); border: 1px solid var(--al-line); border-radius: var(--r-float); box-shadow: var(--shadow-float); padding: 8px; display: grid; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity var(--t-fast), transform var(--t-fast), visibility var(--t-fast); }
+  .dd:hover .panel, .dd.open .panel, .dd:focus-within .panel { opacity: 1; visibility: visible; transform: none; }
+  .dd:hover .nl svg, .dd.open .nl svg { transform: rotate(180deg); }
+  .panel a { display: grid; padding: 10px 12px; border-radius: 8px; text-decoration: none; min-height: 44px; } .panel a:hover { background: var(--al-page); }
+  .panel b { font-weight: 500; font-size: 15px; } .panel span { font-size: 13px; color: var(--al-ink-muted); } .panel .all { font-size: 14px; color: var(--al-primary); font-weight: 500; }
+  .cta-m, .burger { display: none; }
+  .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; } .progress i { display: block; height: 100%; background: var(--al-brand); transform: scaleX(0); transform-origin: left; }
+  @media (max-width: 980px) {
+    .cta-d { display: none; }
+    .burger { display: grid; place-content: center; gap: 6px; width: 44px; height: 44px; background: none; border: 0; }
+    .burger span { width: 24px; height: 2px; background: currentColor; transition: transform 200ms; }
+    .burger[aria-expanded='true'] span:first-child { transform: translateY(4px) rotate(45deg); } .burger[aria-expanded='true'] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+    .nav { position: fixed; inset: var(--header-h) 0 0 0; background: #fff; color: var(--al-ink); flex-direction: column; align-items: stretch; gap: 0; padding: 16px var(--gutter) 32px; overflow-y: auto; transform: translateY(-8px); opacity: 0; visibility: hidden; transition: opacity 200ms, transform 200ms, visibility 200ms; }
+    .nav.open { opacity: 1; transform: none; visibility: visible; }
+    .nl { font-size: 22px; padding: 16px 0; justify-content: space-between; border-bottom: 1px solid var(--al-line); border-radius: 0; }
+    .nl::after { display: none; }
+    .panel { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0; display: none; padding: 0 0 8px 8px; } .dd.open .panel { display: grid; }
+    .dd:hover .panel { display: none; } .dd.open:hover .panel { display: grid; }
+    .cta-m { display: inline-flex; margin-top: 24px; min-height: 52px; }
+  }
+</style>
