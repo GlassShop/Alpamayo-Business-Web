@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { img } from '../../data/images';
+import { zonas } from '../../data/zonas';
+import { empresa, waLink, MENSAJE_COTIZAR } from '../../data/empresa';
+import SectionHead from '../ui/SectionHead.astro';
+import OptimizerDemo from './OptimizerDemo.astro';
+import WindowBuilder from './WindowBuilder.astro';
+const obras = (await getCollection('proyectos')).sort((a, b) => a.data.orden - b.data.orden).slice(0, 3);
+const fab = img('obras/shilla-mamparas/transformation/outside-02.jpg');
+const pagos = ['bcp', 'bbva', 'interbank', 'banco-de-la-nacion', 'yape', 'plin'].map((k) => ({ k, src: img(`payments/${k}.png`) }));
+const edu = img('edu/edu-holding.png');
+---
+<section class="section alt" id="optimizador"><div class="container">
+  <SectionHead n="02" label="Optimizamos tu corte" title="¿Tienes tu propia plancha? Tráela con tu lista de medidas." lead="La pasamos por nuestro optimizador para aprovecharla al máximo con la menor merma, y la cortamos. Cobramos solo el corte. Si compras el vidrio con nosotros, el corte va incluido." />
+  <div class="reveal"><OptimizerDemo /></div>
+</div></section>
+
+<section class="section" id="ventana"><div class="container">
+  <SectionHead n="03" label="Arma tu ventana" title="Elige tipo, medidas y color, y míralo dibujado al instante." lead="Cuando esté como quieres, nos lo envías armado por WhatsApp. También puedes agendar una visita técnica para medir en obra." />
+  <div class="reveal"><WindowBuilder /></div>
+</div></section>
+
+<section class="fab" id="fabricamos">
+  <div class="fab-img"><Image src={fab} alt="Mamparas de aluminio instaladas en una vivienda en Shilla" widths={[900, 1400, 2000]} sizes="100vw" data-parallax="0.08" /></div>
+  <div class="container fab-in on-dark"><div class="reveal fab-card">
+    <p class="eyebrow">04 — Fabricamos e instalamos</p><h2>Ventanas, mamparas, fachadas y muro cortina.</h2>
+    <p class="lead">Medimos en obra, fabricamos en nuestro taller y instalamos. Obras reales en Áncash.</p>
+    <div class="btn-row"><a class="btn btn-ghost" href="/proyectos">Ver proyectos</a><a class="btn btn-primary" href={waLink('Hola Alpamayo, quiero agendar una visita técnica para medir.')} target="_blank" rel="noopener">Agendar visita técnica</a></div>
+  </div></div>
+</section>
+
+<section class="section" id="herramientas"><div class="container">
+  <SectionHead n="05" label="Herramientas para profesionales" title="Calcula cortes, gira perfiles y descarga fichas." />
+  <div class="grid g3">
+    <a class="card lift tool reveal" href="/calculadora"><span class="mono n">Calculadora</span><h4>Cortes de perfiles por serie</h4><p class="muted">Ancho y alto del vano: lista de cortes, vidrio y metros de perfil.</p></a>
+    <a class="card lift tool reveal" href="/optimizador"><span class="mono n">Optimizador</span><h4>Plan de corte de tu plancha</h4><p class="muted">Varios tipos de vidrio, plan imprimible y envío por WhatsApp.</p></a>
+    <a class="card lift tool reveal" href="/productos/aluminios"><span class="mono n">Series</span><h4>Perfiles y fichas técnicas</h4><p class="muted">Cada serie con sus perfiles, medidas, acabados y fórmulas.</p></a>
+  </div>
+</div></section>
+
+<section class="section alt" id="distribucion"><div class="container">
+  <SectionHead n="06" label="Distribución" title="Llegamos a toda Áncash." lead="Reparto propio el mismo día en Huaraz y Carhuaz. Al resto de Áncash, por transportista de ruta en 24 h, máximo 48 h." row>
+    <a class="btn btn-secondary" href="/distribucion">Ver el mapa de zonas</a></SectionHead>
+  <ul class="zl reveal">{zonas.map((z) => <li><i class:list={['dot', { on: z.modo === 'propio' }]}></i><b>{z.nombre}</b><span class="mono">{z.plazo}</span></li>)}</ul>
+  <p class="legend mono"><i class="dot on"></i> Reparto propio <i class="dot"></i> Transportista de ruta</p>
+</div></section>
+
+<section class="section" id="como-comprar"><div class="container">
+  <SectionHead n="07" label="Cómo comprar" title="Tres pasos, un solo mensaje." />
+  <ol class="steps"><li class="reveal"><span class="mono">01</span><h4>Cotiza</h4><p class="muted">Envía tu lista por WhatsApp: vidrio, perfiles y medidas.</p></li><li class="reveal"><span class="mono">02</span><h4>Confirma</h4><p class="muted">Te respondemos con precio y plazo. Pagas por transferencia, Yape o Plin.</p></li><li class="reveal"><span class="mono">03</span><h4>Recibe</h4><p class="muted">Pedido listo en 1–2 h, o entrega en tu provincia en 24–48 h.</p></li></ol>
+  <div class="reveal" style="margin-top:40px"><a class="btn btn-primary" href={waLink(MENSAJE_COTIZAR)} target="_blank" rel="noopener">Empezar mi cotización</a></div>
+</div></section>
+
+<section class="section alt" id="obras"><div class="container">
+  <SectionHead n="08" label="Obras" title="Trabajos reales en Huaraz y Áncash." row><a class="btn btn-secondary" href="/proyectos">Ver todos los proyectos</a></SectionHead>
+  <div class="grid g3">{obras.map((o) => <a href={`/proyectos/${o.id}`} class="obra reveal"><Image src={img(`obras/${o.data.carpeta}/portada.jpg`)} alt={o.data.titulo} widths={[500, 800]} sizes="(max-width:640px) 100vw, 400px" /><div class="ob-tx"><span class="mono">{o.data.lugar}</span><h4>{o.data.titulo}</h4></div></a>)}</div>
+</div></section>
+
+<section class="section" id="edu"><div class="container edu">
+  <div class="reveal"><p class="eyebrow">Respaldo</p><h2 style="margin-top:18px">Aluminio con respaldo de EDU HOLDING.</h2></div>
+  <div class="reveal ed-tx"><Image src={edu} alt="EDU HOLDING GROUP" height={56} class="edu-logo" /><p class="lead">Alianza desde 2026. Marcas Euro (serie básica de alta gama), Hermeti-K (serie europea termoacústica) y Maderacor (tacto madera). Aluminio Euro con certificación europea Qualanod y Qualicoat.</p></div>
+</div></section>
+
+<section class="pay" aria-label="Medios de pago"><div class="container"><p class="mono label">Pagos: transferencia, Yape y Plin</p></div>
+  <div class="pay-track"><div class="pt">{[...pagos, ...pagos, ...pagos, ...pagos].map((p) => <Image src={p.src} alt="" height={28} class="pg" />)}</div></div></section>
+
+<section class="section deep on-dark cta-f"><div class="container reveal"><h2>Cotiza por mayor en un solo mensaje.</h2><p class="lead" style="margin:18px 0 32px">Escríbenos por WhatsApp con tu lista y te respondemos con precio y plazo.</p><a class="btn btn-primary" href={waLink(MENSAJE_COTIZAR)} target="_blank" rel="noopener">Cotizar por WhatsApp</a></div></section>
+<style>
+  .fab { position: relative; min-height: 640px; display: grid; align-items: end; overflow: hidden; background: var(--al-ink-deep); } .fab-img { position: absolute; inset: -10% 0; } .fab-img :global(img) { width: 100%; height: 100%; object-fit: cover; } .fab::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,24,27,.1), rgba(20,24,27,.85)); }
+  .fab-in { position: relative; z-index: 2; padding-block: 80px; } .fab-card { display: grid; gap: 20px; max-width: 640px; justify-items: start; }
+  .tool { padding: 28px; display: grid; gap: 10px; text-decoration: none; } .n { color: var(--al-primary); font-size: 14px; }
+  .zl { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 32px; border-top: 1px solid var(--al-line); } .zl li { display: grid; grid-template-columns: 14px 1fr auto; gap: 12px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--al-line); } .zl span { color: var(--al-ink-muted); font-size: 13px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--al-ink-muted); display: inline-block; } .dot.on { background: var(--al-brand); border-color: var(--al-brand); } .legend { margin-top: 20px; font-size: 13px; color: var(--al-ink-muted); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; } .legend .dot + .dot, .legend .dot:nth-of-type(2) { margin-left: 18px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; position: relative; padding-top: 28px; } .steps::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--al-line); } .steps li { position: relative; display: grid; gap: 10px; } .steps li::before { content: ''; position: absolute; top: -29px; left: 0; width: 56px; height: 4px; background: var(--al-brand); } .steps .mono { color: var(--al-ink-muted); font-size: 14px; }
+  .obra { position: relative; display: block; aspect-ratio: 3/4; border-radius: var(--r-card); overflow: hidden; color: #fff; text-decoration: none; background: var(--al-ink); } .obra :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease); } .obra:hover :global(img) { transform: scale(1.04); } .obra::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(20,24,27,.9)); } .ob-tx { position: absolute; left: 24px; right: 24px; bottom: 22px; z-index: 2; display: grid; gap: 6px; } .ob-tx .mono { font-size: 12px; color: #d2d8dc; }
+  .edu { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; } .ed-tx { display: grid; gap: 24px; } .edu-logo { height: 56px; width: auto; }
+  .pay { padding: 40px 0 56px; background: var(--al-page); overflow: hidden; } .pay .label { margin-bottom: 20px; } .pay-track { overflow: hidden; } .pt { display: flex; gap: 72px; width: max-content; animation: pay 40s linear infinite; align-items: center; } .pay-track:hover .pt { animation-play-state: paused; } .pg { height: 28px; width: auto; filter: grayscale(1); opacity: .7; transition: all 200ms; } .pg:hover { filter: none; opacity: 1; } @keyframes pay { to { transform: translateX(-50%); } }
+  .cta-f h2 { max-width: 18ch; }
+  @media (max-width: 900px) { .steps, .edu { grid-template-columns: 1fr; } .fab { min-height: 520px; } }
+</style>
