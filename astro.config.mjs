@@ -5,6 +5,11 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://vidrieriaalpamayo.pe',
   output: 'static',
+  redirects: {
+    '/productos/vidrios': '/productos#vidrio',
+    '/productos/aluminios': '/productos#aluminio',
+    '/productos/accesorios': '/productos#accesorios',
+  },
   integrations: [sitemap()],
   build: { inlineStylesheets: 'auto' },
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
