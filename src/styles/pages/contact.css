@@ -1,0 +1,8 @@
+/* Portado de design/fuente/Contacto. */
+.cpath{display:flex;align-items:center;gap:18px;padding:26px 28px;border-radius:18px;border:1px solid var(--al-line);background:rgba(255,255,255,.85);text-decoration:none;color:var(--al-ink);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.cpath:hover{transform:translateY(-4px);box-shadow:0 24px 48px rgba(29,35,39,.12)}
+.cico{flex:none;width:52px;height:52px;border-radius:14px;background:var(--al-page);border:1px solid var(--al-line);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--al-primary)}
+.chipsel{all:unset;cursor:pointer;font:500 14px var(--font);padding:10px 16px;border-radius:999px;border:1px solid var(--al-line-strong);background:var(--al-surface);color:var(--al-ink);transition:all .2s}
+.chipsel:hover{border-color:var(--al-ink)}
+.chipsel.on{background:var(--al-ink);border-color:var(--al-ink);color:var(--al-surface)}
+.bubble{align-self:flex-end;max-width:86%;background:#d9fdd3;color:#111b21;font-size:15px;line-height:1.5;padding:12px 14px 8px;border-radius:12px 12px 2px 12px;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
