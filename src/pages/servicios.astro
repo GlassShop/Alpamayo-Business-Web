@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import TitleLines from '../components/ui/TitleLines.astro';
 import ThreadNode from '../components/ui/ThreadNode.astro';
 import BandCta from '../components/ui/BandCta.astro';
 import CutBoard from '../components/ui/CutBoard.astro';
@@ -42,10 +43,10 @@ const proceso = [
     <div class="wrap hero">
       <div class="intro">
         <div class="tx">
-          <nav class="crumb rise" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <b>Servicios</b></nav>
-          <h1 class="h1 rise d1">Cortamos, optimizamos y fabricamos.</h1>
+          <nav class="crumb fade-in" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <b>Servicios</b></nav>
+          <h1 class="h1"><TitleLines lines={['Cortamos,', 'optimizamos', 'y fabricamos.']} /></h1>
         </div>
-        <p class="lead rise d2">Además de vender por mayor, ponemos el taller a tu servicio: aprovechamos al máximo tu vidrio, medimos en obra y fabricamos e instalamos.</p>
+        <p class="lead fade-in">Además de vender por mayor, ponemos el taller a tu servicio: aprovechamos al máximo tu vidrio, medimos en obra y fabricamos e instalamos.</p>
       </div>
       <div class="tiles rise d3">
         {mosaicos.map((m, i) => (

@@ -244,3 +244,11 @@ a:hover{color:var(--al-primary)}
 .no-motion .board .cut-head,
 .no-motion .board .shine,
 .no-motion .board .stacked i + i { display: none; }
+
+/* Entrada de las portadas interiores: una sola vez, al cargar. */
+.ln { display: block; overflow: hidden; padding: .14em 0 .12em; margin: -.14em 0 -.12em; }
+.ln > span { display: block; }
+html.js:not(.no-motion) .ln > span { animation: line-up .9s var(--ease-out) calc(var(--i) * 90ms) both; }
+html.js:not(.no-motion) .fade-in { animation: fade-in .9s var(--ease-out) .35s both; }
+@keyframes line-up { from { transform: translateY(115%); } to { transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }

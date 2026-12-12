@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import TitleLines from '../../components/ui/TitleLines.astro';
 import ThreadNode from '../../components/ui/ThreadNode.astro';
 import BandCta from '../../components/ui/BandCta.astro';
 import ProjectCard from '../../components/ui/ProjectCard.astro';
@@ -25,9 +26,9 @@ const d = destacado!.data.obra;
   <section class="sec">
     <div class="wrap hero">
       <div class="tx">
-        <nav class="crumb rise" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <b>Proyectos</b></nav>
-        <h1 class="h1 rise d1">Obras en Áncash.</h1>
-        <p class="lead rise d2">Además de distribuir, fabricamos e instalamos. Estas son algunas obras hechas con nuestro aluminio y nuestro vidrio.</p>
+        <nav class="crumb fade-in" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <b>Proyectos</b></nav>
+        <h1 class="h1"><TitleLines lines={['Obras en', 'Áncash.']} /></h1>
+        <p class="lead fade-in">Además de distribuir, fabricamos e instalamos. Estas son algunas obras hechas con nuestro aluminio y nuestro vidrio.</p>
       </div>
       <div class="filters rise d3" role="group" aria-label="Filtrar por tipo de obra">
         {categorias.map((c, i) => <button type="button" class:list={['tabbtn', { on: i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'} data-cat={c.c}>{c.c}<span>{c.n}</span></button>)}

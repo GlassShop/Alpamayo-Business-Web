@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import TitleLines from '../components/ui/TitleLines.astro';
 import ThreadNode from '../components/ui/ThreadNode.astro';
 import BandCta from '../components/ui/BandCta.astro';
 import Faq from '../components/ui/Faq.astro';
@@ -26,9 +27,9 @@ const pasos = [
 >
   <section class="sec">
     <div class="wrap hero">
-      <nav class="crumb rise" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <b>Distribución</b></nav>
-      <h1 class="rise d1">Nosotros vamos a tu obra.</h1>
-      <div class="row rise d2">
+      <nav class="crumb fade-in" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <b>Distribución</b></nav>
+      <h1><TitleLines lines={['Nosotros vamos', 'a tu obra.']} /></h1>
+      <div class="row fade-in">
         <p class="lead">Salimos del almacén de Huaraz a las {provincias} provincias de Áncash. Tú pides por WhatsApp; nosotros nos encargamos de que llegue.</p>
         <div class="stats">
           <div class="stat r"><b>Mismo día</b><span>Huaraz y Carhuaz</span></div>

@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import TitleLines from '../components/ui/TitleLines.astro';
 import ThreadNode from '../components/ui/ThreadNode.astro';
 import Visit from '../components/home/Visit.astro';
 import { empresa, waLink } from '../data/empresa';
@@ -25,10 +26,10 @@ const FONO = 'M8.8 8.2c.2-.4.5-.4.8-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-
 >
   <section class="sec">
     <div class="wrap hero">
-      <nav class="crumb rise" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <b>Contacto</b></nav>
+      <nav class="crumb fade-in" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <b>Contacto</b></nav>
       <div class="intro">
-        <h1 class="rise d1">Cotiza por mayor.</h1>
-        <p class="lead rise d2">Un mensaje con tu lista y tu provincia. Te respondemos en menos de 24 horas con precio, plazo y envío.</p>
+        <h1><TitleLines lines={['Cotiza por', 'mayor.']} /></h1>
+        <p class="lead fade-in">Un mensaje con tu lista y tu provincia. Te respondemos en menos de 24 horas con precio, plazo y envío.</p>
       </div>
       <div class="paths rise d3">
         <a class="cpath main" href={waLink('Hola Alpamayo, quiero cotizar por mayor.')} target="_blank" rel="noopener">
