@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { img } from '../../data/images';
+interface Props { proyecto: CollectionEntry<'proyectos'>; variante?: 'lista' | 'mini' }
+const { proyecto, variante = 'lista' } = Astro.props;
+const o = proyecto.data.obra;
+---
+<a class:list={['card2', 'pcard2', variante]} href={`/proyectos/${proyecto.id}`}>
+  <div class="pimg">
+    <Image src={img(o.foto)} alt={o.alt} widths={[420, 840]} sizes="(max-width: 720px) 100vw, 600px" />
+    <span class="pedge"></span>
+    {variante === 'lista' && <span class="chip2 cat">{o.categoria}</span>}
+  </div>
+  <div class="body">
+    <b>{o.titulo}</b>
+    <span class="mono">{o.lugar}</span>
+    {variante === 'lista' && <><p class="p">{o.texto}</p><span class="lnk">Ver proyecto →</span></>}
+  </div>
+</a>
+<style>
+  .pimg { position: relative; overflow: hidden; height: 360px; }
+  .pimg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cat { position: absolute; left: 18px; top: 18px; background: rgba(255,255,255,.9); }
+  .body { padding: 26px 26px 28px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  b { font-size: 24px; line-height: 1.15; }
+  .mono { font-size: 13px; color: var(--al-ink-faint); }
+  .p { font-size: 15px; }
+  .lnk { margin-top: 6px; }
+  .mini .pimg { height: 260px; }
+  .mini .body { padding: 22px; gap: 6px; }
+  .mini b { font-size: 20px; }
+  .mini .mono { font-size: 12px; }
+  @media (max-width: 720px) { .pimg, .mini .pimg { height: 240px; } }
+</style>
