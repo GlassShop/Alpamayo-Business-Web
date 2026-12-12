@@ -11,6 +11,21 @@ export const onPage = (fn: () => void | (() => void)) => {
 };
 
 onPage(() => {
+  // Se separa la flecha final para poder moverla sola.
+  document.querySelectorAll<HTMLElement>('main :is(a, button)').forEach((el) => {
+    const last = el.lastChild;
+    if (!(last instanceof Text) || el.querySelector('.flecha')) return;
+    const found = last.textContent!.match(/^([\s\S]*\S)\s*([→↓])\s*$/);
+    if (!found) return;
+    const arrow = document.createElement('span');
+    arrow.className = `flecha${found[2] === '↓' ? ' baja' : ''}`;
+    arrow.textContent = found[2]!;
+    // Un solo hijo: en los botones flexibles el espacio no se pierde.
+    const text = document.createElement('span');
+    text.append(`${found[1]} `, arrow);
+    last.replaceWith(text);
+  });
+
   const burger = document.querySelector<HTMLButtonElement>('[data-burger]');
   const nav = document.querySelector<HTMLElement>('[data-nav]');
   const setOpen = (open: boolean) => {

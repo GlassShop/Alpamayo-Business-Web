@@ -209,3 +209,16 @@ html.js:not(.no-motion) [data-reveal='band'].is-in .stripes span { animation: st
 html.js:not(.no-motion) [data-reveal='band'].is-in .stripes span:nth-child(2) { animation-delay: .12s; }
 html.js:not(.no-motion) [data-reveal='band'].is-in .stripes span:nth-child(3) { animation-delay: .24s; }
 @keyframes stripe-in { from { opacity: 0; transform: translate(60px, -70px); } }
+
+/* Respuesta común de botones y enlaces: suben un poco, y la flecha avanza. */
+.flecha { display: inline-block; transition: translate .3s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  :is(.btnr, .btng, .cta, .outline, .btn, .tabbtn, .chipsel, .p3b) { transition: translate .25s var(--ease-out), box-shadow .25s var(--ease-out), background-color .2s, border-color .2s, color .2s, transform .16s var(--ease-out); }
+  :is(.btnr, .btng, .cta, .outline, .btn, .tabbtn, .chipsel, .p3b):hover { translate: 0 -2px; box-shadow: 0 10px 22px rgba(29,35,39,.12); }
+  :is(.btnr, .cta):hover { box-shadow: 0 12px 26px rgba(200,16,27,.28); }
+  :is(.btnr, .btng, .cta, .outline, .btn, .tabbtn, .chipsel, .p3b):active { translate: 0 0; }
+  :is(a, button):hover .flecha { translate: 5px 0; }
+  :is(a, button):hover .flecha.baja { translate: 0 4px; }
+  .zbtn:hover { translate: 4px 0; }
+  .faq-q:hover span { background: var(--al-ink); border-color: var(--al-ink); color: var(--al-surface); }
+}
