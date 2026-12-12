@@ -1,10 +1,10 @@
 # Vidriería Alpamayo — Business Web
 
 Sitio web de Vidriería Alpamayo (distribuidor mayorista de vidrio y aluminio, Huaraz, desde 1995).
-El plan completo está en [`docs/plan-rediseno-alpamayo.md`](docs/plan-rediseno-alpamayo.md).
+El diseño aprobado está en `design/` y las reglas de implementación en [`docs/implementar-diseno.md`](docs/implementar-diseno.md); ambos mandan sobre el plan inicial ([`docs/plan-rediseno-alpamayo.md`](docs/plan-rediseno-alpamayo.md)).
 
 ## Stack
-Astro (salida estática) · TypeScript · CSS propio con variables · GSAP + ScrollTrigger · Three.js (portada y visor de perfiles) · `@fontsource` (IBM Plex).
+Astro (salida estática) · TypeScript · CSS propio con variables · Canvas 2D (visor de perfiles) · GSAP (solo en el optimizador) · `@fontsource` (IBM Plex).
 
 ## Comandos
 ```bash
