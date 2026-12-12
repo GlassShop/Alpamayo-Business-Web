@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import { getCollection } from 'astro:content';
+import { waLink } from '../../data/empresa';
+const v = (await getCollection('vidrios')).sort((a, b) => a.data.orden - b.data.orden);
+---
+<BaseLayout title="Vidrios: templado, laminado, insulado y más | Vidriería Alpamayo" description="Vidrio por pie² cortado a medida y planchas enteras de 214 × 330 cm. Templado, laminado, insulado, reflejante, polarizado, catedral, arenado y texturizado en Huaraz.">
+  <PageHero label="Productos · Vidrios" title="Vidrio por pie² o m², cortado a medida." lead="Dos listas de precio: pública y vidriero. También planchas enteras (por ejemplo 214 × 330 cm) y espejos. Elige tipo y espesor y pídelo por WhatsApp.">
+    <div slot="actions" class="btn-row"><a class="btn btn-secondary" href="/optimizador">Optimizar mi plancha</a></div>
+  </PageHero>
+  <section class="section"><div class="container grid g2">{v.map((g) => <div class="card reveal vi" data-vidrio><div><h3>{g.data.nombre}</h3><p class="muted">{g.data.resumen}</p></div><div><p class="label">{g.data.etiqueta}</p><div class="chips" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">{g.data.variantes.map((x, i) => <button class="chip" type="button" aria-pressed={i === 0} data-opt={x}>{x}</button>)}</div></div><a class="btn btn-primary btn-sm add" target="_blank" rel="noopener" data-nombre={g.data.nombre} href={waLink(`Hola Alpamayo, quiero cotizar vidrio ${g.data.nombre} ${g.data.variantes[0]}.`)}>Pedir {g.data.nombre.toLowerCase()} por WhatsApp</a></div>)}</div></section>
+  <script>
+    import { waLink } from '../../data/empresa';
+    document.addEventListener('astro:page-load', () => document.querySelectorAll<HTMLElement>('[data-vidrio]').forEach((c) => {
+      const a = c.querySelector<HTMLAnchorElement>('.add')!;
+      c.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-opt]'); if (!b) return; c.querySelectorAll('[data-opt]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); a.href = waLink(`Hola Alpamayo, quiero cotizar vidrio ${a.dataset.nombre} ${b.dataset.opt}.`); });
+    }));
+  </script>
+  <style>.vi { padding: 32px; display: grid; gap: 24px; align-content: start; } .vi .btn { justify-self: start; }</style>
+</BaseLayout>

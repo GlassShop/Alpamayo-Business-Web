@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import { waLink } from '../../data/empresa';
+const items = ['Barras', 'Platinas', 'Tubos', 'Ángulos', 'Rieles', 'Perfiles de ducha'];
+---
+<BaseLayout title="Aluminio convencional y accesorios | Vidriería Alpamayo" description="Barras, platinas, tubos, ángulos, rieles y perfiles de ducha de aluminio, más accesorios para ventanas, mamparas y puertas. Huaraz, Áncash.">
+  <PageHero label="Productos · Accesorios" title="Aluminio convencional y accesorios." lead="Perfiles de uso general y los accesorios para armar ventanas, mamparas y puertas. Pídenos por WhatsApp con la lista de lo que necesitas.">
+    <div slot="actions"><a class="btn btn-primary" href={waLink('Hola Alpamayo, quiero cotizar aluminio convencional y accesorios.')} target="_blank" rel="noopener">Cotizar accesorios</a></div>
+  </PageHero>
+  <section class="section"><div class="container"><div class="grid g3">{items.map((i) => <div class="card reveal" style="padding:28px"><h4>{i}</h4><p class="muted">Aluminio convencional. Consulta medidas y acabados disponibles.</p></div>)}</div>
+  <p class="muted reveal" style="margin-top:40px">El catálogo completo de aluminio convencional está en el catálogo técnico del fabricante; te enviamos las páginas que necesites.</p></div></section>
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import SeriesCard from '../../components/catalog/SeriesCard.astro';
+import { getCollection } from 'astro:content';
+import { acabados } from '../../data/acabados';
+const all = (await getCollection('series')).sort((a, b) => a.data.orden - b.data.orden);
+const marcas: [string, string, string][] = [['Euro', 'Serie básica de alta gama', 'Euro'], ['Hermeti-K', 'Serie europea termoacústica', 'Hermeti-K'], ['Maderacor', 'Tacto madera', 'Maderacor'], ['Más series', 'Ventana practicable y puerta plegadiza', 'Por confirmar']];
+const usos = [['todos', 'Todos'], ['ventana', 'Ventana'], ['mampara', 'Mampara'], ['puerta', 'Puerta'], ['muro-cortina', 'Fachada'], ['perfiles', 'Perfiles']];
+---
+<BaseLayout title="Series de aluminio Euro, Hermeti-K y Maderacor | Vidriería Alpamayo" description="Series de aluminio para ventanas, mamparas, puertas y muro cortina: Euro 20, 25, 35, 3831, 42, 45; Hermeti-K VT-62, MP-80, PB-71; Maderacor. Huaraz, Áncash.">
+  <PageHero label="Productos · Aluminios" title="Series de aluminio Euro, Hermeti-K y Maderacor." lead="Cada serie tiene perfiles, acabados, fórmulas de corte y ficha técnica. Filtra por uso.">
+    <div slot="visual" class="acs">{Object.values(acabados).map((a) => <div><i style={`background:${a.color}`}></i><span class="mono">{a.nombre}{a.nuevo ? ' · Nuevo' : ''}</span></div>)}</div>
+  </PageHero>
+  <section class="section"><div class="container">
+    <div class="chips" role="group" aria-label="Filtrar por uso" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px">{usos.map(([k, t], i) => <button class="chip" aria-pressed={i === 0} data-f={k}>{t}</button>)}</div>
+    {marcas.map(([titulo, sub, m]) => { const l = all.filter((s) => s.data.marca === m); return l.length ? <div class="grupo" style="margin-bottom:56px"><div class="reveal" style="margin-bottom:20px"><h3>{titulo}</h3><p class="muted">{sub}</p></div><div class="grid g3">{l.map((s) => <div data-tipo={s.data.tipo}><SeriesCard serie={s} /></div>)}</div></div> : null; })}
+    <p class="vacio muted" hidden>No hay series para ese filtro.</p>
+  </div></section>
+  <script>
+    document.addEventListener('astro:page-load', () => {
+      const bs = document.querySelectorAll<HTMLButtonElement>('[data-f]'); const items = document.querySelectorAll<HTMLElement>('[data-tipo]');
+      bs.forEach((b) => b.addEventListener('click', () => { bs.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); const f = b.dataset.f; items.forEach((i) => (i.hidden = !(f === 'todos' || i.dataset.tipo === f)));
+        document.querySelectorAll<HTMLElement>('.grupo').forEach((g) => (g.hidden = ![...g.querySelectorAll<HTMLElement>('[data-tipo]')].some((i) => !i.hidden))); }));
+    });
+  </script>
+  <style>.acs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .acs div { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--al-line); border-radius: 10px; padding: 14px; } .acs i { width: 28px; height: 28px; border-radius: 4px; border: 1px solid var(--al-line-strong); flex: none; } .acs span { font-size: 13px; } [hidden] { display: none !important; }</style>
+</BaseLayout>

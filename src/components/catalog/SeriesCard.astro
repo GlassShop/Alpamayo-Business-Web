@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { serie: CollectionEntry<'series'> }
+const { serie: s } = Astro.props;
+---
+<a class="card lift sc reveal" href={`/series/${s.id}`}>
+  <div class="top"><span class="mono code">{s.data.corto}</span>{s.data.marca !== 'Por confirmar' && <span class="tag">{s.data.marca}</span>}</div>
+  <h4>{s.data.uso}</h4><p class="muted">{s.data.resumen}</p>
+  <span class="more">Ver serie →</span>
+</a>
+<style>
+  .sc { padding: 24px; display: grid; gap: 12px; text-decoration: none; align-content: start; } .top { display: flex; justify-content: space-between; align-items: center; } .code { font-size: 30px; font-weight: 500; letter-spacing: -.02em; }
+  .more { font-size: 14px; font-weight: 500; color: var(--al-primary); margin-top: 6px; }
+</style>

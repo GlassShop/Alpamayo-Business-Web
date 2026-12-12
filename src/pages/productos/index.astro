@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import { getCollection } from 'astro:content';
+import { waLink } from '../../data/empresa';
+const v = await getCollection('vidrios'); const s = await getCollection('series');
+const lineas = [
+  ['/productos/vidrios', 'Vidrios', `${v.length} tipos`, 'Templado, laminado, insulado, reflejante, polarizado, catedral, arenado y texturizado, cortados a medida.'],
+  ['/productos/aluminios', 'Aluminios', `${s.length} series`, 'Series Euro, Hermeti-K y Maderacor, con perfiles, acabados y fórmulas de corte.'],
+  ['/productos/accesorios', 'Accesorios', 'Perfiles y herrajes', 'Aluminio convencional (barras, platinas, tubos, ángulos, rieles) y accesorios.'],
+];
+---
+<BaseLayout title="Productos: vidrio, aluminio y accesorios | Vidriería Alpamayo" description="Catálogo mayorista de vidrio, series de aluminio Euro y Hermeti-K, y accesorios. Huaraz, Áncash.">
+  <PageHero label="Productos" title="Vidrio, aluminio y accesorios para obra." lead="Elige una línea. Cada serie de aluminio tiene su ficha con perfiles, medidas y calculadora de cortes.">
+    <svg slot="visual" viewBox="0 0 300 220" aria-hidden="true"><rect x="40" y="20" width="150" height="170" fill="#e6eef1" stroke="#9fb4bd" stroke-width="2" transform="skewY(-6)"/><rect x="200" y="30" width="34" height="170" rx="3" fill="#b6b5b8"/><rect x="204" y="38" width="12" height="150" fill="#ec1420"/></svg>
+  </PageHero>
+  <section class="section"><div class="container grid g3">{lineas.map(([h, t, n, d]) => <a href={h} class="card lift reveal" style="padding:32px;display:grid;gap:14px;text-decoration:none"><span class="mono muted">{n}</span><h3>{t}</h3><p class="muted">{d}</p><span style="color:var(--al-primary);font-weight:500">Ver {t.toLowerCase()} →</span></a>)}</div>
+  <div class="container reveal" style="margin-top:56px"><p class="lead">¿No encuentras algo? <a href={waLink('Hola Alpamayo, busco un producto y no lo encuentro en el catálogo.')} target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p></div></section>
+</BaseLayout>
