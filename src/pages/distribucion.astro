@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { zonas } from '../data/zonas';
+import { empresa, waLink } from '../data/empresa';
+const pos: Record<string, [number, number]> = { santa: [110, 130], casma: [165, 215], huarmey: [225, 305], huaylas: [205, 75], yungay: [240, 135], carhuaz: [262, 185], huaraz: [280, 240], recuay: [305, 300], huari: [355, 245], otras: [330, 380] };
+---
+<BaseLayout hero="dark" title="Distribución en toda Áncash: reparto en 24–48 h | Vidriería Alpamayo" description="Reparto propio el mismo día en Huaraz y Carhuaz. Resto de Áncash por transportista de ruta en 24 h, máximo 48 h. Recojo en almacén en Huaraz.">
+  <section class="dist deep on-dark" data-hero-section>
+    <div class="container dist-in">
+      <div class="dtx"><p class="eyebrow">Distribución</p><h1>Llegamos a toda Áncash.</h1><p class="lead">Toca una provincia para ver cómo llega tu pedido. Reparto propio el mismo día en Huaraz y Carhuaz; el resto de la región por transportista de ruta.</p>
+        <div class="info card-d" aria-live="polite" data-info><span class="mono pl" data-modo></span><h3 data-nombre></h3><p class="lead" data-plazo></p><a class="btn btn-primary btn-sm" data-wa target="_blank" rel="noopener" href={waLink('Hola Alpamayo, quiero cotizar con entrega en Huaraz.')}>Cotizar para esta zona</a></div></div>
+      <div class="mapw"><svg viewBox="0 0 440 460" role="group" aria-label="Esquema de zonas de entrega en Áncash (no a escala)">
+        <path d="M70 90 L190 30 L300 120 L400 220 L380 330 L330 420 L250 400 L215 340 L150 280 L90 190 Z" fill="#20272b" stroke="#3a454b" stroke-width="1.5"/>
+        <path d="M70 90 L90 190 L150 280 L215 340" fill="none" stroke="#4b6a78" stroke-width="2" stroke-dasharray="4 5"/>
+        <text x="48" y="250" fill="#6d8794" font-family="IBM Plex Mono" font-size="11" transform="rotate(-62 48 250)">COSTA</text>
+        <text x="345" y="150" fill="#6d8794" font-family="IBM Plex Mono" font-size="11" transform="rotate(42 345 150)">CORDILLERA</text>
+        {zonas.map((z) => <g class="node" data-id={z.id} tabindex="0" role="button" aria-label={`${z.nombre}: ${z.plazo}`} transform={`translate(${pos[z.id][0]} ${pos[z.id][1]})`}><circle r="16" fill={z.modo === 'propio' ? '#ec1420' : '#14181b'} fill-opacity={z.modo === 'propio' ? 0.18 : 0} /><circle class="c" r="8" fill={z.modo === 'propio' ? '#ec1420' : '#14181b'} stroke={z.modo === 'propio' ? '#ec1420' : '#b6b5b8'} stroke-width="2" /><text y="-18" text-anchor="middle" font-family="IBM Plex Sans" font-size="12.5" fill="#fff">{z.id === 'otras' ? 'Otras provincias' : z.nombre}</text></g>)}
+      </svg><p class="mono note">Esquema de zonas, no a escala. <i class="dot on"></i> Reparto propio <i class="dot"></i> Transportista</p></div>
+    </div>
+  </section>
+  <section class="section"><div class="container grid g3">
+    <div class="reveal card" style="padding:28px"><span class="mono muted">Condiciones</span><h4 style="margin:8px 0">Mayoristas</h4><p class="muted">Venta por mayor a vidrieros, instaladores, constructoras, ingenieros y arquitectos. Lista de precios para vidrieros.</p></div>
+    <div class="reveal card" style="padding:28px"><span class="mono muted">Recojo</span><h4 style="margin:8px 0">En almacén, Huaraz</h4><p class="muted">{empresa.almacen}. Pedido de vidrio cortado listo en 1–2 horas.</p></div>
+    <div class="reveal card" style="padding:28px"><span class="mono muted">Pagos</span><h4 style="margin:8px 0">Transferencia, Yape y Plin</h4><p class="muted">BCP, BBVA, Interbank, Banco de la Nación, Yape y Plin.</p></div>
+  </div></section>
+  <script define:vars={{ zonas, wa: empresa.whatsapp }}>
+    document.addEventListener('astro:page-load', () => {
+      const info = document.querySelector('[data-info]'); if (!info) return;
+      const nodes = document.querySelectorAll('.node');
+      const sel = (id) => { const z = zonas.find((x) => x.id === id); if (!z) return; nodes.forEach((n) => n.classList.toggle('sel', n.dataset.id === id));
+        info.querySelector('[data-modo]').textContent = z.modo === 'propio' ? 'Reparto propio' : 'Transportista de ruta'; info.querySelector('[data-nombre]').textContent = z.nombre === 'Otras provincias de Áncash' ? z.nombre : z.nombre + (z.capital && z.capital !== z.nombre ? ' · ' + z.capital : '');
+        info.querySelector('[data-plazo]').textContent = 'Plazo: ' + z.plazo + '.'; info.querySelector('[data-wa]').href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Hola Alpamayo, quiero cotizar con entrega en ' + z.nombre + '.'); };
+      nodes.forEach((n) => { n.addEventListener('click', () => sel(n.dataset.id)); n.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sel(n.dataset.id); } }); });
+      sel('huaraz');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && window.gsap) {}
+    });
+  </script>
+  <style>
+    .dist { min-height: 100svh; padding: calc(var(--header-h) + 40px) 0 56px; display: grid; align-items: center; background: radial-gradient(900px 500px at 70% 50%, #232b30, var(--al-ink-deep) 70%); }
+    .dist-in { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; } .dtx { display: grid; gap: 22px; justify-items: start; } h1 { font-size: clamp(36px, 4.6vw, 60px); }
+    .card-d { border: 1px solid rgba(255,255,255,.14); border-radius: var(--r-card); padding: 24px; display: grid; gap: 10px; justify-items: start; background: rgba(255,255,255,.04); width: 100%; max-width: 460px; } .pl { color: var(--al-brand); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: #ff6b73; }
+    .mapw svg { width: 100%; height: auto; } .node { cursor: pointer; opacity: 0; animation: pop .5s var(--ease) forwards; } .node:nth-of-type(1) { animation-delay: .1s } .node:nth-of-type(2) { animation-delay: .2s } .node:nth-of-type(3) { animation-delay: .3s } .node:nth-of-type(4) { animation-delay: .4s } .node:nth-of-type(5) { animation-delay: .5s } .node:nth-of-type(6) { animation-delay: .6s } .node:nth-of-type(7) { animation-delay: .7s } .node:nth-of-type(8) { animation-delay: .8s } .node:nth-of-type(9) { animation-delay: .9s } .node:nth-of-type(10) { animation-delay: 1s }
+    @keyframes pop { from { opacity: 0; } to { opacity: 1; } } .node:hover .c, .node.sel .c { stroke: #fff; stroke-width: 3; r: 10; } .node.sel text { font-weight: 600; } .node:focus-visible { outline: none; } .node:focus-visible .c { stroke: #fff; stroke-width: 4; }
+    .note { font-size: 12px; color: #aab3ba; margin-top: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .dot { width: 9px; height: 9px; border-radius: 50%; border: 2px solid #b6b5b8; display: inline-block; } .dot.on { background: #ec1420; border-color: #ec1420; margin-left: 12px; }
+    @media (max-width: 900px) { .dist-in { grid-template-columns: 1fr; } .dist { min-height: auto; } }
+    @media (prefers-reduced-motion: reduce) { .node { animation: none; opacity: 1; } }
+  </style>
+</BaseLayout>
