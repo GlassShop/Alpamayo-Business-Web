@@ -1,0 +1,13 @@
+/* Portado de design/fuente/Productos. */
+.gcard svg{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.gcard:hover svg{transform:scale(1.08)}
+.gshine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.7) 45%,transparent 60%);background-size:250% 100%;background-position:120% 0;transition:background-position .9s}
+.gcard:hover .gshine{background-position:-30% 0}
+.scard{display:flex;flex-direction:column;gap:14px;padding:24px;text-decoration:none;color:var(--al-ink);min-height:230px}
+.fin{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.fin span{width:64px;height:64px;border-radius:50%;border:1px solid var(--al-line-strong);box-shadow:inset 0 6px 10px rgba(255,255,255,.35),inset 0 -6px 10px rgba(0,0,0,.18);transition:transform .3s}
+.fin:hover span{transform:scale(1.12)}
+.fin b{font-size:15px}
+.fin em{font-style:normal;font-size:12px;color:var(--al-ink-faint)}
+.accimg{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.accimg:hover{transform:scale(1.05)}
