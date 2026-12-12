@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alpamayo · Serie VT-62</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:inherit}a:hover{color:#c8101b}
+@keyframes rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes sweep{0%{transform:translateX(-30%) skewX(-20deg)}100%{transform:translateX(260%) skewX(-20deg)}}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes drop{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:none}}
+@keyframes inpane{from{opacity:0;transform:translateY(80px) skewX(-14deg)}to{opacity:1;transform:skewX(-14deg)}}
+.rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.5s}
+.bgzoom{animation:zoom 24s ease-in-out infinite alternate}
+.gp{animation:float 8s ease-in-out infinite}
+.shine{animation:sweep 6s cubic-bezier(.45,0,.2,1) infinite}
+.marquee{animation:marquee 45s linear infinite}
+.piece{animation:drop .7s cubic-bezier(.2,.7,.2,1) both}
+.card{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}.card:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(29,35,39,.14)}
+.card img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}.card:hover img{transform:scale(1.06)}
+.pane{flex:1;animation:inpane 1.1s cubic-bezier(.2,.7,.2,1) both;transition:flex-grow .7s cubic-bezier(.2,.7,.2,1)}
+.pane.photo:hover,.pane.open{flex-grow:3.2}
+.panes:hover .pane.open:not(:hover){flex-grow:1}
+.pane .info{opacity:0;transform:skewX(14deg) translateY(18px);transition:opacity .4s .12s,transform .5s .12s}
+.pane.photo:hover .info,.pane.open .info{opacity:1;transform:skewX(14deg)}
+.panes:hover .pane.open:not(:hover) .info{opacity:0;transition-delay:0s}
+.pane .short{transition:opacity .3s}
+.pane.photo:hover .short,.pane.open .short{opacity:0}
+.panes:hover .pane.open:not(:hover) .short{opacity:1}
+.pane .shade{opacity:.35;transition:opacity .5s}.pane.photo:hover .shade,.pane.open .shade{opacity:1}
+.panes:hover .pane.open:not(:hover) .shade{opacity:.35}
+.pane .vp{color:#fff;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:2px}.pane .vp:hover{border-color:#fff}
+.pane img{transform:skewX(14deg) scale(1.4);transition:transform .8s}.pane:hover img{transform:skewX(14deg) scale(1.3)}
+.card .more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1),opacity .35s}
+.card:hover .more{grid-template-rows:1fr;opacity:1}
+.card .more>div{overflow:hidden}
+.chip{font:500 13px 'IBM Plex Mono',monospace;padding:6px 10px;border:1px solid #cfd4d8;border-radius:999px;color:#1d2327;background:#fff}
+.card .lk{color:#c8101b;font-weight:600;font-size:15px;text-decoration:none}.card .lk:hover{text-decoration:underline}
+.card .hint{transition:opacity .3s}.card:hover .hint{opacity:0}
+.btn{transition:background .2s}.btn:hover{background:#a90d17;color:#fff}
+.ghost{transition:border-color .2s}.ghost:hover{border-color:#1d2327;color:#1d2327}
+@keyframes k1{0.000%{opacity:0}0.000%{opacity:0}0.031%{opacity:0;transform:translateY(10px)}2.177%{opacity:1;transform:none}32.027%{opacity:1}33.862%{opacity:0}100.000%{opacity:0}}
+@keyframes k2{0.000%{opacity:0}20.585%{opacity:0}21.828%{opacity:1}33.831%{opacity:1}33.862%{opacity:0}100.000%{opacity:0}}
+@keyframes k3{0.000%{opacity:0}20.709%{opacity:0}21.953%{opacity:1}33.831%{opacity:1}33.862%{opacity:0}100.000%{opacity:0}}
+@keyframes k4{0.000%{opacity:0}20.833%{opacity:0}22.077%{opacity:1}33.831%{opacity:1}33.862%{opacity:0}100.000%{opacity:0}}
+@keyframes k5{0.000%{opacity:0}20.958%{opacity:0}22.201%{opacity:1}33.831%{opacity:1}33.862%{opacity:0}100.000%{opacity:0}}
+@keyframes k6{0.000%{opacity:0}21.082%{opacity:0}22.326%{opacity:1}33.831%{opacity:1}33.862%{opacity:0}100.000%{opacity:0}}
+@keyframes k7{0.000%{opacity:0}21.206%{opacity:0}22.450%{opacity:1}33.831%{opacity:1}33.862%{opacity:0}100.000%{opacity:0}}
+@keyframes k8{0.000%{opacity:0}21.331%{opacity:0}22.575%{opacity:1}33.831%{opacity:1}33.862%{opacity:0}100.000%{opacity:0}}
+@keyframes k9{0.000%{opacity:0}21.455%{opacity:0}22.699%{opacity:1}33.831%{opacity:1}33.862%{opacity:0}100.000%{opacity:0}}
+@keyframes k10{0.000%{opacity:0}21.580%{opacity:0}22.823%{opacity:1}33.831%{opacity:1}33.862%{opacity:0}100.000%{opacity:0}}
+@keyframes k11{0.000%{opacity:0}21.704%{opacity:0}22.948%{opacity:1}33.831%{opacity:1}33.862%{opacity:0}100.000%{opacity:0}}
+@keyframes k12{0.000%{opacity:0}21.828%{opacity:0}23.072%{opacity:1}33.831%{opacity:1}33.862%{opacity:0}100.000%{opacity:0}}
+@keyframes k13{0.000%{opacity:0}21.953%{opacity:0}23.197%{opacity:1}33.831%{opacity:1}33.862%{opacity:0}100.000%{opacity:0}}
+@keyframes k14{0.000%{stroke-dashoffset:1}2.177%{stroke-dashoffset:1}3.483%{stroke-dashoffset:0}33.831%{stroke-dashoffset:0}33.862%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k15{0.000%{opacity:0;transform:translate(225px,0px)}2.177%{opacity:0;transform:translate(225px,0px)}2.270%{opacity:1;transform:translate(225.0px,15.0px)}3.352%{opacity:1;transform:translate(225.0px,192.6px)}3.483%{opacity:0;transform:translate(225px,214px)}100.000%{opacity:0;transform:translate(225px,214px)}}
+@keyframes k16{0.000%{stroke-dashoffset:1}3.731%{stroke-dashoffset:1}5.037%{stroke-dashoffset:0}33.831%{stroke-dashoffset:0}33.862%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k17{0.000%{opacity:0;transform:translate(0px,165px)}3.731%{opacity:0;transform:translate(0px,165px)}3.825%{opacity:1;transform:translate(15.8px,165.0px)}4.907%{opacity:1;transform:translate(202.5px,165.0px)}5.037%{opacity:0;transform:translate(225px,165px)}100.000%{opacity:0;transform:translate(225px,165px)}}
+@keyframes k18{0.000%{stroke-dashoffset:1}5.286%{stroke-dashoffset:1}6.592%{stroke-dashoffset:0}33.831%{stroke-dashoffset:0}33.862%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k19{0.000%{opacity:0;transform:translate(0px,40px)}5.286%{opacity:0;transform:translate(0px,40px)}5.379%{opacity:1;transform:translate(15.8px,40.0px)}6.461%{opacity:1;transform:translate(202.5px,40.0px)}6.592%{opacity:0;transform:translate(225px,40px)}100.000%{opacity:0;transform:translate(225px,40px)}}
+@keyframes k20{0.000%{stroke-dashoffset:1}6.841%{stroke-dashoffset:1}8.147%{stroke-dashoffset:0}33.831%{stroke-dashoffset:0}33.862%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k21{0.000%{opacity:0;transform:translate(175px,0px)}6.841%{opacity:0;transform:translate(175px,0px)}6.934%{opacity:1;transform:translate(175.0px,2.8px)}8.016%{opacity:1;transform:translate(175.0px,36.0px)}8.147%{opacity:0;transform:translate(175px,40px)}100.000%{opacity:0;transform:translate(175px,40px)}}
+@keyframes k22{0.000%{stroke-dashoffset:1}8.396%{stroke-dashoffset:1}9.701%{stroke-dashoffset:0}33.831%{stroke-dashoffset:0}33.862%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k23{0.000%{opacity:0;transform:translate(125px,0px)}8.396%{opacity:0;transform:translate(125px,0px)}8.489%{opacity:1;transform:translate(125.0px,2.8px)}9.571%{opacity:1;transform:translate(125.0px,36.0px)}9.701%{opacity:0;transform:translate(125px,40px)}100.000%{opacity:0;transform:translate(125px,40px)}}
+@keyframes k24{0.000%{stroke-dashoffset:1}9.950%{stroke-dashoffset:1}11.256%{stroke-dashoffset:0}33.831%{stroke-dashoffset:0}33.862%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k25{0.000%{opacity:0;transform:translate(75px,165px)}9.950%{opacity:0;transform:translate(75px,165px)}10.044%{opacity:1;transform:translate(75.0px,168.4px)}11.126%{opacity:1;transform:translate(75.0px,209.1px)}11.256%{opacity:0;transform:translate(75px,214px)}100.000%{opacity:0;transform:translate(75px,214px)}}
+@keyframes k26{0.000%{stroke-dashoffset:1}11.505%{stroke-dashoffset:1}12.811%{stroke-dashoffset:0}33.831%{stroke-dashoffset:0}33.862%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k27{0.000%{opacity:0;transform:translate(155px,165px)}11.505%{opacity:0;transform:translate(155px,165px)}11.598%{opacity:1;transform:translate(155.0px,168.4px)}12.680%{opacity:1;transform:translate(155.0px,209.1px)}12.811%{opacity:0;transform:translate(155px,214px)}100.000%{opacity:0;transform:translate(155px,214px)}}
+@keyframes k28{0.000%{stroke-dashoffset:1}13.060%{stroke-dashoffset:1}14.366%{stroke-dashoffset:0}33.831%{stroke-dashoffset:0}33.862%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k29{0.000%{opacity:0;transform:translate(270px,0px)}13.060%{opacity:0;transform:translate(270px,0px)}13.153%{opacity:1;transform:translate(270.0px,15.0px)}14.235%{opacity:1;transform:translate(270.0px,192.6px)}14.366%{opacity:0;transform:translate(270px,214px)}100.000%{opacity:0;transform:translate(270px,214px)}}
+@keyframes k30{0.000%{stroke-dashoffset:1}14.614%{stroke-dashoffset:1}15.920%{stroke-dashoffset:0}33.831%{stroke-dashoffset:0}33.862%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k31{0.000%{opacity:0;transform:translate(225px,145px)}14.614%{opacity:0;transform:translate(225px,145px)}14.708%{opacity:1;transform:translate(228.2px,145.0px)}15.790%{opacity:1;transform:translate(265.5px,145.0px)}15.920%{opacity:0;transform:translate(270px,145px)}100.000%{opacity:0;transform:translate(270px,145px)}}
+@keyframes k32{0.000%{stroke-dashoffset:1}16.169%{stroke-dashoffset:1}17.475%{stroke-dashoffset:0}33.831%{stroke-dashoffset:0}33.862%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k33{0.000%{opacity:0;transform:translate(270px,60px)}16.169%{opacity:0;transform:translate(270px,60px)}16.262%{opacity:1;transform:translate(274.2px,60.0px)}17.345%{opacity:1;transform:translate(324.0px,60.0px)}17.475%{opacity:0;transform:translate(330px,60px)}100.000%{opacity:0;transform:translate(330px,60px)}}
+@keyframes k34{0.000%{stroke-dashoffset:1}17.724%{stroke-dashoffset:1}19.030%{stroke-dashoffset:0}33.831%{stroke-dashoffset:0}33.862%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k35{0.000%{opacity:0;transform:translate(270px,110px)}17.724%{opacity:0;transform:translate(270px,110px)}17.817%{opacity:1;transform:translate(274.2px,110.0px)}18.899%{opacity:1;transform:translate(324.0px,110.0px)}19.030%{opacity:0;transform:translate(330px,110px)}100.000%{opacity:0;transform:translate(330px,110px)}}
+@keyframes k36{0.000%{opacity:0}20.585%{opacity:0}22.139%{opacity:1}32.027%{opacity:1}33.862%{opacity:0}100.000%{opacity:0}}
+@keyframes k37{0.000%{opacity:0}33.893%{opacity:0}33.924%{opacity:0;transform:translateY(10px)}36.070%{opacity:1;transform:none}65.920%{opacity:1}67.755%{opacity:0}100.000%{opacity:0}}
+@keyframes k38{0.000%{opacity:0}54.478%{opacity:0}55.721%{opacity:1}67.724%{opacity:1}67.755%{opacity:0}100.000%{opacity:0}}
+@keyframes k39{0.000%{opacity:0}54.602%{opacity:0}55.846%{opacity:1}67.724%{opacity:1}67.755%{opacity:0}100.000%{opacity:0}}
+@keyframes k40{0.000%{opacity:0}54.726%{opacity:0}55.970%{opacity:1}67.724%{opacity:1}67.755%{opacity:0}100.000%{opacity:0}}
+@keyframes k41{0.000%{opacity:0}54.851%{opacity:0}56.095%{opacity:1}67.724%{opacity:1}67.755%{opacity:0}100.000%{opacity:0}}
+@keyframes k42{0.000%{opacity:0}54.975%{opacity:0}56.219%{opacity:1}67.724%{opacity:1}67.755%{opacity:0}100.000%{opacity:0}}
+@keyframes k43{0.000%{opacity:0}55.100%{opacity:0}56.343%{opacity:1}67.724%{opacity:1}67.755%{opacity:0}100.000%{opacity:0}}
+@keyframes k44{0.000%{opacity:0}55.224%{opacity:0}56.468%{opacity:1}67.724%{opacity:1}67.755%{opacity:0}100.000%{opacity:0}}
+@keyframes k45{0.000%{opacity:0}55.348%{opacity:0}56.592%{opacity:1}67.724%{opacity:1}67.755%{opacity:0}100.000%{opacity:0}}
+@keyframes k46{0.000%{opacity:0}55.473%{opacity:0}56.716%{opacity:1}67.724%{opacity:1}67.755%{opacity:0}100.000%{opacity:0}}
+@keyframes k47{0.000%{opacity:0}55.597%{opacity:0}56.841%{opacity:1}67.724%{opacity:1}67.755%{opacity:0}100.000%{opacity:0}}
+@keyframes k48{0.000%{opacity:0}55.721%{opacity:0}56.965%{opacity:1}67.724%{opacity:1}67.755%{opacity:0}100.000%{opacity:0}}
+@keyframes k49{0.000%{opacity:0}55.846%{opacity:0}57.090%{opacity:1}67.724%{opacity:1}67.755%{opacity:0}100.000%{opacity:0}}
+@keyframes k50{0.000%{stroke-dashoffset:1}36.070%{stroke-dashoffset:1}37.376%{stroke-dashoffset:0}67.724%{stroke-dashoffset:0}67.755%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k51{0.000%{opacity:0;transform:translate(180px,0px)}36.070%{opacity:0;transform:translate(180px,0px)}36.163%{opacity:1;transform:translate(180.0px,15.0px)}37.245%{opacity:1;transform:translate(180.0px,192.6px)}37.376%{opacity:0;transform:translate(180px,214px)}100.000%{opacity:0;transform:translate(180px,214px)}}
+@keyframes k52{0.000%{stroke-dashoffset:1}37.624%{stroke-dashoffset:1}38.930%{stroke-dashoffset:0}67.724%{stroke-dashoffset:0}67.755%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k53{0.000%{opacity:0;transform:translate(0px,100px)}37.624%{opacity:0;transform:translate(0px,100px)}37.718%{opacity:1;transform:translate(12.6px,100.0px)}38.800%{opacity:1;transform:translate(162.0px,100.0px)}38.930%{opacity:0;transform:translate(180px,100px)}100.000%{opacity:0;transform:translate(180px,100px)}}
+@keyframes k54{0.000%{stroke-dashoffset:1}39.179%{stroke-dashoffset:1}40.485%{stroke-dashoffset:0}67.724%{stroke-dashoffset:0}67.755%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k55{0.000%{opacity:0;transform:translate(60px,0px)}39.179%{opacity:0;transform:translate(60px,0px)}39.272%{opacity:1;transform:translate(60.0px,7.0px)}40.354%{opacity:1;transform:translate(60.0px,90.0px)}40.485%{opacity:0;transform:translate(60px,100px)}100.000%{opacity:0;transform:translate(60px,100px)}}
+@keyframes k56{0.000%{stroke-dashoffset:1}40.734%{stroke-dashoffset:1}42.040%{stroke-dashoffset:0}67.724%{stroke-dashoffset:0}67.755%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k57{0.000%{opacity:0;transform:translate(0px,55px)}40.734%{opacity:0;transform:translate(0px,55px)}40.827%{opacity:1;transform:translate(4.2px,55.0px)}41.909%{opacity:1;transform:translate(54.0px,55.0px)}42.040%{opacity:0;transform:translate(60px,55px)}100.000%{opacity:0;transform:translate(60px,55px)}}
+@keyframes k58{0.000%{stroke-dashoffset:1}42.289%{stroke-dashoffset:1}43.595%{stroke-dashoffset:0}67.724%{stroke-dashoffset:0}67.755%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k59{0.000%{opacity:0;transform:translate(110px,0px)}42.289%{opacity:0;transform:translate(110px,0px)}42.382%{opacity:1;transform:translate(110.0px,7.0px)}43.464%{opacity:1;transform:translate(110.0px,90.0px)}43.595%{opacity:0;transform:translate(110px,100px)}100.000%{opacity:0;transform:translate(110px,100px)}}
+@keyframes k60{0.000%{stroke-dashoffset:1}43.843%{stroke-dashoffset:1}45.149%{stroke-dashoffset:0}67.724%{stroke-dashoffset:0}67.755%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k61{0.000%{opacity:0;transform:translate(110px,55px)}43.843%{opacity:0;transform:translate(110px,55px)}43.937%{opacity:1;transform:translate(114.9px,55.0px)}45.019%{opacity:1;transform:translate(173.0px,55.0px)}45.149%{opacity:0;transform:translate(180px,55px)}100.000%{opacity:0;transform:translate(180px,55px)}}
+@keyframes k62{0.000%{stroke-dashoffset:1}45.398%{stroke-dashoffset:1}46.704%{stroke-dashoffset:0}67.724%{stroke-dashoffset:0}67.755%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k63{0.000%{opacity:0;transform:translate(180px,170px)}45.398%{opacity:0;transform:translate(180px,170px)}45.491%{opacity:1;transform:translate(190.5px,170.0px)}46.573%{opacity:1;transform:translate(315.0px,170.0px)}46.704%{opacity:0;transform:translate(330px,170px)}100.000%{opacity:0;transform:translate(330px,170px)}}
+@keyframes k64{0.000%{stroke-dashoffset:1}46.953%{stroke-dashoffset:1}48.259%{stroke-dashoffset:0}67.724%{stroke-dashoffset:0}67.755%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k65{0.000%{opacity:0;transform:translate(180px,55px)}46.953%{opacity:0;transform:translate(180px,55px)}47.046%{opacity:1;transform:translate(190.5px,55.0px)}48.128%{opacity:1;transform:translate(315.0px,55.0px)}48.259%{opacity:0;transform:translate(330px,55px)}100.000%{opacity:0;transform:translate(330px,55px)}}
+@keyframes k66{0.000%{stroke-dashoffset:1}48.507%{stroke-dashoffset:1}49.813%{stroke-dashoffset:0}67.724%{stroke-dashoffset:0}67.755%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k67{0.000%{opacity:0;transform:translate(235px,55px)}48.507%{opacity:0;transform:translate(235px,55px)}48.601%{opacity:1;transform:translate(235.0px,63.0px)}49.683%{opacity:1;transform:translate(235.0px,158.5px)}49.813%{opacity:0;transform:translate(235px,170px)}100.000%{opacity:0;transform:translate(235px,170px)}}
+@keyframes k68{0.000%{stroke-dashoffset:1}50.062%{stroke-dashoffset:1}51.368%{stroke-dashoffset:0}67.724%{stroke-dashoffset:0}67.755%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k69{0.000%{opacity:0;transform:translate(250px,170px)}50.062%{opacity:0;transform:translate(250px,170px)}50.155%{opacity:1;transform:translate(250.0px,173.1px)}51.238%{opacity:1;transform:translate(250.0px,209.6px)}51.368%{opacity:0;transform:translate(250px,214px)}100.000%{opacity:0;transform:translate(250px,214px)}}
+@keyframes k70{0.000%{stroke-dashoffset:1}51.617%{stroke-dashoffset:1}52.923%{stroke-dashoffset:0}67.724%{stroke-dashoffset:0}67.755%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k71{0.000%{opacity:0;transform:translate(290px,170px)}51.617%{opacity:0;transform:translate(290px,170px)}51.710%{opacity:1;transform:translate(290.0px,173.1px)}52.792%{opacity:1;transform:translate(290.0px,209.6px)}52.923%{opacity:0;transform:translate(290px,214px)}100.000%{opacity:0;transform:translate(290px,214px)}}
+@keyframes k72{0.000%{opacity:0}54.478%{opacity:0}56.032%{opacity:1}65.920%{opacity:1}67.755%{opacity:0}100.000%{opacity:0}}
+@keyframes k73{0.000%{opacity:0}67.786%{opacity:0}67.817%{opacity:0;transform:translateY(10px)}69.963%{opacity:1;transform:none}98.134%{opacity:1}99.969%{opacity:0}100.000%{opacity:0}}
+@keyframes k74{0.000%{opacity:0}86.816%{opacity:0}88.060%{opacity:1}99.938%{opacity:1}99.969%{opacity:0}100.000%{opacity:0}}
+@keyframes k75{0.000%{opacity:0}86.940%{opacity:0}88.184%{opacity:1}99.938%{opacity:1}99.969%{opacity:0}100.000%{opacity:0}}
+@keyframes k76{0.000%{opacity:0}87.065%{opacity:0}88.308%{opacity:1}99.938%{opacity:1}99.969%{opacity:0}100.000%{opacity:0}}
+@keyframes k77{0.000%{opacity:0}87.189%{opacity:0}88.433%{opacity:1}99.938%{opacity:1}99.969%{opacity:0}100.000%{opacity:0}}
+@keyframes k78{0.000%{opacity:0}87.313%{opacity:0}88.557%{opacity:1}99.938%{opacity:1}99.969%{opacity:0}100.000%{opacity:0}}
+@keyframes k79{0.000%{opacity:0}87.438%{opacity:0}88.682%{opacity:1}99.938%{opacity:1}99.969%{opacity:0}100.000%{opacity:0}}
+@keyframes k80{0.000%{opacity:0}87.562%{opacity:0}88.806%{opacity:1}99.938%{opacity:1}99.969%{opacity:0}100.000%{opacity:0}}
+@keyframes k81{0.000%{opacity:0}87.687%{opacity:0}88.930%{opacity:1}99.938%{opacity:1}99.969%{opacity:0}100.000%{opacity:0}}
+@keyframes k82{0.000%{opacity:0}87.811%{opacity:0}89.055%{opacity:1}99.938%{opacity:1}99.969%{opacity:0}100.000%{opacity:0}}
+@keyframes k83{0.000%{opacity:0}87.935%{opacity:0}89.179%{opacity:1}99.938%{opacity:1}99.969%{opacity:0}100.000%{opacity:0}}
+@keyframes k84{0.000%{opacity:0}88.060%{opacity:0}89.303%{opacity:1}99.938%{opacity:1}99.969%{opacity:0}100.000%{opacity:0}}
+@keyframes k85{0.000%{stroke-dashoffset:1}69.963%{stroke-dashoffset:1}71.269%{stroke-dashoffset:0}99.938%{stroke-dashoffset:0}99.969%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k86{0.000%{opacity:0;transform:translate(205px,0px)}69.963%{opacity:0;transform:translate(205px,0px)}70.056%{opacity:1;transform:translate(205.0px,15.0px)}71.138%{opacity:1;transform:translate(205.0px,192.6px)}71.269%{opacity:0;transform:translate(205px,214px)}100.000%{opacity:0;transform:translate(205px,214px)}}
+@keyframes k87{0.000%{stroke-dashoffset:1}71.517%{stroke-dashoffset:1}72.823%{stroke-dashoffset:0}99.938%{stroke-dashoffset:0}99.969%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k88{0.000%{opacity:0;transform:translate(0px,60px)}71.517%{opacity:0;transform:translate(0px,60px)}71.611%{opacity:1;transform:translate(14.4px,60.0px)}72.693%{opacity:1;transform:translate(184.5px,60.0px)}72.823%{opacity:0;transform:translate(205px,60px)}100.000%{opacity:0;transform:translate(205px,60px)}}
+@keyframes k89{0.000%{stroke-dashoffset:1}73.072%{stroke-dashoffset:1}74.378%{stroke-dashoffset:0}99.938%{stroke-dashoffset:0}99.969%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k90{0.000%{opacity:0;transform:translate(140px,60px)}73.072%{opacity:0;transform:translate(140px,60px)}73.165%{opacity:1;transform:translate(140.0px,70.8px)}74.248%{opacity:1;transform:translate(140.0px,198.6px)}74.378%{opacity:0;transform:translate(140px,214px)}100.000%{opacity:0;transform:translate(140px,214px)}}
+@keyframes k91{0.000%{stroke-dashoffset:1}74.627%{stroke-dashoffset:1}75.933%{stroke-dashoffset:0}99.938%{stroke-dashoffset:0}99.969%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k92{0.000%{opacity:0;transform:translate(0px,140px)}74.627%{opacity:0;transform:translate(0px,140px)}74.720%{opacity:1;transform:translate(9.8px,140.0px)}75.802%{opacity:1;transform:translate(126.0px,140.0px)}75.933%{opacity:0;transform:translate(140px,140px)}100.000%{opacity:0;transform:translate(140px,140px)}}
+@keyframes k93{0.000%{stroke-dashoffset:1}76.182%{stroke-dashoffset:1}77.488%{stroke-dashoffset:0}99.938%{stroke-dashoffset:0}99.969%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k94{0.000%{opacity:0;transform:translate(65px,60px)}76.182%{opacity:0;transform:translate(65px,60px)}76.275%{opacity:1;transform:translate(65.0px,65.6px)}77.357%{opacity:1;transform:translate(65.0px,132.0px)}77.488%{opacity:0;transform:translate(65px,140px)}100.000%{opacity:0;transform:translate(65px,140px)}}
+@keyframes k95{0.000%{stroke-dashoffset:1}77.736%{stroke-dashoffset:1}79.042%{stroke-dashoffset:0}99.938%{stroke-dashoffset:0}99.969%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k96{0.000%{opacity:0;transform:translate(140px,105px)}77.736%{opacity:0;transform:translate(140px,105px)}77.830%{opacity:1;transform:translate(144.6px,105.0px)}78.912%{opacity:1;transform:translate(198.5px,105.0px)}79.042%{opacity:0;transform:translate(205px,105px)}100.000%{opacity:0;transform:translate(205px,105px)}}
+@keyframes k97{0.000%{stroke-dashoffset:1}79.291%{stroke-dashoffset:1}80.597%{stroke-dashoffset:0}99.938%{stroke-dashoffset:0}99.969%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k98{0.000%{opacity:0;transform:translate(140px,145px)}79.291%{opacity:0;transform:translate(140px,145px)}79.384%{opacity:1;transform:translate(144.6px,145.0px)}80.466%{opacity:1;transform:translate(198.5px,145.0px)}80.597%{opacity:0;transform:translate(205px,145px)}100.000%{opacity:0;transform:translate(205px,145px)}}
+@keyframes k99{0.000%{stroke-dashoffset:1}80.846%{stroke-dashoffset:1}82.152%{stroke-dashoffset:0}99.938%{stroke-dashoffset:0}99.969%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k100{0.000%{opacity:0;transform:translate(205px,85px)}80.846%{opacity:0;transform:translate(205px,85px)}80.939%{opacity:1;transform:translate(213.8px,85.0px)}82.021%{opacity:1;transform:translate(317.5px,85.0px)}82.152%{opacity:0;transform:translate(330px,85px)}100.000%{opacity:0;transform:translate(330px,85px)}}
+@keyframes k101{0.000%{stroke-dashoffset:1}82.400%{stroke-dashoffset:1}83.706%{stroke-dashoffset:0}99.938%{stroke-dashoffset:0}99.969%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k102{0.000%{opacity:0;transform:translate(205px,40px)}82.400%{opacity:0;transform:translate(205px,40px)}82.494%{opacity:1;transform:translate(213.8px,40.0px)}83.576%{opacity:1;transform:translate(317.5px,40.0px)}83.706%{opacity:0;transform:translate(330px,40px)}100.000%{opacity:0;transform:translate(330px,40px)}}
+@keyframes k103{0.000%{stroke-dashoffset:1}83.955%{stroke-dashoffset:1}85.261%{stroke-dashoffset:0}99.938%{stroke-dashoffset:0}99.969%{stroke-dashoffset:1}100.000%{stroke-dashoffset:1}}
+@keyframes k104{0.000%{opacity:0;transform:translate(270px,40px)}83.955%{opacity:0;transform:translate(270px,40px)}84.049%{opacity:1;transform:translate(270.0px,43.1px)}85.131%{opacity:1;transform:translate(270.0px,80.5px)}85.261%{opacity:0;transform:translate(270px,85px)}100.000%{opacity:0;transform:translate(270px,85px)}}
+@keyframes k105{0.000%{opacity:0}86.816%{opacity:0}88.371%{opacity:1}98.134%{opacity:1}99.969%{opacity:0}100.000%{opacity:0}}
+.cut-pc{fill:rgba(255,255,255,.3);stroke:rgba(29,35,39,.6);stroke-width:.6}
+.cut-scrap{fill:url(#cutscrap);stroke:rgba(29,35,39,.3);stroke-width:.6}
+.plan text{fill:rgba(29,35,39,.92);font:500 9px 'IBM Plex Sans',sans-serif;text-anchor:middle;dominant-baseline:central}
+.cut-line{fill:none;stroke:#1d2327;stroke-width:1.1;stroke-linecap:round;stroke-dasharray:1}
+.cut-head{fill:#ec1420}
+.cut-dim path{fill:none;stroke:rgba(29,35,39,.7);stroke-width:.6}
+.cut-dim text{fill:rgba(29,35,39,.9);font:500 8px 'IBM Plex Sans',sans-serif;text-anchor:middle}
+
+.wscene{position:relative;height:560px;border-radius:16px;overflow:hidden;background-color:#ece9e4;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),linear-gradient(180deg,#f1eee9 0%,#e7e3dd 100%);box-shadow:inset 0 0 120px rgba(80,70,60,.12)}
+.wlight{position:absolute;left:4%;right:4%;top:6%;bottom:8%;background:radial-gradient(60% 55% at 50% 45%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%);pointer-events:none}
+.wreveal{position:absolute;left:9%;right:9%;top:10%;bottom:24%;border-style:solid;border-width:18px 20px 8px 20px;border-color:#c4bdb2 #d7d1c7 #cfc8bd #e3ded6;box-shadow:0 0 0 1px rgba(90,80,70,.12)}
+.wreveal::before{content:'';position:absolute;inset:0;box-shadow:inset 0 10px 14px -6px rgba(40,32,24,.35),inset 8px 0 12px -8px rgba(40,32,24,.2);pointer-events:none;z-index:3}
+.wf{position:absolute;inset:0;display:flex;padding:12px 12px 16px;box-sizing:border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(0,0,0,.28),inset 1px 0 0 rgba(255,255,255,.35),inset -1px 0 0 rgba(0,0,0,.25)}
+.sash{position:relative;flex:1;padding:11px;box-sizing:border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(0,0,0,.35),inset 1px 0 0 rgba(255,255,255,.4),inset -1px 0 0 rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.18)}
+.sash.front{margin-left:-14px;z-index:2;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(0,0,0,.35),inset 1px 0 0 rgba(255,255,255,.4),inset -1px 0 0 rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.2),-9px 0 14px rgba(0,0,0,.28)}
+.glass{position:relative;height:100%;overflow:hidden;background-size:205% 112%;box-shadow:0 0 0 2px #1b1d1f,0 0 0 3px rgba(255,255,255,.18),inset 0 0 18px rgba(20,40,50,.18)}
+.glass::after{content:'';position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.08) 28%,rgba(255,255,255,0) 40%,rgba(255,255,255,.14) 58%,rgba(255,255,255,0) 66%),linear-gradient(180deg,rgba(210,232,238,.18),rgba(170,200,210,.12));pointer-events:none}
+.wshine{position:absolute;top:-10%;left:0;width:40%;height:120%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.5),rgba(255,255,255,0));z-index:1}
+.hdl{position:absolute;top:44%;width:7px;height:52px;border-radius:2px;z-index:3;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(0,0,0,.4),1px 2px 3px rgba(0,0,0,.35)}
+.hdl.l{left:2px}.hdl.r{right:2px}
+.wsill{position:absolute;left:6%;right:6%;top:76%;height:16px;background:linear-gradient(180deg,#f7f5f2 0%,#e6e1da 55%,#cfc9c0 100%);box-shadow:0 12px 18px -4px rgba(60,50,40,.25),0 1px 0 rgba(255,255,255,.8) inset;border-radius:1px}
+
+.m-sea{font:italic 400 13px 'IBM Plex Sans',sans-serif;fill:#7f97a3;letter-spacing:.06em}
+.m-range{font:600 9px 'IBM Plex Sans',sans-serif;fill:#9aa1a7;letter-spacing:.3em;text-anchor:middle}
+.m-peak path{fill:#ffffff;stroke:#9aa1a7;stroke-width:1}.m-peak text{font:500 10px 'IBM Plex Sans',sans-serif;fill:#8a9096}
+.m-route{fill:none;stroke:#1d2327;stroke-opacity:.35;stroke-width:1.3;stroke-dasharray:1;stroke-dashoffset:1;animation:mdraw 1.4s cubic-bezier(.4,0,.2,1) forwards}
+.m-route.same{stroke:#ec1420;stroke-opacity:1;stroke-width:2.4}
+@keyframes mdraw{to{stroke-dashoffset:0}}
+.m-truck{fill:#ec1420;offset-rotate:0deg;offset-distance:0%;opacity:0;animation:mtruck 3.6s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes mtruck{0%{offset-distance:0%;opacity:0}8%{opacity:1}85%{opacity:1}100%{offset-distance:100%;opacity:0}}
+.m-pulse{fill:none;stroke:#ec1420;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:mpulse 2.2s ease-out infinite}
+@keyframes mpulse{from{transform:scale(1);opacity:.7}to{transform:scale(3.4);opacity:0}}
+.m-hubt{font:600 14px 'IBM Plex Sans',sans-serif;fill:#1d2327}
+.m-name{font:500 12px 'IBM Plex Sans',sans-serif;fill:#3a4248}
+.m-city{cursor:pointer}.m-city .m-dot{transform-box:fill-box;transform-origin:center;transition:transform .25s}
+.m-city:hover .m-dot{transform:scale(1.7)}.m-city:hover .m-name{fill:#1d2327;font-weight:600}
+.m-tip{opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none}.m-tip text{font:600 11px 'IBM Plex Sans',sans-serif}
+.m-city:hover .m-tip{opacity:1;transform:none}
+
+.tl{position:relative;display:flex;flex-direction:column;gap:64px;padding-left:72px}
+.tl-track,.tl-fill{position:absolute;left:15px;top:14px;width:2px;bottom:120px;background:#e3e6e8}
+.tl-fill{background:#ec1420;bottom:auto;height:0;animation:tlfill 9s cubic-bezier(.4,0,.2,1) infinite}
+.tl-item{position:relative;display:flex;gap:20px;opacity:.32;animation:tlon 9s ease infinite}
+.tl-node{position:absolute;left:-72px;top:4px;width:22px;height:22px;margin-left:5px;border-radius:50%;background:#ffffff;border:2px solid #cfd4d8;box-sizing:border-box;animation:tlnode 9s ease infinite}
+.tl-num{position:absolute;left:-32px;top:5px;font:500 13px 'IBM Plex Mono',monospace;color:#c8101b}
+.s2,.s2 .tl-node{animation-delay:0s}
+.tl-pill{font:500 13px 'IBM Plex Sans',sans-serif;padding:7px 12px;border:1px solid #cfd4d8;border-radius:999px;background:#fff;color:#1d2327}
+@keyframes tlfill{0%,6%{height:0;opacity:1}33%{height:calc(50% - 60px)}60%,90%{height:calc(100% - 134px);opacity:1}97%{opacity:0;height:calc(100% - 134px)}100%{opacity:0;height:0}}
+.s1{animation-name:tl1}.s1 .tl-node{animation-name:tn1}
+.s2{animation-name:tl2}.s2 .tl-node{animation-name:tn2}
+.s3{animation-name:tl3}.s3 .tl-node{animation-name:tn3}
+@keyframes tl1{0%,3%{opacity:.32;transform:translateX(0)}8%,92%{opacity:1;transform:translateX(6px)}97%,100%{opacity:.32;transform:none}}
+@keyframes tl2{0%,30%{opacity:.32;transform:none}35%,92%{opacity:1;transform:translateX(6px)}97%,100%{opacity:.32;transform:none}}
+@keyframes tl3{0%,57%{opacity:.32;transform:none}62%,92%{opacity:1;transform:translateX(6px)}97%,100%{opacity:.32;transform:none}}
+@keyframes tn1{0%,3%{background:#fff;border-color:#cfd4d8;box-shadow:none}8%,92%{background:#ec1420;border-color:#ec1420;box-shadow:0 0 0 7px rgba(236,20,32,.15)}97%,100%{background:#fff;border-color:#cfd4d8;box-shadow:none}}
+@keyframes tn2{0%,30%{background:#fff;border-color:#cfd4d8;box-shadow:none}35%,92%{background:#ec1420;border-color:#ec1420;box-shadow:0 0 0 7px rgba(236,20,32,.15)}97%,100%{background:#fff;border-color:#cfd4d8;box-shadow:none}}
+@keyframes tn3{0%,57%{background:#fff;border-color:#cfd4d8;box-shadow:none}62%,92%{background:#ec1420;border-color:#ec1420;box-shadow:0 0 0 7px rgba(236,20,32,.15)}97%,100%{background:#fff;border-color:#cfd4d8;box-shadow:none}}
+
+.al-l{animation:all_ 12s cubic-bezier(.2,.7,.2,1) infinite}.al-r{animation:alr 12s cubic-bezier(.2,.7,.2,1) infinite}
+.al-line{transform-origin:center;animation:alline 12s cubic-bezier(.4,0,.2,1) infinite}
+.al-mid{animation:alfade 12s ease infinite;--a:17%}
+.al-t{animation:alup 12s ease infinite}
+.al-c{animation:alup 12s ease infinite}
+.al-c1{animation-name:alc1}.al-c2{animation-name:alc2}.al-c3{animation-name:alc3}.al-c4{animation-name:alc4}.al-c5{animation-name:alc5}
+@keyframes all_{0%{opacity:0;transform:translateX(-160px)}11%,93%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes alr{0%{opacity:0;transform:translateX(160px)}11%,93%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes alline{0%,10%{transform:scaleX(0)}17%,93%{transform:scaleX(1);opacity:1}98%,100%{transform:scaleX(1);opacity:0}}
+@keyframes alfade{0%,15%{opacity:0;transform:scale(.9)}19%,93%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes alup{0%,17%{opacity:0;transform:translateY(14px)}22%,93%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes alc1{0%,21%{opacity:0;transform:translateY(12px)}24%,93%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes alc2{0%,23%{opacity:0;transform:translateY(12px)}26%,93%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes alc3{0%,25%{opacity:0;transform:translateY(12px)}28%,93%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes alc4{0%,27%{opacity:0;transform:translateY(12px)}30%,93%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes alc5{0%,29%{opacity:0;transform:translateY(12px)}32%,93%{opacity:1;transform:none}98%,100%{opacity:0}}
+
+.fl{font-size:15px;color:#5b6670;text-decoration:none;transition:color .2s}.fl:hover{color:#c8101b}
+.fs{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid #cfd4d8;background:#fff;color:#1d2327;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.fs:hover{background:#c8101b;border-color:#c8101b;color:#fff;transform:translateY(-3px)}
+.fwm{font-weight:700;font-size:232px;line-height:.8;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px #d5d9dc;margin:72px 0 -28px;white-space:nowrap;user-select:none;background:linear-gradient(90deg,#e7e9eb,#f4f5f6 70%);-webkit-background-clip:text;background-clip:text}
+
+.v-lbl{font:italic 12px 'IBM Plex Sans',sans-serif;fill:#8fa6b0}
+.v-city{font:700 22px 'IBM Plex Sans',sans-serif;letter-spacing:.3em;fill:#c9ced2}
+.v-pin{animation:vdrop .9s cubic-bezier(.2,.7,.2,1.2) both}
+@keyframes vdrop{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:none}}
+.v-pulse{fill:none;stroke:#ec1420;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:mpulse 2.4s ease-out infinite}
+.v-t{font:600 13px 'IBM Plex Sans',sans-serif;fill:#1d2327}.v-s{font:400 12px 'IBM Plex Sans',sans-serif;fill:#5b6670}
+.v-card rect{filter:drop-shadow(0 6px 12px rgba(29,35,39,.12))}
+.v-sede{transition:background .25s,padding .25s}.v-sede:hover{background:#f8f9fa;padding-left:12px;padding-right:12px}
+
+.stage{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(40% 4% at 85% 22%,rgba(159,180,189,.18),transparent),radial-gradient(45% 4% at 10% 41%,rgba(236,20,32,.05),transparent),radial-gradient(50% 5% at 90% 63%,rgba(159,180,189,.16),transparent),radial-gradient(40% 4% at 15% 82%,rgba(182,181,184,.2),transparent),linear-gradient(180deg,#f6f7f8 0%,#f1f4f6 18%,#f8f8f7 34%,#f2f5f7 52%,#f7f6f4 68%,#f1f4f6 84%,#f4f5f6 100%)}
+.mtn{position:absolute;left:0;right:0;background:url(../assets/huaraz-fondo.jpg) center/cover no-repeat;opacity:.2;filter:saturate(.75);-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+.flo{position:absolute;animation:flo 12s ease-in-out infinite;transform:rotate(var(--r))}
+@keyframes flo{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-26px) rotate(calc(var(--r) + 4deg))}}
+.thr{position:absolute;left:44px;top:960px;bottom:520px;width:1px;background:linear-gradient(180deg,rgba(236,20,32,.0),rgba(236,20,32,.35) 2%,rgba(236,20,32,.35) 98%,rgba(236,20,32,0))}
+.thr-dot{position:absolute;left:-3px;top:0;width:7px;height:7px;border-radius:50%;background:#ec1420;box-shadow:0 0 0 4px rgba(236,20,32,.15),0 0 18px 4px rgba(236,20,32,.45);animation:thrdot 22s linear infinite}
+.thr-dot::before{content:'';position:absolute;left:3px;bottom:7px;width:1px;height:140px;background:linear-gradient(180deg,rgba(236,20,32,0),#ec1420)}
+@keyframes thrdot{from{top:0}to{top:100%}}
+.sec{position:relative;z-index:1}
+.thr-node{position:absolute;left:38px;top:134px;display:flex;align-items:center;gap:10px;z-index:2}
+.thr-node i{width:13px;height:13px;border-radius:50%;background:#fff;border:2px solid #ec1420;box-sizing:border-box;box-shadow:0 0 0 5px rgba(236,20,32,.10)}
+.thr-node b{font:500 11px 'IBM Plex Mono',monospace;color:#c8101b}
+.thr-node em{font:500 11px 'IBM Plex Mono',monospace;font-style:normal;color:#8a9096;letter-spacing:.04em;writing-mode:vertical-rl;position:absolute;left:1px;top:24px;transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.hdr{position:relative;z-index:5;background:rgba(255,255,255,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #e3e6e8}
+.hdr-in{max-width:1280px;margin:0 auto;padding:18px 48px;display:flex;align-items:center;gap:36px;flex-wrap:wrap}
+.nav{display:flex;gap:28px;margin-left:auto;font-size:15px;flex-wrap:wrap}
+.nav a{color:#5b6670;text-decoration:none;padding:6px 0;transition:color .2s,box-shadow .2s}.nav a:hover{color:#1d2327;box-shadow:inset 0 -2px #cfd4d8}
+.nav a.on{color:#1d2327;font-weight:600;box-shadow:inset 0 -2px #ec1420}
+.crumb{display:flex;gap:8px;font:400 13px 'IBM Plex Mono',monospace;color:#696f75}.crumb b{color:#1d2327;font-weight:500}
+.eyebrow{margin:0;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#5b6670}
+.h1{margin:0;font-weight:600;font-size:84px;line-height:.98;letter-spacing:-.035em}
+.h2{margin:0;font-weight:600;font-size:56px;line-height:1.02;letter-spacing:-.03em}
+.h3{margin:0;font-weight:600;font-size:28px;line-height:1.15;letter-spacing:-.01em}
+.lead{margin:0;font-size:20px;line-height:1.6;color:#5b6670}
+.p{margin:0;font-size:17px;line-height:1.6;color:#5b6670}
+.wrap{max-width:1280px;margin:0 auto;padding:96px 48px;position:relative}
+.dot{color:#ec1420}
+.card2{background:#fff;border:1px solid #e3e6e8;border-radius:16px;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .3s}
+.card2:hover{transform:translateY(-6px);box-shadow:0 28px 56px rgba(29,35,39,.12);border-color:#cfd4d8}
+.chip2{font:500 13px 'IBM Plex Mono',monospace;padding:6px 10px;border:1px solid #cfd4d8;border-radius:999px;color:#1d2327;background:#fff;white-space:nowrap}
+.btnr{display:inline-flex;align-items:center;gap:10px;background:#c8101b;color:#fff;text-decoration:none;font-weight:600;font-size:17px;padding:18px 28px;border-radius:8px;transition:background .2s}.btnr:hover{background:#a90d17;color:#fff}
+.btng{display:inline-flex;align-items:center;gap:10px;border:1px solid #cfd4d8;background:#fff;text-decoration:none;font-weight:500;font-size:16px;padding:16px 24px;border-radius:8px;color:#1d2327;transition:border-color .2s}.btng:hover{border-color:#1d2327;color:#1d2327}
+.lnk{color:#c8101b;font-weight:600;font-size:15px;text-decoration:none}.lnk:hover{text-decoration:underline}
+.stat{display:flex;flex-direction:column;gap:4px;border-left:2px solid #cfd4d8;padding-left:16px}.stat.r{border-color:#ec1420}.stat b{font-weight:600;font-size:36px}.stat span{font-size:14px;color:#5b6670}
+.tabbtn{cursor:pointer;font:500 15px 'IBM Plex Sans',sans-serif;padding:12px 18px;border-radius:999px;border:1px solid #cfd4d8;background:#fff;color:#1d2327;transition:all .25s}
+.tabbtn.on{background:#1d2327;border-color:#1d2327;color:#fff}
+.faq{border-top:1px solid #e3e6e8}
+.faq-q{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;font-weight:600;font-size:21px;color:#1d2327}
+.faq-q span{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid #cfd4d8;display:flex;align-items:center;justify-content:center;font-weight:400;font-size:20px;transition:transform .3s,background .3s,color .3s}
+.faq-a{display:grid;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1),opacity .3s}.faq-a>div{overflow:hidden}
+.faq-a p{margin:0 0 26px;font-size:17px;line-height:1.6;color:#5b6670;max-width:760px}
+.reveal{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.imgpane{position:relative;overflow:hidden;transform:skewX(-14deg);border-radius:2px;box-shadow:0 30px 60px rgba(29,35,39,.14)}
+.imgpane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:skewX(14deg) scale(1.45)}
+.tbl{width:100%;border-collapse:collapse;font-size:16px}.tbl th{text-align:left;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:#696f75;padding:12px 16px;border-bottom:1px solid #cfd4d8}
+.tbl td{padding:16px;border-bottom:1px solid #e3e6e8;color:#1d2327}.tbl tr:hover td{background:rgba(255,255,255,.7)}
+.mono{font-family:'IBM Plex Mono',monospace}
+.sec>.thr-node{top:100px}
+.field{display:flex;flex-direction:column;gap:8px}.field label{font-size:14px;font-weight:500;color:#1d2327}
+.field input,.field select,.field textarea{font:400 16px 'IBM Plex Sans',sans-serif;padding:14px 16px;border:1px solid #cfd4d8;border-radius:8px;background:#fff;color:#1d2327;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#1d2327;box-shadow:0 0 0 4px rgba(29,35,39,.08)}
+@keyframes tq1{0.00%{opacity:0}0.00%{opacity:0}0.33%{opacity:1}31.67%{opacity:1}33.00%{opacity:0}100.00%{opacity:0}}
+@keyframes tq2{0.00%{stroke-dashoffset:1}0.00%{stroke-dashoffset:1}4.67%{stroke-dashoffset:0}32.67%{stroke-dashoffset:0}33.00%{stroke-dashoffset:1}100.00%{stroke-dashoffset:1}}
+@keyframes tq3{0.00%{opacity:0;transform:translateY(-26px)}4.67%{opacity:0;transform:translateY(-26px)}8.00%{opacity:1;transform:translateY(0)}32.67%{opacity:1;transform:translateY(0)}33.00%{opacity:0;transform:translateY(-26px)}100.00%{opacity:0;transform:translateY(-26px)}}
+@keyframes tq4{0.00%{transform:translateX(0)}15.33%{transform:translateX(0)}20.67%{transform:translateX(127px)}25.33%{transform:translateX(127px)}30.00%{transform:translateX(0)}100.00%{transform:translateX(0)}}
+@keyframes tq5{0.00%{opacity:0;transform:translateY(-26px)}6.53%{opacity:0;transform:translateY(-26px)}9.87%{opacity:1;transform:translateY(0)}32.67%{opacity:1;transform:translateY(0)}33.00%{opacity:0;transform:translateY(-26px)}100.00%{opacity:0;transform:translateY(-26px)}}
+@keyframes tq6{0.00%{transform:translateX(0)}16.67%{transform:translateX(0)}22.00%{transform:translateX(-127px)}26.67%{transform:translateX(-127px)}31.33%{transform:translateX(0)}100.00%{transform:translateX(0)}}
+@keyframes tq7{0.00%{opacity:0}33.33%{opacity:0}33.67%{opacity:1}65.00%{opacity:1}66.33%{opacity:0}100.00%{opacity:0}}
+@keyframes tq8{0.00%{stroke-dashoffset:1}33.33%{stroke-dashoffset:1}38.00%{stroke-dashoffset:0}66.00%{stroke-dashoffset:0}66.33%{stroke-dashoffset:1}100.00%{stroke-dashoffset:1}}
+@keyframes tq9{0.00%{opacity:0;transform:translateY(-26px)}38.00%{opacity:0;transform:translateY(-26px)}41.33%{opacity:1;transform:translateY(0)}66.00%{opacity:1;transform:translateY(0)}66.33%{opacity:0;transform:translateY(-26px)}100.00%{opacity:0;transform:translateY(-26px)}}
+@keyframes tq10{0.00%{opacity:0;transform:translateY(-26px)}39.87%{opacity:0;transform:translateY(-26px)}43.20%{opacity:1;transform:translateY(0)}66.00%{opacity:1;transform:translateY(0)}66.33%{opacity:0;transform:translateY(-26px)}100.00%{opacity:0;transform:translateY(-26px)}}
+@keyframes tq11{0.00%{transform:translateX(0)}50.00%{transform:translateX(0)}55.33%{transform:translateX(-127px)}60.00%{transform:translateX(-127px)}64.67%{transform:translateX(0)}100.00%{transform:translateX(0)}}
+@keyframes tq12{0.00%{opacity:0}66.67%{opacity:0}67.00%{opacity:1}98.33%{opacity:1}99.67%{opacity:0}100.00%{opacity:0}}
+@keyframes tq13{0.00%{stroke-dashoffset:1}66.67%{stroke-dashoffset:1}71.33%{stroke-dashoffset:0}99.33%{stroke-dashoffset:0}99.67%{stroke-dashoffset:1}100.00%{stroke-dashoffset:1}}
+@keyframes tq14{0.00%{opacity:0;transform:translateY(-26px)}71.33%{opacity:0;transform:translateY(-26px)}74.67%{opacity:1;transform:translateY(0)}99.33%{opacity:1;transform:translateY(0)}99.67%{opacity:0;transform:translateY(-26px)}100.00%{opacity:0;transform:translateY(-26px)}}
+@keyframes tq15{0.00%{opacity:0;transform:translateY(-26px)}73.20%{opacity:0;transform:translateY(-26px)}76.53%{opacity:1;transform:translateY(0)}99.33%{opacity:1;transform:translateY(0)}99.67%{opacity:0;transform:translateY(-26px)}100.00%{opacity:0;transform:translateY(-26px)}}
+@keyframes tq16{0.00%{transform:translateX(0)}83.33%{transform:translateX(0)}88.67%{transform:translateX(-63px)}93.33%{transform:translateX(-63px)}98.00%{transform:translateX(0)}100.00%{transform:translateX(0)}}
+@keyframes tq17{0.00%{opacity:0;transform:translateY(-26px)}75.07%{opacity:0;transform:translateY(-26px)}78.40%{opacity:1;transform:translateY(0)}99.33%{opacity:1;transform:translateY(0)}99.67%{opacity:0;transform:translateY(-26px)}100.00%{opacity:0;transform:translateY(-26px)}}
+@keyframes tq18{0.00%{transform:translateX(0)}84.67%{transform:translateX(0)}90.00%{transform:translateX(63px)}94.67%{transform:translateX(63px)}99.33%{transform:translateX(0)}100.00%{transform:translateX(0)}}
+@keyframes tq19{0.00%{opacity:0;transform:translateY(-26px)}76.93%{opacity:0;transform:translateY(-26px)}80.27%{opacity:1;transform:translateY(0)}99.33%{opacity:1;transform:translateY(0)}99.67%{opacity:0;transform:translateY(-26px)}100.00%{opacity:0;transform:translateY(-26px)}}
+@keyframes tq20{0.00%{opacity:0;transform:translateY(14px)}0.00%{opacity:0;transform:translateY(14px)}3.33%{opacity:1;transform:translateY(0)}31.33%{opacity:1;transform:translateY(0)}33.00%{opacity:0;transform:translateY(-8px)}100.00%{opacity:0}}
+@keyframes tq21{0.00%{opacity:0;transform:translateY(14px)}33.33%{opacity:0;transform:translateY(14px)}36.67%{opacity:1;transform:translateY(0)}64.67%{opacity:1;transform:translateY(0)}66.33%{opacity:0;transform:translateY(-8px)}100.00%{opacity:0}}
+@keyframes tq22{0.00%{opacity:0;transform:translateY(14px)}66.67%{opacity:0;transform:translateY(14px)}70.00%{opacity:1;transform:translateY(0)}98.00%{opacity:1;transform:translateY(0)}99.67%{opacity:0;transform:translateY(-8px)}100.00%{opacity:0}}
+@keyframes tq23{0.00%{background:#fff;border-color:#cfd4d8;color:#1d2327}0.00%{background:#fff;border-color:#cfd4d8;color:#1d2327}1.33%{background:#1d2327;border-color:#1d2327;color:#fff}32.00%{background:#1d2327;border-color:#1d2327;color:#fff}33.33%{background:#fff;border-color:#cfd4d8;color:#1d2327}100.00%{background:#fff;border-color:#cfd4d8;color:#1d2327}}
+@keyframes tq24{0.00%{width:0}0.00%{width:0}32.67%{width:100%}33.00%{width:0}100.00%{width:0}}
+@keyframes tq25{0.00%{background:#fff;border-color:#cfd4d8;color:#1d2327}33.33%{background:#fff;border-color:#cfd4d8;color:#1d2327}34.67%{background:#1d2327;border-color:#1d2327;color:#fff}65.33%{background:#1d2327;border-color:#1d2327;color:#fff}66.67%{background:#fff;border-color:#cfd4d8;color:#1d2327}100.00%{background:#fff;border-color:#cfd4d8;color:#1d2327}}
+@keyframes tq26{0.00%{width:0}33.33%{width:0}66.00%{width:100%}66.33%{width:0}100.00%{width:0}}
+@keyframes tq27{0.00%{background:#fff;border-color:#cfd4d8;color:#1d2327}66.67%{background:#fff;border-color:#cfd4d8;color:#1d2327}68.00%{background:#1d2327;border-color:#1d2327;color:#fff}98.67%{background:#1d2327;border-color:#1d2327;color:#fff}100.00%{background:#fff;border-color:#cfd4d8;color:#1d2327}100.00%{background:#fff;border-color:#cfd4d8;color:#1d2327}}
+@keyframes tq28{0.00%{width:0}66.67%{width:0}99.33%{width:100%}99.67%{width:0}100.00%{width:0}}
+.p3b{all:unset;cursor:pointer;font:500 14px 'IBM Plex Mono',monospace;padding:10px 14px;border-radius:999px;border:1px solid #cfd4d8;background:#fff;color:#1d2327;transition:all .2s}.p3b.on{background:#1d2327;border-color:#1d2327;color:#fff}
+.swb{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;box-shadow:inset 0 4px 6px rgba(255,255,255,.35),inset 0 -4px 6px rgba(0,0,0,.2);transition:transform .2s,outline-color .2s;outline:2px solid transparent;outline-offset:3px}.swb:hover{transform:scale(1.1)}.swb.on{outline-color:#1d2327}
+.tpill{position:relative;overflow:hidden;font:500 15px 'IBM Plex Mono',monospace;padding:12px 18px;border-radius:999px;border:1px solid #cfd4d8}
+.tpill i{position:absolute;left:0;bottom:0;height:3px;background:#ec1420}
+.pcard img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}.pcard:hover img{transform:scale(1.08)}
+.colbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:12px;border:1px solid #e3e6e8;background:rgba(255,255,255,.8);transition:all .25s}
+.colbtn:hover{border-color:#cfd4d8;transform:translateX(4px)}.colbtn.on{border-color:#1d2327;background:#fff;box-shadow:0 12px 24px rgba(29,35,39,.08)}
+.stp{all:unset;cursor:pointer;width:52px;height:56px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#1d2327;transition:background .2s}.stp:hover{background:#f4f5f6}
+.crow{display:grid;grid-template-columns:1.6fr .5fr 1.5fr 1fr;gap:12px;padding:15px 16px;border-bottom:1px solid #e3e6e8;font-size:15px;align-items:center}.crow:hover{background:#fafbfb}.chead{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:#696f75;border-bottom-color:#cfd4d8}
+.ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:15px;color:#1d2327}
+.stage{background:linear-gradient(180deg,#f7f8f9 0%,#f4f5f7 50%,#f6f7f8 100%)}.thr-node b{color:#696f75}.lnk{color:#1d2327;text-decoration:underline;text-decoration-color:#cfd4d8;text-underline-offset:4px}.lnk:hover{color:#1d2327;text-decoration-color:#1d2327}.stat.r{border-color:#1d2327}@media (max-width:1380px){.thr,.thr-node{display:none}}</style>
+</helmet>
+<div style="position: relative; font-family: 'IBM Plex Sans', Arial, sans-serif; color: #1d2327; background: #f6f7f8; overflow: hidden">
+<div class="stage" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="alg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f5f6"/><stop offset=".45" stop-color="#c9cccf"/><stop offset=".55" stop-color="#e8e9eb"/><stop offset="1" stop-color="#9a9ea3"/></linearGradient></defs></svg>
+  
+  <span class="thr" style="top: 900px; bottom: 560px"><span class="thr-dot"></span></span>
+  
+</div>
+<header class="hdr"><div class="hdr-in">
+  <a href="#" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #1d2327"><img src="../assets/logo-alpamayo.png" alt="Vidriería Alpamayo" style="width: 42px; height: 42px; object-fit: contain"><span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-size: 12px; color: #5b6670">Vidriería</span><span style="font-weight: 700; font-size: 19px">Alpamayo</span></span></a>
+  <nav class="nav"><a href="#" class="on">Productos</a><a href="#" class="">Servicios</a><a href="#" class="">Distribución</a><a href="#" class="">Proyectos</a><a href="#" class="">Nosotros</a></nav>
+  <a class="btn" href="#" style="background: #c8101b; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 22px; border-radius: 6px">Cotizar</a>
+</div></header>
+<section class="sec" style="background: transparent">
+  
+  <div class="wrap" style="padding-top: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center">
+    <div style="display: flex; flex-direction: column; gap: 22px">
+      <div class="crumb rise">Inicio <span>/</span> Productos <span>/</span> Aluminio <span>/</span> <b>VT-62</b></div>
+      <div class="rise d1" style="display: flex; gap: 8px; align-items: center"><span class="chip2" style="background: #1d2327; color: #fff; border-color: #1d2327">Hermeti-K</span><span class="chip2" style="border-color: #cfd4d8; color: #1d2327">Serie europea termoacústica</span></div>
+      <h1 class="rise d2" style="margin: 0; font-weight: 600; font-size: 168px; line-height: .86; letter-spacing: -.05em">VT-62</h1>
+      <span class="rise d2" style="font-weight: 500; font-size: 30px; letter-spacing: -.01em">Ventana corredera.</span>
+      <p class="lead rise d3" style="max-width: 520px">Diseño europeo con corte a 45°, perfiles de cantos redondeados y tres perfiles de armado rápido. Admite vidrio laminado e insulado.</p>
+      <div class="rise d3" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 560px"><div style="display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; border-radius: 12px; background: rgba(255,255,255,.75); border: 1px solid #e3e6e8"><b style="font-size: 24px; letter-spacing: -.01em">1,2 × 2,4 m</b><span style="font-size: 13px; color: #5b6670">hoja máxima</span></div><div style="display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; border-radius: 12px; background: rgba(255,255,255,.75); border: 1px solid #e3e6e8"><b style="font-size: 24px; letter-spacing: -.01em">6,38–10,38</b><span style="font-size: 13px; color: #5b6670">mm · laminado</span></div><div style="display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; border-radius: 12px; background: rgba(255,255,255,.75); border: 1px solid #e3e6e8"><b style="font-size: 24px; letter-spacing: -.01em">25 mm</b><span style="font-size: 13px; color: #5b6670">insulado, máximo</span></div></div>
+      <div class="rise d4" style="display: flex; gap: 12px; flex-wrap: wrap; padding-top: 6px"><a class="btnr" href="#">Cotizar VT-62 por WhatsApp</a><a class="btng" href="#">Ficha técnica (PDF)</a></div>
+    </div>
+    <div style="position: relative; height: 640px">
+      <div class="gp" style="position: absolute; right: 0; top: 10px; width: 520px; height: 440px; border-radius: 18px; overflow: hidden; box-shadow: 0 40px 80px rgba(29,35,39,.18); border: 8px solid #fff"><img src="../assets/vt62-catalogo.jpg" alt="Ventana VT-62 instalada" style="width: 100%; height: 100%; object-fit: cover"><span class="mono" style="position: absolute; right: 12px; bottom: 10px; font-size: 11px; color: #fff; background: rgba(20,24,27,.55); padding: 4px 8px; border-radius: 4px">Foto: catálogo EDU Holding</span></div>
+      <div class="gp" style="position: absolute; left: 0; bottom: 0; width: 260px; padding: 22px; border-radius: 16px; background: rgba(255,255,255,.88); backdrop-filter: blur(10px); border: 1px solid #e3e6e8; box-shadow: 0 30px 60px rgba(29,35,39,.14); animation-delay: -4s">
+        <img src="../assets/perfil-6003.png" alt="Perfil 6003" style="display: block; height: 200px; margin: 0 auto">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px"><b style="font-size: 15px">Marco de hoja</b><span class="mono" style="font-size: 12px; color: #5b6670">6003</span></div>
+        <span class="mono" style="font-size: 12px; color: #696f75">36 × 62 mm · escala 1:1</span>
+      </div>
+      <div style="position: absolute; right: 30px; bottom: 60px; display: flex; gap: 10px; transform: skewX(-14deg)" aria-hidden="true"><span style="width: 26px; height: 130px; background: #ec1420"></span><span style="width: 26px; height: 130px; background: #b6b5b8; opacity: .6"></span></div>
+    </div>
+  </div>
+</section>
+<section class="sec" style="background: transparent">
+  <span class="thr-node" aria-hidden="true"><i></i><b>01</b><em>Tipologías</em></span>
+  <div class="wrap">
+    <div style="display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 22px">
+        <p class="eyebrow">Tipologías</p>
+        <h2 class="h2">Elige cómo se arma.</h2>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap"><span class="tpill" style="animation:tq23 15s linear infinite">C/C<i style="animation:tq24 15s linear infinite"></i></span><span class="tpill" style="animation:tq25 15s linear infinite">F/C<i style="animation:tq26 15s linear infinite"></i></span><span class="tpill" style="animation:tq27 15s linear infinite">F/C/C/F<i style="animation:tq28 15s linear infinite"></i></span></div>
+        <div style="display: grid; min-height: 130px"><div style="grid-area: 1 / 1; animation:tq20 15s linear infinite"><h3 class="h3" style="font-size: 32px">Dos hojas corredizas</h3><p class="p" style="margin-top: 12px">Las dos hojas se abren. La más común en dormitorios y salas.</p></div><div style="grid-area: 1 / 1; animation:tq21 15s linear infinite"><h3 class="h3" style="font-size: 32px">Un fijo y una corrediza</h3><p class="p" style="margin-top: 12px">Una hoja fija y otra que corre. Más hermética y económica.</p></div><div style="grid-area: 1 / 1; animation:tq22 15s linear infinite"><h3 class="h3" style="font-size: 32px">Dos fijos y dos corredizas</h3><p class="p" style="margin-top: 12px">Para vanos anchos: las hojas centrales abren hacia los lados.</p></div></div>
+        <div style="display: flex; gap: 22px; font-size: 14px; color: #5b6670; padding-top: 6px"><span><b class="mono" style="color: #1d2327">F</b> paño fijo</span><span><b class="mono" style="color: #5b6670">C</b> hoja corrediza</span></div>
+      </div>
+      <div style="padding: 36px; border-radius: 20px; background: rgba(255,255,255,.8); border: 1px solid #e3e6e8; box-shadow: 0 30px 60px rgba(29,35,39,.08)"><svg viewBox="0 0 640 380" style="display: block; width: 100%; height: auto; overflow: visible"><g style="animation:tq1 15s linear infinite"><rect x="2" y="2" width="636" height="376" fill="#f4f5f6" stroke="#1d2327" stroke-width="4" pathLength="1" stroke-dasharray="1" style="animation:tq2 15s linear infinite"/><g style="animation:tq3 15s linear infinite"><g style="animation:tq4 15s linear infinite"><rect x="21" y="18" width="296" height="344" fill="rgba(159,180,189,.32)" stroke="#1d2327" stroke-width="2.5"/><path d="M32 32 L154 32" stroke="#fff" stroke-width="6" opacity=".7"/><path d="M129 190H209M209 190l-12 -10M209 190l-12 10" stroke="#ec1420" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="169" y="238" text-anchor="middle" style="font: 600 18px IBM Plex Mono, monospace" fill="#c8101b">C</text></g></g><g style="animation:tq5 15s linear infinite"><g style="animation:tq6 15s linear infinite"><rect x="323" y="18" width="296" height="344" fill="rgba(159,180,189,.32)" stroke="#1d2327" stroke-width="2.5"/><path d="M334 32 L456 32" stroke="#fff" stroke-width="6" opacity=".7"/><path d="M511 190H431M431 190l12 -10M431 190l12 10" stroke="#ec1420" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="471" y="238" text-anchor="middle" style="font: 600 18px IBM Plex Mono, monospace" fill="#c8101b">C</text></g></g></g><g style="animation:tq7 15s linear infinite"><rect x="2" y="2" width="636" height="376" fill="#f4f5f6" stroke="#1d2327" stroke-width="4" pathLength="1" stroke-dasharray="1" style="animation:tq8 15s linear infinite"/><g style="animation:tq9 15s linear infinite"><rect x="21" y="18" width="296" height="344" fill="rgba(159,180,189,.16)" stroke="#1d2327" stroke-width="2.5"/><path d="M32 32 L154 32" stroke="#fff" stroke-width="6" opacity=".7"/><text x="169" y="204" text-anchor="middle" style="font: 600 40px IBM Plex Sans, sans-serif" fill="#9aa1a7">F</text></g><g style="animation:tq10 15s linear infinite"><g style="animation:tq11 15s linear infinite"><rect x="323" y="18" width="296" height="344" fill="rgba(159,180,189,.32)" stroke="#1d2327" stroke-width="2.5"/><path d="M334 32 L456 32" stroke="#fff" stroke-width="6" opacity=".7"/><path d="M511 190H431M431 190l12 -10M431 190l12 10" stroke="#ec1420" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="471" y="238" text-anchor="middle" style="font: 600 18px IBM Plex Mono, monospace" fill="#c8101b">C</text></g></g></g><g style="animation:tq12 15s linear infinite"><rect x="2" y="2" width="636" height="376" fill="#f4f5f6" stroke="#1d2327" stroke-width="4" pathLength="1" stroke-dasharray="1" style="animation:tq13 15s linear infinite"/><g style="animation:tq14 15s linear infinite"><rect x="21" y="18" width="145" height="344" fill="rgba(159,180,189,.16)" stroke="#1d2327" stroke-width="2.5"/><path d="M32 32 L86 32" stroke="#fff" stroke-width="6" opacity=".7"/><text x="94" y="204" text-anchor="middle" style="font: 600 40px IBM Plex Sans, sans-serif" fill="#9aa1a7">F</text></g><g style="animation:tq15 15s linear infinite"><g style="animation:tq16 15s linear infinite"><rect x="172" y="18" width="145" height="344" fill="rgba(159,180,189,.32)" stroke="#1d2327" stroke-width="2.5"/><path d="M183 32 L237 32" stroke="#fff" stroke-width="6" opacity=".7"/><path d="M284 190H204M204 190l12 -10M204 190l12 10" stroke="#ec1420" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="244" y="238" text-anchor="middle" style="font: 600 18px IBM Plex Mono, monospace" fill="#c8101b">C</text></g></g><g style="animation:tq17 15s linear infinite"><g style="animation:tq18 15s linear infinite"><rect x="323" y="18" width="145" height="344" fill="rgba(159,180,189,.32)" stroke="#1d2327" stroke-width="2.5"/><path d="M334 32 L388 32" stroke="#fff" stroke-width="6" opacity=".7"/><path d="M356 190H436M436 190l-12 -10M436 190l-12 10" stroke="#ec1420" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="396" y="238" text-anchor="middle" style="font: 600 18px IBM Plex Mono, monospace" fill="#c8101b">C</text></g></g><g style="animation:tq19 15s linear infinite"><rect x="474" y="18" width="145" height="344" fill="rgba(159,180,189,.16)" stroke="#1d2327" stroke-width="2.5"/><path d="M485 32 L539 32" stroke="#fff" stroke-width="6" opacity=".7"/><text x="546" y="204" text-anchor="middle" style="font: 600 40px IBM Plex Sans, sans-serif" fill="#9aa1a7">F</text></g></g></svg><div class="mono" style="display: flex; justify-content: space-between; margin-top: 14px; font-size: 12px; color: #696f75"><span>Vista interior · se arma sola, una tipología tras otra</span><span>Corte 45°</span></div></div>
+    </div>
+  </div>
+</section>
+<section class="sec" style="background: transparent">
+  <span class="thr-node" aria-hidden="true"><i></i><b>02</b><em>Perfiles</em></span>
+  <div class="wrap">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: 44px">
+      <div style="display: flex; flex-direction: column; gap: 14px"><p class="eyebrow">Perfiles</p><h2 class="h2">Mira el perfil por dentro.</h2></div>
+      <p class="p" style="max-width: 420px">Dibujos del catálogo del fabricante, en milímetros. Para el vidriero que arma, y para el ingeniero que especifica.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: 1.35fr .65fr; gap: 20px; margin-bottom: 20px">
+      <div style="position: relative; height: 540px; border-radius: 20px; overflow: hidden; border: 1px solid #e3e6e8; box-shadow: 0 30px 60px rgba(29,35,39,.08); background: #eef0f2">
+        <canvas data-p3d="1" ref="{{cvRef}}" onPointerDown="{{down}}" onPointerMove="{{move}}" onPointerUp="{{up}}" onPointerLeave="{{up}}" aria-label="Perfil de aluminio en 3D; arrastra para girarlo" style="display: block; width: 100%; height: 100%; touch-action: none; cursor: grab"></canvas>
+        <span class="mono" style="position: absolute; left: 20px; top: 18px; font-size: 12px; color: #5b6670; background: rgba(255,255,255,.85); padding: 5px 9px; border-radius: 4px">Arrastra para girar</span>
+        <span class="mono" style="position: absolute; right: 20px; bottom: 16px; font-size: 12px; color: #696f75">Sección real del catálogo EDU · corte recto</span>
+        <div style="{mdPhoto}"><img src="../assets/maderacor-catalogo.jpg" alt="Ventana corrediza Maderacor, foto del catálogo EDU Holding" style="max-width: 78%; max-height: 78%; object-fit: contain; -webkit-mask-image: radial-gradient(ellipse 70% 68% at 50% 52%, #000 72%, transparent 100%); mask-image: radial-gradient(ellipse 70% 68% at 50% 52%, #000 72%, transparent 100%)"><span class="mono" style="position: absolute; left: 20px; top: 18px; font-size: 12px; color: #5b6670; background: rgba(255,255,255,.85); padding: 5px 9px; border-radius: 4px">Maderacor · foto real del catálogo EDU</span></div>
+      </div>
+      <div style="padding: 32px; border-radius: 20px; background: rgba(255,255,255,.85); border: 1px solid #e3e6e8; display: flex; flex-direction: column; gap: 22px">
+        <div style="display: flex; flex-direction: column; gap: 6px"><span class="mono" style="font-size: 13px; color: #696f75">{{p3code}}</span><b style="font-size: 28px; letter-spacing: -.01em">{{p3name}}</b><span class="mono" style="font-size: 14px; color: #5b6670">{{p3dims}}</span></div>
+        <div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 14px; font-weight: 500">Perfil</span><div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{p3list}}" as="q" hint-placeholder-count="2"><button class="{{q.cls}}" onClick="{{q.pick}}">{{q.label}}</button></sc-for></div></div>
+        <div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 14px; font-weight: 500">Acabado · {{colorName}}</span><div style="display: flex; gap: 10px; flex-wrap: wrap"><sc-for list="{{sw}}" as="w" hint-placeholder-count="6"><button class="{{w.cls}}" onClick="{{w.pick}}" aria-label="{{w.name}}" style="{{w.st}}"></button></sc-for></div></div>
+        <p class="p" style="font-size: 15px; margin-top: auto">Un tramo de perfil con la sección exacta del catálogo. Gíralo para ver sus cámaras y canales; el color cambia junto con la ventana de abajo.</p>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px">
+      <div class="card2 pcard" style="padding: 26px; display: flex; flex-direction: column; gap: 14px">
+        <div style="height: 210px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: linear-gradient(rgba(29,35,39,.05) 1px, transparent 1px) 0 0 / 16px 16px, linear-gradient(90deg, rgba(29,35,39,.05) 1px, transparent 1px) 0 0 / 16px 16px, #fafbfb"><img src="../assets/perfil-6003.png" alt="Perfil 6003" style="max-width: 86%; max-height: 82%"></div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-size: 18px">Marco de hoja monolítico</b><span class="mono" style="font-size: 13px; color: #5b6670">6003</span></div>
+        <span class="mono" style="font-size: 13px; color: #696f75">36 × 62 mm</span>
+      </div>
+      <div class="card2 pcard" style="padding: 26px; display: flex; flex-direction: column; gap: 14px">
+        <div style="height: 210px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: linear-gradient(rgba(29,35,39,.05) 1px, transparent 1px) 0 0 / 16px 16px, linear-gradient(90deg, rgba(29,35,39,.05) 1px, transparent 1px) 0 0 / 16px 16px, #fafbfb"><img src="../assets/perfil-6004.png" alt="Perfil 6004" style="max-width: 86%; max-height: 82%"></div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-size: 18px">Marco de hoja insulado</b><span class="mono" style="font-size: 13px; color: #5b6670">6004</span></div>
+        <span class="mono" style="font-size: 13px; color: #696f75">36 × 62 mm</span>
+      </div>
+      <div class="card2 pcard" style="padding: 26px; display: flex; flex-direction: column; gap: 14px">
+        <div style="height: 210px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: linear-gradient(rgba(29,35,39,.05) 1px, transparent 1px) 0 0 / 16px 16px, linear-gradient(90deg, rgba(29,35,39,.05) 1px, transparent 1px) 0 0 / 16px 16px, #fafbfb"><img src="../assets/perfil-8004.png" alt="Perfil 8004" style="max-width: 86%; max-height: 82%"></div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-size: 18px">Adaptador de hoja</b><span class="mono" style="font-size: 13px; color: #5b6670">8004</span></div>
+        <span class="mono" style="font-size: 13px; color: #696f75">28,4 × 17,3 mm</span>
+      </div>
+      <div class="card2 pcard" style="padding: 26px; display: flex; flex-direction: column; gap: 14px">
+        <div style="height: 210px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: linear-gradient(rgba(29,35,39,.05) 1px, transparent 1px) 0 0 / 16px 16px, linear-gradient(90deg, rgba(29,35,39,.05) 1px, transparent 1px) 0 0 / 16px 16px, #fafbfb"><img src="../assets/perfil-6002.png" alt="Perfil 6002" style="max-width: 86%; max-height: 82%"></div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-size: 18px">Traslape de hoja</b><span class="mono" style="font-size: 13px; color: #5b6670">6002</span></div>
+        <span class="mono" style="font-size: 13px; color: #696f75">39,9 × 34,97 mm</span>
+      </div>
+      <div class="card2 pcard" style="padding: 26px; display: flex; flex-direction: column; gap: 14px">
+        <div style="height: 210px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: linear-gradient(rgba(29,35,39,.05) 1px, transparent 1px) 0 0 / 16px 16px, linear-gradient(90deg, rgba(29,35,39,.05) 1px, transparent 1px) 0 0 / 16px 16px, #fafbfb"><img src="../assets/perfil-6001.png" alt="Perfil 6001" style="max-width: 86%; max-height: 82%"></div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-size: 18px">Marco doble corredizo</b><span class="mono" style="font-size: 13px; color: #5b6670">6001</span></div>
+        <span class="mono" style="font-size: 13px; color: #696f75">100,1 × 32,85 mm</span>
+      </div>
+      <div class="card2 pcard" style="padding: 26px; display: flex; flex-direction: column; gap: 14px">
+        <div style="height: 210px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: linear-gradient(rgba(29,35,39,.05) 1px, transparent 1px) 0 0 / 16px 16px, linear-gradient(90deg, rgba(29,35,39,.05) 1px, transparent 1px) 0 0 / 16px 16px, #fafbfb"><img src="../assets/perfil-6005.png" alt="Perfil 6005" style="max-width: 86%; max-height: 82%"></div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-size: 18px">Marco triple corredizo</b><span class="mono" style="font-size: 13px; color: #5b6670">6005</span></div>
+        <span class="mono" style="font-size: 13px; color: #696f75">146,1 × 32,85 mm</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" style="background: transparent">
+  <span class="thr-node" aria-hidden="true"><i></i><b>03</b><em>Acabados</em></span>
+  <div class="wrap" style="display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center">
+<div class="wscene" aria-label="Ventana corrediza VT-62 en {{colorName}}">
+      <div class="wlight"></div>
+      <div class="wreveal">
+        <div class="wf" style="{{prof}}">
+          <div class="sash back" style="{{prof}}"><div class="glass" style="background-image: url(../assets/vista-huaraz.jpg); background-position: 0% 50%"><span class="shine wshine"></span></div><span class="hdl r" style="{{prof}}"></span></div>
+          <div class="sash front" style="{{prof}}"><div class="glass" style="background-image: url(../assets/vista-huaraz.jpg); background-position: 100% 50%"><span class="shine wshine" style="animation-delay: -2.4s"></span></div><span class="hdl l" style="{{prof}}"></span></div>
+        </div>
+      </div>
+      <div class="wsill"></div><div style="{{mdPhoto}}"><img src="../assets/maderacor-catalogo.jpg" alt="Ventana corrediza Maderacor, foto del catálogo EDU Holding" style="max-width: 78%; max-height: 78%; object-fit: contain; -webkit-mask-image: radial-gradient(ellipse 70% 68% at 50% 52%, #000 72%, transparent 100%); mask-image: radial-gradient(ellipse 70% 68% at 50% 52%, #000 72%, transparent 100%)"><span class="mono" style="position: absolute; left: 20px; top: 18px; font-size: 12px; color: #5b6670; background: rgba(255,255,255,.85); padding: 5px 9px; border-radius: 4px">Maderacor · foto real del catálogo EDU</span></div>
+      <span style="position: absolute; left: 24px; bottom: 18px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #5b6670">{{winLabel}}</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 22px">
+      <p class="eyebrow">Acabados</p>
+      <h2 class="h2">Seis colores. Elige el tuyo.</h2>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <sc-for list="{{cols}}" as="c" hint-placeholder-count="6"><button class="{{c.cls}}" onClick="{{c.pick}}"><span style="{{c.dot}}"></span><span style="display: flex; flex-direction: column; text-align: left; gap: 2px"><b style="font-size: 16px">{{c.name}}</b><span style="font-size: 13px; opacity: .7">{{c.type}}</span></span><span style="{{c.tag}}">Nuevo</span></button></sc-for>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" style="background: transparent">
+  <span class="thr-node" aria-hidden="true"><i></i><b>04</b><em>Cortes</em></span>
+  <div class="wrap">
+    <div style="border-radius: 24px; background: #1d2327; color: #fff; padding: 64px; display: grid; grid-template-columns: .85fr 1.15fr; gap: 56px; position: relative; overflow: hidden">
+      <div style="position: absolute; right: -40px; top: -60px; display: flex; gap: 14px; transform: skewX(-14deg); opacity: .18" aria-hidden="true"><span style="width: 70px; height: 360px; background: #ec1420"></span><span style="width: 70px; height: 360px; background: #b6b5b8"></span></div>
+      <div style="position: relative; display: flex; flex-direction: column; gap: 22px">
+        <p class="eyebrow" style="color: #9aa1a7">Para el vidriero</p>
+        <h2 class="h2" style="color: #fff">Calcula los cortes.</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #c9ced2">Pon el ancho (B) y el alto (A) del vano. Te damos cada corte con los descuentos del fabricante, para una VT-62 C/C.</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; color: #1d2327"><div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 14px; font-weight: 500"><span style="color:#fff">Ancho B (mm)</span></span><div style="display: flex; align-items: center; border: 1px solid #cfd4d8; border-radius: 10px; background: #fff; overflow: hidden"><button class="stp" onClick="{{bDn}}">−</button><span class="mono" style="flex: 1; text-align: center; font-size: 22px; font-weight: 500">{{bTxt}}</span><button class="stp" onClick="{{bUp}}">+</button></div></div><div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 14px; font-weight: 500"><span style="color:#fff">Alto A (mm)</span></span><div style="display: flex; align-items: center; border: 1px solid #cfd4d8; border-radius: 10px; background: #fff; overflow: hidden"><button class="stp" onClick="{{aDn}}">−</button><span class="mono" style="flex: 1; text-align: center; font-size: 22px; font-weight: 500">{{aTxt}}</span><button class="stp" onClick="{{aUp}}">+</button></div></div></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+          <div style="padding: 20px; border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12)"><span class="mono" style="font-size: 12px; color: #9aa1a7">VIDRIO</span><b style="display: block; font-size: 32px; margin-top: 6px">{{glassM2}}</b></div>
+          <div style="padding: 20px; border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12)"><span class="mono" style="font-size: 12px; color: #9aa1a7">PERFIL</span><b style="display: block; font-size: 32px; margin-top: 6px">{{profM}}</b></div>
+        </div>
+      </div>
+      <div style="position: relative; border-radius: 16px; background: #fff; color: #1d2327; padding: 8px 8px 0; align-self: start">
+        <div class="crow chead"><span>PERFIL</span><span>CANT.</span><span>CORTE 45°</span><span style="text-align: right">MEDIDA</span></div>
+        <sc-for list="{{cuts}}" as="r" hint-placeholder-count="6"><div class="crow"><span>{{r.p}}</span><span class="mono">{{r.q}}</span><span class="mono" style="color: #696f75">{{r.f}}</span><span class="mono" style="text-align: right; font-weight: 600">{{r.v}}</span></div></sc-for>
+        <p class="mono" style="margin: 0; padding: 14px 16px 18px; font-size: 12px; color: #696f75">Medidas en milímetros · fórmulas del catálogo EDU Holding</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" style="background: transparent">
+  <span class="thr-node" aria-hidden="true"><i></i><b>05</b><em>Comparar</em></span>
+  <div class="wrap">
+    <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px"><p class="eyebrow">¿Cuál me conviene?</p><h2 class="h2">VT-62 o Serie 20.</h2></div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px">
+      <div class="card2" style="padding: 36px; display: flex; flex-direction: column; gap: 16px; border: 2px solid #1d2327"><div style="display: flex; justify-content: space-between; align-items: center"><b style="font-size: 34px">VT-62</b><span class="chip2" style="border-color: #cfd4d8; color: #1d2327">Hermeti-K</span></div><p class="p">Serie europea termoacústica. Elígela cuando quieras aislar frío y ruido, o usar vidrio insulado de hasta 25 mm.</p><ul class="ul"><li>Corte a 45° y cantos redondeados</li><li>Laminado 6,38–10,38 mm o insulado</li><li>Seis acabados, incluido Grafito Europeo</li></ul><a class="lnk" href="#">Cotizar VT-62 →</a></div>
+      <div class="card2" style="padding: 36px; display: flex; flex-direction: column; gap: 16px"><div style="display: flex; justify-content: space-between; align-items: center"><b style="font-size: 34px">Serie 20</b><span class="chip2">Euro</span></div><p class="p">La ventana corrediza Euro, la opción estándar para la mayoría de vanos. Buena relación entre precio y acabado.</p><ul class="ul"><li>Ventana corrediza clásica</li><li>Acabados anodizados y pintados</li><li>Certificación europea Qualanod y Qualicoat</li></ul><a class="lnk" href="#">Ver Serie 20 →</a></div>
+    </div>
+  </div>
+</section>
+<section class="sec" style="background: transparent">
+  <span class="thr-node" aria-hidden="true"><i></i><b>06</b><em>Dudas</em></span>
+  <div class="wrap" style="display: grid; grid-template-columns: 380px 1fr; gap: 72px; align-items: start">
+    <div style="display: flex; flex-direction: column; gap: 16px"><p class="eyebrow">Dudas</p><h2 class="h2" style="font-size: 48px">Preguntas frecuentes.</h2></div>
+    <div style="border-bottom: 1px solid #e3e6e8">
+        <sc-for list="{{faqs}}" as="f" hint-placeholder-count="4">
+          <div class="faq">
+            <button class="faq-q" onClick="{{f.toggle}}">{{f.q}}<span style="{{f.ico}}">+</span></button>
+            <div class="faq-a" style="{{f.st}}"><div><p>{{f.a}}</p></div></div>
+          </div>
+        </sc-for>
+    </div>
+  </div>
+</section>
+<section class="sec" style="background: transparent">
+  <span class="thr-node" aria-hidden="true"><i></i><b>07</b><em>Cotiza</em></span>
+  <div class="wrap" style="padding-top: 100px; padding-bottom: 120px">
+    <div style="position: relative; overflow: hidden; border-radius: 20px; background: rgba(255,255,255,.75); border: 1px solid #e3e6e8; padding: 72px 64px; display: flex; justify-content: space-between; align-items: center; gap: 48px; flex-wrap: wrap; box-shadow: 0 30px 60px rgba(29,35,39,.06)">
+      <div style="position: absolute; right: -30px; top: -40px; display: flex; gap: 14px; transform: skewX(-14deg); opacity: .9" aria-hidden="true"><span style="width: 60px; height: 320px; background: #ec1420"></span><span style="width: 60px; height: 320px; background: #b6b5b8; opacity: .55"></span><span style="width: 60px; height: 320px; background: #b6b5b8; opacity: .28"></span></div>
+      <div style="position: relative; display: flex; flex-direction: column; gap: 14px; max-width: 640px">
+        <h2 class="h2" style="font-size: 52px">Cotiza tu VT-62 hoy</h2>
+        <p class="lead">Mándanos medidas, tipología y color. Te respondemos en menos de 24 horas.</p>
+      </div>
+      <div style="position: relative; display: flex; gap: 12px; flex-wrap: wrap; margin-right: 160px"><a class="btnr" href="#">Escribir por WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+<footer style="position: relative; z-index: 1; background: rgba(244,245,246,.88); backdrop-filter: blur(6px); border-top: 1px solid #e3e6e8; color: #5b6670; overflow: hidden">
+  <div style="position: absolute; left: 0; right: 0; top: 0; height: 4px; display: flex" aria-hidden="true"><span style="flex: 1; background: #ec1420"></span><span style="flex: 2; background: #b6b5b8"></span><span style="flex: 5; background: #e3e6e8"></span></div>
+  <div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 88px 48px 0; display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr 1.3fr; gap: 48px">
+    <div style="display: flex; flex-direction: column; gap: 20px">
+      <span style="display: flex; align-items: center; gap: 12px"><img src="../assets/logo-alpamayo.png" alt="Vidriería Alpamayo" style="width: 44px; height: 44px; object-fit: contain"><span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-size: 12px">Vidriería</span><span style="font-weight: 700; font-size: 20px; color: #1d2327">Alpamayo</span></span></span>
+      <span style="font-weight: 600; font-size: 18px; color: #1d2327; line-height: 1.35">Vidrio y aluminio por mayor desde 1995.</span>
+      <span style="font-size: 15px; line-height: 1.6; max-width: 320px">Distribuidor en Huaraz para toda Áncash. Aliado oficial de EDU Holding Group.</span>
+      <div style="display: flex; gap: 10px"><a class="fs" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.8 8.2c.2-.4.5-.4.8-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.6 2.1 2.8 2.7l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.5.4-1.2.6-1.9.4-2.6-.7-4.6-2.7-5.3-5.3-.2-.7 0-1.4.3-1.9Z" fill="currentColor"/></svg></a><a class="fs" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21" fill="currentColor"/></svg></a><a class="fs" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16.8" cy="7.2" r="1" fill="currentColor"/></svg></a><a class="fs" href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M14.5 4c.3 2 1.6 3.5 3.8 3.7v2.6c-1.4 0-2.7-.4-3.8-1.1v5.6a4.9 4.9 0 1 1-4.9-4.9h.5v2.7a2.3 2.3 0 1 0 1.8 2.2V4h2.6Z" fill="currentColor"/></svg></a></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #696f75">PRODUCTOS</span><a class="fl" href="#">Vidrio</a><a class="fl" href="#">Aluminio</a><a class="fl" href="#">Accesorios</a><a class="fl" href="#">Espejos</a><a class="fl" href="#">Las 12 series</a></div>
+    <div style="display: flex; flex-direction: column; gap: 14px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #696f75">SERVICIOS</span><a class="fl" href="#">Optimización de corte</a><a class="fl" href="#">Arma tu ventana</a><a class="fl" href="#">Fabricación e instalación</a><a class="fl" href="#">Distribución</a></div>
+    <div style="display: flex; flex-direction: column; gap: 14px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #696f75">EMPRESA</span><a class="fl" href="#">Nosotros</a><a class="fl" href="#">Proyectos</a><a class="fl" href="#">Alianza EDU</a><a class="fl" href="#">Contacto</a></div>
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #696f75">CONTACTO</span>
+      <a class="fl" href="#" style="color: #1d2327; font-weight: 600">+51 960 389 601</a>
+      <a class="fl" href="#">vidrieriaalpamayo@gmail.com</a>
+      <span style="font-size: 15px; line-height: 1.5">Jr. Lucar y Torre 414<br>Los Libertadores 235<br>Huaraz, Áncash</span>
+      <a class="fl" href="#" style="display: inline-flex; align-items: center; gap: 6px; color: #5b6670; font-weight: 500">Cómo llegar →</a>
+    </div>
+  </div>
+  <div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 0 48px">
+    <div class="fwm" aria-hidden="true">ALPAMAYO</div>
+  </div>
+  <div style="position: relative; border-top: 1px solid #e3e6e8; background: #eef0f1">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 22px 48px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 13px">
+      <span>© 2026 Vidriería Alpamayo · Huaraz, Perú</span>
+      <span style="display: flex; gap: 24px; flex-wrap: wrap; align-items: center"><a class="fl" href="#" style="font-size: 13px">Política de privacidad</a><a class="fl" href="#" style="font-size: 13px">Términos y condiciones</a><a class="fl" href="#" style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #1d2327; font-weight: 600; border: 1px solid #cfd4d8; background: #fff; padding: 8px 12px; border-radius: 6px"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 3h10l4 4v14H5Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 11h8M8 15h8M8 7h5" stroke="currentColor" stroke-width="1.6"/></svg>Libro de Reclamaciones</a></span>
+    </div>
+  </div>
+</footer></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6980}}'>
+const PROFILES = [{"code": "6003", "name": "Marco de hoja", "dims": "36 \u00d7 62 mm", "w": 36.0, "h": 61.77, "len": 240, "sign": 1, "polys": [[[1.26, 61.26], [0.25, 60.13], [0.0, 60.13], [0.0, 2.4], [0.38, 1.52], [1.01, 0.76], [2.02, 0.13], [8.21, 0.13], [8.46, 0.25], [8.72, 0.76], [8.59, 2.4], [7.45, 2.4], [7.2, 2.15], [7.07, 1.26], [6.32, 1.26], [6.06, 1.52], [5.94, 2.4], [4.93, 2.27], [4.8, 1.26], [4.42, 1.26], [4.17, 1.52], [4.04, 2.4], [3.16, 2.4], [3.03, 1.77], [2.78, 1.52], [2.15, 1.64], [1.64, 2.15], [1.26, 3.16], [1.26, 5.94], [1.77, 6.44], [2.78, 6.44], [3.03, 6.06], [3.03, 5.56], [3.41, 5.31], [4.04, 5.43], [4.17, 6.19], [4.42, 6.44], [4.93, 6.19], [4.93, 5.56], [5.31, 5.31], [6.06, 5.43], [6.06, 6.19], [6.32, 6.44], [6.95, 6.44], [7.2, 6.19], [7.2, 5.56], [7.58, 5.31], [8.08, 5.31], [8.34, 5.43], [8.34, 8.21], [6.69, 8.21], [6.44, 7.71], [1.64, 7.71], [1.26, 8.08], [1.26, 11.87], [1.77, 12.25], [9.6, 12.25], [9.85, 12.51], [9.73, 13.26], [1.89, 13.26], [1.26, 13.89], [1.26, 30.57], [1.64, 30.95], [9.6, 30.95], [10.23, 31.33], [10.23, 34.48], [10.74, 34.86], [17.68, 34.86], [17.81, 34.99], [18.19, 34.86], [25.39, 34.86], [25.77, 34.48], [25.77, 31.58], [25.89, 31.2], [26.27, 30.95], [34.36, 30.95], [34.61, 30.69], [34.61, 13.64], [34.11, 13.26], [26.27, 13.26], [26.15, 13.14], [26.15, 12.51], [26.4, 12.25], [34.23, 12.25], [34.61, 11.87], [34.61, 7.96], [34.36, 7.71], [29.43, 7.71], [29.18, 8.21], [27.66, 8.21], [27.54, 8.08], [27.54, 5.56], [27.66, 5.43], [28.55, 5.43], [28.67, 6.19], [28.93, 6.44], [29.56, 6.44], [30.06, 5.43], [30.82, 5.43], [30.95, 6.19], [31.2, 6.44], [31.71, 6.32], [31.96, 5.43], [32.72, 5.43], [33.22, 6.44], [34.23, 6.44], [34.61, 6.06], [34.61, 3.03], [34.23, 2.02], [33.73, 1.52], [33.09, 1.39], [32.72, 2.4], [31.96, 2.4], [31.83, 1.52], [31.58, 1.26], [31.2, 1.26], [30.95, 1.52], [30.95, 2.27], [30.06, 2.4], [29.81, 2.15], [29.81, 1.52], [29.56, 1.26], [28.93, 1.26], [28.67, 1.52], [28.55, 2.4], [27.28, 2.4], [27.28, 0.63], [27.66, 0.13], [34.23, 0.13], [35.37, 1.26], [35.87, 2.4], [35.87, 60.13], [35.62, 60.13], [34.23, 61.52], [34.23, 61.77], [24.13, 61.77], [24.13, 60.51], [32.97, 60.51], [33.85, 60.13], [34.48, 59.37], [34.61, 58.86], [34.61, 46.74], [34.36, 46.36], [18.32, 46.36], [18.19, 46.23], [17.56, 46.36], [1.64, 46.36], [1.26, 46.86], [1.26, 58.61], [1.77, 59.87], [2.4, 60.38], [3.03, 60.51], [11.75, 60.51], [11.87, 61.64], [11.75, 61.77], [2.27, 61.77]], [[1.26, 44.72], [1.89, 45.09], [34.11, 45.09], [34.61, 44.72], [34.61, 44.21], [33.85, 43.58], [33.85, 42.69], [34.61, 42.06], [34.61, 39.16], [33.85, 38.65], [33.85, 37.64], [34.61, 37.14], [34.61, 32.72], [34.36, 32.46], [27.41, 32.46], [27.16, 32.84], [27.16, 35.75], [27.03, 36.13], [26.53, 36.38], [9.35, 36.38], [8.84, 36.13], [8.84, 33.09], [8.59, 32.59], [8.34, 32.46], [1.64, 32.46], [1.26, 32.84], [1.26, 37.14], [1.64, 37.52], [2.02, 37.52], [2.02, 38.65], [1.26, 39.28], [1.26, 42.06], [2.02, 42.57], [2.02, 43.83], [1.64, 43.83], [1.26, 44.21]]]}, {"code": "6001", "name": "Marco doble corredizo", "dims": "100,1 \u00d7 32,85 mm", "w": 100.1, "h": 33.07, "len": 260, "sign": 1, "polys": [[[0.0, 27.62], [0.25, 22.05], [0.51, 21.54], [0.76, 17.74], [1.01, 17.11], [1.14, 14.82], [1.39, 14.19], [1.52, 12.92], [2.15, 12.16], [3.17, 11.66], [14.06, 11.66], [14.57, 11.02], [14.57, 0.38], [16.85, 0.13], [19.64, 0.25], [20.02, 0.51], [20.78, 0.13], [25.09, 0.13], [25.72, 0.51], [25.72, 1.39], [25.6, 1.52], [16.09, 1.52], [15.71, 1.9], [15.71, 11.28], [16.22, 11.66], [83.75, 11.66], [84.26, 11.15], [84.26, 1.9], [83.88, 1.52], [74.38, 1.52], [74.25, 0.51], [74.5, 0.25], [76.79, 0.25], [76.91, 0.13], [79.32, 0.25], [79.7, 0.51], [80.08, 0.51], [80.59, 0.13], [85.02, 0.13], [85.53, 0.38], [85.53, 11.28], [85.91, 11.66], [96.81, 11.66], [97.31, 11.78], [98.33, 12.67], [98.71, 13.68], [98.83, 15.71], [99.09, 16.22], [99.21, 18.88], [99.59, 21.54], [99.72, 24.96], [99.97, 25.98], [99.97, 28.0], [99.34, 28.64], [98.33, 28.51], [98.07, 28.13], [98.07, 27.24], [98.71, 26.48], [98.71, 25.72], [98.58, 25.6], [98.58, 23.82], [98.33, 22.81], [98.07, 18.88], [97.82, 18.25], [97.82, 17.11], [97.31, 13.56], [97.06, 13.18], [96.43, 12.8], [66.78, 12.8], [66.02, 13.43], [65.89, 13.94], [65.89, 29.65], [66.14, 30.28], [66.65, 30.66], [69.82, 31.3], [70.2, 31.55], [74.12, 30.54], [74.76, 29.78], [74.76, 24.71], [75.01, 24.45], [75.77, 24.45], [76.03, 24.71], [76.03, 31.55], [75.01, 31.68], [72.86, 32.44], [71.46, 32.69], [71.08, 32.94], [69.94, 33.07], [69.18, 32.69], [68.17, 32.56], [67.41, 32.18], [64.62, 31.55], [64.62, 13.56], [64.11, 12.92], [63.86, 12.8], [30.79, 12.8], [30.03, 13.68], [30.03, 31.55], [27.24, 32.18], [25.09, 32.94], [24.07, 33.07], [23.19, 32.69], [18.75, 31.55], [18.75, 24.71], [19.01, 24.45], [19.77, 24.45], [20.02, 24.71], [20.02, 29.9], [20.53, 30.54], [22.68, 31.17], [23.82, 31.3], [24.2, 31.55], [24.71, 31.55], [25.09, 31.3], [28.13, 30.66], [28.76, 29.9], [28.76, 13.68], [28.38, 13.05], [28.0, 12.8], [3.55, 12.8], [2.53, 13.81], [2.41, 15.84], [2.03, 17.74], [1.9, 20.65], [1.65, 21.54], [1.65, 23.19], [1.52, 23.31], [1.52, 25.09], [1.27, 26.48], [2.03, 27.24], [2.03, 28.0], [1.39, 28.64], [0.63, 28.64], [0.25, 28.38]]]}];
+const FINISH = [{"rgb": [178, 180, 183], "gloss": 34, "spec": 0.55}, {"rgb": [44, 47, 50], "gloss": 16, "spec": 0.16}, {"rgb": [236, 236, 232], "gloss": 40, "spec": 0.22}, {"rgb": [24, 26, 28], "gloss": 60, "spec": 0.38}, {"rgb": [128, 84, 50], "gloss": 8, "spec": 0.04, "wood": true}, {"rgb": [76, 81, 87], "gloss": 28, "spec": 0.3}];
+function norm(v) { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tip: 0, c: 0, b: 1500, a: 1200, faq: -1, prof: 0 }; }
+  // ---- 3D aluminium profile (canvas 2D, no libraries) ----
+  componentDidMount() {
+    this._yaw = -0.75; this._pitch = 0.38; this._drag = null; this._t0 = performance.now(); this._last = this._t0;
+    const loop = (t) => { this._raf = requestAnimationFrame(loop); this.draw3d(t); };
+    this._raf = requestAnimationFrame(loop);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this._raf); }
+  draw3d(t) {
+    const cv = this._cv || document.querySelector('canvas[data-p3d]');
+    if (!cv) return;
+    this._cv = cv;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = cv.clientWidth, H = cv.clientHeight;
+    if (!W || !H) return;
+    if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    const g = cv.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const dt = Math.min(0.05, (t - this._last) / 1000); this._last = t;
+    if (!this._drag) this._yaw += dt * 0.35;
+    const P = PROFILES[this.state.prof || 0];
+    const fin = FINISH[this.state.c || 0];
+    // background: studio sweep
+    const bg = g.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#fbfbfc'); bg.addColorStop(0.62, '#eef0f2'); bg.addColorStop(1, '#e2e5e8');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    const L = P.len, cx = P.w / 2, cy = P.h / 2;
+    const scale = Math.min(W, H) / (Math.max(P.w, P.h, L * 0.62) * 1.55);
+    const cyw = Math.cos(this._yaw), syw = Math.sin(this._yaw), cp = Math.cos(this._pitch), sp = Math.sin(this._pitch);
+    const rot = (x, y, z) => { const x1 = x * cyw + z * syw, z1 = -x * syw + z * cyw; const y1 = y * cp - z1 * sp, z2 = y * sp + z1 * cp; return [x1, y1, z2]; };
+    const camZ = 700, f = 1150;
+    const proj = (v) => { const k = f / (camZ - v[2]); return [W / 2 + v[0] * scale * k * 0.62, H * 0.48 - v[1] * scale * k * 0.62]; };
+    // floor shadow
+    const sh = g.createRadialGradient(W / 2, H * 0.8, 0, W / 2, H * 0.8, W * 0.36);
+    sh.addColorStop(0, 'rgba(29,35,39,.20)'); sh.addColorStop(1, 'rgba(29,35,39,0)');
+    g.save(); g.translate(W / 2, H * 0.8); g.scale(1, 0.18); g.translate(-W / 2, -H * 0.8);
+    g.fillStyle = sh; g.beginPath(); g.arc(W / 2, H * 0.8, W * 0.36, 0, Math.PI * 2); g.fill(); g.restore();
+    const light = norm([-0.45, 0.75, 0.55]), light2 = norm([0.7, 0.2, 0.6]), view = [0, 0, 1];
+    const half = norm([light[0] + view[0], light[1] + view[1], light[2] + view[2]]);
+    const faces = [];
+    const z0 = -L / 2, z1 = L / 2;
+    const sgn = P.sign;
+    P.polys.forEach((poly) => {
+      const n = poly.length;
+      for (let i = 0; i < n; i++) {
+        const a = poly[i], b = poly[(i + 1) % n];
+        const ax = a[0] - cx, ay = a[1] - cy, bx = b[0] - cx, by = b[1] - cy;
+        let nx = (by - ay) * sgn, ny = -(bx - ax) * sgn; const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
+        const nr = rot(nx, ny, 0);
+        const A0 = rot(ax, ay, z0), B0 = rot(bx, by, z0), B1 = rot(bx, by, z1), A1 = rot(ax, ay, z1);
+        const mid = [(A0[0] + B1[0]) / 2, (A0[1] + B1[1]) / 2, (A0[2] + B1[2]) / 2];
+        const toCam = norm([-mid[0], -mid[1], camZ - mid[2]]);
+        if (nr[0] * toCam[0] + nr[1] * toCam[1] + nr[2] * toCam[2] <= 0) continue;
+        faces.push({ pts: [A0, B0, B1, A1], n: nr, z: mid[2] });
+      }
+    });
+    faces.sort((p, q) => p.z - q.z);
+    const shade = (n, k) => {
+      const d = Math.max(0, n[0] * light[0] + n[1] * light[1] + n[2] * light[2]);
+      const s = Math.pow(Math.max(0, n[0] * half[0] + n[1] * half[1] + n[2] * half[2]), fin.gloss) * fin.spec;
+      const d2 = Math.max(0, n[0] * light2[0] + n[1] * light2[1] + n[2] * light2[2]);
+      const env = 0.5 + 0.5 * n[1];
+      const amb = 0.5 + 0.22 * env;
+      const m = (amb + d * 0.38 + d2 * 0.22) * k;
+      return [fin.rgb[0] * m + 255 * s, fin.rgb[1] * m + 255 * s, fin.rgb[2] * m + 255 * s].map((v) => Math.max(0, Math.min(255, Math.round(v))));
+    };
+    const rgb = (c, a) => 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a == null ? 1 : a) + ')';
+    for (const fc of faces) {
+      const p = fc.pts.map(proj);
+      const c0 = shade(fc.n, 0.92), c1 = shade(fc.n, 1.06);
+      const gr = g.createLinearGradient(p[0][0], p[0][1], p[3][0], p[3][1]);
+      gr.addColorStop(0, rgb(c0)); gr.addColorStop(0.45, rgb(c1)); gr.addColorStop(0.52, rgb(shade(fc.n, 1.18))); gr.addColorStop(1, rgb(c0));
+      if (fin.wood) { for (let s = 0.04; s < 0.98; s += 0.07) gr.addColorStop(s, rgb(shade(fc.n, (Math.round(s * 100) % 3) ? 0.9 : 0.74))); }
+      g.fillStyle = gr; g.strokeStyle = rgb(c0); g.lineWidth = 0.6;
+      g.beginPath(); g.moveTo(p[0][0], p[0][1]); for (let i = 1; i < 4; i++) g.lineTo(p[i][0], p[i][1]); g.closePath(); g.fill(); g.stroke();
+    }
+    // visible end cap: the cut face, brighter (freshly cut aluminium)
+    const front = rot(0, 0, 1), back = rot(0, 0, -1);
+    const capZ = front[2] > back[2] ? z1 : z0, capN = front[2] > back[2] ? front : back;
+    g.beginPath();
+    P.polys.forEach((poly) => { poly.forEach((pt, i) => { const q = proj(rot(pt[0] - cx, pt[1] - cy, capZ)); if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); }); g.closePath(); });
+    const cc = fin.capRgb ? fin.capRgb : [214, 217, 220];
+    const k = Math.max(0.55, 0.75 + 0.35 * (capN[0] * light[0] + capN[1] * light[1] + capN[2] * light[2]));
+    g.fillStyle = rgb(cc.map((v) => Math.min(255, Math.round(v * k))));
+    g.fill('evenodd');
+    g.strokeStyle = 'rgba(29,35,39,.35)'; g.lineWidth = 0.8; g.stroke();
+  }
+  down(e) { this._drag = { x: e.clientX, y: e.clientY, yaw: this._yaw, pitch: this._pitch }; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {} }
+  move(e) { if (!this._drag) return; this._yaw = this._drag.yaw + (e.clientX - this._drag.x) * 0.01; this._pitch = Math.max(-0.6, Math.min(1.2, this._drag.pitch - (e.clientY - this._drag.y) * 0.006)); }
+  up() { this._drag = null; }
+  renderVals() {
+    const v = {};
+    const TIPS = ['C/C', 'F/C', 'F/C/C/F'];
+    const COLS = [["Euro mate", "#b3b3b5", "Anodizado · 13–14 micras", 0], ["Negro mate", "#2a2d30", "Anodizado · 13–14 micras", 0], ["Euro white", "#f2f2ef", "Pintura electrostática · 50–70 micras", 0], ["Euro black", "#17191b", "Pintura electrostática · 50–70 micras", 0], ["Maderacor", "#8a5a36", "Pintura electrostática · 50–70 micras", 1], ["Grafito Europeo", "#4a4f55", "Pintura electrostática · Nuevo", 0]];
+    const cur = COLS[this.state.c];
+    v.cols = COLS.map((c, i) => ({ name: c[0], type: c[2], cls: 'colbtn' + (i === this.state.c ? ' on' : ''),
+      dot: 'flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #cfd4d8; box-shadow: inset 0 4px 6px rgba(255,255,255,.35), inset 0 -4px 6px rgba(0,0,0,.2); background: ' + c[1],
+      tag: c[0] === 'Grafito Europeo' ? 'margin-left: auto; font: 600 11px IBM Plex Mono, monospace; color: #fff; background: #1d2327; padding: 4px 8px; border-radius: 4px' : 'display: none',
+      pick: () => this.setState({ c: i }) }));
+    const shade = 'linear-gradient(180deg, rgba(255,255,255,.30), rgba(255,255,255,.06) 35%, rgba(0,0,0,.04) 62%, rgba(0,0,0,.20))';
+    const brushed = 'repeating-linear-gradient(90deg, rgba(255,255,255,.015) 0 1px, transparent 1px 3px)';
+    const grain = 'repeating-linear-gradient(90deg, rgba(70,35,12,.22) 0 1px, rgba(255,215,170,.07) 1px 4px, rgba(70,35,12,.12) 4px 5px, transparent 5px 9px, rgba(70,35,12,.08) 9px 10px, transparent 10px 15px)';
+    v.prof = 'background-color: ' + cur[1] + '; background-image: ' + shade + ', ' + (cur[3] ? grain : brushed) + '; transition: background-color .6s ease';
+    const B = this.state.b, A = this.state.a;
+    const fmt = n => String(Math.round(n));
+    const dec = (n, d) => n.toFixed(d).replace('.', ',');
+    v.colorName = cur[0];
+    v.mdPhoto = cur[3] ? 'position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 45%, #f7f7f7, #e4e4e4); opacity: 1; transition: opacity .5s ease' : 'position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 45%, #f7f7f7, #e4e4e4); opacity: 0; pointer-events: none; transition: opacity .5s ease';
+    const pp = PROFILES[this.state.prof];
+    v.p3code = 'Código ' + pp.code; v.p3name = pp.name; v.p3dims = pp.dims;
+    v.p3list = PROFILES.map((q, i) => ({ label: q.code + ' · ' + q.name, cls: 'p3b' + (i === this.state.prof ? ' on' : ''), pick: () => this.setState({ prof: i }) }));
+    v.sw = COLS.map((c2, i) => ({ name: c2[0], cls: 'swb' + (i === this.state.c ? ' on' : ''), st: 'background: ' + c2[1], pick: () => this.setState({ c: i }) }));
+    v.cvRef = (el) => { if (el) this._cv = el; };
+    v.down = (e) => this.down(e); v.move = (e) => this.move(e); v.up = () => this.up();
+    v.winLabel = 'VT-62 · C/C · ' + fmt(B / 10) + ' × ' + fmt(A / 10) + ' cm · ' + cur[0];
+    v.bTxt = fmt(B); v.aTxt = fmt(A);
+    v.bUp = () => this.setState({ b: Math.min(4800, B + 50) }); v.bDn = () => this.setState({ b: Math.max(600, B - 50) });
+    v.aUp = () => this.setState({ a: Math.min(2400, A + 50) }); v.aDn = () => this.setState({ a: Math.max(400, A - 50) });
+    const gw = B / 2 - 94, gh = A - 149;
+    v.cuts = [
+      { p: 'Marco doble corredizo', q: '2', f: 'B', v: fmt(B) },
+      { p: 'Marco doble corredizo', q: '2', f: 'A', v: fmt(A) },
+      { p: 'Marco de hoja', q: '4', f: 'B/2 + 7', v: fmt(B / 2 + 7) },
+      { p: 'Marco de hoja', q: '4', f: 'A − 48', v: fmt(A - 48) },
+      { p: 'Traslape de hoja', q: '2', f: 'A − 48', v: fmt(A - 48) },
+      { p: 'Vidrio', q: '2', f: 'B/2 − 94 × A − 149', v: fmt(gw) + ' × ' + fmt(gh) }
+    ];
+    v.glassM2 = dec(2 * gw * gh / 1e6, 2) + ' m²';
+    v.profM = dec((4 * B + 8 * A - 260) / 1000, 2) + ' m';
+    const FAQ = [{"q": "¿La VT-62 admite vidrio insulado?", "a": "Sí. Con el marco de hoja insulado (6004) admite vidrio insulado de hasta 25 mm. Con el marco monolítico (6003), laminado de 6,38 a 10,38 mm."}, {"q": "¿Cuál es el tamaño máximo de cada hoja?", "a": "Hasta 1,2 m de ancho por 2,4 m de alto por hoja, según el catálogo del fabricante."}, {"q": "¿En qué colores viene?", "a": "En seis acabados: euro mate y negro mate (anodizados), euro white, euro black, Maderacor y el nuevo Grafito Europeo (pintura electrostática)."}, {"q": "¿Cómo la cotizo?", "a": "Mándanos por WhatsApp las medidas del vano, la tipología (por ejemplo F/C) y el color. Te respondemos en menos de 24 horas con precio y plazo."}];
+    const faqs = FAQ.map((f, i) => {
+      const open = this.state.faq === i;
+      return { q: f.q, a: f.a,
+        st: open ? 'grid-template-rows: 1fr; opacity: 1' : 'grid-template-rows: 0fr; opacity: 0',
+        ico: open ? 'transform: rotate(45deg); background: #1d2327; color: #fff; border-color: #1d2327' : '',
+        toggle: () => this.setState({ faq: open ? -1 : i }) };
+    });
+    v.faqs = faqs;
+    return v;
+  }
+}
+</script>
+</body>
+</html>
