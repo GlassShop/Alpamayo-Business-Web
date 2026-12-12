@@ -1,121 +1,33 @@
-# Vidriería Alpamayo — Business Website
+# Vidriería Alpamayo — Business Web
 
-> Static corporate website for **Vidriería Alpamayo**, a Peruvian glass and aluminium company. Built with vanilla HTML, CSS, and JavaScript — no frameworks, no build step.
+Sitio web de Vidriería Alpamayo (distribuidor mayorista de vidrio y aluminio, Huaraz, desde 1995).
+El plan completo está en [`docs/plan-rediseno-alpamayo.md`](docs/plan-rediseno-alpamayo.md).
 
----
+## Stack
+Astro (salida estática) · TypeScript · CSS propio con variables · GSAP + ScrollTrigger · Three.js (portada y visor de perfiles) · `@fontsource` (IBM Plex).
 
-## Table of Contents
-
-- [Project Status](#project-status)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Pages](#pages)
-- [Getting Started](#getting-started)
-- [Asset Conventions](#asset-conventions)
-- [Author](#author)
-
----
-
-## Project Status
-
-> **Work in progress.** Core pages and shared infrastructure are functional; content, images, and remaining sections are still being completed.
-
----
-
-## Tech Stack
-
-| Layer      | Technology                                             |
-|------------|--------------------------------------------------------|
-| Markup     | HTML5 (semantic)                                       |
-| Styles     | CSS3 — custom properties, flexbox, grid                |
-| Scripts    | Vanilla JavaScript (ES6+, IIFEs, JSDoc documented)     |
-| Fonts      | Google Fonts — Inter (400–800)                         |
-| i18n       | Custom JSON-based (ES / EN)                            |
-| Dev server | [Five Server](https://marketplace.visualstudio.com/items?itemName=yandeu.five-server) |
-
----
-
-## Project Structure
-
-```
-business-web/
-├── index.html                        # Home page
-├── README.md
-└── public/
-    └── assets/
-        ├── html/
-        │   ├── nosotros.html         # About us
-        │   ├── proyectos.html        # Portfolio
-        │   └── proyecto-detalle.html # Single project detail
-        ├── styles/
-        │   ├── shared/
-        │   │   └── site.css          # Shared design system (variables, reset, layout, header, footer, buttons)
-        │   └── pages/
-        │       ├── index.css         # Home page styles
-        │       ├── nosotros.css      # About page styles
-        │       ├── proyectos.css     # Portfolio page styles
-        │       └── proyecto-detalle.css # Project detail page styles
-        ├── js/
-        │   ├── shared/
-        │   │   ├── site.js           # Shared behaviour (scroll, mobile nav, fade-up, FAQ, carousel, scroll-to-top)
-        │   │   └── navigation.js     # Active link highlighting
-        │   ├── features/
-        │   │   ├── gallery.js        # Gallery toggle for project detail pages
-        │   │   └── lightbox.js       # Reusable lightbox for project galleries
-        │   └── pages/
-        │       ├── nosotros.js       # About page: team reveal, sticky-scroll, counters
-        │       ├── proyectos.js      # Projects page: filter tabs, backdrop, show more
-        │       └── project-detail.js # Project detail pages: backdrop fade
-        └── images/
-            ├── branding/             # Logo, isotipo, favicons
-            ├── common/               # Shared icons and global backgrounds
-            ├── home/                 # Home page images (hero, sections, materials, brands)
-            ├── about-us/             # Hero slideshow and FODA images
-            ├── materials/            # Glass, aluminium, polycarbonate photos
-            ├── payments/             # Payment method logos
-            └── projects/
-                ├── residential/
-                └── corporate/
-```
-
----
-
-## Pages
-
-| File | Description |
-|------|-------------|
-| `index.html` | Home — hero slideshow, brands carousel, services, materials preview, why us, quote form, case studies |
-| `html/nosotros.html` | About — hero slideshow, mission, features sticky-scroll, team grid, stats with SVG rings |
-| `html/proyectos.html` | Portfolio — category filter (all / corporativo / residencial / industrial), project list |
-| `html/proyecto-detalle.html` | Single project detail — specs table, image grid, materials, client voices, gallery |
-
----
-
-## Getting Started
-
-No build step required. Serve the project root with any static server.
-
-**Recommended — Five Server (VS Code extension):**
-1. Install the [Five Server](https://marketplace.visualstudio.com/items?itemName=yandeu.five-server) extension.
-2. Right-click `index.html` → **Open with Five Server**.
-
-**Alternative — Python:**
+## Comandos
 ```bash
-python3 -m http.server 5500
-# → http://localhost:5500
+npm install
+npm run dev      # http://localhost:5500
+npm run build    # genera dist/
+npm run check    # astro check
+npm run format   # prettier
 ```
 
----
+## Dónde se edita qué
+| Qué | Dónde |
+| --- | --- |
+| Contacto, equipo, WhatsApp | `src/data/empresa.ts` |
+| Cifras (1995, 850+, 24–48 h, 12 series) | `src/data/cifras.ts` |
+| Zonas de entrega y plazos | `src/data/zonas.ts` |
+| Series de aluminio (perfiles, fórmulas) | `src/content/series/*.json` |
+| Vidrios | `src/content/vidrios/*.json` |
+| Proyectos (texto) y sus fotos | `src/content/proyectos/*.md` y `src/assets/obras/<carpeta>/` |
+| Colores y medidas de diseño | `src/styles/tokens.css` |
+| Fichas PDF por serie | `public/fichas/` (portada de Alpamayo + páginas del catálogo EDU) |
 
-## Asset Conventions
+Ninguna página escribe cifras a mano: salen de `src/data` y `src/content`.
 
-- All images live under `public/assets/images/` following the folder structure above.
-- CSS custom properties are declared in `styles/shared/site.css` (`--c-wine`, `--c-red`, `--c-dark`, `--radius-*`, etc.) and consumed across page stylesheets.
-- JavaScript modules are organised by responsibility under `js/shared`, `js/features`, and `js/pages`, using the IIFE pattern with JSDoc.
-- Section comments in CSS use the format `/* Section Name */`. Section comments in HTML use `<!-- Section Name -->`.
-
----
-
-## Author
-
-**FulLHous**
+## Pendientes del negocio (no publicados hasta confirmarlos)
+Cifra real de proyectos (850+ es `[VERIFICAR]`), marca de VLP46 y VLE47, mes de la alianza con EDU, certificados Qualanod/Qualicoat vigentes, URLs de redes, horario del almacén, enlace oficial y RUC del Libro de Reclamaciones (Indecopi), fotos propias (almacén, camión, perfiles), permiso de clientes para logos o testimonios.
