@@ -1,0 +1,78 @@
+---
+import AncashMap from './art/AncashMap.astro';
+import ThreadNode from '../ui/ThreadNode.astro';
+import { empresa } from '../../data/empresa';
+const pasos = [
+  { t: 'Cotiza', d: 'Envíanos tu lista por WhatsApp: tipo de vidrio, perfiles, medidas y provincia.', pills: [`WhatsApp · ${empresa.telefono}`] },
+  { t: 'Confirma', d: 'Te respondemos en menos de 24 horas con disponibilidad, precio y plazo. Pagas como prefieras.', pills: ['Transferencia BCP', 'BBVA', 'Interbank', 'Yape', 'Plin'] },
+  { t: 'Recibe', d: 'Recoges en el almacén o te lo llevamos a tu obra, en cualquier provincia de Áncash.', pills: ['Mismo día · Huaraz y Carhuaz', '24–48 h · resto de Áncash'] },
+];
+---
+<section class="sec">
+  <ThreadNode n="05" label="Distribución" />
+  <div class="home-wrap stack">
+    <div class="split">
+      <div class="col">
+        <p class="home-kicker">Distribución · desde Huaraz</p>
+        <h2 class="home-title">Nosotros vamos a tu obra.</h2>
+        <p class="home-text">Salimos del almacén de Huaraz a las 20 provincias de Áncash: Callejón de Huaylas, Conchucos y la costa.</p>
+        <ul class="plazos">
+          <li><span><i class="same"></i>Huaraz y Carhuaz</span><b>Mismo día</b></li>
+          <li><span><i></i>Resto de Áncash</span><b>24–48 h</b></li>
+        </ul>
+        <span class="hint">Pasa el mouse por cada ciudad para ver su plazo.</span>
+      </div>
+      <div class="map" data-loop>
+        <span class="watermark" aria-hidden="true">ÁNCASH</span>
+        <AncashMap />
+        <span class="foot">Mapa esquemático · ubicaciones aproximadas</span>
+      </div>
+    </div>
+    <div class="how">
+      <div class="intro">
+        <p class="home-kicker">Cómo comprar</p>
+        <h3>De tu lista a tu obra, en 3 pasos.</h3>
+        <p class="home-text">Todo por WhatsApp: cotizas, confirmas y te lo llevamos.</p>
+      </div>
+      <div class="tl" data-loop>
+        <span class="tl-track" aria-hidden="true"></span><span class="tl-fill" aria-hidden="true"></span>
+        {pasos.map((p, i) => (
+          <div class={`tl-item s${i + 1}`}>
+            <span class="tl-node" aria-hidden="true"></span>
+            <span class="tl-num" aria-hidden="true">0{i + 1}</span>
+            <div class="step">
+              <h4>{p.t}</h4>
+              <p>{p.d}</p>
+              <ul>{p.pills.map((x) => <li class="tl-pill">{x}</li>)}</ul>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .stack { display: flex; flex-direction: column; gap: 112px; }
+  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 72px; align-items: center; }
+  .col { display: flex; flex-direction: column; gap: 28px; }
+  .plazos li { display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--al-line); }
+  .plazos span { display: flex; align-items: center; gap: 14px; font-size: 20px; font-weight: 500; }
+  .plazos i { width: 12px; height: 12px; border-radius: 50%; background: var(--al-ink); }
+  .plazos i.same { background: var(--al-brand); }
+  .plazos b { font-family: var(--mono); font-weight: 400; font-size: 18px; white-space: nowrap; }
+  .hint, .foot { font-size: 14px; color: var(--al-ink-faint); }
+  .map { position: relative; border-radius: var(--r-pane); background: #fbfbfc; border: 1px solid var(--al-line); padding: 24px 28px; overflow: hidden; }
+  .map :global(.art) { display: block; position: relative; width: 100%; height: auto; }
+  .watermark { position: absolute; right: 28px; top: 22px; font-weight: 700; font-size: 56px; letter-spacing: .08em; color: #f0f1f2; }
+  .foot { position: absolute; left: 28px; bottom: 18px; font-size: 12px; }
+  .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 72px; align-items: start; border-top: 1px solid var(--al-line); padding-top: 96px; }
+  .intro { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 40px; }
+  h3 { font-weight: 600; font-size: clamp(34px, 3.9vw, 56px); line-height: 1.02; letter-spacing: -.03em; }
+  .intro .home-text { font-size: 18px; max-width: 440px; }
+  .step { display: flex; flex-direction: column; gap: 10px; }
+  h4 { margin: 0; font-weight: 600; font-size: 30px; letter-spacing: -.01em; }
+  .step p { font-size: 17px; line-height: 1.55; color: var(--al-ink-muted); max-width: 460px; }
+  .step ul { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+  @media (max-width: 900px) { .intro { position: static; } .stack { gap: 72px; } }
+  @media (max-width: 720px) { .map { padding: 12px; } .foot { position: static; font-size: 12px; } .how { padding-top: 56px; gap: 40px; } .tl { padding-left: 56px; gap: 40px; } .tl-node { left: -56px; } .tl-track, .tl-fill { left: 15px; } .tl-num { left: -20px; top: -16px; } }
+</style>

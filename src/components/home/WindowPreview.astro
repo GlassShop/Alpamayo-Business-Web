@@ -1,0 +1,49 @@
+---
+import WindowScene from '../ui/WindowScene.astro';
+import { acabados } from '../../data/acabados';
+import ThreadNode from '../ui/ThreadNode.astro';
+const muestras = ['euro-mate', 'negro-mate', 'euro-white', 'maderacor', 'grafito-europeo'].map((id) => ({ id, ...acabados[id]! }));
+const primera = muestras[0]!;
+---
+<section class="sec">
+  <ThreadNode n="03" label="Arma tu ventana" />
+  <div class="home-wrap split" data-window>
+    <WindowScene color={primera.color} nombre={primera.nombre} caption="VT-62 · 180 × 120 cm" />
+    <div class="home-col">
+      <p class="home-kicker">Arma tu ventana</p>
+      <h2 class="home-title">Elige la serie y el color. Mírala antes de pedirla.</h2>
+      <p class="home-text">Toca un acabado: así quedaría tu ventana. Luego nos la envías armada por WhatsApp.</p>
+      <div class="swatches" role="group" aria-label="Acabado">
+        {muestras.map((m, i) => (
+          <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-swatch={m.id} data-color={m.color} data-name={m.nombre}>
+            <span style={`background:${m.color}`}></span>{m.nombre}
+          </button>
+        ))}
+      </div>
+      <a class="cta" href="/arma-tu-ventana">Armar mi ventana</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { onPage } from '../../scripts/motion';
+  import { setFinish } from '../../scripts/window-scene';
+  onPage(() => {
+    const root = document.querySelector('[data-window]');
+    const buttons = root?.querySelectorAll<HTMLButtonElement>('[data-swatch]');
+    buttons?.forEach((b) =>
+      b.addEventListener('click', () => {
+        buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+        setFinish(root!, { id: b.dataset.swatch!, color: b.dataset.color!, name: b.dataset.name! });
+      }),
+    );
+  });
+</script>
+
+<style>
+  .swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+  button { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; font-size: 15px; padding: 12px 16px; border-radius: 999px; border: 2px solid var(--al-line-strong); background: var(--al-surface); color: var(--al-ink); transition: background .25s, color .25s, border-color .25s, transform .16s var(--ease-out); }
+  button:active { transform: scale(.97); }
+  button[aria-pressed='true'] { border-color: var(--al-ink); background: var(--al-ink); color: var(--al-surface); }
+  button span { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--al-glass-edge); }
+</style>

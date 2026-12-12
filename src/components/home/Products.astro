@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { img } from '../../data/images';
+import { waLink } from '../../data/empresa';
+import { cifras } from '../../data/cifras';
+import ThreadNode from '../ui/ThreadNode.astro';
+
+const marcas = ['Euro', 'Hermeti-K', 'Por confirmar', 'Maderacor'];
+const series = (await getCollection('series'))
+  .sort((a, b) => marcas.indexOf(a.data.marca) - marcas.indexOf(b.data.marca) || a.data.orden - b.data.orden)
+  .map((s) => s.data.corto);
+const vidrios = await getCollection('vidrios');
+
+const cards = [
+  { id: 'vidrio', foto: 'vidrio-real', alt: 'Ventanal de vidrio con vista a la cordillera, obra en Shilla', tinte: '#e6eef1', dato: `${vidrios.length} TIPOS · 4 A 20 MM`, titulo: 'Vidrio', texto: 'Templado, laminado, insulado, reflejante y espejos.', chips: ['Templado 6–12 mm', 'Laminado 4+4 · 6+6 · 8+8', 'Insulado', 'Reflejante', 'Espejo'], nota: 'Por pie² cortado a medida o por plancha de 214 × 330 cm.' },
+  { id: 'aluminio', foto: 'perfil-real', alt: 'Perfiles de aluminio de una ventana instalada', tinte: '#eceef0', dato: `${cifras.series.valor} SERIES · EDU HOLDING`, titulo: 'Aluminio', texto: 'Euro, Hermeti-K y Maderacor.', chips: series, nota: '5 acabados · nuevo Grafito Europeo.' },
+  { id: 'accesorios', foto: 'manija-real', alt: 'Manija y cerradura de una puerta de aluminio', tinte: '#f4f5f6', dato: 'PARA CADA SERIE', titulo: 'Accesorios', texto: 'Todo lo que lleva la carpintería para quedar lista.', chips: ['Cerraduras', 'Garruchas', 'Felpas', 'Jaladores', 'Bisagras'], nota: 'Compatibles con cada serie que vendemos.' },
+];
+---
+<section class="sec">
+  <ThreadNode n="01" label="Productos" />
+  <div class="home-wrap stack">
+    <div class="head">
+      <h2 class="home-title">Todo para tu obra, en un solo almacén.</h2>
+      <p>Precio por pie² o por plancha, con lista especial para vidrieros.</p>
+    </div>
+    <div class="grid">
+      {cards.map((c) => (
+        <article class="card">
+          <div class="photo" style={`background: radial-gradient(circle at 50% 40%, #fff, ${c.tinte})`}>
+            <Image src={img(`productos/${c.foto}.jpg`)} alt={c.alt} widths={[400, 800]} sizes="(max-width: 720px) 100vw, 400px" />
+          </div>
+          <div class="body">
+            <span class="dato">{c.dato}</span>
+            <h3>{c.titulo}</h3>
+            <span class="texto">{c.texto}</span>
+            <div class="more"><div><div class="detail">
+              <ul>{c.chips.map((t) => <li class="chip">{t}</li>)}</ul>
+              <span class="nota">{c.nota}</span>
+              <div class="links">
+                <a class="lk" href={`/productos#${c.id}`}>Ver catálogo →</a>
+                <a class="lk dark" href={waLink(`Hola Alpamayo, quiero cotizar ${c.titulo.toLowerCase()}.`)} target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+              </div>
+            </div></div></div>
+            <span class="hint" aria-hidden="true">Pasa el mouse para ver detalle</span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .stack { display: flex; flex-direction: column; gap: 56px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
+  .head h2 { max-width: 760px; }
+  .head p { max-width: 380px; font-size: 18px; line-height: 1.55; color: var(--al-ink-muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px; align-items: start; }
+  .card { display: flex; flex-direction: column; height: 600px; border-radius: var(--r-pane); overflow: hidden; background: var(--al-surface); border: 1px solid var(--al-line); }
+  .photo { flex: 1; min-height: 0; overflow: hidden; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .body { padding: 26px 30px 28px; display: flex; flex-direction: column; gap: 10px; }
+  .dato { font-family: var(--mono); font-size: 13px; color: var(--al-ink-muted); }
+  h3 { font-weight: 600; font-size: 36px; letter-spacing: -.02em; }
+  .texto { font-size: 16px; color: var(--al-ink-muted); }
+  .detail { display: flex; flex-direction: column; gap: 16px; padding-top: 10px; }
+  .detail ul { display: flex; flex-wrap: wrap; gap: 8px; }
+  .nota { font-size: 14px; color: var(--al-ink-muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 22px; }
+  .dark.lk { color: var(--al-ink); }
+  .hint { font-size: 13px; color: var(--al-ink-faint); }
+  .card:focus-within .more { grid-template-rows: 1fr; opacity: 1; }
+  .card:focus-within .hint { opacity: 0; }
+  @media (hover: none), (max-width: 720px) {
+    .card { height: auto; }
+    .photo { flex: none; height: 280px; }
+    .more { grid-template-rows: 1fr; opacity: 1; }
+    .hint { display: none; }
+  }
+</style>

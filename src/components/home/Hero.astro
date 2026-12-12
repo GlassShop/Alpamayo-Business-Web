@@ -1,56 +1,96 @@
 ---
-import { waLink, MENSAJE_COTIZAR } from '../../data/empresa';
-import { wa } from '../ui/Icons';
-const cinta = ['Templado 6–12 mm', 'Laminado 4+4 · 6+6 · 8+8', 'Insulado DVH 12–20 mm', 'Serie 20', 'VT-62', 'MP-80', 'Euro · Hermeti-K · Maderacor', 'Grafito Europeo — nuevo', 'Planchas 214 × 330 cm', 'Corte a medida'];
+import { Image } from 'astro:assets';
+import { img } from '../../data/images';
+import { cifras } from '../../data/cifras';
+import { empresa, waLink, MENSAJE_COTIZAR } from '../../data/empresa';
+const stats = [
+  ...(cifras.proyectos.publicar ? [[`${cifras.proyectos.valor}${cifras.proyectos.sufijo}`, 'proyectos ejecutados']] : []),
+  [`${new Date().getFullYear() - empresa.fundada} años`, 'abasteciendo Áncash'],
+  [`${cifras.series.valor} series`, 'de aluminio con ficha'],
+];
 ---
-<section class="hero deep on-dark" data-hero-section>
-  <div class="container hero-in">
-    <div class="copy">
-      <p class="eyebrow tag-in">Distribuidor mayorista · Huaraz · desde 1995</p>
-      <h1><span class="ln"><span>Vidrio y aluminio</span></span> <span class="ln"><span>por mayor para</span></span> <span class="ln"><span>toda Áncash.</span></span></h1>
-      <p class="lead sub">Pedido listo en 1–2 horas. Reparto propio el mismo día en Huaraz y Carhuaz; al resto de Áncash en 24 h, máximo 48 h. Aluminio de la línea EDU HOLDING.</p>
-      <div class="btn-row cta">
-        <a class="btn btn-primary" href={waLink(MENSAJE_COTIZAR)} target="_blank" rel="noopener"><Fragment set:html={wa} />Cotizar por mayor</a>
-        <a class="btn btn-ghost" href="/productos">Ver catálogo técnico</a>
-      </div>
-    </div>
-    <div class="stage" data-stage aria-hidden="true">
-      <svg class="poster" viewBox="0 0 400 300" data-poster>
-        <g transform="translate(70 40) skewY(-8)">
-          {[0, 1, 2, 3].map((i) => <rect x={i * 62} y={i * 12} width="54" height="150" rx="2" fill={i % 2 ? '#c9cbd0' : '#ec1420'} fill-opacity=".92" />)}
-          {[0, 1, 2, 3].map((i) => <rect x={i * 62 + 16} y={i * 12 + 52} width="54" height="130" rx="2" fill={i % 2 ? '#aecbd6' : '#c9cbd0'} fill-opacity=".7" />)}
-        </g>
-      </svg>
-      <canvas data-canvas></canvas>
+<section class="hero" data-loop>
+  <Image class="bg bgzoom" src={img('obras/varias/huaraz-fondo.jpg')} alt="" widths={[800, 1280, 1540]} sizes="100vw" loading="eager" fetchpriority="high" />
+  <div class="veil"></div>
+  <div class="fade"></div>
+  <div class="panes-art" aria-hidden="true" data-tilt>
+    <div class="gp red"></div>
+    <div class="gp clear"><div class="shine"></div></div>
+    <div class="gp thin"></div>
+  </div>
+
+  <div class="copy">
+    <p class="kicker rise"><span></span>Distribuidor mayorista · {empresa.ciudad} · desde {empresa.fundada}</p>
+    <h1>
+      <span class="rise d1">Vidrio y aluminio</span>
+      <span class="rise d2">por mayor para</span>
+      <span class="rise d3">toda Áncash.</span>
+    </h1>
+    <p class="sub rise d3">Stock en Huaraz. Entrega el mismo día en Huaraz y Carhuaz, y en 24 a 48 horas al resto de la región.</p>
+    <div class="actions rise d4">
+      <a class="cta main" href={waLink(MENSAJE_COTIZAR)} target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+      <a class="outline" href="/productos">Ver catálogo</a>
     </div>
   </div>
-  <div class="ticker" aria-hidden="true"><div class="tk">{[...cinta, ...cinta].map((c) => <span class="mono">{c}</span>)}</div></div>
+  <ul class="stats">
+    {stats.map(([n, t]) => <li><b>{n}</b><span>{t}</span></li>)}
+  </ul>
 </section>
+
 <script>
   import { onPage } from '../../scripts/motion';
-  import { gsap } from 'gsap';
+  // La plancha de vidrio se inclina con el mouse.
   onPage(() => {
-    const stage = document.querySelector<HTMLElement>('[data-stage]'); const canvas = document.querySelector<HTMLCanvasElement>('[data-canvas]');
-    if (!stage || !canvas) return;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduce) { gsap.from('.hero .ln > span', { yPercent: 110, duration: 1.1, ease: 'power4.out', stagger: 0.12, delay: 0.1 }); gsap.from('.hero .tag-in, .hero .sub, .hero .cta', { opacity: 0, y: 20, duration: 0.9, ease: 'power3.out', stagger: 0.12, delay: 0.5 }); }
-    const ok = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
-    let stop: (() => void) | undefined; let dead = false;
-    if (ok && innerWidth > 720 && !reduce) {
-      import('../../scripts/hero-3d').then((m) => { if (dead) return; stop = m.startHero(canvas, stage); stage.classList.add('live'); });
-    }
-    return () => { dead = true; stop?.(); };
+    const art = document.querySelector<HTMLElement>('[data-tilt]');
+    const hero = art?.parentElement;
+    if (!art || !hero || !matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
+    const move = (e: PointerEvent) => {
+      art.style.setProperty('--tx', String(e.clientX / innerWidth - 0.5));
+      art.style.setProperty('--ty', String(e.clientY / innerHeight - 0.5));
+    };
+    hero.addEventListener('pointermove', move);
+    return () => hero.removeEventListener('pointermove', move);
   });
 </script>
+
 <style>
-  .hero { min-height: 100svh; display: grid; grid-template-rows: 1fr auto; padding-top: var(--header-h); background: radial-gradient(1200px 600px at 75% 40%, #232b30, var(--al-ink-deep) 70%); overflow: hidden; }
-  .hero-in { display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px; align-items: center; padding-block: 48px; }
-  .copy { display: grid; gap: 28px; justify-items: start; position: relative; z-index: 2; }
-  h1 { font-size: clamp(40px, 5.1vw, 72px); line-height: 1.02; } .ln { display: block; overflow: hidden; padding-bottom: .08em; } .ln > span { display: block; }
-  .sub { max-width: 54ch; }
-  .stage { position: relative; aspect-ratio: 1.05; width: 100%; } .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 800ms; } .stage.live canvas { opacity: 1; } .stage.live .poster { opacity: 0; }
-  .poster { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 800ms; }
-  .ticker { border-top: 1px solid rgba(255,255,255,.1); overflow: hidden; padding: 16px 0; } .tk { display: flex; gap: 48px; width: max-content; animation: tk 60s linear infinite; } .tk span { font-size: 13px; color: #aab3ba; white-space: nowrap; text-transform: uppercase; letter-spacing: .04em; } .tk span::before { content: '◢'; color: var(--al-brand); margin-right: 14px; font-size: 10px; }
-  @keyframes tk { to { transform: translateX(-50%); } }
-  @media (max-width: 900px) { .hero-in { grid-template-columns: 1fr; padding-block: 32px; } .stage { order: -1; max-height: 260px; aspect-ratio: 1.6; } .hero { min-height: auto; } }
+  .hero { position: relative; z-index: 1; min-height: 900px; background: var(--al-page); overflow: hidden; }
+  .bg { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); max-width: none; object-fit: cover; object-position: center 30%; }
+  .veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(248,249,250,.97) 0%, rgba(248,249,250,.9) 38%, rgba(248,249,250,.45) 70%, rgba(248,249,250,.18) 100%); }
+  .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 260px; background: linear-gradient(180deg, rgba(246,247,248,0), #f6f7f8); }
+  .panes-art { position: absolute; right: 70px; top: 190px; display: flex; gap: 18px; align-items: flex-start; transform: perspective(1200px) rotateY(calc(var(--tx, 0) * 10deg)) rotateX(calc(var(--ty, 0) * -6deg)) skewX(-14deg); transition: transform .5s var(--ease-out); }
+  .red { width: 100px; height: 500px; margin-top: 60px; background: rgba(236,20,32,.78); box-shadow: 0 30px 60px rgba(200,16,27,.18); }
+  .clear { position: relative; overflow: hidden; width: 124px; height: 600px; background: rgba(255,255,255,.28); backdrop-filter: blur(8px) saturate(1.25); border: 1px solid rgba(255,255,255,.85); box-shadow: 0 30px 60px rgba(29,35,39,.1); animation-delay: -3s; }
+  .thin { width: 84px; height: 420px; margin-top: 120px; background: rgba(255,255,255,.18); backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,.7); animation-delay: -6s; }
+  .shine { position: absolute; top: -10%; left: 0; width: 60%; height: 120%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.8), rgba(255,255,255,0)); }
+  .copy, .stats { position: relative; z-index: 2; max-width: calc(var(--container) + var(--gutter) * 2); margin: 0 auto; padding-inline: var(--gutter); }
+  .copy { padding-top: 212px; display: flex; flex-direction: column; align-items: flex-start; gap: 30px; }
+  .kicker { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 14px; color: var(--al-ink-muted); }
+  .kicker span { width: 14px; height: 22px; background: var(--al-brand); transform: skewX(-14deg); flex: none; }
+  h1 { max-width: 1000px; font-size: clamp(44px, 6.7vw, 96px); line-height: .96; letter-spacing: -.035em; }
+  h1 span { display: block; }
+  .sub { max-width: 520px; font-size: 20px; line-height: 1.55; color: var(--al-ink-muted); }
+  .actions { display: flex; gap: 14px; flex-wrap: wrap; padding-top: 6px; }
+  .main { font-size: 18px; padding: 20px 32px; }
+  .actions .outline { font-size: 18px; padding: 19px 30px; }
+  .stats { padding-top: 88px; padding-bottom: 56px; display: flex; gap: 56px; flex-wrap: wrap; }
+  .stats li { display: flex; flex-direction: column; gap: 4px; border-left: 2px solid var(--al-line-strong); padding-left: 16px; }
+  .stats li:first-child { border-color: var(--al-ink); }
+  .stats b { font-weight: 600; font-size: 40px; }
+  .stats span { font-size: 14px; color: var(--al-ink-muted); }
+  @media (max-width: 1024px) {
+    .hero { min-height: 0; }
+    .copy { padding-top: 140px; }
+    .panes-art { position: relative; top: 0; right: 0; justify-content: center; margin-top: 48px; height: 270px; zoom: .45; }
+    .hero { display: flex; flex-direction: column; }
+    .copy { order: 1; } .panes-art { order: 2; z-index: 2; height: 620px; } .stats { order: 3; padding-top: 40px; }
+  }
+  @media (max-width: 720px) {
+    .copy { padding-top: 120px; gap: 22px; }
+    .veil { background: linear-gradient(180deg, rgba(248,249,250,.96), rgba(248,249,250,.82)); }
+    .sub { font-size: 17px; }
+    .actions, .actions a { width: 100%; }
+    .stats { gap: 24px; }
+    .stats b { font-size: 30px; }
+  }
 </style>

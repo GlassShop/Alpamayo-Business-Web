@@ -1,0 +1,55 @@
+---
+import HuarazMap from './art/HuarazMap.astro';
+import ThreadNode from '../ui/ThreadNode.astro';
+import { empresa, mapa } from '../../data/empresa';
+interface Props { n?: string }
+const { n = '07' } = Astro.props;
+const sedes = [empresa.taller, empresa.almacen];
+---
+<section class="sec">
+  <ThreadNode n={n} label="Visítanos" />
+  <div class="home-wrap split">
+    <div class="col">
+      <p class="home-kicker">Visítanos</p>
+      <h2 class="home-title">Te esperamos en Huaraz.</h2>
+      <p class="home-text">Dos sedes para ver el material, recoger tu pedido o traer tu plancha a cortar.</p>
+      <ul>
+        {sedes.map((s, i) => (
+          <li class="v-sede">
+            <div class="who">
+              <span class="num" aria-hidden="true">{i + 1}</span>
+              <div>
+                <b>{s.split(',')[0]}</b>
+                <span>{empresa.ciudad}, {empresa.region}</span>
+                <span class="hours">{empresa.horario ?? 'Horario por confirmar'}</span>
+              </div>
+            </div>
+            <a class="outline" href={mapa(s)} target="_blank" rel="noopener" aria-label={`Cómo llegar a ${s}`}>Cómo llegar →</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="map" data-loop>
+      <HuarazMap />
+      <span>Mapa referencial de las sedes</span>
+    </div>
+  </div>
+</section>
+<style>
+  .col { display: flex; flex-direction: column; gap: 24px; }
+  .col > .home-text { max-width: 480px; }
+  ul { border-top: 1px solid var(--al-line); }
+  li { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--al-line); }
+  .who { display: flex; gap: 16px; align-items: flex-start; }
+  .who > div { display: flex; flex-direction: column; gap: 4px; }
+  .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--al-hover); color: var(--al-ink-muted); display: flex; align-items: center; justify-content: center; font: 600 14px var(--mono); }
+  b { font-weight: 600; font-size: 21px; }
+  .who span { font-size: 15px; color: var(--al-ink-muted); }
+  .who .num { font-size: 14px; }
+  .who .hours { font-size: 14px; color: var(--al-ink-faint); }
+  .outline { flex: none; font-size: 15px; padding: 12px 18px; }
+  .map { position: relative; border-radius: var(--r-pane); overflow: hidden; border: 1px solid var(--al-line); box-shadow: 0 24px 50px rgba(29,35,39,.08); }
+  .map :global(.art) { display: block; width: 100%; height: auto; }
+  .map > span { position: absolute; right: 14px; bottom: 12px; font-size: 12px; color: var(--al-ink-faint); background: rgba(255,255,255,.85); padding: 4px 8px; border-radius: 4px; }
+  @media (max-width: 480px) { li { flex-direction: column; align-items: flex-start; } }
+</style>

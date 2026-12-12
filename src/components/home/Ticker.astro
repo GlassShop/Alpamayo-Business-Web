@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+const series = (await getCollection('series')).sort((a, b) => a.data.orden - b.data.orden);
+const de = (marca: string) => series.filter((s) => s.data.marca === marca).map((s) => s.data.corto).join(' · ');
+const items = ['TEMPLADO 6 · 8 · 10 · 12 MM', 'LAMINADO 4+4 · 6+6 · 8+8', `HERMETI-K ${de('Hermeti-K')}`, `EURO ${de('Euro')}`, 'GRAFITO EUROPEO — NUEVO'];
+---
+<div class="ticker" data-loop>
+  <div class="marquee">
+    {[0, 1].map((copy) => (
+      <ul aria-hidden={copy === 1 ? 'true' : undefined}>
+        {items.map((t) => <><li>{t}</li><li aria-hidden="true">◆</li></>)}
+      </ul>
+    ))}
+  </div>
+</div>
+<style>
+  .ticker { position: relative; z-index: 1; background: var(--al-ink); color: var(--al-surface); overflow: hidden; padding: 16px 0; }
+  .marquee { display: flex; width: max-content; font-family: var(--mono); font-size: 15px; white-space: nowrap; }
+  ul { display: flex; gap: 56px; padding-right: 56px; }
+</style>

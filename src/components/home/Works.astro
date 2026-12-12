@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { img } from '../../data/images';
+import ThreadNode from '../ui/ThreadNode.astro';
+const obras = (await getCollection('proyectos'))
+  .filter((p) => p.data.panel)
+  .sort((a, b) => a.data.panel!.orden - b.data.panel!.orden);
+---
+<section class="sec works">
+  <ThreadNode n="04" label="Obras" />
+  <div class="home-wrap stack">
+    <div class="head">
+      <div>
+        <p class="home-kicker">También fabricamos e instalamos</p>
+        <h2 class="home-title">Obras en Áncash.</h2>
+      </div>
+      <a class="outline" href="/proyectos">Ver todos los proyectos</a>
+    </div>
+    <div class="panes">
+      <div class="pane solid" aria-hidden="true"></div>
+      {obras.map(({ id, data: { panel } }, i) => (
+        <article class:list={['pane', 'photo', { open: i === 0 }]} style={`animation-delay:${0.2 + i * 0.15}s`}>
+          <Image src={img(panel!.foto)} alt={panel!.alt} widths={[500, 900]} sizes="(max-width: 720px) 80vw, 560px" />
+          <div class="shade"></div>
+          <span class="short" aria-hidden="true">{panel!.corto}</span>
+          <div class="info">
+            <span class="tag">{panel!.categoria}</span>
+            <h3>{panel!.titulo}</h3>
+            <span class="place">{panel!.lugar}</span>
+            <span class="desc">{panel!.texto}</span>
+            <a class="vp" href={`/proyectos/${id}`} aria-label={`Ver proyecto: ${panel!.titulo}`}>Ver proyecto →</a>
+          </div>
+        </article>
+      ))}
+      <div class="pane glassy" aria-hidden="true"></div>
+    </div>
+    <p class="note">Pasa el mouse por cada paño para abrir la obra. En celular se deslizan con el dedo, uno por uno.</p>
+  </div>
+</section>
+<style>
+  .works { overflow: hidden; }
+  .stack { display: flex; flex-direction: column; gap: 56px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .head div { display: flex; flex-direction: column; gap: 16px; }
+  .panes { display: flex; gap: 22px; height: 560px; padding: 0 60px; }
+  .pane { position: relative; overflow: hidden; min-width: 0; transform: skewX(-14deg); border-radius: var(--r-skew); color: var(--al-surface); }
+  .pane.solid { flex: .45; background: var(--al-brand); animation-delay: .05s; }
+  .pane.glassy { flex: .35; background: linear-gradient(160deg, var(--al-glass), var(--al-aluminio)); animation-delay: .8s; }
+  .photo { cursor: pointer; }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,24,27,0) 40%, rgba(20,24,27,.82) 100%); }
+  .short { position: absolute; left: 34px; bottom: 26px; transform: skewX(14deg); font-weight: 600; font-size: 17px; white-space: nowrap; text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+  .info { position: absolute; left: 60px; bottom: 30px; width: 340px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .tag { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; background: var(--al-ink); padding: 4px 8px; border-radius: 3px; }
+  h3 { font-weight: 600; font-size: 26px; line-height: 1.15; }
+  .place { font-size: 14px; opacity: .85; }
+  .desc { font-size: 15px; line-height: 1.5; opacity: .92; }
+  .vp { margin-top: 6px; }
+  .note { font-size: 15px; color: var(--al-ink-muted); }
+  .photo:focus-within { flex-grow: 3.2; }
+  .photo:focus-within .info { opacity: 1; transform: skewX(14deg); }
+  .photo:focus-within .short { opacity: 0; }
+  .photo:focus-within .shade { opacity: 1; }
+  @media (max-width: 1024px) {
+    .panes { height: 500px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 40px 12px; }
+    .solid, .glassy { display: none; }
+    .photo, .panes .photo:hover, .panes .photo.open { flex: 0 0 min(420px, 76vw); scroll-snap-align: center; }
+    .panes .photo .info { opacity: 1; transform: skewX(14deg); left: 56px; width: calc(100% - 100px); }
+    .panes .photo .short { opacity: 0; }
+    .panes .photo .shade { opacity: 1; }
+  }
+</style>

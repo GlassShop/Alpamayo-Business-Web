@@ -1,10 +1,39 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/home/Hero.astro';
-import Stats from '../components/home/Stats.astro';
-import ProductTabs from '../components/home/ProductTabs.astro';
-import Sections from '../components/home/Sections.astro';
+import Ticker from '../components/home/Ticker.astro';
+import Products from '../components/home/Products.astro';
+import CutDemo from '../components/home/CutDemo.astro';
+import WindowPreview from '../components/home/WindowPreview.astro';
+import Works from '../components/home/Works.astro';
+import Delivery from '../components/home/Delivery.astro';
+import Partner from '../components/home/Partner.astro';
+import Visit from '../components/home/Visit.astro';
+import PaneCta from '../components/ui/PaneCta.astro';
+import { empresa, waLink, MENSAJE_COTIZAR } from '../data/empresa';
+import '../styles/pages/home.css';
 ---
-<BaseLayout title="Vidrio y aluminio por mayor en Áncash | Vidriería Alpamayo, Huaraz" description="Distribuidor mayorista de vidrio y aluminio en Huaraz desde 1995. Vidrio cortado a medida, series Euro y Hermeti-K, entrega en toda Áncash. Cotiza por WhatsApp." hero="dark">
-  <Hero /><Stats /><ProductTabs /><Sections />
+<BaseLayout
+  title="Vidriería Alpamayo · Vidrio y aluminio por mayor en Huaraz, Áncash"
+  description="Distribuidor mayorista de vidrio y aluminio en Huaraz desde 1995. Entrega el mismo día en Huaraz y Carhuaz y en 24–48 h al resto de Áncash. Cotiza por WhatsApp."
+  overlay
+  thread={{ top: 960, bottom: 520 }}
+>
+  <Hero />
+  <Ticker />
+  <Products />
+  <CutDemo />
+  <WindowPreview />
+  <Works />
+  <Delivery />
+  <Partner />
+  <Visit />
+  <PaneCta n="08" label="Cotiza" title="Cotiza por mayor en un solo mensaje.">
+    <a class="cta big" href={waLink(MENSAJE_COTIZAR)} target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    <span class="where">{empresa.telefono} · {empresa.taller}</span>
+  </PaneCta>
 </BaseLayout>
+<style>
+  .big { font-size: 19px; padding: 22px 34px; }
+  .where { font-family: var(--mono); font-size: 15px; color: var(--al-ink-muted); }
+</style>
