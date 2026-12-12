@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/brand/logo.png';
+import { empresa, waLink, MENSAJE_COTIZAR } from '../../data/empresa';
+---
+<footer class="ftr on-dark">
+  <div class="container">
+    <div class="top">
+      <div class="brandcol">
+        <Image src={logo} alt="Vidriería Alpamayo" height={40} class="lg" />
+        <p class="muted">Vidrio y aluminio por mayor para toda Áncash. Huaraz, desde {empresa.fundada}.</p>
+        <a class="btn btn-primary btn-sm" href={waLink(MENSAJE_COTIZAR)} target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+      </div>
+      <nav aria-label="Productos"><h4>Productos</h4><ul>
+        <li><a href="/productos/vidrios">Vidrios</a></li><li><a href="/productos/aluminios">Aluminios</a></li><li><a href="/productos/accesorios">Accesorios</a></li><li><a href="/calculadora">Calculadora de perfiles</a></li><li><a href="/optimizador">Optimizador de cortes</a></li><li><a href="/arma-tu-ventana">Arma tu ventana</a></li></ul></nav>
+      <nav aria-label="Empresa"><h4>Empresa</h4><ul>
+        <li><a href="/distribucion">Distribución</a></li><li><a href="/proyectos">Proyectos</a></li><li><a href="/nosotros">Nosotros</a></li><li><a href="/contacto">Contacto y cotizar</a></li></ul></nav>
+      <div><h4>Contacto</h4><ul class="ct">
+        <li><a href={`tel:${empresa.telefono.replace(/\s/g, '')}`}>{empresa.telefono}</a></li>
+        <li><a href={`mailto:${empresa.correo}`}>{empresa.correo}</a></li>
+        <li><span class="muted">Taller</span><br />{empresa.taller}</li>
+        <li><span class="muted">Almacén</span><br />{empresa.almacen}</li>
+        {empresa.horario && <li><span class="muted">Horario</span><br />{empresa.horario}</li>}
+        {empresa.redes.map((r) => <li><a href={r.url} target="_blank" rel="noopener">{r.nombre}</a></li>)}
+      </ul></div>
+    </div>
+    <div class="bot">
+      <span>© {new Date().getFullYear()} {empresa.nombre}</span>
+      <nav aria-label="Legal"><a href="/legal/reclamaciones">Libro de Reclamaciones</a><a href="/legal/privacidad">Privacidad</a><a href="/legal/terminos">Términos</a></nav>
+    </div>
+  </div>
+</footer>
+<style>
+  .ftr { background: var(--al-ink-deep); padding: 80px 0 28px; margin-top: 0; }
+  .top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.3fr; gap: 40px; padding-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .brandcol { display: grid; gap: 18px; align-content: start; justify-items: start; } .lg { height: 40px; width: auto; filter: brightness(0) invert(1); }
+  h4 { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: #aab3ba; margin-bottom: 18px; font-weight: 500; }
+  li { margin-bottom: 4px; } nav a, .ct a { text-decoration: none; display: inline-block; padding: 6px 0; color: #e8ecef; } nav a:hover, .ct a:hover { color: #fff; text-decoration: underline; }
+  .ct li { margin-bottom: 14px; font-size: 15px; }
+  .bot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 24px; font-size: 14px; color: #aab3ba; } .bot nav { display: flex; gap: 24px; flex-wrap: wrap; } .bot a { color: #aab3ba; }
+  @media (max-width: 980px) { .top { grid-template-columns: 1fr 1fr; } } @media (max-width: 560px) { .top { grid-template-columns: 1fr; } }
+</style>
