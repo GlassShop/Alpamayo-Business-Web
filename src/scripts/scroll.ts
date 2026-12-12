@@ -1,6 +1,6 @@
 /*
  * Sistema de scroll de todo el sitio, compatible con ClientRouter.
- * Regla: nada se anima hasta que se ve, y lo que cuenta un avance va al ritmo del scroll.
+ * Regla: nada se anima hasta que se ve. Las líneas de tiempo avanzan al ritmo del scroll, con la sección fija.
  * Sin JavaScript o con `no-motion` no se oculta ni se mueve nada.
  */
 import { gsap } from 'gsap';
@@ -59,7 +59,9 @@ function reveal() {
       for (const e of entries) {
         const passed = e.boundingClientRect.bottom < 0;
         // Los bloques muy altos no llegan al 20 % de sí mismos: basta con un cuarto de pantalla.
-        const seen = e.isIntersecting && (e.intersectionRatio >= 0.2 || e.intersectionRect.height >= innerHeight * 0.25);
+        const whole = (e.target as HTMLElement).dataset.reveal === 'alliance';
+        const need = whole ? 0.6 : 0.2;
+        const seen = e.isIntersecting && (e.intersectionRatio >= need || e.intersectionRect.height >= innerHeight * (whole ? 0.6 : 0.25));
         if (!seen && !passed) continue;
         const el = e.target as HTMLElement;
         el.classList.add('is-in');
@@ -67,22 +69,52 @@ function reveal() {
         io.unobserve(el);
       }
     },
-    { threshold: [0, 0.1, 0.2], rootMargin: '0px 0px -10% 0px' },
+    { threshold: [0, 0.1, 0.2, 0.4, 0.6], rootMargin: '0px 0px -10% 0px' },
   );
   each('[data-reveal]').forEach((el) => io.observe(el));
   return () => io.disconnect();
 }
 
+/**
+ * Deja fija en pantalla la primera de las cajas que quepa entera, mientras el scroll avanza los pasos.
+ * Se suelta cuando el último paso ya se completó. Si ninguna cabe, no fija nada.
+ */
+function pin(boxes: (HTMLElement | null)[], steps: number, apply: (p: number) => void, undo: (() => void)[]) {
+  const box = boxes.find((b) => b && b.offsetHeight <= innerHeight - 8);
+  if (!box) return false;
+  const top = Math.max(0, Math.round((innerHeight - box.offsetHeight) / 2));
+  const travel = Math.round(innerHeight * 0.3 * steps);
+  const wrap = document.createElement('div');
+  wrap.style.display = 'flow-root';
+  const space = document.createElement('div');
+  space.style.height = `${travel}px`;
+  box.before(wrap);
+  wrap.append(box, space);
+  box.style.position = 'sticky';
+  box.style.top = `${top}px`;
+  undo.push(() => {
+    box.style.position = box.style.top = '';
+    wrap.replaceWith(box);
+  });
+  // El último tramo del recorrido es para ver todo completo antes de soltar.
+  scrub(wrap, `top ${top}px`, `+=${travel}`, (p) => apply(Math.min(1, p / 0.85)));
+  return true;
+}
+
 /** Líneas de tiempo: la línea se llena y cada paso se enciende cuando lo alcanza. */
 function timelines() {
+  const undo: (() => void)[] = [];
+  const wrapOf = (el: Element) => el.closest('section')!.querySelector<HTMLElement>('.wrap');
+
   const steps = document.querySelector<HTMLElement>('.tl');
   if (steps) {
     const items = each('.tl-item', steps);
-    scrub(steps, 'top 70%', 'bottom 40%', (p) => {
+    const apply = (p: number) => {
       steps.style.setProperty('--p', String(p));
       const reach = p * (steps.offsetHeight - 134);
-      items.forEach((it) => it.classList.toggle('on', p > 0.001 && reach >= it.offsetTop - items[0]!.offsetTop));
-    });
+      items.forEach((it) => it.classList.toggle('on', p > 0.001 && reach >= it.offsetTop - items[0]!.offsetTop - 2));
+    };
+    if (!pin([steps.closest<HTMLElement>('.how'), steps], items.length, apply, undo)) scrub(steps, 'top 70%', 'bottom 40%', apply);
   }
 
   const history = document.querySelector<HTMLElement>('.hitos');
@@ -90,32 +122,36 @@ function timelines() {
     const line = document.querySelector<HTMLElement>('.mline')!;
     const items = each('.ms', history);
     const wide = () => line.offsetWidth > 0;
-    scrub(history, 'top 80%', () => (wide() ? 'top 35%' : 'bottom 55%'), (p) => {
+    const apply = (p: number) => {
       line.style.setProperty('--p', String(p));
       items.forEach((it, i) => it.classList.toggle('on', p > 0.001 && p >= (wide() ? (it.offsetLeft - items[0]!.offsetLeft) / line.offsetWidth : i / items.length)));
-    });
+    };
+    if (!pin([wrapOf(history), history], items.length, apply, undo)) scrub(history, 'top 80%', () => (wide() ? 'top 35%' : 'bottom 55%'), apply);
   }
 
   const route = document.querySelector<HTMLElement>('.dsteps');
   if (route) {
     const road = document.querySelector<HTMLElement>('.droad')!;
     const items = each('.dstep', route);
-    scrub(route, 'top 80%', () => (road.offsetWidth > 0 ? 'top 35%' : 'bottom 55%'), (p) => {
+    const apply = (p: number) => {
       road.style.setProperty('--p', String(p));
       items.forEach((it, i) => it.classList.toggle('on', p > 0.001 && p >= i / items.length));
-    });
+    };
+    if (!pin([wrapOf(route), route], items.length, apply, undo)) scrub(route, 'top 80%', () => (road.offsetWidth > 0 ? 'top 35%' : 'bottom 55%'), apply);
   }
 
   const process = document.querySelector<HTMLElement>('.proceso');
   if (process) {
     const items = each('.pstep', process);
-    scrub(process, 'top 85%', 'top 45%', (p) => items.forEach((it, i) => it.style.setProperty('--p', String(gsap.utils.clamp(0, 1, p * items.length - i)))));
+    const apply = (p: number) => items.forEach((it, i) => it.style.setProperty('--p', String(gsap.utils.clamp(0, 1, p * items.length - i))));
+    if (!pin([wrapOf(process), process.closest<HTMLElement>('.fabpin'), process], items.length, apply, undo)) scrub(process, 'top 85%', 'top 45%', apply);
   }
+
+  return () => undo.forEach((f) => f());
 }
 
 /** Escena de corte: `--p` va de 0 a 1 y la escena entera se dibuja a partir de él. */
 function cutScene(scene: HTMLElement) {
-  const sheet = scene.querySelector<HTMLElement>('[data-sheet]')!;
   const laser = scene.querySelector<HTMLElement>('[data-laser]')!;
   const lines = each('[data-line]', scene);
   const numbers = each('[data-count-to]', scene);
@@ -134,27 +170,74 @@ function cutScene(scene: HTMLElement) {
       const from = Number(el.dataset.countFrom);
       el.textContent = `${Math.round(from + (Number(el.dataset.countTo) - from) * p)}${el.dataset.unit ?? ''}`;
     }
-    sheet.dataset.done = String(p >= 1);
   };
 }
 
-function cuts(scrubbed: boolean) {
-  const observers: IntersectionObserver[] = [];
-  each('[data-cut]').forEach((scene) => {
-    const draw = cutScene(scene);
-    if (scrubbed) return scrub(scene, 'top 80%', 'top 30%', draw);
-    // Celular: sin scrub, se reproduce una vez al entrar.
-    draw(0);
-    const state = { p: 0 };
-    const io = new IntersectionObserver(([e]) => {
-      if (!e?.isIntersecting) return;
+/** El corte arranca cuando la escena está a la vista y luego pasa por las demás listas. */
+function cuts() {
+  const stops = each('[data-cut]').map((scene) => {
+    const variants = each('[data-variant]', scene);
+    const draws = variants.map(cutScene);
+    draws.forEach((draw) => draw(0));
+    const loop = gsap.timeline({ repeat: -1, paused: true });
+    variants.forEach((variant, i) => {
+      const state = { p: 0 };
+      loop
+        .call(() => variants.forEach((o) => o.classList.toggle('on', o === variant)))
+        .set(variant, { opacity: 1 })
+        .to(state, { p: 1, duration: 5, ease: 'none', onUpdate: () => draws[i]!(state.p) })
+        .to(variant, { opacity: 0, duration: 0.45 }, '+=3.5');
+    });
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e) return;
+        if (e.intersectionRatio >= 0.55) loop.play();
+        else if (!e.isIntersecting) loop.pause();
+      },
+      { threshold: [0, 0.55] },
+    );
+    io.observe(scene);
+    return () => {
       io.disconnect();
-      gsap.to(state, { p: 1, duration: 2.4, ease: 'none', onUpdate: () => draw(state.p) });
-    }, { threshold: 0.5 });
-    io.observe(scene.querySelector('.board')!);
-    observers.push(io);
+      loop.kill();
+    };
   });
-  return () => observers.forEach((o) => o.disconnect());
+  return () => stops.forEach((stop) => stop());
+}
+
+/** La unión de la alianza se repite mientras está a la vista; la frase y el botón se quedan. */
+function alliance() {
+  const stops = each('.alliance').map((el) => {
+    const pair = el.querySelector<HTMLElement>('.pair')!;
+    let visible = false;
+    let waiting = 0;
+    let fading = 0;
+    const again = () => {
+      pair.classList.add('out');
+      fading = window.setTimeout(() => {
+        pair.classList.add('reset');
+        void pair.offsetWidth;
+        pair.classList.remove('out', 'reset');
+      }, 400);
+    };
+    const io = new IntersectionObserver(
+      ([e]) => {
+        const now = !!e && e.intersectionRatio >= 0.6;
+        if (now === visible) return;
+        visible = now;
+        clearInterval(waiting);
+        if (visible) waiting = window.setInterval(again, 6500);
+      },
+      { threshold: [0, 0.6] },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      clearInterval(waiting);
+      clearTimeout(fading);
+    };
+  });
+  return () => stops.forEach((stop) => stop());
 }
 
 /** Hilo rojo: el relleno sigue el avance entre el primer y el último nodo. */
@@ -198,10 +281,13 @@ onPage(() => {
       gsap.fromTo(el, { y: 0 }, { y: () => section.offsetHeight * factor, ease: 'none', scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: 0.3, invalidateOnRefresh: true } });
     });
   });
+  // Las secciones fijas van primero: cambian el alto de la página y lo demás se mide después.
+  media.add('(min-width: 721px)', timelines);
+  media.add('(max-width: 720px)', timelines);
   media.add('(min-width: 1381px)', thread);
-  media.add('(min-width: 721px)', () => cuts(true));
-  media.add('(max-width: 720px)', () => cuts(false));
-  media.add('all', timelines);
+  const stopCuts = cuts();
+  const stopAlliance = alliance();
+  ScrollTrigger.refresh();
 
   // Si cambia el alto de la página (acordeones, filtros, imágenes) se recalculan las posiciones.
   let height = document.body.offsetHeight;
@@ -216,6 +302,8 @@ onPage(() => {
 
   return () => {
     stopReveal();
+    stopCuts();
+    stopAlliance();
     resize.disconnect();
     clearTimeout(timer);
     media.revert();

@@ -91,6 +91,7 @@ const proceso = [
         <div><p class="eyebrow">Fabricación e instalación</p><h2 class="h2">De la medida a la obra terminada.</h2></div>
         <a class="btng" href="/proyectos">Ver proyectos →</a>
       </div>
+      <div class="fabpin">
       <div class="panes" data-reveal="panes">
         {obras.map((o, i) => (
           <div class="pane photo" style={`animation-delay:${0.1 + i * 0.15}s`}>
@@ -103,6 +104,7 @@ const proceso = [
       <ol class="proceso">
         {proceso.map((p, i) => <li class="pstep"><span class="mono">{String(i + 1).padStart(2, '0')}</span><b>{p.t}</b><em>{p.d}</em></li>)}
       </ol>
+      </div>
     </div>
   </section>
 
@@ -164,7 +166,7 @@ const proceso = [
 
   .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: 44px; }
   .head > div { display: flex; flex-direction: column; gap: 14px; }
-  .panes { display: flex; gap: 20px; height: 440px; padding: 0 56px; }
+  .panes { display: flex; gap: 20px; height: clamp(280px, 52vh, 440px); padding: 0 56px; }
   .pane { position: relative; overflow: hidden; min-width: 0; transform: skewX(-14deg); border-radius: var(--r-skew); color: var(--al-surface); }
   .pane.photo:hover { flex-grow: 2.4; }
   .pane img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

@@ -3,7 +3,7 @@
  * "Trae tu plancha": texto y escena de corte. El corte es real (src/data/corte-ejemplo.ts) y todo se dibuja
  * a partir de `--p` (0 → 1). Sin JavaScript o sin movimiento se ve el resultado final.
  */
-import { corte, PLANCHA } from '../../data/corte-ejemplo';
+import { cortes, PLANCHA } from '../../data/corte-ejemplo';
 import { waLink } from '../../data/empresa';
 interface Props { kicker: string; texto: string; inicio?: boolean }
 const { kicker, texto, inicio = false } = Astro.props;
@@ -14,13 +14,12 @@ const pasos = [
   { t: 'Armamos el plan de corte', d: 'Nuestro optimizador acomoda las piezas para usar menos planchas.' },
   { t: 'Cortamos y entregas', d: 'Recoges en almacén o te lo llevamos. Cobramos solo el corte.' },
 ];
-const { muestra, planchas, merma, piezas } = corte;
-const x = (v: number) => (v / muestra.W) * 100;
-const y = (v: number) => (v / muestra.H) * 100;
 /** Cada pieza se aleja del centro al terminar los cortes. */
-const caja = (r: { x: number; y: number; w: number; h: number }) =>
-  `left:${x(r.x)}%;top:${y(r.y)}%;width:${x(r.w)}%;height:${y(r.h)}%;--dx:${((x(r.x + r.w / 2) - 50) / 100 * 22).toFixed(2)};--dy:${((y(r.y + r.h / 2) - 50) / 100 * 16).toFixed(2)}`;
-const grande = muestra.sobrantes.reduce((a, b) => (b.w * b.h > a.w * a.h ? b : a));
+const caja = (r: { x: number; y: number; w: number; h: number }, W: number, H: number) => {
+  const px = (v: number) => (v / W) * 100;
+  const py = (v: number) => (v / H) * 100;
+  return `left:${px(r.x)}%;top:${py(r.y)}%;width:${px(r.w)}%;height:${py(r.h)}%;--dx:${((px(r.x + r.w / 2) - 50) / 100 * 22).toFixed(2)};--dy:${((py(r.y + r.h / 2) - 50) / 100 * 16).toFixed(2)}`;
+};
 ---
 <div class="cut">
   <div class="col">
@@ -34,40 +33,49 @@ const grande = muestra.sobrantes.reduce((a, b) => (b.w * b.h > a.w * a.h ? b : a
   </div>
 
   <div class="scene" data-cut>
-    <div class="board" role="img" aria-label={`Ejemplo de plan de corte: plancha ${muestra.numero} de ${planchas.despues}, ${muestra.piezas.length} piezas y ${muestra.merma} % de merma`}>
-      <span class="dim top">{PLANCHA.ancho} cm</span>
-      <span class="dim side"><span>{PLANCHA.alto} cm</span></span>
-      <div class="sheet" data-sheet>
-        <span class="base"></span>
-        {muestra.sobrantes.map((s) => <span class="waste" style={caja(s)}>{s === grande && <em>merma</em>}</span>)}
-        {muestra.piezas.map((p) => <span class="pz" style={caja(p)}><em>{p.etiqueta}</em></span>)}
-        {muestra.cortes.map((c, i) => (
-          <span
-            class:list={['line', c.vertical ? 'v' : 'h']}
-            data-line
-            style={`left:${x(c.x)}%;top:${y(c.y)}%;${c.vertical ? `height:${y(c.largo)}%` : `width:${x(c.largo)}%`};--i:${i};--n:${muestra.cortes.length}`}
-          ></span>
-        ))}
-        <span class="laser" data-laser></span>
-      </div>
-    </div>
+    {cortes.map(({ muestra, planchas, merma, piezas }, v) => {
+      const x = (n: number) => (n / muestra.W) * 100;
+      const y = (n: number) => (n / muestra.H) * 100;
+      const grande = muestra.sobrantes.reduce((a, b) => (b.w * b.h > a.w * a.h ? b : a));
+      return (
+        <div class:list={['variant', { on: v === 0 }]} data-variant>
+          <div class="board" role="img" aria-label={`Ejemplo de plan de corte: plancha ${muestra.numero} de ${planchas.despues}, ${muestra.piezas.length} piezas y ${muestra.merma} % de merma`}>
+            <span class="dim top">{PLANCHA.ancho} cm</span>
+            <span class="dim side"><span>{PLANCHA.alto} cm</span></span>
+            <div class="sheet">
+              <span class="base"></span>
+              {muestra.sobrantes.map((r) => <span class="waste" style={caja(r, muestra.W, muestra.H)}>{r === grande && <em>merma</em>}</span>)}
+              {muestra.piezas.map((p) => <span class="pz" style={caja(p, muestra.W, muestra.H)}><em>{p.etiqueta}</em></span>)}
+              {muestra.cortes.map((c, i) => (
+                <span
+                  class:list={['line', c.vertical ? 'v' : 'h']}
+                  data-line
+                  style={`left:${x(c.x)}%;top:${y(c.y)}%;${c.vertical ? `height:${y(c.largo)}%` : `width:${x(c.largo)}%`};--i:${i};--n:${muestra.cortes.length}`}
+                ></span>
+              ))}
+              <span class="laser" data-laser></span>
+            </div>
+          </div>
 
-    <div class="under">
-      <dl class="counters">
-        <div><dt>Planchas</dt><dd><s>{planchas.antes}</s> <b data-count-from={planchas.antes} data-count-to={planchas.despues}>{planchas.despues}</b></dd></div>
-        <div><dt>Piezas</dt><dd><b data-count-from="0" data-count-to={piezas}>{piezas}</b></dd></div>
-        <div><dt>Merma</dt><dd><s>{merma.antes} %</s> <b data-count-from={merma.antes} data-count-to={merma.despues} data-unit=" %">{merma.despues} %</b></dd></div>
-      </dl>
-      <div class="ticket">
-        <p><strong>Vidriería Alpamayo</strong> · Plan de corte</p>
-        <dl>
-          <div><dt>Plancha</dt><dd>{PLANCHA.ancho} × {PLANCHA.alto} cm</dd></div>
-          <div><dt>Piezas</dt><dd>{muestra.piezas.length} de {piezas}</dd></div>
-          <div><dt>Merma</dt><dd>{muestra.merma} %</dd></div>
-        </dl>
-      </div>
-    </div>
-    <p class="note">Ejemplo calculado con una lista de {piezas} piezas. Se muestra la plancha {muestra.numero} de {planchas.despues}.</p>
+          <div class="under">
+            <dl class="counters">
+              <div><dt>Planchas</dt><dd><s>{planchas.antes}</s> <b data-count-from={planchas.antes} data-count-to={planchas.despues}>{planchas.despues}</b></dd></div>
+              <div><dt>Piezas</dt><dd><b data-count-from="0" data-count-to={piezas}>{piezas}</b></dd></div>
+              <div><dt>Merma</dt><dd><s>{merma.antes} %</s> <b data-count-from={merma.antes} data-count-to={merma.despues} data-unit=" %">{merma.despues} %</b></dd></div>
+            </dl>
+            <div class="ticket">
+              <p><strong>Vidriería Alpamayo</strong> · Plan de corte</p>
+              <dl>
+                <div><dt>Plancha</dt><dd>{PLANCHA.ancho} × {PLANCHA.alto} cm</dd></div>
+                <div><dt>Piezas</dt><dd>{muestra.piezas.length} de {piezas}</dd></div>
+                <div><dt>Merma</dt><dd>{muestra.merma} %</dd></div>
+              </dl>
+            </div>
+          </div>
+          <p class="note">Ejemplo calculado con una lista de {piezas} piezas. Se muestra la plancha {muestra.numero} de {planchas.despues}.</p>
+        </div>
+      );
+    })}
   </div>
 </div>
 
@@ -80,7 +88,11 @@ const grande = muestra.sobrantes.reduce((a, b) => (b.w * b.h > a.w * a.h ? b : a
   .steps b { display: block; font-size: 17px; }
   .steps li div span { font-size: 15px; color: var(--al-ink-muted); }
 
-  .scene {
+  /* Las variantes ocupan el mismo sitio, así la sección no cambia de alto al pasar de una a otra. */
+  .scene { display: grid; min-width: 0; }
+  .variant {
+    grid-area: 1 / 1;
+    visibility: hidden;
     --p: 1;
     /* Tramos de la secuencia: cortes, separación, merma y ticket. */
     --s: clamp(0, calc((var(--p) - .6) / .15), 1);
@@ -88,6 +100,7 @@ const grande = muestra.sobrantes.reduce((a, b) => (b.w * b.h > a.w * a.h ? b : a
     --t: clamp(0, calc((var(--p) - .85) / .15), 1);
     min-width: 0;
   }
+  .variant.on { visibility: visible; }
   .board { position: relative; padding: 30px 8px 8px 34px; }
   .dim { position: absolute; font: 400 12px var(--mono); color: var(--al-ink-faint); text-align: center; }
   .dim.top { left: 34px; right: 8px; top: 0; }

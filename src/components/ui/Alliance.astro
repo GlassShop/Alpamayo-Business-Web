@@ -1,5 +1,5 @@
 ---
-/** Alianza Alpamayo + EDU: se arma una sola vez, al verse. */
+/** Alianza Alpamayo + EDU: se arma al llegar y la unión se repite mientras está a la vista. */
 import { Image } from 'astro:assets';
 import { img } from '../../data/images';
 import Brand from '../layout/Brand.astro';
@@ -27,6 +27,10 @@ const marcas = ['Euro', 'Hermeti-K', 'Maderacor', 'Grafito Europeo · nuevo'];
   .claim { font-weight: 600; font-size: clamp(26px, 2.65vw, 38px); line-height: 1.15; letter-spacing: -.02em; max-width: 760px; }
   .pills { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
   @media (max-width: 720px) { .pair { flex-direction: column; } .link { flex: none; width: 2px; height: 72px; } .box { width: 210px; height: 120px; } }
+
+  .pair { transition: opacity .35s ease; }
+  .pair.out { opacity: 0; }
+  .pair.reset * { animation: none !important; }
 
   /* Secuencia (~1,8 s): se acercan, se unen, aparece el sello y luego el texto. */
   :global(html.js:not(.no-motion)) .alliance:not(.is-in) :is(.box, .seal, .claim, .pills li, .go) { opacity: 0; }

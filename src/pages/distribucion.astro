@@ -199,7 +199,14 @@ const pasos = [
     .stats { flex-wrap: wrap; gap: 24px; }
   }
   @media (max-width: 720px) {
-    .dsteps { grid-template-columns: 1fr; }
+    .dsteps { grid-template-columns: 1fr; gap: 18px; margin-top: 24px; }
+    /* Icono al costado: así los cuatro pasos caben en una pantalla. */
+    .dstep { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; row-gap: 4px; }
+    .dstep > :not(.dico) { grid-column: 2; }
+    .dstep .dico { grid-column: 1; grid-row: 1 / span 3; width: 40px; height: 40px; }
+    .dico svg { width: 22px; height: 22px; }
+    .dstep b { font-size: 20px; }
+    .dstep .p { font-size: 15px; }
     .map { padding: 12px; }
     .watermark { font-size: 32px; right: 14px; top: 12px; }
     .foot { position: static; display: block; margin-top: 8px; }
