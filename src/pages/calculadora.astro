@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import CutCalculator from '../components/catalog/CutCalculator.astro';
+---
+<BaseLayout title="Calculadora de cortes de perfiles de aluminio | Vidriería Alpamayo" description="Calcula los cortes de perfil y el vidrio de ventanas y mamparas corredizas: series 20, 25, VT-62 y MP-80. Medidas en cm o mm.">
+  <PageHero label="Herramientas · Calculadora" title="Calculadora de cortes de perfiles." lead="Elige la serie, escribe el ancho y el alto del vano y obtén la lista de cortes, el vidrio y los metros de perfil. Con las mismas fórmulas del fabricante." variant="plain" />
+  <section class="section"><div class="container reveal"><CutCalculator /><p class="muted" style="margin-top:20px">Verifica las medidas en obra antes de cortar. Fórmulas del catálogo del fabricante (EDU HOLDING), expresadas en milímetros.</p></div></section>
+</BaseLayout>

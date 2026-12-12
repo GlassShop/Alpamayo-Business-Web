@@ -1,0 +1,57 @@
+---
+import { getCollection } from 'astro:content';
+interface Props { selected?: string }
+const { selected } = Astro.props;
+const todas = (await getCollection('series')).filter((s) => s.data.formulas).sort((a, b) => a.data.orden - b.data.orden);
+const data = todas.map((s) => ({ id: s.id, nombre: s.data.nombre, marca: s.data.marca, uso: s.data.uso, formulas: s.data.formulas }));
+const sel = selected ?? todas[0]?.id;
+---
+<div class="calc card" data-calc data-series={JSON.stringify(data)} data-sel={sel}>
+  <div class="calc-in">
+    <form class="calc-form" onsubmit="return false">
+      <div class="field"><label for="c-serie">Serie</label>
+        <select id="c-serie" class="select" name="serie">{todas.map((s) => <option value={s.id} selected={s.id === sel}>{s.data.marca} · {s.data.nombre} — {s.data.uso}</option>)}</select></div>
+      <div class="two">
+        <div class="field"><label for="c-b">Ancho del vano (B)</label><input id="c-b" class="input" name="b" inputmode="decimal" value="150" /></div>
+        <div class="field"><label for="c-a">Alto del vano (A)</label><input id="c-a" class="input" name="a" inputmode="decimal" value="120" /></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="c-q">Cantidad</label><input id="c-q" class="input" name="q" inputmode="numeric" value="1" /></div>
+        <div class="field"><label for="c-u">Unidad de las medidas</label><select id="c-u" class="select" name="u"><option value="10">Centímetros</option><option value="1">Milímetros</option></select></div>
+      </div>
+      <p class="note">Calculado para dos hojas corredizas, como en el plano del fabricante. Verifica las medidas en obra antes de cortar.</p>
+    </form>
+    <div class="calc-out" aria-live="polite" data-calc-out></div>
+  </div>
+</div>
+<script>
+  import { calcular, textoCalculo } from '../../scripts/calc';
+  import { num } from '../../scripts/format';
+  import { waLink } from '../../data/empresa';
+  document.addEventListener('astro:page-load', () => document.querySelectorAll<HTMLElement>('[data-calc]').forEach((root) => {
+    if (root.dataset.ready) return; root.dataset.ready = '1';
+    const series = JSON.parse(root.dataset.series!) as any[];
+    const f = root.querySelector('form')!; const out = root.querySelector<HTMLElement>('[data-calc-out]')!;
+    const v = (n: string) => (f.elements.namedItem(n) as HTMLInputElement | HTMLSelectElement).value;
+    const render = () => {
+      const s = series.find((x) => x.id === v('serie')); if (!s) return;
+      const k = Number(v('u')); const B = parseFloat(v('b').replace(',', '.')) * k, A = parseFloat(v('a').replace(',', '.')) * k, q = Math.max(1, parseInt(v('q')) || 1);
+      if (!(B > 0 && A > 0)) { out.innerHTML = '<p class="muted">Escribe el ancho y el alto del vano.</p>'; return; }
+      const r = calcular(s.formulas, B, A, q);
+      if (r.vidrio.ancho <= 0 || r.vidrio.alto <= 0 || r.cortes.some((c) => c.mm <= 0)) { out.innerHTML = '<p class="warn">Esas medidas son muy pequeñas para esta serie.</p>'; return; }
+      const d = (n: number) => num(n, Number.isInteger(n) ? 0 : 1);
+      out.innerHTML = `<div class="table-wrap"><table class="tech"><thead><tr><th>Pieza</th><th class="n">Cant.</th><th>Fórmula</th><th class="n">Corte (mm)</th></tr></thead><tbody>
+        ${r.cortes.map((c) => `<tr><td>${c.pieza}</td><td class="n">${c.cant}</td><td class="v">${c.formula}</td><td class="n">${d(c.mm)}</td></tr>`).join('')}
+        <tr><td><b>Vidrio${r.vidrio.nota ? ` (${r.vidrio.nota.toLowerCase()})` : ''}</b></td><td class="n">${r.vidrio.cant}</td><td class="v">${s.formulas.vidrio.ancho.replace(/-/g,' − ').replace(/\+/g,' + ')} × ${s.formulas.vidrio.alto.replace(/-/g,' − ')}</td><td class="n">${d(r.vidrio.ancho)} × ${d(r.vidrio.alto)}</td></tr></tbody></table></div>
+        <div class="tot"><div><span class="label">Vidrio</span><b class="big">${num(r.vidrio.m2, 2)} m²</b></div><div><span class="label">Perfil total</span><b class="big">${num(r.perfilM, 2)} m</b></div></div>
+        <a class="btn btn-primary" target="_blank" rel="noopener" href="${waLink(textoCalculo(s.nombre, B, A, q, r))}">Cotizar esto por WhatsApp</a>`;
+    };
+    f.addEventListener('input', render); render();
+  }));
+</script>
+<style is:global>
+  .calc-in { display: grid; grid-template-columns: minmax(300px, 400px) 1fr; } .calc-form { padding: 28px; display: grid; gap: 18px; align-content: start; border-right: 1px solid var(--al-line); }
+  .calc-form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .calc-out { padding: 28px; background: var(--al-page); display: grid; gap: 20px; align-content: start; }
+  .tot { display: flex; gap: 40px; } .tot .big { display: block; }
+  @media (max-width: 900px) { .calc-in { grid-template-columns: 1fr; } .calc-form { border-right: 0; border-bottom: 1px solid var(--al-line); padding: 20px; } .calc-out { padding: 20px; } }
+</style>
