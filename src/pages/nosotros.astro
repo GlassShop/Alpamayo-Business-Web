@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import { img } from '../data/images';
+import { empresa, waLink, MENSAJE_COTIZAR } from '../data/empresa';
+const hero = img('equipo/equipo-tienda.jpg');
+---
+<BaseLayout title="Nosotros: distribuidor de vidrio y aluminio desde 1995 | Vidriería Alpamayo" description="Fundada en 1995 por Yrma Giraldo en Huaraz. De taller de instalación a distribuidor regional de vidrio y aluminio, aliado de EDU HOLDING desde 2026.">
+  <section class="nh" data-hero-section><div class="container hd"><div class="tx"><p class="eyebrow">Nosotros</p><h1>De taller de instalación a distribuidor regional.</h1><p class="lead">Desde 1995 en Huaraz. Hoy distribuimos vidrio y aluminio por mayor a toda Áncash, y seguimos fabricando e instalando.</p></div>
+    <div class="ph"><Image src={hero} alt="El equipo de Vidriería Alpamayo frente a la tienda en Huaraz" widths={[700, 1100]} sizes="(max-width:900px) 100vw, 600px" loading="eager" /></div></div></section>
+  <section class="section"><div class="container two">
+    <div class="reveal"><p class="eyebrow">Historia</p><h2 style="margin-top:16px">Treinta años mirando la Cordillera Blanca a través del vidrio.</h2></div>
+    <div class="reveal hist"><p>{empresa.nombre} nació en 1995 en Huaraz, fundada por {empresa.fundadora}, como un taller de instalación de vidrio y aluminio.</p><p>Con los años pasó de instalar a abastecer: hoy es distribuidor mayorista para vidrieros, instaladores, ferreterías, ingenieros, constructoras y arquitectos de toda la región Áncash, con taller y almacén en Huaraz.</p><p>En 2026 se alió con EDU HOLDING, grupo de Lima, de quien viene toda la línea de aluminio: Euro, Hermeti-K y Maderacor.</p></div>
+  </div></section>
+  <section class="section alt"><div class="container"><div class="reveal" style="margin-bottom:40px"><p class="eyebrow">Dirección</p><h2 style="margin-top:16px">Equipo de dirección</h2></div>
+    <div class="grid g4">{empresa.equipo.map((m) => <figure class="mb reveal"><div class="ph2"><Image src={img(`equipo/${m.foto}.jpg`)} alt={`${m.nombre}, ${m.cargo}`} widths={[400, 700]} sizes="(max-width:640px) 100vw, 280px" /></div><figcaption><b>{m.nombre}</b><span class="muted">{m.cargo}</span></figcaption></figure>)}</div></div></section>
+  <section class="section"><div class="container grid g3">
+    <div class="reveal card" style="padding:28px"><span class="mono muted">Desde</span><h3 class="mono" style="margin:8px 0">{empresa.fundada}</h3><p class="muted">Fundación en Huaraz.</p></div>
+    <div class="reveal card" style="padding:28px"><span class="mono muted">Alianza</span><h3 style="margin:8px 0">EDU HOLDING</h3><p class="muted">Aluminio Euro, Hermeti-K y Maderacor, desde 2026.</p></div>
+    <div class="reveal card" style="padding:28px"><span class="mono muted">Zona</span><h3 style="margin:8px 0">Toda Áncash</h3><p class="muted">Reparto propio en Huaraz y Carhuaz; transportista al resto.</p></div>
+  </div></section>
+  <section class="section deep on-dark"><div class="container reveal" style="display:grid;gap:24px;justify-items:start"><h2 style="max-width:18ch">Conversemos de tu próxima obra.</h2><a class="btn btn-primary" href={waLink(MENSAJE_COTIZAR)} target="_blank" rel="noopener">Cotizar por WhatsApp</a></div></section>
+  <style>
+    .nh { padding: calc(var(--header-h) + 56px) 0 72px; background: linear-gradient(180deg, #e9eff2, #fff); } .hd { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; } .tx { display: grid; gap: 22px; justify-items: start; } h1 { font-size: clamp(34px, 4.4vw, 56px); }
+    .ph { border-radius: var(--r-card); overflow: hidden; aspect-ratio: 4/3; } .ph :global(img), .ph2 :global(img) { width: 100%; height: 100%; object-fit: cover; }
+    .two { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; } .hist { display: grid; gap: 18px; font-size: 18px; color: #2d363b; }
+    .mb { margin: 0; display: grid; gap: 14px; } .ph2 { aspect-ratio: 3/4; border-radius: var(--r-card); overflow: hidden; background: var(--al-page); } .mb figcaption { display: grid; gap: 2px; }
+    @media (max-width: 900px) { .hd, .two { grid-template-columns: 1fr; gap: 32px; } }
+  </style>
+</BaseLayout>
