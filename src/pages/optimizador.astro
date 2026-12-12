@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import OptimizerDemo from '../components/home/OptimizerDemo.astro';
+---
+<BaseLayout title="Optimizador de cortes de vidrio | Vidriería Alpamayo" description="Trae tu plancha y tu lista de medidas: la optimizamos para aprovecharla al máximo con la menor merma y la cortamos. Plan de corte imprimible.">
+  <PageHero label="Servicios · Optimizador" title="Optimizador de cortes de vidrio." lead="Para quien ya tiene su plancha: pasa tu lista de medidas por el optimizador y ve cuántas planchas necesitas y cuánta merma queda. Si la traes, la cortamos y cobramos solo el corte." variant="plain" />
+  <section class="section"><div class="container reveal"><OptimizerDemo full /><p class="muted" style="margin-top:20px">Cada tipo y espesor de vidrio usa sus propias planchas. El plan sirve de referencia; la confirmación final la hace el taller.</p></div></section>
+</BaseLayout>

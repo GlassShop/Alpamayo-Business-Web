@@ -1,0 +1,42 @@
+---
+interface Props { full?: boolean }
+const { full = false } = Astro.props;
+---
+<div class="opt card" data-optimizer data-full={String(full)}>
+  <div class="opt-in">
+    <div class="opt-form">
+      <p class="label">Plancha (cm)</p>
+      <div class="srow"><input class="input" name="sw" value="214" inputmode="numeric" aria-label="Ancho de la plancha en cm" /><span aria-hidden="true">×</span><input class="input" name="sh" value="330" inputmode="numeric" aria-label="Alto de la plancha en cm" /></div>
+      <p class="label" style="margin-top:20px">Piezas: ancho × alto (cm){full ? ' · vidrio' : ''} · cantidad</p>
+      <div data-rows></div>
+      <div class="opt-btns"><button class="btn btn-secondary btn-sm" data-add type="button">+ Agregar pieza</button><button class="btn btn-primary btn-sm" data-run type="button">Optimizar</button></div>
+      <p class="sum" data-sum aria-live="polite"></p>
+      <p class="note">Corte de 3 mm y recorte de borde de 10 mm por lado. Valores de ejemplo: cámbialos por los tuyos.</p>
+    </div>
+    <div class="opt-out" data-out aria-live="polite"></div>
+  </div>
+</div>
+<script>
+  import { mount } from '../../scripts/optimizer-ui';
+  document.addEventListener('astro:page-load', () => document.querySelectorAll<HTMLElement>('[data-optimizer]').forEach((e) => { if (!e.dataset.ready) { e.dataset.ready = '1'; mount(e); } }));
+</script>
+<style is:global>
+  .opt-in { display: grid; grid-template-columns: minmax(300px, 420px) 1fr; }
+  .opt-form { padding: 28px; border-right: 1px solid var(--al-line); display: grid; align-content: start; gap: 6px; }
+  .opt-out { padding: 28px; background: var(--al-page); min-height: 360px; }
+  .srow, .orow { display: grid; grid-template-columns: 1fr 14px 1fr; gap: 8px; align-items: center; text-align: center; color: var(--al-ink-muted); margin-bottom: 8px; }
+  .orow { grid-template-columns: 1fr 14px 1fr 70px 40px; } .opt[data-full='true'] .orow { grid-template-columns: 1fr 14px 1fr 1.6fr 70px 40px; }
+  .orow .input, .orow .select { height: 44px; padding: 0 10px; font-family: var(--mono); font-size: 15px; }
+  .x { width: 40px; height: 44px; border: 0; background: none; font-size: 22px; color: var(--al-ink-muted); border-radius: 6px; } .x:hover { background: var(--al-hover); color: var(--al-danger); }
+  .opt-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  .sum { margin-top: 14px; font-size: 15px; } .note { font-size: 13px; color: var(--al-ink-muted); }
+  .m.ok { color: var(--al-success); } .m.mid { color: var(--al-warning); } .m.bad, .warn { color: var(--al-danger); }
+  .res { display: flex; gap: 40px; flex-wrap: wrap; margin-bottom: 24px; } .res .label { display: block; } .big { font-family: var(--mono); font-size: 32px; font-weight: 500; letter-spacing: -.02em; }
+  .planchas { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 20px; }
+  .plancha { margin: 0; } .plancha figcaption { font-size: 13px; display: grid; margin-bottom: 8px; line-height: 1.35; } .plancha figcaption .mono { color: var(--al-ink-muted); font-size: 12px; }
+  .plancha svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--al-glass-edge); border-radius: 2px; }
+  .plancha .sheet { fill: var(--al-glass); } .plancha .pz rect { fill: #fff; fill-opacity: .8; stroke: var(--al-glass-edge); stroke-width: .5; } .plancha .pz text { font-family: var(--mono); font-size: 3.2px; fill: var(--al-ink); }
+  .res-act { margin-top: 24px; }
+  @media (max-width: 900px) { .opt-in { grid-template-columns: 1fr; } .opt-form { border-right: 0; border-bottom: 1px solid var(--al-line); padding: 20px; } .opt-out { padding: 20px; } .opt[data-full='true'] .orow { grid-template-columns: 1fr 14px 1fr 70px 40px; } .opt[data-full='true'] .orow .select { grid-column: 1 / -1; order: 5; } }
+  @media print { body * { visibility: hidden; } .opt-out, .opt-out * { visibility: visible; } .opt-out { position: absolute; inset: 0; background: #fff; } .res-act { display: none; } }
+</style>
