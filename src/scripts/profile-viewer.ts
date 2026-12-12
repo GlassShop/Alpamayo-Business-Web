@@ -45,16 +45,20 @@ export function createViewer(canvas: HTMLCanvasElement, profile: Profile, finish
     const P = profile;
     const cx = P.w / 2;
     const cy = P.h / 2;
-    const scale = Math.min(W, H) / (Math.max(P.w, P.h, P.len * 0.62) * 1.55);
     const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
     const rot = (x: number, y: number, z: number): V3 => {
       const x1 = x * cyw + z * syw, z1 = -x * syw + z * cyw;
       return [x1, y * cp - z1 * sp, y * sp + z1 * cp];
     };
     const camZ = 700;
+    // Encuadre al 85 %: se mide con los radios que ocupa el perfil en cualquier ángulo, así nunca toca el borde.
+    const ancho = Math.hypot(P.w / 2, P.len / 2);
+    const alto = Math.hypot(ancho, P.h / 2);
+    const cerca = 1150 / (camZ - alto);
+    const scale = (0.85 * Math.min(W / 2 / ancho, H / 2 / alto)) / (0.62 * cerca);
     const proj = (v: V3): [number, number] => {
       const k = 1150 / (camZ - v[2]);
-      return [W / 2 + v[0] * scale * k * 0.62, H * 0.48 - v[1] * scale * k * 0.62];
+      return [W / 2 + v[0] * scale * k * 0.62, H / 2 - v[1] * scale * k * 0.62];
     };
 
     // sombra en el piso

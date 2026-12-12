@@ -1,0 +1,143 @@
+---
+/** Visor 3D de perfiles (Canvas 2D) con selector de perfil y de acabado. Se usa en la ficha de serie y en Productos. */
+import { Image } from 'astro:assets';
+import { img } from '../../data/images';
+interface Perfil { code: string; name: string; dims: string; serie?: { id: string; corto: string }; [k: string]: unknown }
+interface Color { id: string; nombre: string; color: string; params?: unknown }
+interface Props { perfiles: Perfil[]; colores: Color[]; texto: string; amplio?: boolean }
+const { perfiles, colores, texto, amplio = false } = Astro.props;
+const primero = perfiles[0]!;
+---
+<div class:list={['viewer', { amplio }]} data-viewer data-profiles={JSON.stringify(perfiles)}>
+  <div class="stage3d">
+    <canvas aria-label={`Perfil de aluminio en 3D: ${primero.name} ${primero.code}. Arrastra para girarlo.`} role="img"></canvas>
+    <div class="rotate">
+      <button type="button" data-turn="-0.4" aria-label="Girar a la izquierda">←</button>
+      <button type="button" data-turn="0.4" aria-label="Girar a la derecha">→</button>
+    </div>
+    <span class="chipg" data-hint title="Arrastra para girar"><span aria-hidden="true">↔</span> Girar</span>
+    <span class="real">Sección real del catálogo EDU · corte recto</span>
+    <div class="md">
+      <Image src={img('edu/maderacor-catalogo.jpg')} alt="Ventana corrediza Maderacor, foto del catálogo EDU Holding" />
+      <span>Maderacor · foto real del catálogo EDU</span>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="name" aria-live="polite">
+      <span class="mono code" data-p-code>Código {primero.code}</span>
+      <b data-p-name>{primero.name}</b>
+      <span class="mono dims" data-p-dims>{primero.dims}</span>
+    </div>
+    <div class="group">
+      <span>Perfil</span>
+      <div role="group" aria-label="Perfil">
+        {perfiles.map((p, i) => <button type="button" class:list={['p3b', { on: i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'} data-profile={i}>{p.code} · {p.name}</button>)}
+      </div>
+    </div>
+    <div class="group">
+      <span>Acabado · <span data-finish-name>{colores[0]!.nombre}</span></span>
+      <div role="group" aria-label="Acabado">
+        {colores.map((c, i) => <button type="button" class:list={['swb', { on: i === 0 }]} style={`background:${c.color}`} aria-label={c.nombre} aria-pressed={i === 0 ? 'true' : 'false'} data-finish={c.id} data-color={c.color} data-name={c.nombre} data-params={JSON.stringify(c.params)}></button>)}
+      </div>
+    </div>
+    <p class="p">{texto}</p>
+    {primero.serie && <a class="lnk ficha" data-p-serie href={`/series/${primero.serie.id}`}>Ver la ficha de la {primero.serie.corto} →</a>}
+  </div>
+</div>
+<script>
+  import { onPage } from '../../scripts/motion';
+  import { createViewer, type Finish } from '../../scripts/profile-viewer';
+
+  function mount(root: HTMLElement) {
+    const profiles = JSON.parse(root.dataset.profiles!);
+    const swatches = [...root.querySelectorAll<HTMLButtonElement>('[data-finish]')];
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-profile]')];
+    const params = (b: HTMLButtonElement) => JSON.parse(b.dataset.params!) as Finish;
+    const canvas = root.querySelector('canvas')!;
+    const viewer = createViewer(canvas, profiles[0], params(swatches[0]!));
+    const mark = (list: HTMLElement[], el: HTMLElement) =>
+      list.forEach((o) => { o.classList.toggle('on', o === el); o.setAttribute('aria-pressed', String(o === el)); });
+
+    tabs.forEach((b) =>
+      b.addEventListener('click', () => {
+        const p = profiles[Number(b.dataset.profile)];
+        mark(tabs, b);
+        viewer.setProfile(p);
+        root.querySelector('[data-p-code]')!.textContent = `Código ${p.code}`;
+        root.querySelector('[data-p-name]')!.textContent = p.name;
+        root.querySelector('[data-p-dims]')!.textContent = p.dims;
+        const ficha = root.querySelector<HTMLAnchorElement>('[data-p-serie]');
+        if (ficha && p.serie) { ficha.href = `/series/${p.serie.id}`; ficha.textContent = `Ver la ficha de la ${p.serie.corto} →`; }
+      }),
+    );
+    swatches.forEach((b) => b.addEventListener('click', () => document.dispatchEvent(new CustomEvent('series:finish', { detail: b.dataset.finish }))));
+    // El acabado se comparte con la ventana de la sección "Acabados".
+    const onFinish = (e: Event) => {
+      const b = swatches.find((s) => s.dataset.finish === (e as CustomEvent<string>).detail);
+      if (!b) return;
+      mark(swatches, b);
+      viewer.setFinish(params(b));
+      root.querySelector('[data-finish-name]')!.textContent = b.dataset.name!;
+      root.classList.toggle('wood', b.dataset.finish === 'maderacor');
+    };
+    document.addEventListener('series:finish', onFinish);
+    root.querySelectorAll<HTMLButtonElement>('[data-turn]').forEach((b) => b.addEventListener('click', () => viewer.turn(Number(b.dataset.turn))));
+
+    // La ayuda se va con el primer arrastre, o a los 5 s.
+    const hide = () => root.querySelector('[data-hint]')!.classList.add('gone');
+    const timer = window.setTimeout(hide, 5000);
+    canvas.addEventListener('pointerdown', hide, { once: true });
+
+    return () => { viewer.destroy(); clearTimeout(timer); document.removeEventListener('series:finish', onFinish); };
+  }
+
+  onPage(() => {
+    // El visor no se crea hasta que está a la vista.
+    const done: (() => void)[] = [];
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        io.unobserve(e.target);
+        done.push(mount(e.target as HTMLElement));
+      }
+    }, { threshold: 0.25 });
+    document.querySelectorAll('[data-viewer]').forEach((el) => io.observe(el));
+    return () => { io.disconnect(); done.forEach((f) => f()); };
+  });
+</script>
+<style>
+  .viewer { display: grid; grid-template-columns: 1.35fr .65fr; gap: 20px; margin-bottom: 20px; }
+  .stage3d { position: relative; height: 540px; border-radius: 20px; overflow: hidden; border: 1px solid var(--al-line); box-shadow: 0 30px 60px rgba(29,35,39,.08); background: var(--al-hover); }
+  canvas { width: 100%; height: 100%; max-width: none; touch-action: pan-y; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  .rotate { position: absolute; left: 20px; top: 18px; z-index: 5; display: flex; align-items: center; gap: 4px; font-family: var(--mono); font-size: 12px; color: var(--al-ink-muted); }
+  .chipg { position: absolute; right: 20px; top: 18px; z-index: 3; display: inline-flex; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--al-surface); border: 1px solid var(--al-line); font: 500 12px var(--mono); color: var(--al-ink-muted); pointer-events: none; transition: opacity .3s ease; }
+  .chipg.gone, .wood .chipg { opacity: 0; }
+  .rotate button { width: 28px; height: 26px; border: 0; border-radius: 4px; background: rgba(255,255,255,.85); }
+  .real { position: absolute; right: 20px; bottom: 16px; font-family: var(--mono); font-size: 12px; color: var(--al-ink-faint); }
+  .md { position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 45%, #f7f7f7, #e4e4e4); opacity: 0; pointer-events: none; transition: opacity .5s ease; }
+  .wood .md { opacity: 1; }
+  .wood .rotate { visibility: hidden; }
+  .md img { max-width: 78%; max-height: 78%; object-fit: contain; mask-image: radial-gradient(ellipse 70% 68% at 50% 52%, #000 72%, transparent 100%); }
+  .md span { position: absolute; left: 20px; top: 18px; font-family: var(--mono); font-size: 12px; color: var(--al-ink-muted); background: rgba(255,255,255,.85); padding: 5px 9px; border-radius: 4px; }
+  .panel { padding: 32px; border-radius: 20px; background: rgba(255,255,255,.85); border: 1px solid var(--al-line); display: flex; flex-direction: column; gap: 22px; }
+  .name { display: flex; flex-direction: column; gap: 6px; }
+  .name b { font-size: 28px; letter-spacing: -.01em; }
+  .code { font-size: 13px; color: var(--al-ink-faint); }
+  .dims { font-size: 14px; color: var(--al-ink-muted); }
+  .group { display: flex; flex-direction: column; gap: 10px; font-size: 14px; font-weight: 500; }
+  .group > div { display: flex; gap: 10px; flex-wrap: wrap; }
+  .panel .p { font-size: 15px; margin-top: auto; }
+  .p3b:focus-visible, .swb:focus-visible { outline: 2px solid var(--al-ink); }
+  .viewer.amplio { grid-template-columns: 7fr 5fr; }
+  .ficha { align-self: flex-start; }
+  @media (max-width: 1024px) { .viewer, .viewer.amplio { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) { .stage3d { height: 340px; } .panel { padding: 22px; } .real { left: 14px; right: 14px; text-align: center; font-size: 11px; } }
+</style>
+<style is:global>
+  .p3b{all:unset;cursor:pointer;font:500 14px var(--mono);padding:10px 14px;border-radius:999px;border:1px solid var(--al-line-strong);background:var(--al-surface);color:var(--al-ink);transition:all .2s}
+  .p3b.on{background:var(--al-ink);border-color:var(--al-ink);color:var(--al-surface)}
+  .swb{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;box-shadow:inset 0 4px 6px rgba(255,255,255,.35),inset 0 -4px 6px rgba(0,0,0,.2);transition:transform .2s,outline-color .2s;outline:2px solid transparent;outline-offset:3px}
+  .swb:hover{transform:scale(1.1)}
+  .swb.on{outline-color:var(--al-ink)}
+</style>

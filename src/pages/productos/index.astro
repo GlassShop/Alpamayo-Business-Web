@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ThreadNode from '../../components/ui/ThreadNode.astro';
 import BandCta from '../../components/ui/BandCta.astro';
+import ProfileViewer from '../../components/ui/ProfileViewer.astro';
 import { acabados } from '../../data/acabados';
 import { accesorios, convencional } from '../../data/accesorios';
 import { waLink } from '../../data/empresa';
@@ -21,6 +22,10 @@ const marcas = ['Todas', 'Euro', 'Hermeti-K', 'Maderacor', 'Otras'].map((m) => (
   n: m === 'Todas' ? series.length : series.filter((s) => marcaDe(s.data.marca) === m).length,
 }));
 const colores = Object.entries(acabados);
+/** Series que tienen la sección del catálogo para verla en 3D. */
+const con3d = series.filter((s) => s.data.perfiles3d);
+const perfiles3d = con3d.flatMap((s) => s.data.perfiles3d!.map((p) => ({ ...p, serie: { id: s.id, corto: s.data.corto } })));
+const colores3d = (con3d[0]?.data.acabados ?? []).map((id) => ({ id, ...acabados[id]!, params: con3d[0]!.data.acabados3d?.[id] }));
 const detalle: Record<string, string> = { maderacor: 'Hermeti-K', 'grafito-europeo': 'Hermeti-K · Nuevo' };
 
 const paneles = [
@@ -113,6 +118,11 @@ const tabs = [
         <div><p class="eyebrow">Aluminio</p><h2 class="h2">Las {series.length} series de EDU Holding.</h2></div>
         <p class="p">Euro, Hermeti-K y Maderacor, más las practicables y plegadizas. Filtra por marca y abre la ficha de cada serie.</p>
       </div>
+      {perfiles3d.length > 0 && (
+        <div class="perfil3d">
+          <ProfileViewer amplio perfiles={perfiles3d} colores={colores3d} texto="Un tramo de perfil con la sección exacta del catálogo. Gíralo para ver sus cámaras y canales y cambia el acabado." />
+        </div>
+      )}
       <div class="filters" role="group" aria-label="Filtrar por marca">
         {marcas.map((b, i) => <button type="button" class:list={['tabbtn', { on: i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'} data-brand={b.m}>{b.m}<span>{b.n}</span></button>)}
       </div>
@@ -232,6 +242,7 @@ const tabs = [
   .dark .ico { background: rgba(255,255,255,.12); border-color: transparent; }
   .dark div span { color: #c9ced2; }
 
+  .perfil3d { margin-bottom: 48px; }
   .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
   .filters span { opacity: .55; margin-left: 8px; }
   li[data-marca] { display: flex; }

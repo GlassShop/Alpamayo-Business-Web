@@ -35,6 +35,7 @@ const cards = [
             <span class="dato">{c.dato}</span>
             <h3>{c.titulo}</h3>
             <span class="texto">{c.texto}</span>
+            {c.id === 'aluminio' && <a class="lk ver3d" href="/productos#aluminio">Mira el perfil en 3D →</a>}
             <div class="more"><div><div class="detail">
               <ul>{c.chips.map((t) => <li class="chip">{t}</li>)}</ul>
               <span class="nota">{c.nota}</span>
@@ -70,7 +71,8 @@ const cards = [
   /* La tarjeta entera abre el catálogo; "Cotizar" queda por encima. */
   .card { position: relative; cursor: pointer; }
   .links .lk:first-child::after { content: ''; position: absolute; inset: 0; }
-  .links .dark { position: relative; z-index: 1; }
+  .links .dark, .ver3d { position: relative; z-index: 1; }
+  .ver3d { align-self: flex-start; }
   .card:focus-within .more { grid-template-rows: 1fr; opacity: 1; }
   @media (hover: none), (max-width: 720px) {
     .card { height: auto; }
