@@ -1,0 +1,28 @@
+---
+/** Cierre en banda clara con los paños del logo (páginas internas). */
+interface Props { title: string; lead: string }
+const { title, lead } = Astro.props;
+---
+<div class="wrap outer">
+  <div class="band">
+    <div class="stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="tx">
+      <h2 class="h2">{title}</h2>
+      <p class="lead">{lead}</p>
+    </div>
+    <div class="actions"><slot /></div>
+  </div>
+</div>
+<style>
+  .outer { padding-top: 100px; padding-bottom: 120px; }
+  .band { position: relative; overflow: hidden; border-radius: 20px; background: rgba(255,255,255,.75); border: 1px solid var(--al-line); padding: 72px 64px; display: flex; justify-content: space-between; align-items: center; gap: 48px; flex-wrap: wrap; box-shadow: 0 30px 60px rgba(29,35,39,.06); }
+  .stripes { position: absolute; right: -30px; top: -40px; display: flex; gap: 14px; transform: skewX(-14deg); opacity: .9; }
+  .stripes span { width: 60px; height: 320px; background: var(--al-brand); }
+  .stripes span + span { background: var(--al-aluminio); opacity: .55; }
+  .stripes span:last-child { opacity: .28; }
+  .tx { position: relative; display: flex; flex-direction: column; gap: 14px; flex: 1 1 360px; max-width: 640px; }
+  h2 { font-size: clamp(32px, 3.7vw, 52px); }
+  .actions { position: relative; display: flex; gap: 12px; flex-wrap: wrap; margin-right: 160px; }
+  @media (max-width: 1024px) { .actions { margin-right: 0; } .stripes { opacity: .18; } }
+  @media (max-width: 720px) { .band { padding: 40px 24px; } .outer { padding-block: 40px 72px; } }
+</style>

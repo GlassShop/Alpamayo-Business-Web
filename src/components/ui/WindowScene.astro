@@ -1,0 +1,34 @@
+---
+/** Ventana corrediza dibujada en CSS; con Maderacor muestra la foto real del catálogo. */
+import { Image } from 'astro:assets';
+import { img } from '../../data/images';
+interface Props { color: string; nombre: string; caption: string }
+const { color, nombre, caption } = Astro.props;
+const vista = img('obras/varias/vista-huaraz.jpg');
+---
+<div class="wscene" role="img" aria-label={`Ventana corrediza VT-62 en ${nombre}`} data-loop style={`--prof:${color};--view:url(${vista.src})`}>
+  <div class="wlight"></div>
+  <div class="wreveal">
+    <div class="wf prof">
+      <div class="sash back prof"><div class="glass" style="background-position: 0% 50%"><span class="shine wshine"></span></div><span class="hdl r prof"></span></div>
+      <div class="sash front prof"><div class="glass" style="background-position: 100% 50%"><span class="shine wshine" style="animation-delay: -2.4s"></span></div><span class="hdl l prof"></span></div>
+    </div>
+  </div>
+  <div class="wsill"></div>
+  <div class="md">
+    <Image src={img('edu/maderacor-catalogo.jpg')} alt="Ventana corrediza Maderacor, foto del catálogo EDU Holding" />
+    <span>Maderacor · foto real del catálogo EDU</span>
+  </div>
+  <span class="caption"><span data-caption>{caption}</span> · <span data-color-name>{nombre}</span></span>
+</div>
+<style>
+  .prof { background-color: var(--prof); background-image: linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,.06) 35%, rgba(0,0,0,.04) 62%, rgba(0,0,0,.2)), repeating-linear-gradient(90deg, rgba(255,255,255,.015) 0 1px, transparent 1px 3px); transition: background-color .6s ease; }
+  .wood .prof { background-image: linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,.06) 35%, rgba(0,0,0,.04) 62%, rgba(0,0,0,.2)), repeating-linear-gradient(90deg, rgba(70,35,12,.22) 0 1px, rgba(255,215,170,.07) 1px 4px, rgba(70,35,12,.12) 4px 5px, transparent 5px 9px, rgba(70,35,12,.08) 9px 10px, transparent 10px 15px); }
+  .glass { background-image: var(--view); }
+  .md { position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 45%, #f7f7f7, #e4e4e4); opacity: 0; pointer-events: none; transition: opacity .5s ease; }
+  .wood .md { opacity: 1; pointer-events: auto; }
+  .md img { max-width: 78%; max-height: 78%; object-fit: contain; mask-image: radial-gradient(ellipse 70% 68% at 50% 52%, #000 72%, transparent 100%); }
+  .md span { position: absolute; left: 20px; top: 18px; font-family: var(--mono); font-size: 12px; color: var(--al-ink-muted); background: rgba(255,255,255,.85); padding: 5px 9px; border-radius: 4px; }
+  .caption { position: absolute; left: 24px; bottom: 18px; z-index: 5; font-family: var(--mono); font-size: 13px; color: var(--al-ink-muted); }
+  @media (max-width: 720px) { .wscene { height: 380px; } .caption { font-size: 12px; left: 14px; right: 14px; } }
+</style>

@@ -1,0 +1,33 @@
+---
+/** Preguntas frecuentes en acordeón. */
+interface Props { items: { p: string; r: string }[] }
+const { items } = Astro.props;
+---
+<div class="list" data-faq>
+  {items.map((f, i) => (
+    <div class="faq">
+      <button class="faq-q" type="button" aria-expanded="false" aria-controls={`faq-${i}`}>{f.p}<span aria-hidden="true">+</span></button>
+      <div class="faq-a" id={`faq-${i}`}><div><p>{f.r}</p></div></div>
+    </div>
+  ))}
+</div>
+<script>
+  import { onPage } from '../../scripts/motion';
+  onPage(() => {
+    document.querySelectorAll('[data-faq]').forEach((list) => {
+      const buttons = list.querySelectorAll<HTMLButtonElement>('.faq-q');
+      buttons.forEach((b) =>
+        b.addEventListener('click', () => {
+          const open = b.getAttribute('aria-expanded') !== 'true';
+          buttons.forEach((o) => o.setAttribute('aria-expanded', String(o === b && open)));
+        }),
+      );
+    });
+  });
+</script>
+<style>
+  .list { border-bottom: 1px solid var(--al-line); }
+  .faq-a { grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .45s var(--ease-out), opacity .3s, visibility .45s; }
+  .faq-q[aria-expanded='true'] + .faq-a { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+  .faq-q[aria-expanded='true'] span { transform: rotate(45deg); background: var(--al-ink); color: var(--al-surface); border-color: var(--al-ink); }
+</style>

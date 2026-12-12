@@ -1,0 +1,44 @@
+---
+/** Cierre con los tres paños del logo. Lo usan todas las páginas. */
+import { Image } from 'astro:assets';
+import { img } from '../../data/images';
+import ThreadNode from './ThreadNode.astro';
+interface Props { n: string; label: string; title: string }
+const { n, label, title } = Astro.props;
+const panos = [
+  { foto: 'obras/shilla-fachada/transformation/inside-01.jpg', alto: 360, margen: 40, velo: 'rgba(236,20,32,.62)', delay: 0 },
+  { foto: 'obras/confraternidad-sur/transformation/after/inside-01.jpg', alto: 420, margen: 0, velo: 'rgba(255,255,255,.22)', delay: -2.5 },
+  { foto: 'obras/confraternidad-sur/portada.jpg', alto: 330, margen: 70, velo: 'rgba(244,245,246,.42)', delay: -5 },
+];
+---
+<section class="sec close" data-loop>
+  <ThreadNode n={n} label={label} />
+  <div class="art" aria-hidden="true">
+    {panos.map((p) => (
+      <div class="gp" style={`height:${p.alto}px;margin-top:${p.margen}px;animation-delay:${p.delay}s`}>
+        <Image src={img(p.foto)} alt="" widths={[300]} sizes="200px" />
+        <span class="velo" style={`background:${p.velo}`}></span>
+        <span class="shine" style={`animation-delay:${p.delay}s`}></span>
+      </div>
+    ))}
+  </div>
+  <div class="body">
+    <h2>{title}</h2>
+    <slot />
+  </div>
+</section>
+<style>
+  .close { overflow: hidden; }
+  .art { position: absolute; right: 90px; top: 50%; transform: translateY(-50%) skewX(-14deg); display: flex; gap: 18px; align-items: flex-start; }
+  .gp { position: relative; overflow: hidden; width: 128px; border-radius: var(--r-skew); box-shadow: 0 30px 60px rgba(29,35,39,.14); }
+  .gp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: skewX(14deg) scale(1.5); }
+  .velo { position: absolute; inset: 0; }
+  .shine { position: absolute; top: -10%; left: 0; width: 70%; height: 120%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); }
+  .body { position: relative; max-width: calc(var(--container) + var(--gutter) * 2); margin: 0 auto; padding: 160px var(--gutter); display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
+  h2 { max-width: 760px; font-weight: 600; font-size: clamp(38px, 5.85vw, 84px); line-height: .98; letter-spacing: -.035em; }
+  @media (max-width: 1024px) {
+    .art { position: static; transform: skewX(-14deg); justify-content: center; margin-top: 64px; }
+    .gp { width: 26%; max-width: 128px; }
+    .body { padding-block: 56px 96px; }
+  }
+</style>
