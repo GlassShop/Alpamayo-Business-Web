@@ -1,0 +1,56 @@
+---
+import { waLink, MENSAJE_COTIZAR } from '../../data/empresa';
+import { wa } from '../ui/Icons';
+const cinta = ['Templado 6–12 mm', 'Laminado 4+4 · 6+6 · 8+8', 'Insulado DVH 12–20 mm', 'Serie 20', 'VT-62', 'MP-80', 'Euro · Hermeti-K · Maderacor', 'Grafito Europeo — nuevo', 'Planchas 214 × 330 cm', 'Corte a medida'];
+---
+<section class="hero deep on-dark" data-hero-section>
+  <div class="container hero-in">
+    <div class="copy">
+      <p class="eyebrow tag-in">Distribuidor mayorista · Huaraz · desde 1995</p>
+      <h1><span class="ln"><span>Vidrio y aluminio</span></span> <span class="ln"><span>por mayor para</span></span> <span class="ln"><span>toda Áncash.</span></span></h1>
+      <p class="lead sub">Pedido listo en 1–2 horas. Reparto propio el mismo día en Huaraz y Carhuaz; al resto de Áncash en 24 h, máximo 48 h. Aluminio de la línea EDU HOLDING.</p>
+      <div class="btn-row cta">
+        <a class="btn btn-primary" href={waLink(MENSAJE_COTIZAR)} target="_blank" rel="noopener"><Fragment set:html={wa} />Cotizar por mayor</a>
+        <a class="btn btn-ghost" href="/productos">Ver catálogo técnico</a>
+      </div>
+    </div>
+    <div class="stage" data-stage aria-hidden="true">
+      <svg class="poster" viewBox="0 0 400 300" data-poster>
+        <g transform="translate(70 40) skewY(-8)">
+          {[0, 1, 2, 3].map((i) => <rect x={i * 62} y={i * 12} width="54" height="150" rx="2" fill={i % 2 ? '#c9cbd0' : '#ec1420'} fill-opacity=".92" />)}
+          {[0, 1, 2, 3].map((i) => <rect x={i * 62 + 16} y={i * 12 + 52} width="54" height="130" rx="2" fill={i % 2 ? '#aecbd6' : '#c9cbd0'} fill-opacity=".7" />)}
+        </g>
+      </svg>
+      <canvas data-canvas></canvas>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="tk">{[...cinta, ...cinta].map((c) => <span class="mono">{c}</span>)}</div></div>
+</section>
+<script>
+  import { onPage } from '../../scripts/motion';
+  import { gsap } from 'gsap';
+  onPage(() => {
+    const stage = document.querySelector<HTMLElement>('[data-stage]'); const canvas = document.querySelector<HTMLCanvasElement>('[data-canvas]');
+    if (!stage || !canvas) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) { gsap.from('.hero .ln > span', { yPercent: 110, duration: 1.1, ease: 'power4.out', stagger: 0.12, delay: 0.1 }); gsap.from('.hero .tag-in, .hero .sub, .hero .cta', { opacity: 0, y: 20, duration: 0.9, ease: 'power3.out', stagger: 0.12, delay: 0.5 }); }
+    const ok = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
+    let stop: (() => void) | undefined; let dead = false;
+    if (ok && innerWidth > 720 && !reduce) {
+      import('../../scripts/hero-3d').then((m) => { if (dead) return; stop = m.startHero(canvas, stage); stage.classList.add('live'); });
+    }
+    return () => { dead = true; stop?.(); };
+  });
+</script>
+<style>
+  .hero { min-height: 100svh; display: grid; grid-template-rows: 1fr auto; padding-top: var(--header-h); background: radial-gradient(1200px 600px at 75% 40%, #232b30, var(--al-ink-deep) 70%); overflow: hidden; }
+  .hero-in { display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px; align-items: center; padding-block: 48px; }
+  .copy { display: grid; gap: 28px; justify-items: start; position: relative; z-index: 2; }
+  h1 { font-size: clamp(40px, 5.1vw, 72px); line-height: 1.02; } .ln { display: block; overflow: hidden; padding-bottom: .08em; } .ln > span { display: block; }
+  .sub { max-width: 54ch; }
+  .stage { position: relative; aspect-ratio: 1.05; width: 100%; } .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 800ms; } .stage.live canvas { opacity: 1; } .stage.live .poster { opacity: 0; }
+  .poster { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 800ms; }
+  .ticker { border-top: 1px solid rgba(255,255,255,.1); overflow: hidden; padding: 16px 0; } .tk { display: flex; gap: 48px; width: max-content; animation: tk 60s linear infinite; } .tk span { font-size: 13px; color: #aab3ba; white-space: nowrap; text-transform: uppercase; letter-spacing: .04em; } .tk span::before { content: '◢'; color: var(--al-brand); margin-right: 14px; font-size: 10px; }
+  @keyframes tk { to { transform: translateX(-50%); } }
+  @media (max-width: 900px) { .hero-in { grid-template-columns: 1fr; padding-block: 32px; } .stage { order: -1; max-height: 260px; aspect-ratio: 1.6; } .hero { min-height: auto; } }
+</style>
