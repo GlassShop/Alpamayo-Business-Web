@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import CutCalculator from '../../components/catalog/CutCalculator.astro';
+import { getCollection } from 'astro:content';
+import { acabados } from '../../data/acabados';
+import { waLink } from '../../data/empresa';
+export async function getStaticPaths() { return (await getCollection('series')).map((s) => ({ params: { slug: s.id }, props: { s } })); }
+const { s } = Astro.props; const d = s.data;
+const hasMarca = d.marca !== 'Por confirmar';
+const calc = !!d.formulas;
+const con3d = d.perfiles.find((p) => p.ancho && p.alto && !/triple/i.test(p.nombre) && /hoja/i.test(p.nombre)) ?? d.perfiles.find((p) => p.ancho && p.alto);
+const title = `${d.nombre}${hasMarca ? ' ' + d.marca : ''}: ${d.uso.toLowerCase()} | Vidriería Alpamayo, Huaraz`;
+const pdf = d.pdf && d.pdf.desde > 0 ? `/fichas/serie-${s.id}.pdf` : null;
+const bloques = [['Para qué sirve', d.paraQue], d.cuandoConviene && ['Cuándo conviene', d.cuandoConviene], d.abre && ['Cómo abre', ({ corrediza: 'Corrediza: las hojas se deslizan por rieles.', proyectante: 'Proyectante: la hoja se abre hacia afuera desde un eje superior.', batiente: 'Batiente: la hoja gira sobre bisagras como una puerta.', plegadiza: 'Plegadiza: las hojas se pliegan hacia un costado.', fija: 'Paños fijos o con apertura según el diseño.' } as Record<string, string>)[d.abre]], d.vidrio && ['Qué vidrio admite', d.vidrio], d.datos.length > 0 && ['Qué incluye el sistema', 'Perfiles de marco, hoja y traslape, con los accesorios y acabados de la línea.']].filter(Boolean) as [string, string][];
+---
+<BaseLayout title={title} description={`${d.nombre}${hasMarca ? ' ' + d.marca : ''}: ${d.resumen} Perfiles, acabados y calculadora de cortes. Vidriería Alpamayo, Huaraz.`}>
+  <PageHero label={`Serie ${d.corto}${hasMarca ? ' · ' + d.marca : ''}`} title={`${d.nombre}: ${d.uso.toLowerCase()}`} lead={d.resumen}>
+    <div slot="actions" class="btn-row"><a class="btn btn-primary" target="_blank" rel="noopener" href={waLink(`Hola Alpamayo, quiero cotizar ${d.nombre} (${d.uso}).`)}>Cotizar esta serie</a>{pdf && <a class="btn btn-secondary" href={pdf} download>Ficha PDF</a>}</div>
+    <div slot="visual">{con3d ? <div class="viewer" data-viewer data-ancho={con3d.ancho} data-alto={con3d.alto} data-acab={JSON.stringify(d.acabados.map((k) => ({ k, ...acabados[k] })))}><div class="vstage"><svg class="vposter" viewBox="0 0 200 140" aria-hidden="true"><rect x="60" y="30" width="80" height="80" rx="3" fill="#b6b5b8" stroke="#8f9296"/><rect x="72" y="42" width="56" height="56" fill="#e6eef1"/></svg><canvas></canvas></div><div class="vctl"><div class="chips">{d.acabados.map((k, i) => <button class="chip" type="button" aria-pressed={i === 0} data-c={acabados[k].color}><span class="sw" style={`background:${acabados[k].color}`}></span>{acabados[k].nombre}</button>)}</div><button class="chip" type="button" data-modo aria-pressed="false">Ver en ventana</button></div><p class="vnote mono">Sección esquemática: {con3d.nombre} {con3d.codigo}, {con3d.ancho} × {con3d.alto} mm. Arrastra para girar.</p></div> : <div class="viewer ph0"><span class="mono">Visor 3D disponible al cargar los perfiles de la serie.</span></div>}</div>
+  </PageHero>
+
+  <section class="section"><div class="container two">
+    <div class="reveal expl">{bloques.map(([t, x]) => <div><h4>{t}</h4><p class="muted">{x}</p></div>)}</div>
+    <aside class="reveal card dt"><h4>Datos técnicos</h4>{d.datos.length ? <ul>{d.datos.map((x) => <li class="mono">{x}</li>)}</ul> : <p class="muted">Pide la ficha técnica completa por WhatsApp.</p>}
+      {d.acabados.length > 0 && <><h4 style="margin-top:20px">Acabados</h4><ul class="ac">{d.acabados.map((k) => <li><span class="sw" style={`background:${acabados[k].color}`}></span><b>{acabados[k].nombre}</b>{acabados[k].nuevo && <span class="tag new">Nuevo</span>}<span class="mono muted"> {acabados[k].tipo}</span></li>)}</ul></>}</aside>
+  </div></section>
+
+  {d.perfiles.length > 0 && <section class="section alt"><div class="container"><div class="reveal" style="margin-bottom:32px"><p class="eyebrow">Perfiles</p><h2 style="margin-top:16px">Perfiles de la serie</h2></div>
+    <div class="table-wrap reveal"><table class="tech"><thead><tr><th>Código</th><th>Nombre</th><th class="n">Ancho (mm)</th><th class="n">Alto (mm)</th><th>Corte</th></tr></thead><tbody>{d.perfiles.map((p) => <tr><td class="v">{p.codigo}</td><td>{p.nombre}</td><td class="n">{p.ancho ? String(p.ancho).replace('.', ',') : '—'}</td><td class="n">{p.alto ? String(p.alto).replace('.', ',') : '—'}</td><td>{p.ancho && p.alto ? <svg width="44" height="30" viewBox="0 0 44 30" aria-label={`Silueta ${p.ancho} por ${p.alto}`}><rect x={22 - 20 * Math.min(1, p.ancho / Math.max(p.ancho, p.alto))} y={15 - 13 * Math.min(1, p.alto / Math.max(p.ancho, p.alto))} width={40 * Math.min(1, p.ancho / Math.max(p.ancho, p.alto))} height={26 * Math.min(1, p.alto / Math.max(p.ancho, p.alto))} fill="none" stroke="#1d2327" stroke-width="1.5" rx="1" /></svg> : null}</td></tr>)}</tbody></table></div></div></section>}
+
+  {calc ? <section class="section"><div class="container"><div class="reveal" style="margin-bottom:32px"><p class="eyebrow">Calculadora</p><h2 style="margin-top:16px">Cortes de la serie {d.corto}</h2></div><div class="reveal"><CutCalculator selected={s.id} /></div></div></section> : <section class="section"><div class="container reveal"><div class="card" style="padding:32px;display:grid;gap:16px"><h3>¿Necesitas los cortes de esta serie?</h3><p class="muted">Te armamos el cálculo y la cotización con tus medidas.</p><div><a class="btn btn-primary" target="_blank" rel="noopener" href={waLink(`Hola Alpamayo, quiero cotizar ${d.nombre} (${d.uso}) con mis medidas.`)}>Cotizar esta serie</a></div></div></div></section>}
+
+  {d.faq.length > 0 && <section class="section alt"><div class="container"><h2 class="reveal" style="margin-bottom:32px">Preguntas frecuentes</h2>{d.faq.map((f) => <details class="faq reveal"><summary>{f.p}</summary><p class="muted">{f.r}</p></details>)}</div></section>}
+  <script>
+    document.addEventListener('astro:page-load', () => {
+      const root = document.querySelector<HTMLElement>('[data-viewer]'); if (!root || root.dataset.ready || root.classList.contains('ph0')) return; root.dataset.ready = '1';
+      const go = () => { if (root.dataset.live) return; root.dataset.live = '1';
+      import('../../scripts/profile-viewer').then(({ startViewer }) => {
+        const cv = root.querySelector('canvas')!;
+        const v = startViewer(cv, cv, Number(root.dataset.ancho), Number(root.dataset.alto)); root.classList.add('live');
+        const first = root.querySelector<HTMLElement>('[data-c]'); if (first) v.color(first.dataset.c!);
+        root.querySelectorAll<HTMLElement>('[data-c]').forEach((b) => b.addEventListener('click', () => { root.querySelectorAll('[data-c]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); v.color(b.dataset.c!); }));
+        const m = root.querySelector<HTMLElement>('[data-modo]')!; let on = false;
+        m.addEventListener('click', () => { on = !on; m.setAttribute('aria-pressed', String(on)); m.textContent = on ? 'Ver perfil' : 'Ver en ventana'; v.modo(on ? 'ventana' : 'perfil'); });
+      }); };
+      ['pointerenter', 'touchstart', 'focusin', 'click'].forEach((e) => root.addEventListener(e, go, { once: true, passive: true }));
+      if (document.readyState === 'complete') setTimeout(go, 5000); else addEventListener('load', () => setTimeout(go, 5000), { once: true });
+    });
+  </script>
+  <style>
+    .viewer { position: relative; display: grid; grid-template-rows: 1fr auto auto; height: 440px; background: linear-gradient(160deg, #fff, #dfe6ea); border: 1px solid var(--al-line); border-radius: var(--r-card); overflow: hidden; touch-action: pan-y; } .vstage { position: relative; min-height: 0; } .vstage canvas, .vposter { position: absolute; inset: 0; width: 100%; height: 100%; } .vstage canvas { opacity: 0; transition: opacity 400ms; cursor: grab; } .viewer.live canvas { opacity: 1; } .viewer.live .vposter { opacity: 0; } .vposter { transition: opacity 400ms; } .viewer.ph0 { display: grid; grid-template-rows: 1fr; place-items: center; padding: 24px; text-align: center; color: var(--al-ink-muted); }
+    .vctl { padding: 0 12px 8px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: flex-end; } .vctl .chip { background: rgba(255,255,255,.92); min-height: 44px; } .vctl .chip[aria-pressed='true'] { background: var(--al-ink); }
+    .vnote { padding: 0 14px 12px; font-size: 11px; color: var(--al-ink-muted); margin: 0; max-width: none; }
+    .two { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: start; } .expl { display: grid; gap: 28px; } .dt { padding: 28px; } .dt ul { display: grid; gap: 10px; margin-top: 12px; font-size: 14px; } .ac li { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; } .ac .sw { margin: 0; }
+    .faq { border-bottom: 1px solid var(--al-line); padding: 18px 0; } .faq summary { cursor: pointer; font-weight: 500; font-size: 18px; list-style: none; display: flex; justify-content: space-between; } .faq summary::after { content: '+'; font-family: var(--mono); } .faq[open] summary::after { content: '−'; } .faq p { margin-top: 10px; }
+    @media (max-width: 900px) { .two { grid-template-columns: 1fr; gap: 32px; } }
+  </style>
+</BaseLayout>
