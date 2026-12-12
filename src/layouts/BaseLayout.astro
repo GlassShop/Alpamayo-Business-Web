@@ -21,6 +21,10 @@ interface Props {
 }
 const { title, description, noindex = false, ld, overlay = false, thread } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+/* Cambio de pestaña: la página sale y la nueva sube; el encabezado no se mueve. */
+const entra = { name: 'page-in', duration: '.36s', delay: '.08s', easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fillMode: 'both' };
+const sale = { name: 'page-out', duration: '.16s', easing: 'ease-out', fillMode: 'both' };
+const pagina = { forwards: { old: sale, new: entra }, backwards: { old: sale, new: entra } };
 const local = {
   '@context': 'https://schema.org', '@type': 'LocalBusiness', name: empresa.nombre, description: empresa.frase,
   telephone: empresa.telefono, email: empresa.correo, foundingDate: String(empresa.fundada),
@@ -29,7 +33,7 @@ const local = {
 };
 ---
 <!doctype html>
-<html lang="es" class="js-off">
+<html lang="es" class="js-off" transition:animate="none">
   <head>
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title><meta name="description" content={description} />
@@ -47,7 +51,7 @@ const local = {
     <div class="page">
       {thread && <span class="thr" style={`top:${thread.top}px;bottom:${thread.bottom}px`} aria-hidden="true"><span class="thr-fill" /></span>}
       <Header overlay={overlay} />
-      <main id="main">
+      <main id="main" transition:animate={pagina}>
         <slot />
       </main>
       <Footer />

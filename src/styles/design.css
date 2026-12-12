@@ -198,3 +198,14 @@ html.js:not(.no-motion) .ln > span { animation: line-up .9s var(--ease-out) calc
 html.js:not(.no-motion) .fade-in { animation: fade-in .9s var(--ease-out) .35s both; }
 @keyframes line-up { from { transform: translateY(115%); } to { transform: none; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Transición entre pestañas (los nombres los usa BaseLayout). */
+@keyframes page-in { from { opacity: 0; transform: translateY(14px); } }
+@keyframes page-out { to { opacity: 0; } }
+
+/* Cierre en banda: los paños del logo entran uno tras otro. */
+html.js:not(.no-motion) [data-reveal='band']:not(.is-in) .stripes span { opacity: 0; }
+html.js:not(.no-motion) [data-reveal='band'].is-in .stripes span { animation: stripe-in .9s var(--ease-out) backwards; }
+html.js:not(.no-motion) [data-reveal='band'].is-in .stripes span:nth-child(2) { animation-delay: .12s; }
+html.js:not(.no-motion) [data-reveal='band'].is-in .stripes span:nth-child(3) { animation-delay: .24s; }
+@keyframes stripe-in { from { opacity: 0; transform: translate(60px, -70px); } }

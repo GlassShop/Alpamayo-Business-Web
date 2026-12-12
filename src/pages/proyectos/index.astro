@@ -41,7 +41,7 @@ const d = destacado!.data.obra;
     <div class="wrap list">
       <div data-obra={d.categoria}>
         <a class="card2 pfeat" href={`/proyectos/${destacado!.id}`}>
-          <div class="pimg">
+          <div class="pimg" transition:name={`obra-${destacado!.id}`}>
             <Image src={img(d.foto)} alt={d.alt} widths={[700, 1400]} sizes="(max-width: 1024px) 100vw, 670px" loading="eager" />
             <span class="pedge"></span>
           </div>

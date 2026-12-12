@@ -83,6 +83,8 @@ const primero = perfiles[0]!;
     document.addEventListener('series:finish', onFinish);
     root.querySelectorAll<HTMLButtonElement>('[data-turn]').forEach((b) => b.addEventListener('click', () => viewer.turn(Number(b.dataset.turn))));
 
+    if (root.dataset.pending) onFinish(new CustomEvent('series:finish', { detail: root.dataset.pending }));
+
     // La ayuda se va con el primer arrastre, o a los 5 s.
     const hide = () => root.querySelector('[data-hint]')!.classList.add('gone');
     const timer = window.setTimeout(hide, 5000);

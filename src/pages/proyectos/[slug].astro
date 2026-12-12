@@ -36,7 +36,7 @@ const wa = waLink(`Hola Alpamayo, vi el proyecto "${o.titulo}" (${o.lugar}) y qu
 ---
 <BaseLayout title={`${o.titulo} | Proyectos | Vidriería Alpamayo`} description={o.texto} thread={{ top: 1000, bottom: 560 }}>
   <section class="sec">
-    <div class="cover">
+    <div class="cover" transition:name={`obra-${p.id}`}>
       <Image src={img(o.foto)} alt={o.alt} class="bgzoom" widths={[800, 1500, 2000]} sizes="100vw" loading="eager" />
       <span class="veil"></span>
       <div class="panes-d" aria-hidden="true" data-loop><span class="gp"></span><span class="gp"></span></div>

@@ -23,7 +23,7 @@ const conArte = !!(f?.foto || perfil);
         {marca && <span class="chip2 solid">{marca}</span>}
         <span class="chip2">{f?.etiqueta ?? d.uso}</span>
       </div>
-      <h1 class:list={['rise', 'd2', { largo: d.corto.length > 5 }]}>{d.corto}</h1>
+      <h1 class:list={['rise', 'd2', { largo: d.corto.length > 5 }]} transition:name={`serie-${serie.id}`}>{d.corto}</h1>
       <span class="sub rise d2">{f?.subtitulo ?? `${d.uso}.`}</span>
       <p class="lead rise d3">{f?.texto ?? d.resumen}</p>
       {claves.length > 0 && (

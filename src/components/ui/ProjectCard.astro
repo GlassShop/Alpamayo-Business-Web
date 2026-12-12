@@ -7,7 +7,7 @@ const { proyecto, variante = 'lista' } = Astro.props;
 const o = proyecto.data.obra;
 ---
 <a class:list={['card2', 'pcard2', variante]} href={`/proyectos/${proyecto.id}`}>
-  <div class="pimg">
+  <div class="pimg" transition:name={`obra-${proyecto.id}`}>
     <Image src={img(o.foto)} alt={o.alt} widths={[420, 840]} sizes="(max-width: 720px) 100vw, 600px" />
     <span class="pedge"></span>
     {variante === 'lista' && <span class="chip2 cat">{o.categoria}</span>}

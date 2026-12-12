@@ -72,12 +72,14 @@ const tabs = [
         ))}
       </div>
     </div>
+  </section>
+
+  <div class="catalog">
     <div class="wrap tabs-wrap">
       <nav class="tabs" aria-label="Líneas de producto">
         {tabs.map((t, i) => <a class:list={['tabbtn', { on: i === 0 }]} href={`#${t.id}`} data-tab={t.id}>{t.t}</a>)}
       </nav>
     </div>
-  </section>
 
   <section class="sec" id="vidrio">
     <ThreadNode n="01" label="Vidrio" />
@@ -131,7 +133,7 @@ const tabs = [
           <li data-marca={marcaDe(s.data.marca)}>
             <a class="card2 scard" href={`/series/${s.id}`}>
               <div class="top"><span class="sico" aria-hidden="true" set:html={art(`serie-${s.id}`)} /><span class="mono">{s.data.marca}</span></div>
-              <b>{s.data.corto}</b>
+              <b transition:name={`serie-${s.id}`}>{s.data.corto}</b>
               <span class="uso">{s.data.uso.replace(' termoacústica', '')}</span>
               <div class="bottom">
                 {s.data.uso.includes('termoacústica') && <span class="chip2">Termoacústica</span>}
@@ -144,7 +146,7 @@ const tabs = [
       <div class="finishes">
         <div class="fhead"><h3 class="h3">Acabados</h3><span class="p">Anodizado de 13 a 14 micras · pintura electrostática de 50 a 70 micras</span></div>
         <div class="fgrid">
-          {colores.map(([id, c]) => <div class="fin"><span style={`background:${c.color}`}></span><b>{c.nombre}</b><em>{detalle[id] ?? c.tipo}</em></div>)}
+          {colores.map(([id, c]) => <button type="button" class="fin" data-fin={id} aria-label={`Ver el perfil en ${c.nombre}`}><span style={`background:${c.color}`}></span><b>{c.nombre}</b><em>{detalle[id] ?? c.tipo}</em></button>)}
         </div>
       </div>
     </div>
@@ -178,6 +180,8 @@ const tabs = [
     </div>
   </section>
 
+  </div>
+
   <section class="sec">
     <ThreadNode n="04" label="Cotiza" />
     <BandCta title="¿Necesitas precios para tu obra?" lead="Pide la lista pública o la de vidriero por WhatsApp. Te respondemos en menos de 24 horas.">
@@ -187,22 +191,46 @@ const tabs = [
 </BaseLayout>
 
 <script>
-  import { onPage } from '../../scripts/motion';
+  import { onPage, appear } from '../../scripts/motion';
   onPage(() => {
     const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-brand]')];
     buttons.forEach((b) =>
       b.addEventListener('click', () => {
         buttons.forEach((o) => { o.classList.toggle('on', o === b); o.setAttribute('aria-pressed', String(o === b)); });
-        document.querySelectorAll<HTMLElement>('[data-marca]').forEach((li) => (li.hidden = b.dataset.brand !== 'Todas' && li.dataset.marca !== b.dataset.brand));
+        const items = [...document.querySelectorAll<HTMLElement>('[data-marca]')];
+        items.forEach((li) => (li.hidden = b.dataset.brand !== 'Todas' && li.dataset.marca !== b.dataset.brand));
+        appear(items);
       }),
     );
+
+    // La pestaña marcada es la de la sección que se está leyendo.
     const tabs = [...document.querySelectorAll<HTMLAnchorElement>('[data-tab]')];
-    tabs.forEach((t) => t.addEventListener('click', () => tabs.forEach((o) => o.classList.toggle('on', o === t))));
+    const spy = () => {
+      let actual = tabs[0]!;
+      for (const t of tabs) if (document.getElementById(t.dataset.tab!)!.getBoundingClientRect().top <= innerHeight * 0.35) actual = t;
+      tabs.forEach((o) => o.classList.toggle('on', o === actual));
+    };
+    addEventListener('scroll', spy, { passive: true });
+    spy();
+
+    // Tocar un acabado lo muestra en el perfil 3D.
+    const visor = document.querySelector<HTMLElement>('.perfil3d [data-viewer]');
+    document.querySelectorAll<HTMLButtonElement>('[data-fin]').forEach((b) =>
+      b.addEventListener('click', () => {
+        if (!visor) return;
+        visor.dataset.pending = b.dataset.fin;
+        document.dispatchEvent(new CustomEvent('series:finish', { detail: b.dataset.fin }));
+        visor.scrollIntoView({ behavior: document.documentElement.classList.contains('no-motion') ? 'auto' : 'smooth', block: 'center' });
+      }),
+    );
+
+    return () => removeEventListener('scroll', spy);
   });
 </script>
 
 <style>
   section[id], .conv { scroll-margin-top: 90px; }
+  .catalog { position: relative; }
   .hero { padding-top: 72px; padding-bottom: 96px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
   .tx { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
   .crumb a { text-decoration: none; }
@@ -218,7 +246,8 @@ const tabs = [
   .pane-p img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: skewX(14deg) scale(1.45); }
   .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,24,27,0) 55%, rgba(20,24,27,.6)); }
   .name { position: absolute; left: 22px; bottom: 16px; transform: skewX(14deg); font-weight: 600; font-size: 15px; }
-  .tabs-wrap { position: relative; z-index: 3; padding-block: 0; }
+  .tabs-wrap { position: sticky; top: 10px; z-index: 12; padding-block: 0; pointer-events: none; }
+  .tabs-wrap .tabs { pointer-events: auto; }
   .tabs { display: flex; gap: 10px; padding: 10px; background: rgba(255,255,255,.8); backdrop-filter: blur(10px); border: 1px solid var(--al-line); border-radius: 999px; width: max-content; max-width: 100%; overflow-x: auto; box-shadow: 0 16px 40px rgba(29,35,39,.08); }
   .tabs a { text-decoration: none; white-space: nowrap; }
 
@@ -259,6 +288,15 @@ const tabs = [
   .fhead { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-bottom: 26px; flex-wrap: wrap; }
   .fhead .p { font-size: 15px; }
   .fgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+  .fin { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+  .fin > span { transition: scale .25s var(--ease-out); }
+  .fin:hover > span { scale: 1.12; }
+  .fin:active > span { scale: .96; }
+  .fin:focus-visible { outline: 2px solid var(--al-ink); outline-offset: 6px; border-radius: 8px; }
+  .gtile :global(svg) { transition: scale .5s var(--ease-out); }
+  .gcard:hover .gtile :global(svg) { scale: 1.07; }
+  .scard:hover .sico :global([stroke='#ec1420']) { animation: nudge .9s var(--ease-out); }
+  @keyframes nudge { 40% { opacity: .35; translate: 3px 0; } }
 
   .acc { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
   .photo { position: relative; height: 520px; border-radius: 20px; overflow: hidden; border: 1px solid var(--al-line); }

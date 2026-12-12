@@ -43,3 +43,11 @@ onPage(() => {
     hideWa.disconnect();
   };
 });
+
+/** Los elementos visibles de una lista vuelven a entrar, uno tras otro (al filtrar). */
+export const appear = (els: HTMLElement[]) => {
+  if (document.documentElement.classList.contains('no-motion')) return;
+  els.filter((el) => !el.hidden).forEach((el, i) =>
+    el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: Math.min(i, 8) * 45, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' }),
+  );
+};

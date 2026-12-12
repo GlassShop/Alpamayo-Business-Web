@@ -34,7 +34,7 @@ const pasos = [
         <div class="stats">
           <div class="stat r"><b>Mismo día</b><span>Huaraz y Carhuaz</span></div>
           <div class="stat"><b>24–48 h</b><span>resto de Áncash</span></div>
-          <div class="stat"><b>{provincias}</b><span>provincias</span></div>
+          <div class="stat"><b data-reveal="count">{provincias}</b><span>provincias</span></div>
         </div>
       </div>
     </div>
@@ -128,16 +128,42 @@ const pasos = [
     if (!root) return;
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-zone]')];
     const cities = [...root.querySelectorAll<SVGGElement>('.m-city')];
+    const name = (c: SVGGElement) => c.querySelector('.m-name')?.textContent ?? '';
+    // Cada ruta termina en su ciudad: así se sabe cuál es cuál.
+    const routes = [...root.querySelectorAll<SVGPathElement>('.m-route')];
+    const cityOf = new Map(routes.map((r) => {
+      const [x, y] = r.getAttribute('d')!.trim().split(/[\sA-Za-z]+/).slice(-2).map(Number);
+      const c = cities.find((c) => {
+        const dot = c.querySelector('.m-dot')!;
+        return Math.hypot(Number(dot.getAttribute('cx')) - x!, Number(dot.getAttribute('cy')) - y!) < 4;
+      });
+      return [r, c ? name(c) : ''] as const;
+    }));
     const select = (b: HTMLButtonElement) => {
       buttons.forEach((o) => { o.classList.toggle('on', o === b); o.setAttribute('aria-expanded', String(o === b)); });
       const towns = b.dataset.zone!.split('|');
       cities.forEach((c) => {
-        const on = towns.includes(c.querySelector('.m-name')?.textContent ?? '');
+        const on = towns.includes(name(c));
         c.classList.toggle('on', on);
         c.classList.toggle('off', !on);
       });
+      // Las rutas de la zona se vuelven a trazar desde Huaraz.
+      let n = 0;
+      routes.forEach((r) => {
+        const on = towns.includes(cityOf.get(r)!);
+        r.classList.toggle('dim', !on);
+        r.style.animationName = 'none';
+        r.getBoundingClientRect();
+        r.style.animationName = '';
+        r.style.animationDelay = on ? `${n++ * 0.09}s` : '0s';
+      });
     };
     buttons.forEach((b) => b.addEventListener('click', () => select(b)));
+    // Tocar una ciudad del mapa abre su zona.
+    cities.forEach((c) => c.addEventListener('click', () => {
+      const b = buttons.find((b) => b.dataset.zone!.split('|').includes(name(c)));
+      if (b) select(b);
+    }));
     if (buttons[0]) select(buttons[0]);
   });
 </script>
@@ -168,6 +194,8 @@ const pasos = [
   .map :global(.m-city.off) { opacity: .35; }
   .map :global(.m-city.off:hover) { opacity: 1; }
   .map :global(.m-city.on .m-dot) { fill: var(--al-brand); }
+  .map :global(.m-route) { transition: opacity .3s; }
+  .map :global(.m-route.dim) { opacity: .25; }
   .map :global(.m-city.on .m-name) { font-weight: 600; }
   .watermark { position: absolute; right: 30px; top: 22px; font-weight: 700; font-size: 64px; letter-spacing: .08em; color: #f0f1f2; }
   .foot { position: absolute; left: 32px; bottom: 16px; font-size: 12px; color: var(--al-ink-faint); }

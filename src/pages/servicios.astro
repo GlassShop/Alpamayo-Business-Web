@@ -49,6 +49,7 @@ const proceso = [
             <Image src={img(m.foto)} alt="" widths={[400, 800]} sizes="(max-width: 720px) 100vw, 400px" loading="eager" />
             <span class="veil"></span>
             <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="go" aria-hidden="true">↓</span>
             <b>{m.t}</b>
             <span class="d">{m.d}</span>
           </a>
@@ -136,6 +137,8 @@ const proceso = [
   .stile:hover img { transform: scale(1.06); }
   .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,24,27,0) 30%, rgba(20,24,27,.85)); }
   .num { position: absolute; top: 22px; left: 26px; font-family: var(--mono); font-size: 13px; background: var(--al-ink); padding: 4px 8px; border-radius: 3px; }
+  .go { position: absolute; top: 20px; right: 22px; width: 36px; height: 36px; border-radius: 50%; background: var(--al-surface); color: var(--al-ink); display: flex; align-items: center; justify-content: center; opacity: 0; translate: 0 -8px; transition: opacity .3s, translate .3s var(--ease-out); }
+  .stile:hover .go, .stile:focus-visible .go { opacity: 1; translate: none; }
   .stile b { position: relative; font-size: 24px; }
   .stile .d { position: relative; font-size: 15px; opacity: .85; margin-top: 6px; }
 
@@ -158,10 +161,15 @@ const proceso = [
   .ms3 { position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,.94); border-radius: 10px; padding: 14px 18px; font-size: 15px; font-weight: 500; }
   .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--al-brand); }
   .ex { margin-left: auto; font: 400 12px var(--mono); color: var(--al-ink-faint); }
-  .ms1, .ms2, .ms3 { animation: msdraw 6s ease infinite; }
-  .ms2 { animation-delay: .8s; }
-  .ms3 { animation-delay: 1.6s; }
-  @keyframes msdraw { 0% { opacity: 0; translate: 0 8px; } 12%, 85% { opacity: 1; translate: none; } 100% { opacity: 0; } }
+  .ms1 { animation: trazo-x 7s var(--ease-out) infinite backwards; transform-origin: left; }
+  .ms2 { animation: trazo-y 7s var(--ease-out) .9s infinite backwards; transform-origin: top; }
+  .ms1 span, .ms2 span { animation: cifra 7s ease .6s infinite backwards; }
+  .ms2 span { animation-delay: 1.5s; }
+  .ms3 { animation: nota 7s var(--ease-out) 2.2s infinite backwards; }
+  @keyframes trazo-x { 0% { scale: 0 1; opacity: 1; } 12%, 86% { scale: 1 1; opacity: 1; } 93%, 100% { scale: 1 1; opacity: 0; } }
+  @keyframes trazo-y { 0% { scale: 1 0; opacity: 1; } 12%, 76% { scale: 1 1; opacity: 1; } 83%, 100% { scale: 1 1; opacity: 0; } }
+  @keyframes cifra { 0% { opacity: 0; } 8%, 80% { opacity: 1; } 90%, 100% { opacity: 0; } }
+  @keyframes nota { 0% { opacity: 0; translate: 0 12px; } 8%, 64% { opacity: 1; translate: 0 0; } 72%, 100% { opacity: 0; } }
   .ul { font-size: 16px; gap: 10px; list-style: disc; padding-left: 18px; display: flex; flex-direction: column; }
 
   .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: 44px; }
