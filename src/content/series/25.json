@@ -1,0 +1,30 @@
+{
+  "marca": "Euro", "nombre": "Serie 25", "corto": "25", "uso": "Mampara corrediza", "tipo": "mampara",
+  "abre": "corrediza", "orden": 2,
+  "resumen": "Mampara corrediza de doble riel de la línea Euro.",
+  "paraQue": "Mamparas corredizas de dos hojas para accesos a balcones y terrazas, y vanos de gran formato.",
+  "datos": ["Mampara corrediza de doble riel", "Perfiles anodizados o con pintura electrostática"],
+  "acabados": ["euro-mate", "negro-mate", "euro-white", "euro-black"],
+  "perfiles": [
+    { "codigo": "2501", "nombre": "Doble riel superior" },
+    { "codigo": "2502", "nombre": "Doble riel inferior" },
+    { "codigo": "2504", "nombre": "Cabezal de hoja" },
+    { "codigo": "2505", "nombre": "Zócalo de hoja" },
+    { "codigo": "2507", "nombre": "Traslapo" },
+    { "codigo": "2509", "nombre": "Jamba" },
+    { "codigo": "2510", "nombre": "Parante" }
+  ],
+  "formulas": {
+    "piezas": [
+      { "pieza": "2501 Doble riel superior", "cant": 1, "largo": "B-16" },
+      { "pieza": "2502 Doble riel inferior", "cant": 1, "largo": "B-16" },
+      { "pieza": "2509 Jamba", "cant": 2, "largo": "A" },
+      { "pieza": "2504 Cabezal de hoja", "cant": 2, "largo": "B/2+5" },
+      { "pieza": "2505 Zócalo de hoja", "cant": 2, "largo": "B/2+3" },
+      { "pieza": "2510 Parante", "cant": 2, "largo": "A-34" },
+      { "pieza": "2507 Traslapo", "cant": 2, "largo": "A-34" }
+    ],
+    "vidrio": { "cant": 2, "ancho": "B/2-65", "alto": "A-127" }
+  },
+  "pdf": { "desde": 12, "hasta": 13 }
+}

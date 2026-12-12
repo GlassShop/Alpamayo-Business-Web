@@ -1,0 +1,7 @@
+{
+  "marca": "Euro", "nombre": "Serie 35", "corto": "35", "uso": "Puerta batiente", "tipo": "puerta", "abre": "batiente", "orden": 3,
+  "resumen": "Puerta batiente de la línea Euro.",
+  "paraQue": "Puerta batiente de la línea Euro.",
+  "acabados": ["euro-mate","negro-mate","euro-white","euro-black"],
+  "pdf": { "desde": 14, "hasta": 15 }
+}

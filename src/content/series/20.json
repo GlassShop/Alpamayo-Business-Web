@@ -1,0 +1,34 @@
+{
+  "marca": "Euro", "nombre": "Serie Básica 20", "corto": "20", "uso": "Ventana corrediza", "tipo": "ventana",
+  "abre": "corrediza", "orden": 1,
+  "resumen": "La ventana corrediza económica de la línea Euro: doble riel, vidrio de 4 mm.",
+  "paraQue": "Ventanas corredizas de dos hojas en viviendas y obras donde se busca una solución sencilla y de buen precio.",
+  "cuandoConviene": "Serie 20 para ventanas económicas; VT-62 cuando se necesita aislamiento térmico y acústico.",
+  "vidrio": "Vidrio de 4 mm con burlete p/4 mm. También se usa vidrio de 5,5 y 6 mm con burlete p/6 mm.",
+  "datos": ["Ventana corrediza de doble riel", "Solo ventana: no se usa para mamparas", "Perfiles anodizados o con pintura electrostática"],
+  "acabados": ["euro-mate", "negro-mate", "euro-white", "euro-black"],
+  "perfiles": [
+    { "codigo": "2001", "nombre": "Doble riel superior", "ancho": 61, "alto": 22 },
+    { "codigo": "2002", "nombre": "Doble riel inferior", "ancho": 61, "alto": 19 },
+    { "codigo": "2004", "nombre": "Zócalo superior de hoja", "ancho": 17, "alto": 38 },
+    { "codigo": "2005", "nombre": "Zócalo inferior de hoja", "ancho": 17, "alto": 48 },
+    { "codigo": "2010", "nombre": "Parante de hoja", "ancho": 20, "alto": 44 },
+    { "codigo": "2011", "nombre": "Traslapo", "ancho": 26.4, "alto": 27 },
+    { "codigo": "2009", "nombre": "Jamba", "ancho": 63, "alto": 18.2 },
+    { "codigo": "2021", "nombre": "Adaptador de hoja", "ancho": 30.4, "alto": 20.8 }
+  ],
+  "formulas": {
+    "piezas": [
+      { "pieza": "2001 Riel superior", "cant": 1, "largo": "B-12" },
+      { "pieza": "2002 Riel inferior", "cant": 1, "largo": "B-12" },
+      { "pieza": "2009 Jamba", "cant": 2, "largo": "A" },
+      { "pieza": "2004 Zócalo superior de hoja", "cant": 2, "largo": "B/2-1" },
+      { "pieza": "2005 Zócalo inferior de hoja", "cant": 2, "largo": "B/2-2" },
+      { "pieza": "2010 Parante de hoja", "cant": 2, "largo": "A-28" },
+      { "pieza": "2011 Traslapo", "cant": 2, "largo": "A-28" }
+    ],
+    "vidrio": { "cant": 2, "ancho": "B/2-53", "alto": "A-102", "nota": "Vidrio de 4 mm" }
+  },
+  "pdf": { "desde": 10, "hasta": 11 },
+  "faq": [{ "p": "¿Cuántas hojas lleva?", "r": "La calculadora usa el caso del plano: dos hojas corredizas. Para más hojas o hojas fijas, cotiza con nosotros y te armamos el cálculo." }]
+}

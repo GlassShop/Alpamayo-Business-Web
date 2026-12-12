@@ -1,0 +1,7 @@
+{
+  "marca": "Euro", "nombre": "Serie 3831", "corto": "3831", "uso": "Ventana proyectante económica", "tipo": "ventana", "abre": "proyectante", "orden": 4,
+  "resumen": "Ventana proyectante económica de la línea Euro.",
+  "paraQue": "Ventana proyectante económica de la línea Euro.",
+  "acabados": ["euro-mate","negro-mate","euro-white","euro-black"],
+  "pdf": { "desde": 16, "hasta": 17 }
+}

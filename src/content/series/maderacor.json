@@ -1,0 +1,7 @@
+{
+  "marca": "Maderacor", "nombre": "Perfiles Maderacor", "corto": "Maderacor", "uso": "Perfiles con tacto madera", "tipo": "perfiles", "abre": "fija", "orden": 8,
+  "resumen": "Perfiles de aluminio con acabado de tacto madera, en pintura electrostática.",
+  "paraQue": "Perfiles de aluminio con acabado de tacto madera, en pintura electrostática.",
+  "acabados": ["maderacor"],
+  "pdf": { "desde": 33, "hasta": 36 }
+}

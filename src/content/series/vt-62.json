@@ -1,0 +1,30 @@
+{
+  "marca": "Hermeti-K", "nombre": "Serie Europea VT-62", "corto": "VT-62", "uso": "Ventana corredera termoacústica", "tipo": "ventana",
+  "abre": "corrediza", "orden": 5,
+  "resumen": "Ventana corredera de diseño europeo con corte a 45°, perfiles de cantos redondeados y armado rápido.",
+  "paraQue": "Ventanas corredizas donde importa el aislamiento térmico y acústico: viviendas, oficinas, hoteles.",
+  "cuandoConviene": "VT-62 cuando se necesita aislamiento térmico y acústico; Serie 20 para ventanas económicas.",
+  "vidrio": "Laminado de 6,38 a 10,38 mm o insulado hasta 25 mm.",
+  "datos": ["Diseño europeo en corte 45°", "Perfiles con cantos redondeados", "3 perfiles de armado rápido", "Dimensiones máximas: 1,2 × 2,4 m por hoja", "Laminado de 6,38 a 10,38 mm", "Insulado hasta 25 mm"],
+  "acabados": ["euro-mate", "euro-white", "euro-black", "negro-mate", "maderacor", "grafito-europeo"],
+  "perfiles": [
+    { "codigo": "6001", "nombre": "Marco doble corredizo", "ancho": 100.1, "alto": 32.85 },
+    { "codigo": "6005", "nombre": "Marco triple corredizo", "ancho": 146.1, "alto": 32.85 },
+    { "codigo": "6003", "nombre": "Marco de hoja monolítico", "ancho": 36, "alto": 62 },
+    { "codigo": "6004", "nombre": "Marco de hoja insulado", "ancho": 36, "alto": 62 },
+    { "codigo": "6002", "nombre": "Traslape de hoja", "ancho": 39.9, "alto": 34.97 },
+    { "codigo": "8004", "nombre": "Adaptador de hoja", "ancho": 28.4, "alto": 17.3 }
+  ],
+  "formulas": {
+    "piezas": [
+      { "pieza": "Marco doble corredizo, horizontal", "cant": 2, "largo": "B" },
+      { "pieza": "Marco doble corredizo, vertical", "cant": 2, "largo": "A" },
+      { "pieza": "Marco de hoja, horizontal", "cant": 4, "largo": "B/2+7" },
+      { "pieza": "Marco de hoja, vertical", "cant": 4, "largo": "A-48" },
+      { "pieza": "Traslape de hoja", "cant": 2, "largo": "A-48" }
+    ],
+    "vidrio": { "cant": 2, "ancho": "B/2-94", "alto": "A-149" }
+  },
+  "pdf": { "desde": 24, "hasta": 26 },
+  "faq": [{ "p": "¿Qué vidrio admite?", "r": "Laminado de 6,38 a 10,38 mm o insulado hasta 25 mm." }]
+}

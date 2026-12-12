@@ -1,0 +1,28 @@
+{
+  "marca": "Hermeti-K", "nombre": "Serie Europea MP-80", "corto": "MP-80", "uso": "Mampara corredera termoacústica", "tipo": "mampara",
+  "abre": "corrediza", "orden": 6,
+  "resumen": "Mampara corredera de diseño europeo para grandes vanos, con corte a 45° y armado rápido.",
+  "paraQue": "Mamparas de gran formato hacia terrazas, jardines y balcones, con hojas de hasta 1,5 × 3 m.",
+  "vidrio": "Laminado de 8,38 a 10,38 mm o insulado hasta 25 mm.",
+  "datos": ["Diseño europeo en corte 45°", "Perfiles con cantos redondeados", "3 perfiles de armado rápido", "Dimensiones máximas: 1,5 × 3 m por hoja", "Laminado de 8,38 a 10,38 mm", "Insulado hasta 25 mm"],
+  "acabados": ["euro-mate", "euro-white", "euro-black", "negro-mate", "maderacor", "grafito-europeo"],
+  "perfiles": [
+    { "codigo": "8001", "nombre": "Marco doble corredizo", "ancho": 100.1, "alto": 39 },
+    { "codigo": "8002", "nombre": "Marco triple corredizo", "ancho": 146.1, "alto": 39 },
+    { "codigo": "8005", "nombre": "Marco de hoja monolítico", "ancho": 36, "alto": 80 },
+    { "codigo": "8006", "nombre": "Marco de hoja insulado", "ancho": 36, "alto": 80 },
+    { "codigo": "8003", "nombre": "Traslape de hoja", "ancho": 39.9, "alto": 44.1 },
+    { "codigo": "8004", "nombre": "Adaptador de hoja", "ancho": 28.4, "alto": 17.3 }
+  ],
+  "formulas": {
+    "piezas": [
+      { "pieza": "Marco doble corredizo, horizontal", "cant": 2, "largo": "B" },
+      { "pieza": "Marco doble corredizo, vertical", "cant": 2, "largo": "A" },
+      { "pieza": "Marco de hoja, horizontal", "cant": 4, "largo": "B/2+11" },
+      { "pieza": "Marco de hoja, vertical", "cant": 4, "largo": "A-56" },
+      { "pieza": "Traslape de hoja", "cant": 2, "largo": "A-56" }
+    ],
+    "vidrio": { "cant": 2, "ancho": "B/2-124", "alto": "A-190", "nota": "Vidrio insulado" }
+  },
+  "pdf": { "desde": 27, "hasta": 29 }
+}

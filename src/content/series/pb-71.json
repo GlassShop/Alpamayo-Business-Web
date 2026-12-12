@@ -1,0 +1,7 @@
+{
+  "marca": "Hermeti-K", "nombre": "Serie Europea PB-71", "corto": "PB-71", "uso": "Puerta batiente termoacústica", "tipo": "puerta", "abre": "batiente", "orden": 7,
+  "resumen": "Puerta batiente de diseño europeo de la línea Hermeti-K.",
+  "paraQue": "Puerta batiente de diseño europeo de la línea Hermeti-K.",
+  "acabados": ["euro-mate","euro-white","euro-black","negro-mate","maderacor","grafito-europeo"],
+  "pdf": { "desde": 30, "hasta": 32 }
+}
