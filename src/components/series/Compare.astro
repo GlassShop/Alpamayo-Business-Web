@@ -1,0 +1,41 @@
+---
+import { getEntry, type CollectionEntry } from 'astro:content';
+import { waLink } from '../../data/empresa';
+import ThreadNode from '../ui/ThreadNode.astro';
+interface Props { n: string; serie: CollectionEntry<'series'> }
+const { n, serie } = Astro.props;
+const d = serie.data;
+const c = d.comparar!;
+const otra = (await getEntry('series', c.otra.serie))!;
+const nombreOtra = `Serie ${otra.data.corto}`;
+---
+<section class="sec">
+  <ThreadNode n={n} label="Comparar" />
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">¿Cuál me conviene?</p><h2 class="h2">{c.titulo}</h2></div>
+    <div class="two">
+      <article class="card2 main">
+        <header><b>{d.corto}</b><span class="chip2">{d.marca}</span></header>
+        <p class="p">{c.esta.texto}</p>
+        <ul class="ul">{c.esta.puntos.map((p) => <li>{p}</li>)}</ul>
+        <a class="lnk" href={waLink(`Hola Alpamayo, quiero cotizar la serie ${d.corto}.`)} target="_blank" rel="noopener">Cotizar {d.corto} →</a>
+      </article>
+      <article class="card2">
+        <header><b>{nombreOtra}</b><span class="chip2">{otra.data.marca}</span></header>
+        <p class="p">{c.otra.texto}</p>
+        <ul class="ul">{c.otra.puntos.map((p) => <li>{p}</li>)}</ul>
+        <a class="lnk" href={`/series/${otra.id}`}>Ver {nombreOtra} →</a>
+      </article>
+    </div>
+  </div>
+</section>
+<style>
+  .head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  article { padding: 36px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  article.main { border: 2px solid var(--al-ink); }
+  header { align-self: stretch; display: flex; justify-content: space-between; align-items: center; }
+  header b { font-size: 34px; }
+  .ul { list-style: disc; }
+  @media (max-width: 720px) { .two { grid-template-columns: 1fr; } article { padding: 24px; } }
+</style>

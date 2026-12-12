@@ -1,0 +1,63 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { acabados } from '../../data/acabados';
+import ThreadNode from '../ui/ThreadNode.astro';
+import WindowScene from '../ui/WindowScene.astro';
+interface Props { n: string; serie: CollectionEntry<'series'> }
+const { n, serie } = Astro.props;
+const d = serie.data;
+const colores = d.acabados.map((id) => ({ id, ...acabados[id]! }));
+const numeros = ['', 'Un color', 'Dos colores', 'Tres colores', 'Cuatro colores', 'Cinco colores', 'Seis colores'];
+/* La ventana dibujada es corrediza: solo acompaña a las series de ese tipo. */
+const corrediza = d.abre === 'corrediza' && d.tipo === 'ventana';
+---
+<section class="sec">
+  <ThreadNode n={n} label="Acabados" />
+  <div class:list={['wrap', 'grid', { sola: !corrediza }]} data-finishes>
+    {corrediza && <WindowScene color={colores[0]!.color} nombre={colores[0]!.nombre} caption={`${d.corto} · C/C · 150 × 120 cm`} />}
+    <div class="tx">
+      <p class="eyebrow">Acabados</p>
+      <h2 class="h2">{numeros[colores.length] ?? 'Colores'}. Elige el tuyo.</h2>
+      <div class="list" role="group" aria-label="Acabado">
+        {colores.map((c, i) => (
+          <button type="button" class:list={['colbtn', { on: i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'} data-col={c.id} data-color={c.color} data-name={c.nombre}>
+            <span class="dot" style={`background:${c.color}`}></span>
+            <span class="who"><b>{c.nombre}</b><span>{c.detalle}</span></span>
+            {c.nuevo && <span class="tag">Nuevo</span>}
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import { onPage } from '../../scripts/motion';
+  import { setFinish } from '../../scripts/window-scene';
+  onPage(() => {
+    const root = document.querySelector('[data-finishes]');
+    if (!root) return;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-col]')];
+    buttons.forEach((b) => b.addEventListener('click', () => document.dispatchEvent(new CustomEvent('series:finish', { detail: b.dataset.col }))));
+    const onFinish = (e: Event) => {
+      const b = buttons.find((o) => o.dataset.col === (e as CustomEvent<string>).detail);
+      if (!b) return;
+      buttons.forEach((o) => { o.classList.toggle('on', o === b); o.setAttribute('aria-pressed', String(o === b)); });
+      setFinish(root, { id: b.dataset.col!, color: b.dataset.color!, name: b.dataset.name! });
+    };
+    document.addEventListener('series:finish', onFinish);
+    return () => document.removeEventListener('series:finish', onFinish);
+  });
+</script>
+<style>
+  .grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
+  .grid.sola { grid-template-columns: 1fr; }
+  .tx { display: flex; flex-direction: column; gap: 22px; }
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .colbtn:focus-visible { outline: 2px solid var(--al-ink); }
+  .dot { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--al-line-strong); box-shadow: inset 0 4px 6px rgba(255,255,255,.35), inset 0 -4px 6px rgba(0,0,0,.2); }
+  .who { display: flex; flex-direction: column; text-align: left; gap: 2px; }
+  .who b { font-size: 16px; }
+  .who span { font-size: 13px; opacity: .7; }
+  .tag { margin-left: auto; font: 600 11px var(--mono); color: var(--al-surface); background: var(--al-ink); padding: 4px 8px; border-radius: 4px; }
+  @media (max-width: 1024px) { .grid { grid-template-columns: 1fr; gap: 40px; } }
+</style>

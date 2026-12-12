@@ -1,0 +1,68 @@
+---
+import Art from './art/Typologies.astro';
+import ThreadNode from '../ui/ThreadNode.astro';
+interface Props { n: string }
+const { n } = Astro.props;
+const tipos = [
+  { id: 'C/C', anim: ['tq23', 'tq24', 'tq20'], t: 'Dos hojas corredizas', d: 'Las dos hojas se abren. La más común en dormitorios y salas.' },
+  { id: 'F/C', anim: ['tq25', 'tq26', 'tq21'], t: 'Un fijo y una corrediza', d: 'Una hoja fija y otra que corre. Más hermética y económica.' },
+  { id: 'F/C/C/F', anim: ['tq27', 'tq28', 'tq22'], t: 'Dos fijos y dos corredizas', d: 'Para vanos anchos: las hojas centrales abren hacia los lados.' },
+];
+const ciclo = (name: string) => `animation:${name} 15s linear infinite`;
+---
+<section class="sec">
+  <ThreadNode n={n} label="Tipologías" />
+  <div class="wrap">
+    <div class="grid" data-types data-loop>
+      <div class="tx">
+        <p class="eyebrow">Tipologías</p>
+        <h2 class="h2">Elige cómo se arma.</h2>
+        <div class="pills" role="group" aria-label="Tipología">
+          {tipos.map((t, i) => <button type="button" class="tpill" style={ciclo(t.anim[0]!)} data-tipo={i}>{t.id}<i style={ciclo(t.anim[1]!)}></i></button>)}
+        </div>
+        <div class="texts">
+          {tipos.map((t) => <div style={ciclo(t.anim[2]!)}><h3 class="h3">{t.t}</h3><p class="p">{t.d}</p></div>)}
+        </div>
+        <div class="legend"><span><b class="mono">F</b> paño fijo</span><span><b class="mono">C</b> hoja corrediza</span></div>
+      </div>
+      <div class="stagebox">
+        <Art />
+        <div class="foot"><span>Vista interior · se arma sola, una tipología tras otra</span><span>Corte 45°</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import { onPage } from '../../scripts/motion';
+  // Un clic en una pastilla salta a esa tipología: cada una dura 5 s del ciclo de 15 s.
+  onPage(() => {
+    const root = document.querySelector('[data-types]');
+    root?.querySelectorAll<HTMLButtonElement>('[data-tipo]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const at = Number(b.dataset.tipo) * 5000 + 2600;
+        root.getAnimations({ subtree: true }).forEach((a) => {
+          if ((a as CSSAnimation).animationName?.startsWith('tq')) a.currentTime = at;
+        });
+      }),
+    );
+  });
+</script>
+<style>
+  .grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: center; }
+  .tx { display: flex; flex-direction: column; gap: 22px; }
+  .pills { display: flex; gap: 10px; flex-wrap: wrap; }
+  .tpill { cursor: pointer; background: var(--al-surface); }
+  .texts { display: grid; min-height: 130px; }
+  .texts > div { grid-area: 1 / 1; }
+  .h3 { font-size: 32px; }
+  .texts p { margin-top: 12px; }
+  .legend { display: flex; gap: 22px; font-size: 14px; color: var(--al-ink-muted); padding-top: 6px; }
+  .legend b { color: var(--al-ink); }
+  .stagebox { padding: 36px; border-radius: 20px; background: rgba(255,255,255,.8); border: 1px solid var(--al-line); box-shadow: 0 30px 60px rgba(29,35,39,.08); }
+  .stagebox :global(.art) { display: block; width: 100%; max-width: none; height: auto; overflow: visible; }
+  .foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; font-family: var(--mono); font-size: 12px; color: var(--al-ink-faint); }
+  /* Sin movimiento: solo la primera tipología. */
+  :global(.no-motion) .texts > div + div { display: none; }
+  @media (max-width: 1024px) { .grid { grid-template-columns: 1fr; gap: 40px; } }
+  @media (max-width: 720px) { .stagebox { padding: 16px; } .foot span + span { display: none; } }
+</style>

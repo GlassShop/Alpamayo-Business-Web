@@ -1,0 +1,129 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { calcular } from '../../scripts/calc';
+import { num } from '../../scripts/format';
+import ThreadNode from '../ui/ThreadNode.astro';
+interface Props { n: string; serie: CollectionEntry<'series'> }
+const { n, serie } = Astro.props;
+const d = serie.data;
+const formulas = d.formulas!;
+const inicial = calcular(formulas, 1500, 1200);
+const limpio = (p: string) => p.replace(/, (horizontal|vertical)$/, '');
+const f = (s: string) => s.replace(/-/g, ' − ').replace(/\+/g, ' + ');
+const filas = [
+  ...inicial.cortes.map((c) => ({ p: limpio(c.pieza), q: c.cant, f: c.formula, v: num(c.mm, c.mm % 1 ? 1 : 0) })),
+  { p: 'Vidrio', q: inicial.vidrio.cant, f: `${f(formulas.vidrio.ancho)} × ${f(formulas.vidrio.alto)}`, v: `${num(inicial.vidrio.ancho)} × ${num(inicial.vidrio.alto)}` },
+];
+const campos = [
+  { k: 'b', label: 'Ancho B (mm)', min: 600, max: 4800, v: 1500 },
+  { k: 'a', label: 'Alto A (mm)', min: 400, max: 2400, v: 1200 },
+];
+---
+<section class="sec">
+  <ThreadNode n={n} label="Cortes" />
+  <div class="wrap">
+    <div class="box" data-calc data-formulas={JSON.stringify(formulas)}>
+      <div class="stripes" aria-hidden="true"><span></span><span></span></div>
+      <div class="left">
+        <p class="eyebrow">Para el vidriero</p>
+        <h2 class="h2">Calcula los cortes.</h2>
+        <p class="intro">Pon el ancho (B) y el alto (A) del vano. Te damos cada corte con los descuentos del fabricante, para una {d.corto} C/C.</p>
+        <div class="two">
+          {campos.map((c) => (
+            <div class="field2" data-field={c.k} data-min={c.min} data-max={c.max}>
+              <span id={`lbl-${c.k}`}>{c.label}</span>
+              <div class="stepper" role="group" aria-labelledby={`lbl-${c.k}`}>
+                <button type="button" class="stp" data-step="-50" aria-label={`Restar 50 mm a ${c.label}`}>−</button>
+                <output>{c.v}</output>
+                <button type="button" class="stp" data-step="50" aria-label={`Sumar 50 mm a ${c.label}`}>+</button>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="two" aria-live="polite">
+          <div class="total"><span>VIDRIO</span><b data-glass>{num(inicial.vidrio.m2, 2)} m²</b></div>
+          <div class="total"><span>PERFIL</span><b data-profile-m>{num(inicial.perfilM, 2)} m</b></div>
+        </div>
+      </div>
+      <div class="table">
+        <table>
+          <thead><tr><th>PERFIL</th><th>CANT.</th><th>{d.ficha?.corte45 ? 'CORTE 45°' : 'FÓRMULA'}</th><th>MEDIDA</th></tr></thead>
+          <tbody>
+            {filas.map((r) => <tr><td>{r.p}</td><td class="mono" data-th="Cant.">{r.q}</td><td class="mono form" data-th="Corte">{r.f}</td><td class="mono val">{r.v}</td></tr>)}
+          </tbody>
+        </table>
+        <p>Medidas en milímetros · fórmulas del catálogo EDU Holding · verifica en obra antes de cortar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import { onPage } from '../../scripts/motion';
+  import { calcular } from '../../scripts/calc';
+  import { num } from '../../scripts/format';
+  onPage(() => {
+    const root = document.querySelector<HTMLElement>('[data-calc]');
+    if (!root) return;
+    const formulas = JSON.parse(root.dataset.formulas!);
+    const size = { b: 1500, a: 1200 };
+    const values = root.querySelectorAll('tbody .val');
+    const render = () => {
+      const r = calcular(formulas, size.b, size.a);
+      [...r.cortes.map((c) => num(c.mm, c.mm % 1 ? 1 : 0)), `${num(r.vidrio.ancho)} × ${num(r.vidrio.alto)}`].forEach((v, i) => (values[i]!.textContent = v));
+      root.querySelector('[data-glass]')!.textContent = `${num(r.vidrio.m2, 2)} m²`;
+      root.querySelector('[data-profile-m]')!.textContent = `${num(r.perfilM, 2)} m`;
+      // La ventana de "Acabados" muestra la misma medida, en centímetros.
+      const caption = document.querySelector('[data-finishes] [data-caption]');
+      if (caption) caption.textContent = caption.textContent!.replace(/[\d,]+ × [\d,]+ cm/, `${num(size.b / 10)} × ${num(size.a / 10)} cm`);
+    };
+    root.querySelectorAll<HTMLElement>('[data-field]').forEach((field) => {
+      const key = field.dataset.field as 'a' | 'b';
+      field.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+        b.addEventListener('click', () => {
+          size[key] = Math.max(Number(field.dataset.min), Math.min(Number(field.dataset.max), size[key] + Number(b.dataset.step)));
+          field.querySelector('output')!.textContent = String(size[key]);
+          render();
+        }),
+      );
+    });
+  });
+</script>
+<style>
+  .box { border-radius: 24px; background: var(--al-ink); color: var(--al-surface); padding: 64px 56px; display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; position: relative; overflow: hidden; }
+  .stripes { position: absolute; right: -40px; top: -60px; display: flex; gap: 14px; transform: skewX(-14deg); opacity: .18; }
+  .stripes span { width: 70px; height: 360px; background: var(--al-brand); }
+  .stripes span + span { background: var(--al-aluminio); }
+  .left { position: relative; display: flex; flex-direction: column; gap: 22px; }
+  .eyebrow { color: #9aa1a7; }
+  .h2 { color: var(--al-surface); }
+  .intro { font-size: 17px; line-height: 1.6; color: #c9ced2; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field2 { display: flex; flex-direction: column; gap: 10px; font-size: 14px; font-weight: 500; }
+  .stepper { display: flex; align-items: center; border: 1px solid var(--al-line-strong); border-radius: 10px; background: var(--al-surface); color: var(--al-ink); overflow: hidden; }
+  output { flex: 1; text-align: center; font-family: var(--mono); font-size: 22px; font-weight: 500; }
+  .stp:focus-visible { outline: 2px solid var(--al-ink); outline-offset: -4px; }
+  .total { padding: 20px; border-radius: var(--r-float); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
+  .total span { font-family: var(--mono); font-size: 12px; color: #9aa1a7; }
+  .total b { display: block; font-size: 32px; margin-top: 6px; white-space: nowrap; }
+  .table { position: relative; border-radius: 16px; background: var(--al-surface); color: var(--al-ink); padding: 8px 8px 0; align-self: start; }
+  table, thead, tbody { display: block; }
+  tr { display: grid; grid-template-columns: 1.5fr .4fr 1.75fr 1fr; gap: 10px; padding: 15px 16px; border-bottom: 1px solid var(--al-line); font-size: 15px; align-items: center; }
+  tbody tr:hover { background: #fafbfb; }
+  th { text-align: left; font: 500 12px var(--mono); letter-spacing: .06em; color: var(--al-ink-faint); }
+  thead tr { border-bottom-color: var(--al-line-strong); }
+  th:last-child, .val { text-align: right; }
+  .form { color: var(--al-ink-faint); font-size: 14px; }
+  .val { font-weight: 600; }
+  .table p { padding: 14px 16px 18px; font-family: var(--mono); font-size: 12px; color: var(--al-ink-faint); }
+  @media (max-width: 1024px) { .box { grid-template-columns: 1fr; padding: 40px; gap: 32px; } }
+  @media (max-width: 720px) {
+    .box { padding: 24px 16px; border-radius: 16px; }
+    .two { grid-template-columns: 1fr; }
+    thead { display: none; }
+    tr { grid-template-columns: 1fr auto; gap: 4px 12px; }
+    td[data-th]::before { content: attr(data-th) ': '; color: var(--al-ink-faint); }
+    td[data-th] { grid-column: 1; font-size: 13px; }
+    td:first-child { font-weight: 600; }
+    .val { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+  }
+</style>
