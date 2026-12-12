@@ -19,7 +19,7 @@ const series = (await getCollection('series')).sort((a, b) => a.data.orden - b.d
         </div></fieldset>
       <div class="field"><label for="wb-serie">2 · Serie (cómo abre)</label><select id="wb-serie" class="select" data-serie></select></div>
       <div class="wb-two"><div class="field"><label for="wb-b">3 · Ancho (cm)</label><input id="wb-b" class="input" data-b inputmode="numeric" value="180" /></div><div class="field"><label for="wb-a">Alto (cm)</label><input id="wb-a" class="input" data-a inputmode="numeric" value="120" /></div></div>
-      <div class="field"><span class="label">4 · Hojas <small class="muted">(toca una hoja del dibujo para cambiarla entre fija y móvil)</small></span>
+      <div class="field"><span class="label">4 · Hojas <small class="muted">(cada hoja del dibujo puede ser fija o móvil)</small></span>
         <div class="stepper"><button type="button" class="chip" data-hm aria-label="Una hoja menos">−</button><output data-hn class="mono">2</output><button type="button" class="chip" data-hp aria-label="Una hoja más">+</button></div></div>
       <fieldset><legend class="label">5 · Color</legend><div class="chips" data-colores></div></fieldset>
       <div class="field"><label for="wb-v">6 · Vidrio</label><select id="wb-v" class="select" data-vidrio>

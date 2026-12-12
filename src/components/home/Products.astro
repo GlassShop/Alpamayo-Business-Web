@@ -43,7 +43,6 @@ const cards = [
                 <a class="lk dark" href={waLink(`Hola Alpamayo, quiero cotizar ${c.titulo.toLowerCase()}.`)} target="_blank" rel="noopener">Cotizar por WhatsApp</a>
               </div>
             </div></div></div>
-            <span class="hint" aria-hidden="true">Pasa el mouse para ver detalle</span>
           </div>
         </article>
       ))}
@@ -68,13 +67,14 @@ const cards = [
   .nota { font-size: 14px; color: var(--al-ink-muted); }
   .links { display: flex; flex-wrap: wrap; gap: 22px; }
   .dark.lk { color: var(--al-ink); }
-  .hint { font-size: 13px; color: var(--al-ink-faint); }
+  /* La tarjeta entera abre el catálogo; "Cotizar" queda por encima. */
+  .card { position: relative; cursor: pointer; }
+  .links .lk:first-child::after { content: ''; position: absolute; inset: 0; }
+  .links .dark { position: relative; z-index: 1; }
   .card:focus-within .more { grid-template-rows: 1fr; opacity: 1; }
-  .card:focus-within .hint { opacity: 0; }
   @media (hover: none), (max-width: 720px) {
     .card { height: auto; }
     .photo { flex: none; height: 280px; }
     .more { grid-template-rows: 1fr; opacity: 1; }
-    .hint { display: none; }
   }
 </style>

@@ -42,8 +42,6 @@ a:hover{color:var(--al-primary)}
 .chip{font:500 13px var(--mono);padding:6px 10px;border:1px solid var(--al-line-strong);border-radius:999px;color:var(--al-ink);background:var(--al-surface)}
 .card .lk{color:var(--al-primary);font-weight:600;font-size:15px;text-decoration:none}
 .card .lk:hover{text-decoration:underline}
-.card .hint{transition:opacity .3s}
-.card:hover .hint{opacity:0}
 .btn{transition:background .2s}
 .btn:hover{background:var(--al-primary-hover);color:var(--al-surface)}
 .ghost{transition:border-color .2s}

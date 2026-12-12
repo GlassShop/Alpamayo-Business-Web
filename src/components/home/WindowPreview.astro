@@ -12,7 +12,7 @@ const primera = muestras[0]!;
     <div class="home-col">
       <p class="home-kicker">Arma tu ventana</p>
       <h2 class="home-title">Elige la serie y el color. Mírala antes de pedirla.</h2>
-      <p class="home-text">Toca un acabado: así quedaría tu ventana. Luego nos la envías armada por WhatsApp.</p>
+      <p class="home-text">Así quedaría tu ventana en cada acabado. Luego nos la envías armada por WhatsApp.</p>
       <div class="swatches" role="group" aria-label="Acabado">
         {muestras.map((m, i) => (
           <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-swatch={m.id} data-color={m.color} data-name={m.nombre}>
