@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { empresa } from '../../data/empresa';
+---
+<BaseLayout title="Política de privacidad | Vidriería Alpamayo" description="Qué datos pide este sitio, cómo se envían por WhatsApp y que no se guardan en el sitio.">
+  <section class="section"><div class="container doc"><p class="eyebrow">Legal</p><h1>Política de privacidad</h1>
+    <h2>Qué datos pedimos</h2><p>Los formularios y herramientas del sitio (contacto, optimizador, calculadora y «Arma tu ventana») piden solo lo necesario para cotizar: tipo de cliente, nombre o razón social, RUC (opcional), provincia, productos, medidas y comentarios.</p>
+    <h2>Cómo se usan</h2><p>Al enviar, el sitio arma un mensaje y abre WhatsApp en tu dispositivo. Los datos se envían por WhatsApp a {empresa.nombre}; <b>no se guardan ni se procesan en este sitio</b>. Tú decides si envías el mensaje.</p>
+    <h2>Uso que damos a tu mensaje</h2><p>Usamos la información del mensaje solo para responderte con precio y plazo y para atender tu pedido.</p>
+    <h2>Cookies y analítica</h2><p>Este sitio no usa cookies de seguimiento ni herramientas de analítica.</p>
+    <h2>Contacto</h2><p>Para consultar, corregir o pedir que eliminemos tu información escribe a <a href={`mailto:${empresa.correo}`}>{empresa.correo}</a>.</p></div></section>
+  <style>.doc { max-width: 780px; display: grid; gap: 18px; padding-top: calc(var(--header-h) + 24px); } .doc h1 { font-size: clamp(34px, 4vw, 48px); } .doc h2 { font-size: 22px; margin-top: 18px; }</style>
+</BaseLayout>
