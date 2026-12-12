@@ -1,0 +1,18 @@
+:root {
+  --al-ink: #1d2327; --al-ink-deep: #14181b; --al-ink-muted: #5b6670; --al-ink-faint: #696f75;
+  --al-aluminio: #b6b5b8; --al-line: #e3e6e8; --al-line-strong: #cfd4d8;
+  --al-surface: #fff; --al-page: #f4f5f6; --al-hover: #eef0f2;
+  --al-brand: #ec1420; --al-primary: #c8101b; --al-primary-hover: #a90d17; --al-on-primary: #fff;
+  --al-glass: #e6eef1; --al-glass-edge: #9fb4bd;
+  --al-success: #1f7a4d; --al-warning: #9a5b00; --al-danger: #a8201a; --al-info: #2c6283;
+  --al-success-soft: #e8f3ed; --al-warning-soft: #fbf1e1; --al-danger-soft: #f9e9e7;
+  --font: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --r-pill: 999px; --r-control: 6px; --r-card: 10px; --r-float: 12px; --r-pane: 2px;
+  --shadow-float: 0 8px 24px rgba(29,35,39,.12), 0 2px 6px rgba(29,35,39,.08);
+  --shadow-hover: 0 10px 28px rgba(29,35,39,.12);
+  --container: 1240px; --gutter: 48px; --section: 112px;
+  --t-fast: 160ms; --ease: cubic-bezier(.2,0,0,1);
+  --header-h: 72px;
+}
+@media (max-width: 720px) { :root { --gutter: 20px; --section: 72px; --header-h: 64px; } }
