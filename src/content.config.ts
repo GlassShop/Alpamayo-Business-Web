@@ -24,7 +24,7 @@ const series = defineCollection({
     datos: z.array(z.string()).default([]),
     acabados: z.array(z.string()),
     perfiles: z
-      .array(z.object({ codigo: z.string(), nombre: z.string(), ancho: z.number().optional(), alto: z.number().optional() }))
+      .array(z.object({ codigo: z.string(), nombre: z.string(), ancho: z.number().optional(), alto: z.number().optional(), imagen: z.string().optional() }))
       .default([]),
     formulas: z
       .object({
@@ -33,6 +33,18 @@ const series = defineCollection({
       })
       .optional(),
     pdf: z.object({ desde: z.number(), hasta: z.number() }).optional(),
+    /** Portada de la ficha; si falta, se arma con los datos generales. */
+    ficha: z
+      .object({ etiqueta: z.string(), subtitulo: z.string(), texto: z.string(), claves: z.array(z.object({ valor: z.string(), texto: z.string() })), foto: z.string().optional(), perfilPortada: z.string().optional(), tipologias: z.boolean().default(false), corte45: z.boolean().default(false) })
+      .optional(),
+    /** Trazado real de los perfiles (mm) para el visor 3D. */
+    perfiles3d: z
+      .array(z.object({ code: z.string(), name: z.string(), dims: z.string(), w: z.number(), h: z.number(), len: z.number(), sign: z.number(), polys: z.array(z.array(z.tuple([z.number(), z.number()]))) }))
+      .optional(),
+    acabados3d: z.record(z.string(), z.object({ rgb: z.tuple([z.number(), z.number(), z.number()]), gloss: z.number(), spec: z.number(), wood: z.boolean().optional() })).optional(),
+    comparar: z
+      .object({ titulo: z.string(), esta: z.object({ texto: z.string(), puntos: z.array(z.string()) }), otra: z.object({ serie: z.string(), texto: z.string(), puntos: z.array(z.string()) }) })
+      .optional(),
     orden: z.number(),
     faq: z.array(z.object({ p: z.string(), r: z.string() })).default([]),
   }),
@@ -62,6 +74,29 @@ const proyectos = defineCollection({
     necesidad: z.string(),
     solucion: z.string().optional(),
     materiales: z.array(z.string()).default([]),
+    /** Ficha pública: listado y detalle de proyectos. */
+    obra: z.object({
+      orden: z.number(),
+      categoria: z.enum(['Residencial', 'Multifamiliar', 'Comercial']),
+      titulo: z.string(),
+      lugar: z.string(),
+      texto: z.string(),
+      foto: z.string(),
+      alt: z.string(),
+      trabajo: z.string(),
+      /** Lo que no se sepa se publica como "Por confirmar". */
+      acabado: z.string().optional(),
+      etiquetaAcabado: z.string().optional(),
+      serieVidrio: z.string().optional(),
+      encabezado: z.string().optional(),
+      parrafos: z.array(z.string()).optional(),
+      galeria: z.array(z.string()).optional(),
+      cta: z.string().optional(),
+    }),
+    /** Paño de obra del Inicio (textos aprobados en el diseño). */
+    panel: z
+      .object({ orden: z.number(), corto: z.string(), titulo: z.string(), categoria: z.string(), lugar: z.string(), texto: z.string(), foto: z.string(), alt: z.string() })
+      .optional(),
   }),
 });
 

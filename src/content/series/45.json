@@ -1,5 +1,5 @@
 {
-  "marca": "Euro", "nombre": "Serie 45", "corto": "45", "uso": "Muro cortina", "tipo": "muro-cortina", "abre": "fija", "orden": 7,
+  "marca": "Euro", "nombre": "Serie 45", "corto": "45", "uso": "Muro cortina", "tipo": "muro-cortina", "abre": "fija", "orden": 6,
   "resumen": "Sistema de muro cortina de la línea Euro.",
   "paraQue": "Sistema de muro cortina de la línea Euro.",
   "acabados": ["euro-mate","negro-mate","euro-white","euro-black"],

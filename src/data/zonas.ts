@@ -1,14 +1,13 @@
 // Cobertura y plazos. Reparto propio el mismo día en Huaraz y Carhuaz; resto de Áncash por transportista (24 h, máx. 48 h). No Lima.
-export type Zona = { id: string; nombre: string; modo: 'propio' | 'transportista'; plazo: string; capital: string };
-export const zonas: Zona[] = [
-  { id: 'huaraz', nombre: 'Huaraz', capital: 'Huaraz', modo: 'propio', plazo: 'Mismo día' },
-  { id: 'carhuaz', nombre: 'Carhuaz', capital: 'Carhuaz', modo: 'propio', plazo: 'Mismo día' },
-  { id: 'yungay', nombre: 'Yungay', capital: 'Yungay', modo: 'transportista', plazo: '24 h, máximo 48 h' },
-  { id: 'recuay', nombre: 'Recuay', capital: 'Recuay', modo: 'transportista', plazo: '24 h, máximo 48 h' },
-  { id: 'huari', nombre: 'Huari', capital: 'Huari', modo: 'transportista', plazo: '24 h, máximo 48 h' },
-  { id: 'huaylas', nombre: 'Huaylas', capital: 'Caraz', modo: 'transportista', plazo: '24 h, máximo 48 h' },
-  { id: 'casma', nombre: 'Casma', capital: 'Casma', modo: 'transportista', plazo: '24 h, máximo 48 h' },
-  { id: 'santa', nombre: 'Santa', capital: 'Chimbote', modo: 'transportista', plazo: '24 h, máximo 48 h' },
-  { id: 'huarmey', nombre: 'Huarmey', capital: 'Huarmey', modo: 'transportista', plazo: '24 h, máximo 48 h' },
-  { id: 'otras', nombre: 'Otras provincias de Áncash', capital: '', modo: 'transportista', plazo: '24 h, máximo 48 h' },
-];
+
+/** Opciones de provincia del formulario de contacto. */
+export const provinciasEntrega = ['Huaraz', 'Carhuaz', 'Yungay', 'Huaylas (Caraz)', 'Recuay', 'Santa (Chimbote)', 'Casma', 'Huarmey', 'Huari', 'Pomabamba', 'Otra provincia'];
+
+/** Las 20 provincias de Áncash, agrupadas como las muestra la página de distribución. */
+const mismoDia = ['Huaraz', 'Carhuaz'];
+export const grupos = [
+  { nombre: 'Callejón de Huaylas', texto: 'Huaraz y Carhuaz el mismo día; el resto, 24–48 h.', destinos: ['Huaraz', 'Carhuaz', 'Yungay', 'Caraz', 'Recuay'] },
+  { nombre: 'Conchucos', texto: 'Al otro lado de la Cordillera Blanca, por transportista de ruta.', destinos: ['Huari', 'Chacas', 'San Luis', 'Piscobamba', 'Pomabamba', 'Sihuas', 'Llamellín'] },
+  { nombre: 'Costa', texto: 'Chimbote, Casma y Huarmey, por transportista de ruta.', destinos: ['Chimbote', 'Casma', 'Huarmey'] },
+  { nombre: 'Norte y sur', texto: 'Provincias altas del norte y del sur de la región.', destinos: ['Corongo', 'Cabana', 'Chiquián', 'Aija', 'Ocros'] },
+].map((g) => ({ ...g, destinos: g.destinos.map((nombre) => ({ nombre, plazo: mismoDia.includes(nombre) ? 'Mismo día' : '24–48 h' })) }));

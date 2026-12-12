@@ -1,7 +1,7 @@
 export const empresa = {
   nombre: 'Vidriería Alpamayo',
   fundada: 1995,
-  fundadora: 'Yrma Giraldo',
+  fundadores: 'Yrma Giraldo y Jorge Guillen',
   frase: 'Distribuidor mayorista de vidrio y aluminio para toda Áncash, con sede en Huaraz desde 1995.',
   telefono: '+51 960 389 601',
   whatsapp: '51960389601',
@@ -16,10 +16,10 @@ export const empresa = {
   redes: [] as { nombre: string; url: string }[],
   pagos: ['BCP', 'BBVA', 'Interbank', 'Banco de la Nación', 'Yape', 'Plin'],
   equipo: [
-    { nombre: 'Yrma Giraldo', cargo: 'Fundadora y directora', foto: 'yrma-giraldo' },
-    { nombre: 'Jorge Giraldo', cargo: 'Jefe de proyectos', foto: 'jorge-giraldo' },
-    { nombre: 'Jorge Guillen', cargo: 'Responsable técnico', foto: 'jorge-guillen' },
-    { nombre: 'Yuri Guillen', cargo: 'Responsable comercial', foto: 'yuri-guillen' },
+    { nombre: 'Yrma Giraldo', cargo: 'Fundadora y directora', foto: 'yrma-giraldo', grupo: 'direccion' },
+    { nombre: 'Jorge Guillen', cargo: 'Fundador y director', foto: 'jorge-guillen', grupo: 'direccion' },
+    { nombre: 'Jorge Giraldo', cargo: 'Jefe de proyectos', foto: 'jorge-giraldo', grupo: 'equipo' },
+    { nombre: 'Yuri Guillen', cargo: 'Responsable comercial', foto: 'yuri-guillen', grupo: 'equipo' },
   ],
 };
 
@@ -28,3 +28,7 @@ export function waLink(mensaje: string): string {
   return `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent(mensaje)}`;
 }
 export const MENSAJE_COTIZAR = 'Hola Alpamayo, quiero cotizar por mayor.';
+/** Búsqueda de una sede en Google Maps. */
+export function mapa(direccion: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(direccion + ', Áncash, Perú')}`;
+}

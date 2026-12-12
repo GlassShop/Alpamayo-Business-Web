@@ -1,1 +1,1 @@
-{ "nombre": "Reflejante", "resumen": "Vidrio con capa reflectiva para fachadas.", "variantes": ["Plateado","Bronce","Azul","Verde"], "etiqueta": "Color", "orden": 4 }
+{"nombre": "Reflejante", "resumen": "Controla el sol y da privacidad de día.", "variantes": ["Plateado", "Bronce", "Azul", "Verde"], "etiqueta": "Color", "orden": 4}
