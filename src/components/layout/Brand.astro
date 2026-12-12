@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/brand/logo.png';
+interface Props { size?: 'md' | 'lg' }
+const { size = 'md' } = Astro.props;
+---
+<span class:list={['brand', size]}>
+  <Image src={logo} alt="" width={44} height={44} densities={[2]} loading="eager" />
+  <span class="words"><span class="kicker">Vidriería</span><span class="name">Alpamayo</span></span>
+</span>
+<style>
+  .brand { display: flex; align-items: center; gap: 12px; }
+  img { width: 44px; height: 44px; object-fit: contain; }
+  .words { display: flex; flex-direction: column; line-height: 1.1; }
+  .kicker { font-size: 12px; color: var(--al-ink-muted); }
+  .name { font-weight: 700; font-size: 19px; color: var(--al-ink); }
+  .lg .name { font-size: 20px; }
+</style>

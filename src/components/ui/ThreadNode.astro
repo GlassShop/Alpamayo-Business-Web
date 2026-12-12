@@ -1,0 +1,6 @@
+---
+/** Nodo del "hilo" rojo de sección (se oculta por debajo de 1380 px). */
+interface Props { n: string; label: string }
+const { n, label } = Astro.props;
+---
+<span class="thr-node" aria-hidden="true"><i></i><b>{n}</b><em>{label}</em></span>

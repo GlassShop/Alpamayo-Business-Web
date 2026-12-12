@@ -1,42 +1,80 @@
 ---
-import { Image } from 'astro:assets';
-import logo from '../../assets/brand/logo.png';
-import { empresa, waLink, MENSAJE_COTIZAR } from '../../data/empresa';
+import Brand from './Brand.astro';
+import { wa } from '../ui/Icons';
+import { empresa, waLink, mapa, MENSAJE_COTIZAR } from '../../data/empresa';
+const cols = [
+  { titulo: 'PRODUCTOS', links: [['Vidrio', '/productos#vidrio'], ['Aluminio', '/productos#aluminio'], ['Accesorios', '/productos#accesorios'], ['Espejos', '/productos#vidrio'], ['Las 12 series', '/productos#aluminio']] },
+  { titulo: 'SERVICIOS', links: [['Optimización de corte', '/servicios#corte'], ['Arma tu ventana', '/arma-tu-ventana'], ['Fabricación e instalación', '/servicios#fabricacion'], ['Distribución', '/distribucion']] },
+  { titulo: 'EMPRESA', links: [['Nosotros', '/nosotros'], ['Proyectos', '/proyectos'], ['Alianza EDU', '/nosotros#edu'], ['Contacto', '/contacto']] },
+];
+const iconos: Record<string, string> = {
+  Facebook: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.8l.4-3.2h-3.2V7.7c0-.9.3-1.6 1.6-1.6h1.7V3.2c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3V13h2.8v8z"/></svg>',
+  Instagram: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg>',
+  TikTok: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M15 3h3c.2 2 1.6 3.6 3.5 3.9v3c-1.3 0-2.500-.4-3.5-1.1v6.3a5.9 5.9 0 1 1-5.9-5.9c.3 0 .6 0 .9.1v3.1a2.900 2.900 0 1 0 2 2.800z"/></svg>',
+};
+const redes = [{ nombre: 'WhatsApp', url: waLink(MENSAJE_COTIZAR), svg: wa }, ...empresa.redes.map((r) => ({ ...r, svg: iconos[r.nombre] ?? r.nombre }))];
 ---
-<footer class="ftr on-dark">
-  <div class="container">
-    <div class="top">
-      <div class="brandcol">
-        <Image src={logo} alt="Vidriería Alpamayo" height={40} class="lg" />
-        <p class="muted">Vidrio y aluminio por mayor para toda Áncash. Huaraz, desde {empresa.fundada}.</p>
-        <a class="btn btn-primary btn-sm" href={waLink(MENSAJE_COTIZAR)} target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+<footer class="ftr">
+  <div class="stripe" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="cols">
+    <div class="about">
+      <Brand size="lg" />
+      <p class="claim">Vidrio y aluminio por mayor desde {empresa.fundada}.</p>
+      <p class="desc">Distribuidor en Huaraz para toda Áncash. Aliado oficial de EDU Holding Group.</p>
+      <div class="social">
+        {redes.map((r) => <a class="fs" href={r.url} target="_blank" rel="noopener" aria-label={r.nombre}><Fragment set:html={r.svg} /></a>)}
       </div>
-      <nav aria-label="Productos"><h4>Productos</h4><ul>
-        <li><a href="/productos/vidrios">Vidrios</a></li><li><a href="/productos/aluminios">Aluminios</a></li><li><a href="/productos/accesorios">Accesorios</a></li><li><a href="/calculadora">Calculadora de perfiles</a></li><li><a href="/optimizador">Optimizador de cortes</a></li><li><a href="/arma-tu-ventana">Arma tu ventana</a></li></ul></nav>
-      <nav aria-label="Empresa"><h4>Empresa</h4><ul>
-        <li><a href="/distribucion">Distribución</a></li><li><a href="/proyectos">Proyectos</a></li><li><a href="/nosotros">Nosotros</a></li><li><a href="/contacto">Contacto y cotizar</a></li></ul></nav>
-      <div><h4>Contacto</h4><ul class="ct">
-        <li><a href={`tel:${empresa.telefono.replace(/\s/g, '')}`}>{empresa.telefono}</a></li>
-        <li><a href={`mailto:${empresa.correo}`}>{empresa.correo}</a></li>
-        <li><span class="muted">Taller</span><br />{empresa.taller}</li>
-        <li><span class="muted">Almacén</span><br />{empresa.almacen}</li>
-        {empresa.horario && <li><span class="muted">Horario</span><br />{empresa.horario}</li>}
-        {empresa.redes.map((r) => <li><a href={r.url} target="_blank" rel="noopener">{r.nombre}</a></li>)}
-      </ul></div>
     </div>
-    <div class="bot">
-      <span>© {new Date().getFullYear()} {empresa.nombre}</span>
-      <nav aria-label="Legal"><a href="/legal/reclamaciones">Libro de Reclamaciones</a><a href="/legal/privacidad">Privacidad</a><a href="/legal/terminos">Términos</a></nav>
+    {cols.map((c) => (
+      <nav class="col" aria-label={c.titulo.toLowerCase()}>
+        <span class="head">{c.titulo}</span>
+        {c.links.map(([t, h]) => <a class="fl" href={h}>{t}</a>)}
+      </nav>
+    ))}
+    <div class="col">
+      <span class="head">CONTACTO</span>
+      <a class="fl tel" href={`tel:${empresa.telefono.replace(/\s/g, '')}`}>{empresa.telefono}</a>
+      <a class="fl mail" href={`mailto:${empresa.correo}`}>{empresa.correo}</a>
+      <address>{empresa.taller.split(',')[0]}<br />{empresa.almacen.split(',')[0]}<br />{empresa.ciudad}, {empresa.region}</address>
+      <a class="fl how" href={mapa(empresa.taller)} target="_blank" rel="noopener">Cómo llegar →</a>
+    </div>
+  </div>
+  <div class="mark"><div class="fwm" aria-hidden="true">ALPAMAYO</div></div>
+  <div class="legal">
+    <div>
+      <span>© {new Date().getFullYear()} {empresa.nombre} · {empresa.ciudad}, Perú</span>
+      <span class="links">
+        <a class="fl" href="/legal/privacidad">Política de privacidad</a>
+        <a class="fl" href="/legal/terminos">Términos y condiciones</a>
+        <a class="fl book" href="/legal/reclamaciones"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5.500C4 4.700 4.700 4 5.500 4H11v15H5.500c-.8 0-1.5.3-1.5 1zM20 5.500c0-.8-.7-1.5-1.5-1.5H13v15h5.500c.8 0 1.5.3 1.5 1z"/></svg>Libro de Reclamaciones</a>
+      </span>
     </div>
   </div>
 </footer>
 <style>
-  .ftr { background: var(--al-ink-deep); padding: 80px 0 28px; margin-top: 0; }
-  .top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.3fr; gap: 40px; padding-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,.12); }
-  .brandcol { display: grid; gap: 18px; align-content: start; justify-items: start; } .lg { height: 40px; width: auto; filter: brightness(0) invert(1); }
-  h4 { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: #aab3ba; margin-bottom: 18px; font-weight: 500; }
-  li { margin-bottom: 4px; } nav a, .ct a { text-decoration: none; display: inline-block; padding: 6px 0; color: #e8ecef; } nav a:hover, .ct a:hover { color: #fff; text-decoration: underline; }
-  .ct li { margin-bottom: 14px; font-size: 15px; }
-  .bot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 24px; font-size: 14px; color: #aab3ba; } .bot nav { display: flex; gap: 24px; flex-wrap: wrap; } .bot a { color: #aab3ba; }
-  @media (max-width: 980px) { .top { grid-template-columns: 1fr 1fr; } } @media (max-width: 560px) { .top { grid-template-columns: 1fr; } }
+  .ftr { position: relative; z-index: 1; background: rgba(244,245,246,.88); border-top: 1px solid var(--al-line); color: var(--al-ink-muted); overflow: hidden; }
+  .stripe { position: absolute; inset: 0 0 auto 0; height: 4px; display: flex; }
+  .stripe span { flex: 1; background: var(--al-brand); }
+  .stripe span:nth-child(2) { flex: 2; background: var(--al-aluminio); }
+  .stripe span:nth-child(3) { flex: 5; background: var(--al-line); }
+  .cols, .mark, .legal > div { max-width: calc(var(--container) + var(--gutter) * 2); margin: 0 auto; padding-inline: var(--gutter); }
+  .cols { padding-top: 88px; display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr 1.3fr; gap: 48px; }
+  .about { display: flex; flex-direction: column; gap: 20px; }
+  .claim { font-weight: 600; font-size: 18px; color: var(--al-ink); line-height: 1.35; }
+  .desc { font-size: 15px; line-height: 1.6; max-width: 320px; }
+  .social { display: flex; gap: 10px; }
+  .col { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .head { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--al-ink-faint); }
+  .tel { color: var(--al-ink); font-weight: 600; }
+  .mail { overflow-wrap: anywhere; }
+  address { font-style: normal; font-size: 15px; line-height: 1.5; }
+  .how { font-weight: 500; }
+  .fwm { font-size: clamp(64px, 16.1vw, 232px); }
+  .legal { position: relative; border-top: 1px solid var(--al-line); background: var(--al-hover); }
+  .legal > div { padding-block: 22px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 13px; }
+  .links { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
+  .links .fl { font-size: 13px; }
+  .links .book { display: inline-flex; align-items: center; gap: 8px; color: var(--al-ink); font-weight: 600; border: 1px solid var(--al-line-strong); background: var(--al-surface); padding: 8px 12px; border-radius: 6px; }
+  @media (max-width: 1024px) { .cols { grid-template-columns: repeat(3, 1fr); } .about { grid-column: 1 / -1; } }
+  @media (max-width: 720px) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; padding-top: 56px; } .cols > .col:last-child { grid-column: 1 / -1; } }
 </style>
