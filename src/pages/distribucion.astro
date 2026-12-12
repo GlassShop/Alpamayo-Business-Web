@@ -1,48 +1,208 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { zonas } from '../data/zonas';
-import { empresa, waLink } from '../data/empresa';
-const pos: Record<string, [number, number]> = { santa: [110, 130], casma: [165, 215], huarmey: [225, 305], huaylas: [205, 75], yungay: [240, 135], carhuaz: [262, 185], huaraz: [280, 240], recuay: [305, 300], huari: [355, 245], otras: [330, 380] };
+import ThreadNode from '../components/ui/ThreadNode.astro';
+import BandCta from '../components/ui/BandCta.astro';
+import Faq from '../components/ui/Faq.astro';
+import AncashMap from '../components/home/art/AncashMap.astro';
+import { grupos } from '../data/zonas';
+import { faqDistribucion } from '../data/faq';
+import { empresa, mapa, waLink } from '../data/empresa';
+import { img } from '../data/images';
+import '../styles/pages/distribution.css';
+
+const provincias = grupos.reduce((n, g) => n + g.destinos.length, 0);
+const pasos = [
+  { t: 'Confirmas tu pedido', d: 'Te mandamos precio, plazo y costo de envío. Pagas por transferencia, Yape o Plin.', ico: 'M4 12l5 5L20 6' },
+  { t: 'Preparamos todo', d: 'Cortamos el vidrio, juntamos perfiles y accesorios, y lo preparamos para el viaje.', ico: 'M3 8l9-5 9 5v8l-9 5-9-5Z M3 8l9 5 9-5 M12 13v8' },
+  { t: 'Sale a tu provincia', d: 'En Huaraz y Carhuaz con nuestro reparto; al resto, con transportista de ruta.', ico: 'M2 6h12v10H2Z M14 10h4l3 3v3h-7 M6 19a2 2 0 1 0 0-.1 M17 19a2 2 0 1 0 0-.1' },
+  { t: 'Llega a tu obra', d: 'Te avisamos cuando sale y cuando llega. O recoges en el almacén.', ico: 'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z M12 12.5a2.5 2.5 0 1 0 0-.1' },
+];
 ---
-<BaseLayout hero="dark" title="Distribución en toda Áncash: reparto en 24–48 h | Vidriería Alpamayo" description="Reparto propio el mismo día en Huaraz y Carhuaz. Resto de Áncash por transportista de ruta en 24 h, máximo 48 h. Recojo en almacén en Huaraz.">
-  <section class="dist deep on-dark" data-hero-section>
-    <div class="container dist-in">
-      <div class="dtx"><p class="eyebrow">Distribución</p><h1>Llegamos a toda Áncash.</h1><p class="lead">Toca una provincia para ver cómo llega tu pedido. Reparto propio el mismo día en Huaraz y Carhuaz; el resto de la región por transportista de ruta.</p>
-        <div class="info card-d" aria-live="polite" data-info><span class="mono pl" data-modo></span><h3 data-nombre></h3><p class="lead" data-plazo></p><a class="btn btn-primary btn-sm" data-wa target="_blank" rel="noopener" href={waLink('Hola Alpamayo, quiero cotizar con entrega en Huaraz.')}>Cotizar para esta zona</a></div></div>
-      <div class="mapw"><svg viewBox="0 0 440 460" role="group" aria-label="Esquema de zonas de entrega en Áncash (no a escala)">
-        <path d="M70 90 L190 30 L300 120 L400 220 L380 330 L330 420 L250 400 L215 340 L150 280 L90 190 Z" fill="#20272b" stroke="#3a454b" stroke-width="1.5"/>
-        <path d="M70 90 L90 190 L150 280 L215 340" fill="none" stroke="#4b6a78" stroke-width="2" stroke-dasharray="4 5"/>
-        <text x="48" y="250" fill="#6d8794" font-family="IBM Plex Mono" font-size="11" transform="rotate(-62 48 250)">COSTA</text>
-        <text x="345" y="150" fill="#6d8794" font-family="IBM Plex Mono" font-size="11" transform="rotate(42 345 150)">CORDILLERA</text>
-        {zonas.map((z) => <g class="node" data-id={z.id} tabindex="0" role="button" aria-label={`${z.nombre}: ${z.plazo}`} transform={`translate(${pos[z.id][0]} ${pos[z.id][1]})`}><circle r="16" fill={z.modo === 'propio' ? '#ec1420' : '#14181b'} fill-opacity={z.modo === 'propio' ? 0.18 : 0} /><circle class="c" r="8" fill={z.modo === 'propio' ? '#ec1420' : '#14181b'} stroke={z.modo === 'propio' ? '#ec1420' : '#b6b5b8'} stroke-width="2" /><text y="-18" text-anchor="middle" font-family="IBM Plex Sans" font-size="12.5" fill="#fff">{z.id === 'otras' ? 'Otras provincias' : z.nombre}</text></g>)}
-      </svg><p class="mono note">Esquema de zonas, no a escala. <i class="dot on"></i> Reparto propio <i class="dot"></i> Transportista</p></div>
+<BaseLayout
+  title="Distribución en toda Áncash: reparto en 24–48 h | Vidriería Alpamayo"
+  description="Reparto propio el mismo día en Huaraz y Carhuaz. Resto de Áncash por transportista de ruta en 24 a 48 horas. Recojo en almacén en Huaraz."
+  thread={{ top: 900, bottom: 560 }}
+>
+  <section class="sec">
+    <div class="wrap hero">
+      <nav class="crumb rise" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <b>Distribución</b></nav>
+      <h1 class="rise d1">Nosotros vamos a tu obra.</h1>
+      <div class="row rise d2">
+        <p class="lead">Salimos del almacén de Huaraz a las {provincias} provincias de Áncash. Tú pides por WhatsApp; nosotros nos encargamos de que llegue.</p>
+        <div class="stats">
+          <div class="stat r"><b>Mismo día</b><span>Huaraz y Carhuaz</span></div>
+          <div class="stat"><b>24–48 h</b><span>resto de Áncash</span></div>
+          <div class="stat"><b>{provincias}</b><span>provincias</span></div>
+        </div>
+      </div>
     </div>
   </section>
-  <section class="section"><div class="container grid g3">
-    <div class="reveal card" style="padding:28px"><span class="mono muted">Condiciones</span><h4 style="margin:8px 0">Mayoristas</h4><p class="muted">Venta por mayor a vidrieros, instaladores, constructoras, ingenieros y arquitectos. Lista de precios para vidrieros.</p></div>
-    <div class="reveal card" style="padding:28px"><span class="mono muted">Recojo</span><h4 style="margin:8px 0">En almacén, Huaraz</h4><p class="muted">{empresa.almacen}. Pedido de vidrio cortado listo en 1–2 horas.</p></div>
-    <div class="reveal card" style="padding:28px"><span class="mono muted">Pagos</span><h4 style="margin:8px 0">Transferencia, Yape y Plin</h4><p class="muted">BCP, BBVA, Interbank, Banco de la Nación, Yape y Plin.</p></div>
-  </div></section>
-  <script define:vars={{ zonas, wa: empresa.whatsapp }}>
-    document.addEventListener('astro:page-load', () => {
-      const info = document.querySelector('[data-info]'); if (!info) return;
-      const nodes = document.querySelectorAll('.node');
-      const sel = (id) => { const z = zonas.find((x) => x.id === id); if (!z) return; nodes.forEach((n) => n.classList.toggle('sel', n.dataset.id === id));
-        info.querySelector('[data-modo]').textContent = z.modo === 'propio' ? 'Reparto propio' : 'Transportista de ruta'; info.querySelector('[data-nombre]').textContent = z.nombre === 'Otras provincias de Áncash' ? z.nombre : z.nombre + (z.capital && z.capital !== z.nombre ? ' · ' + z.capital : '');
-        info.querySelector('[data-plazo]').textContent = 'Plazo: ' + z.plazo + '.'; info.querySelector('[data-wa]').href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Hola Alpamayo, quiero cotizar con entrega en ' + z.nombre + '.'); };
-      nodes.forEach((n) => { n.addEventListener('click', () => sel(n.dataset.id)); n.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sel(n.dataset.id); } }); });
-      sel('huaraz');
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && window.gsap) {}
-    });
-  </script>
-  <style>
-    .dist { min-height: 100svh; padding: calc(var(--header-h) + 40px) 0 56px; display: grid; align-items: center; background: radial-gradient(900px 500px at 70% 50%, #232b30, var(--al-ink-deep) 70%); }
-    .dist-in { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; } .dtx { display: grid; gap: 22px; justify-items: start; } h1 { font-size: clamp(36px, 4.6vw, 60px); }
-    .card-d { border: 1px solid rgba(255,255,255,.14); border-radius: var(--r-card); padding: 24px; display: grid; gap: 10px; justify-items: start; background: rgba(255,255,255,.04); width: 100%; max-width: 460px; } .pl { color: var(--al-brand); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: #ff6b73; }
-    .mapw svg { width: 100%; height: auto; } .node { cursor: pointer; opacity: 0; animation: pop .5s var(--ease) forwards; } .node:nth-of-type(1) { animation-delay: .1s } .node:nth-of-type(2) { animation-delay: .2s } .node:nth-of-type(3) { animation-delay: .3s } .node:nth-of-type(4) { animation-delay: .4s } .node:nth-of-type(5) { animation-delay: .5s } .node:nth-of-type(6) { animation-delay: .6s } .node:nth-of-type(7) { animation-delay: .7s } .node:nth-of-type(8) { animation-delay: .8s } .node:nth-of-type(9) { animation-delay: .9s } .node:nth-of-type(10) { animation-delay: 1s }
-    @keyframes pop { from { opacity: 0; } to { opacity: 1; } } .node:hover .c, .node.sel .c { stroke: #fff; stroke-width: 3; r: 10; } .node.sel text { font-weight: 600; } .node:focus-visible { outline: none; } .node:focus-visible .c { stroke: #fff; stroke-width: 4; }
-    .note { font-size: 12px; color: #aab3ba; margin-top: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .dot { width: 9px; height: 9px; border-radius: 50%; border: 2px solid #b6b5b8; display: inline-block; } .dot.on { background: #ec1420; border-color: #ec1420; margin-left: 12px; }
-    @media (max-width: 900px) { .dist-in { grid-template-columns: 1fr; } .dist { min-height: auto; } }
-    @media (prefers-reduced-motion: reduce) { .node { animation: none; opacity: 1; } }
-  </style>
+
+  <section class="sec">
+    <ThreadNode n="01" label="Zonas" />
+    <div class="wrap zonas" data-zones>
+      <div class="col">
+        <p class="eyebrow">Zonas de entrega</p>
+        <h2 class="h2">Elige tu zona.</h2>
+        <div class="list">
+          {grupos.map((g, i) => (
+            <button type="button" class:list={['zbtn', { on: i === 0 }]} aria-expanded={i === 0 ? 'true' : 'false'} data-zone={g.destinos.map((d) => d.nombre).join('|')}>
+              <span class="zhead"><b>{g.nombre}</b><span class="mono">{g.destinos.length} destinos</span></span>
+              <span class="zbody">
+                <span class="ztext">{g.texto}</span>
+                <span class="towns">{g.destinos.map((d) => `${d.nombre} · ${d.plazo}`).join(' · ')}</span>
+                <span class="cost">Costo de envío: se cotiza según destino y volumen.</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div class="map" data-loop>
+        <span class="watermark" aria-hidden="true">ÁNCASH</span>
+        <AncashMap />
+        <span class="foot">Mapa esquemático · ubicaciones aproximadas · pasa el mouse por cada ciudad</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <ThreadNode n="02" label="Envío" />
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Cómo llega</p><h2 class="h2">De nuestro almacén a tu obra.</h2></div>
+      <div class="droad" data-loop aria-hidden="true"><span class="dtruck"></span></div>
+      <ol class="dsteps">
+        {pasos.map((p, i) => (
+          <li class="dstep">
+            <div class="dico" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24"><path d={p.ico} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+            <span class="mono">{String(i + 1).padStart(2, '0')}</span>
+            <b>{p.t}</b>
+            <span class="p">{p.d}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec">
+    <ThreadNode n="03" label="Recojo" />
+    <div class="wrap pickup">
+      <div class="photo">
+        <Image src={img('equipo/equipo-tienda.jpg')} alt="Equipo de Vidriería Alpamayo frente a la tienda" widths={[640, 1200]} sizes="(max-width: 1024px) 100vw, 600px" />
+        <span class="veil"></span>
+        <div><span class="mono">Recojo en almacén</span><b>¿Prefieres recoger?</b><span>Te avisamos cuando tu pedido está listo.</span></div>
+      </div>
+      <div class="places">
+        {[empresa.taller, empresa.almacen].map((dir) => (
+          <div class="place">
+            <div><b>{dir.replace(`, ${empresa.ciudad}`, '')}</b><span class="p">{empresa.ciudad}, {empresa.region}</span></div>
+            <a class="btng" href={mapa(dir)} target="_blank" rel="noopener" aria-label={`Cómo llegar a ${dir}`}>Cómo llegar →</a>
+          </div>
+        ))}
+        <span class="hours">Horario de atención: {empresa.horario ?? 'por confirmar'}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <ThreadNode n="04" label="Dudas" />
+    <div class="wrap faqs">
+      <div><p class="eyebrow">Dudas</p><h2 class="h2">Preguntas frecuentes.</h2></div>
+      <Faq items={faqDistribucion} />
+    </div>
+  </section>
+
+  <section class="sec">
+    <ThreadNode n="05" label="Cotiza" />
+    <BandCta title="¿A dónde llevamos tu pedido?" lead="Dinos tu provincia y tu lista por WhatsApp. Te damos precio, envío y plazo.">
+      <a class="btnr" href={waLink('Hola Alpamayo, quiero cotizar con envío. Mi provincia es: ')} target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </BandCta>
+  </section>
 </BaseLayout>
+
+<script>
+  import { onPage } from '../scripts/motion';
+  onPage(() => {
+    const root = document.querySelector('[data-zones]');
+    if (!root) return;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-zone]')];
+    const cities = [...root.querySelectorAll<SVGGElement>('.m-city')];
+    const select = (b: HTMLButtonElement) => {
+      buttons.forEach((o) => { o.classList.toggle('on', o === b); o.setAttribute('aria-expanded', String(o === b)); });
+      const towns = b.dataset.zone!.split('|');
+      cities.forEach((c) => {
+        const on = towns.includes(c.querySelector('.m-name')?.textContent ?? '');
+        c.classList.toggle('on', on);
+        c.classList.toggle('off', !on);
+      });
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => select(b)));
+    if (buttons[0]) select(buttons[0]);
+  });
+</script>
+
+<style>
+  .hero { padding-top: 64px; padding-bottom: 72px; }
+  .crumb a { text-decoration: none; }
+  h1 { margin-top: 26px; font-weight: 600; font-size: clamp(48px, 8.9vw, 128px); line-height: .92; letter-spacing: -.045em; max-width: 1100px; }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: end; margin-top: 36px; }
+  .lead { max-width: 560px; }
+  .stats { display: flex; gap: 44px; }
+  .zonas { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start; }
+  .col { display: flex; flex-direction: column; gap: 20px; }
+  .col .h2, .faqs h2 { font-size: clamp(32px, 3.4vw, 48px); }
+  .list { display: flex; flex-direction: column; gap: 10px; }
+  .zbtn:focus-visible { outline: 2px solid var(--al-ink); outline-offset: 2px; }
+  .zhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .zhead b { font-size: 20px; }
+  .zhead .mono { font-size: 13px; color: var(--al-ink-faint); }
+  .zbody { display: none; }
+  .zbtn.on .zbody { display: block; animation: rise .5s cubic-bezier(.2,.7,.2,1) both; }
+  .ztext { display: block; font-size: 15px; color: var(--al-ink-muted); margin: 8px 0 14px; }
+  .towns { display: block; }
+  .cost { display: block; margin-top: 12px; font-size: 13px; color: var(--al-ink-muted); }
+  .map { position: relative; border-radius: 20px; background: rgba(255,255,255,.85); border: 1px solid var(--al-line); padding: 28px 32px 40px; overflow: hidden; box-shadow: 0 30px 60px rgba(29,35,39,.08); }
+  .map :global(svg) { display: block; position: relative; width: 100%; max-width: none; height: auto; }
+  .map :global(.m-city) { transition: opacity .3s; }
+  .map :global(.m-city.off) { opacity: .35; }
+  .map :global(.m-city.off:hover) { opacity: 1; }
+  .map :global(.m-city.on .m-dot) { fill: var(--al-brand); }
+  .map :global(.m-city.on .m-name) { font-weight: 600; }
+  .watermark { position: absolute; right: 30px; top: 22px; font-weight: 700; font-size: 64px; letter-spacing: .08em; color: #f0f1f2; }
+  .foot { position: absolute; left: 32px; bottom: 16px; font-size: 12px; color: var(--al-ink-faint); }
+  .head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 48px; }
+  .dsteps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 32px; }
+  .dstep .mono { font-size: 13px; color: var(--al-ink-muted); }
+  .dstep b { font-size: 24px; }
+  .dstep .p { font-size: 16px; }
+  .dico { color: var(--al-brand); }
+  .pickup { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .photo { position: relative; border-radius: 20px; overflow: hidden; min-height: 490px; display: flex; align-items: flex-end; padding: 36px; color: var(--al-surface); }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+  .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,24,27,0) 35%, rgba(20,24,27,.85)); }
+  .photo div { position: relative; display: flex; flex-direction: column; gap: 8px; }
+  .photo .mono { font-size: 13px; opacity: .8; }
+  .photo b { font-size: 32px; letter-spacing: -.01em; }
+  .places { border-radius: 20px; background: rgba(255,255,255,.8); border: 1px solid var(--al-line); padding: 40px; display: flex; flex-direction: column; gap: 6px; justify-content: center; }
+  .place { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 22px 0; border-bottom: 1px solid var(--al-line); }
+  .place div { display: flex; flex-direction: column; gap: 4px; }
+  .place b { font-size: 21px; }
+  .place .p { font-size: 15px; }
+  .hours { font-size: 14px; color: var(--al-ink-faint); padding-top: 14px; }
+  .faqs { display: grid; grid-template-columns: 380px 1fr; gap: 72px; align-items: start; }
+  .faqs > div:first-child { display: flex; flex-direction: column; gap: 16px; }
+  @media (max-width: 1024px) {
+    .row, .zonas, .pickup, .faqs { grid-template-columns: 1fr; gap: 32px; }
+    .dsteps { grid-template-columns: 1fr 1fr; }
+    .droad { display: none; }
+    .stats { flex-wrap: wrap; gap: 24px; }
+  }
+  @media (max-width: 720px) {
+    .dsteps { grid-template-columns: 1fr; }
+    .map { padding: 12px; }
+    .watermark { font-size: 32px; right: 14px; top: 12px; }
+    .foot { position: static; display: block; margin-top: 8px; }
+    .photo { min-height: 320px; padding: 24px; }
+    .places { padding: 16px 20px; }
+  }
+</style>
