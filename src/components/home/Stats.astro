@@ -1,0 +1,15 @@
+---
+import { cifras } from '../../data/cifras';
+---
+<section class="stats on-dark"><div class="container grid g4">
+  <div class="reveal"><b class="mono">{cifras.fundacion.valor}</b><span>{cifras.fundacion.texto}</span></div>
+  <div class="reveal"><b class="mono"><span data-count={cifras.proyectos.valor} data-suffix={cifras.proyectos.sufijo}>{cifras.proyectos.valor}{cifras.proyectos.sufijo}</span></b><span>{cifras.proyectos.texto}</span></div>
+  <div class="reveal"><b class="mono">{cifras.entrega.valor}</b><span>{cifras.entrega.texto}</span></div>
+  <div class="reveal"><b class="mono"><span data-count={cifras.series.valor}>{cifras.series.valor}</span></b><span>{cifras.series.texto}</span></div>
+</div></section>
+<style>
+  .stats { background: #20272b; padding: 44px 0; } .stats .grid { gap: 32px; }
+  .stats b { display: block; font-size: clamp(32px, 4vw, 52px); font-weight: 500; letter-spacing: -.02em; line-height: 1; margin-bottom: 8px; } .stats span:not([data-count]) { color: #aab3ba; font-size: 15px; }
+  .stats b span { color: inherit !important; font-size: inherit !important; }
+  @media (max-width: 640px) { .stats .grid { grid-template-columns: 1fr 1fr; gap: 28px 16px; } }
+</style>

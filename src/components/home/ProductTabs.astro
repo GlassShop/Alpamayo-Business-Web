@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import { img } from '../../data/images';
+import SectionHead from '../ui/SectionHead.astro';
+const vidrios = (await getCollection('vidrios')).sort((a, b) => a.data.orden - b.data.orden);
+const series = (await getCollection('series')).sort((a, b) => a.data.orden - b.data.orden);
+const fotoV = img('obras/shilla-fachada/transformation/inside-02.jpg');
+const fotoA = img('edu/ventanal-hermeti-k.jpg');
+const servicios = [
+  ['Venta por mayor', 'Vidrio, perfiles de aluminio y accesorios para vidrieros, instaladores y constructoras.'],
+  ['Corte y optimización de tu vidrio', 'Trae tu plancha y tu lista de medidas: la optimizamos y la cortamos. Se cobra solo el corte.'],
+  ['Fabricación e instalación', 'Ventanas, mamparas, fachadas y muro cortina, con visita técnica para medir en obra.'],
+];
+---
+<section class="section" id="productos">
+  <div class="container">
+    <SectionHead n="01" label="Productos" title="Todo lo que se necesita para una obra de vidrio y aluminio." lead="Tres líneas, un solo proveedor en Huaraz. Elige una para ver qué hay." />
+    <div class="tabs reveal" data-tabs>
+      <div class="tablist" role="tablist" aria-label="Líneas de producto">
+        <button role="tab" aria-selected="true" aria-controls="t-vidrio" id="b-vidrio" class="chip on">Vidrio</button>
+        <button role="tab" aria-selected="false" aria-controls="t-aluminio" id="b-aluminio" class="chip" tabindex="-1">Aluminio</button>
+        <button role="tab" aria-selected="false" aria-controls="t-accesorios" id="b-accesorios" class="chip" tabindex="-1">Accesorios</button>
+      </div>
+      <div class="panes-wrap">
+        <div role="tabpanel" id="t-vidrio" aria-labelledby="b-vidrio" class="tp">
+          <div class="ph"><Image src={fotoV} alt="Vidrio templado instalado en un frente de vivienda en Shilla" widths={[600, 900]} sizes="(max-width:900px) 100vw, 560px" /></div>
+          <div class="tx"><h3>Vidrio por pie² o m², cortado a medida</h3><p class="muted">Lista de precio pública y lista para vidrieros. También planchas enteras (por ejemplo de 214 × 330 cm) y espejos.</p>
+            <div class="table-wrap"><table class="tech"><tbody>{vidrios.map((v) => <tr><th scope="row">{v.data.nombre}</th><td class="v">{v.data.variantes.join(' · ')}</td></tr>)}</tbody></table></div>
+            <a class="btn btn-secondary btn-sm" href="/productos/vidrios">Ver vidrios</a></div>
+        </div>
+        <div role="tabpanel" id="t-aluminio" aria-labelledby="b-aluminio" class="tp" hidden>
+          <div class="ph"><Image src={fotoA} alt="Mampara de aluminio de gran formato con perfil oscuro" widths={[600, 900]} sizes="(max-width:900px) 100vw, 560px" /></div>
+          <div class="tx"><h3>Series Euro, Hermeti-K y Maderacor</h3><p class="muted">Toda la línea de aluminio viene de EDU HOLDING. Acabados anodizados y con pintura electrostática; Grafito Europeo es nuevo.</p>
+            <div class="table-wrap"><table class="tech"><tbody>{series.filter((s) => s.data.marca !== 'Por confirmar').map((s) => <tr><th scope="row"><a href={`/series/${s.id}`}>{s.data.corto}</a></th><td class="v">{s.data.marca} · {s.data.uso}</td></tr>)}</tbody></table></div>
+            <a class="btn btn-secondary btn-sm" href="/productos/aluminios">Ver aluminios</a></div>
+        </div>
+        <div role="tabpanel" id="t-accesorios" aria-labelledby="b-accesorios" class="tp" hidden>
+          <div class="ph svg"><svg viewBox="0 0 200 140" aria-hidden="true"><rect x="40" y="20" width="36" height="100" rx="3" fill="none" stroke="#1d2327" stroke-width="2"/><rect x="48" y="40" width="20" height="60" fill="#e6eef1" stroke="#9fb4bd"/><path d="M96 60h70M96 80h70M96 100h50" stroke="#b6b5b8" stroke-width="6" stroke-linecap="round"/><circle cx="170" cy="40" r="10" fill="none" stroke="#ec1420" stroke-width="3"/></svg></div>
+          <div class="tx"><h3>Aluminio convencional y accesorios</h3><p class="muted">Barras, platinas, tubos, ángulos, rieles y perfiles de ducha, además de los accesorios para armar ventanas, mamparas y puertas.</p>
+            <a class="btn btn-secondary btn-sm" href="/productos/accesorios">Ver accesorios</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid g3 svc">{servicios.map(([t, d], i) => <div class="reveal card lift pad"><span class="mono n">0{i + 1}</span><h4>{t}</h4><p class="muted">{d}</p></div>)}</div>
+  </div>
+</section>
+<script>
+  import { gsap } from 'gsap';
+  document.addEventListener('astro:page-load', () => document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((r) => {
+    const tabs = [...r.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const show = (t: HTMLButtonElement) => {
+      tabs.forEach((b) => { const on = b === t; b.setAttribute('aria-selected', String(on)); b.classList.toggle('on', on); b.tabIndex = on ? 0 : -1; const p = document.getElementById(b.getAttribute('aria-controls')!)!; p.hidden = !on; if (on) gsap.fromTo(p, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }); });
+    };
+    tabs.forEach((b, i) => { b.addEventListener('click', () => show(b)); b.addEventListener('keydown', (e) => { const k = (e as KeyboardEvent).key; if (k === 'ArrowRight' || k === 'ArrowLeft') { const n = tabs[(i + (k === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length]; show(n); n.focus(); } }); });
+  }));
+</script>
+<style>
+  .tablist { display: flex; gap: 8px; margin-bottom: 24px; }
+  .tp { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; } .tp[hidden] { display: none; }
+  .ph { border-radius: var(--r-card); overflow: hidden; aspect-ratio: 4/3; background: var(--al-page); } .ph :global(img) { width: 100%; height: 100%; object-fit: cover; } .ph.svg { display: grid; place-items: center; padding: 40px; } .ph svg { width: 70%; }
+  .tx { display: grid; gap: 20px; justify-items: start; } .tx .table-wrap { width: 100%; } .tech th[scope='row'] { background: none; color: var(--al-ink); font-size: 15px; width: 38%; } .tech a { font-family: var(--mono); }
+  .svc { margin-top: 64px; } .pad { padding: 28px; display: grid; gap: 10px; } .n { color: var(--al-primary); font-size: 14px; }
+  @media (max-width: 900px) { .tp { grid-template-columns: 1fr; gap: 24px; } }
+</style>
