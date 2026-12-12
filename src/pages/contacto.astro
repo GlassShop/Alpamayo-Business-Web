@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import { zonas } from '../data/zonas';
+import { empresa } from '../data/empresa';
+---
+<BaseLayout title="Contacto y cotizar por mayor | Vidriería Alpamayo, Huaraz" description="Cotiza vidrio y aluminio por mayor en un solo mensaje. Taller y almacén en Huaraz. WhatsApp +51 960 389 601.">
+  <PageHero label="Contacto" title="Cotiza por mayor en un solo mensaje." lead="Completa lo básico y se abre WhatsApp con tu mensaje armado. No guardamos tus datos en este sitio." variant="plain" />
+  <section class="section"><div class="container cg">
+    <form class="card fm reveal" data-form onsubmit="return false">
+      <fieldset class="fs"><legend class="label">Tipo de cliente</legend><div class="chips" role="radiogroup">{['Vidriero o instalador', 'Constructora o ingeniero', 'Arquitecto', 'Particular'].map((t, i) => <label class="chip"><input type="radio" name="tipo" value={t} checked={i === 0} />{t}</label>)}</div></fieldset>
+      <div class="two"><div class="field"><label for="n">Nombre o razón social</label><input id="n" name="nombre" class="input" required autocomplete="organization" /></div><div class="field"><label for="r">RUC (opcional)</label><input id="r" name="ruc" class="input" inputmode="numeric" maxlength="11" /></div></div>
+      <div class="field"><label for="p">Provincia de entrega</label><select id="p" name="provincia" class="select">{zonas.map((z) => <option>{z.nombre}</option>)}</select></div>
+      <div class="field"><label for="x">Productos y cantidades</label><textarea id="x" name="productos" class="input" placeholder="Ej.: 10 planchas de templado 8 mm, 20 barras de serie VT-62 blanco" required></textarea></div>
+      <div class="field"><label for="c">Comentarios (opcional)</label><textarea id="c" name="coment" class="input" style="min-height:80px"></textarea></div>
+      <button class="btn btn-primary" type="submit">Abrir WhatsApp con mi mensaje</button>
+    </form>
+    <aside class="reveal info"><div class="card" style="padding:28px;display:grid;gap:18px">
+      <div><span class="label">WhatsApp y teléfono</span><p><a href={`tel:${empresa.telefono.replace(/\s/g, '')}`}>{empresa.telefono}</a></p></div>
+      <div><span class="label">Correo</span><p><a href={`mailto:${empresa.correo}`}>{empresa.correo}</a></p></div>
+      <div><span class="label">Taller</span><p>{empresa.taller}</p></div><div><span class="label">Almacén</span><p>{empresa.almacen}</p></div>
+      {empresa.horario && <div><span class="label">Horario</span><p>{empresa.horario}</p></div>}
+      <p class="muted">Pedido de vidrio cortado listo en 1–2 horas. Para proyectos, agendamos visita técnica para medir.</p></div></aside>
+  </div></section>
+  <script define:vars={{ wa: empresa.whatsapp }}>
+    document.addEventListener('astro:page-load', () => {
+      const f = document.querySelector('[data-form]'); if (!f || f.dataset.r) return; f.dataset.r = 1;
+      f.addEventListener('submit', (e) => { e.preventDefault(); if (!f.reportValidity()) return; const d = Object.fromEntries(new FormData(f));
+        const m = `Hola Alpamayo, quiero cotizar por mayor.\nTipo de cliente: ${d.tipo}\nNombre o razón social: ${d.nombre}${d.ruc ? '\nRUC: ' + d.ruc : ''}\nProvincia: ${d.provincia}\nProductos: ${d.productos}${d.coment ? '\nComentarios: ' + d.coment : ''}`;
+        window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(m), '_blank', 'noopener'); });
+    });
+  </script>
+  <style>
+    .cg { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start; } .fm { padding: 32px; display: grid; gap: 22px; } .fs { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; } .fm .chips { display: flex; flex-wrap: wrap; gap: 8px; } .fm .chip { cursor: pointer; font-family: var(--font); font-size: 15px; position: relative; } .fm .chip input { position: absolute; opacity: 0; } .fm .chip:has(input:checked) { background: var(--al-ink); color: #fff; border-color: var(--al-ink); } .fm .chip:has(input:focus-visible) { outline: 2px solid var(--al-ink); outline-offset: 3px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .info p { margin-top: 4px; } @media (max-width: 900px) { .cg { grid-template-columns: 1fr; } .two { grid-template-columns: 1fr; } .fm { padding: 20px; } }
+  </style>
+</BaseLayout>
