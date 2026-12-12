@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { img } from '../../data/images';
+import { waLink } from '../../data/empresa';
+const obras = (await getCollection('proyectos')).sort((a, b) => a.data.orden - b.data.orden);
+---
+<BaseLayout title="Proyectos: obras de vidrio y aluminio en Huaraz y Áncash | Vidriería Alpamayo" description="Obras reales de Vidriería Alpamayo: fachadas, mamparas, muro cortina y ventanas en Huaraz y Shilla, Áncash.">
+  <section class="pj" data-hero-section>
+    <div class="container"><div class="head"><p class="eyebrow">Proyectos</p><h1>Obras reales en Áncash.</h1><p class="lead">Fachadas, mamparas, muro cortina y ventanas. Fotos de cada obra, antes y después.</p></div></div>
+    <div class="container mosaic">{obras.map((o, i) => <a href={`/proyectos/${o.id}`} class:list={['m', `m${i}`, 'reveal']}><Image src={img(`obras/${o.data.carpeta}/portada.jpg`)} alt={o.data.titulo} widths={[500, 900]} sizes="(max-width:700px) 100vw, 600px" /><div class="mt"><span class="mono">{o.data.lugar} · {o.data.uso}</span><h3>{o.data.titulo}</h3></div></a>)}</div>
+  </section>
+  <section class="section"><div class="container reveal" style="text-align:center;display:grid;gap:20px;justify-items:center"><h2>¿Tu obra es la siguiente?</h2><a class="btn btn-primary" href={waLink('Hola Alpamayo, quiero cotizar un proyecto.')} target="_blank" rel="noopener">Cotizar mi proyecto</a></div></section>
+  <style>
+    .pj { padding: calc(var(--header-h) + 64px) 0 80px; background: linear-gradient(180deg, #e9eff2, #fff 60%); } .head { display: grid; gap: 20px; justify-items: start; margin-bottom: 48px; } h1 { font-size: clamp(36px, 4.6vw, 60px); }
+    .mosaic { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 240px; gap: 20px; } .m { position: relative; overflow: hidden; border-radius: var(--r-card); color: #fff; text-decoration: none; background: var(--al-ink); } .m :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease); } .m:hover :global(img) { transform: scale(1.04); } .m::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(20,24,27,.85)); }
+    .mt { position: absolute; z-index: 2; left: 22px; right: 22px; bottom: 18px; display: grid; gap: 4px; } .mt .mono { font-size: 12px; color: #d2d8dc; }
+    .m0 { grid-column: span 4; grid-row: span 2; } .m1 { grid-column: span 2; grid-row: span 2; } .m2, .m3 { grid-column: span 3; } .m4 { grid-column: span 6; }
+    @media (max-width: 800px) { .mosaic { grid-template-columns: 1fr; grid-auto-rows: 280px; } .m0, .m1, .m2, .m3, .m4 { grid-column: auto; grid-row: auto; } }
+  </style>
+</BaseLayout>

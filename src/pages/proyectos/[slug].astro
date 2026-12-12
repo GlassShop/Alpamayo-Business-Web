@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { img, imgsDe } from '../../data/images';
+import { waLink } from '../../data/empresa';
+export async function getStaticPaths() { const all = (await getCollection('proyectos')).sort((a, b) => a.data.orden - b.data.orden); return all.map((p, i) => ({ params: { slug: p.id }, props: { p, next: all[(i + 1) % all.length] } })); }
+const { p, next } = Astro.props; const d = p.data;
+const todas = imgsDe(`obras/${d.carpeta}`).filter((x) => x.path !== 'portada.jpg');
+const need = todas.filter((x) => x.path.startsWith('need/')); const antes = todas.filter((x) => x.path.includes('/before/')); const despues = todas.filter((x) => x.path.startsWith('transformation/') && !x.path.includes('/before/'));
+const par = antes.length && despues.length ? { a: antes[0], d: despues.find((x) => x.path.includes('inside-01')) ?? despues[0] } : null;
+const galeria = [...despues];
+const portada = img(`obras/${d.carpeta}/portada.jpg`);
+---
+<BaseLayout title={`${d.titulo} | Proyectos | Vidriería Alpamayo`} description={d.resumen}>
+  <section class="pd" data-hero-section><div class="container"><a href="/proyectos" class="back">← Proyectos</a>
+    <div class="hd"><div class="tx"><p class="eyebrow">{d.uso} · {d.lugar}</p><h1>{d.titulo}</h1><p class="lead">{d.resumen}</p></div><div class="cover"><Image src={portada} alt={d.titulo} widths={[600, 1000]} sizes="(max-width:900px) 100vw, 560px" loading="eager" /></div></div></div></section>
+  <section class="section"><div class="container two">
+    <div class="reveal"><p class="eyebrow">Lo que el cliente necesitaba</p><p class="body">{d.necesidad}</p></div>
+    <aside class="reveal card ft"><h4>Ficha técnica</h4><dl><dt>Uso</dt><dd>{d.uso}</dd><dt>Ubicación</dt><dd>{d.lugar}</dd><dt>Sistema</dt><dd class="mono">{d.sistema}</dd><dt>Estado</dt><dd>Completado</dd></dl></aside>
+  </div></section>
+  {need.length > 0 && <section class="section alt"><div class="container"><div class="reveal" style="margin-bottom:28px"><p class="eyebrow">Antes de la obra</p></div><div class="grid g2">{need.map((x) => <div class="gi reveal"><Image src={x.src} alt={`${d.titulo}: vano antes de la obra`} widths={[500, 800]} sizes="(max-width:700px) 100vw, 600px" /></div>)}</div></div></section>}
+  {par && <section class="section"><div class="container"><div class="reveal" style="margin-bottom:28px"><p class="eyebrow">Antes y después</p></div><div class="ba reveal" data-ba><Image src={par.d.src} alt="Después de la obra" widths={[800, 1200]} sizes="(max-width:900px) 100vw, 1000px" /><div class="bb"><Image src={par.a.src} alt="Antes de la obra" widths={[800, 1200]} sizes="(max-width:900px) 100vw, 1000px" /></div><input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después" /><span class="bl l mono">Antes</span><span class="bl r mono">Después</span></div></div></section>}
+  <section class="section alt"><div class="container"><div class="reveal" style="margin-bottom:28px"><p class="eyebrow">Galería</p><h2 style="margin-top:14px">Así quedó</h2></div>
+    <div class="gal">{galeria.map((x, i) => <button class="gi reveal" type="button" data-i={i} aria-label={`Ver foto ${i + 1} de ${galeria.length}`}><Image src={x.src} alt={`${d.titulo}: foto ${i + 1}`} widths={[400, 700]} sizes="(max-width:700px) 50vw, 400px" /></button>)}</div></div></section>
+  <section class="section"><div class="container reveal cta2"><div><h2>¿Listo para transformar tu espacio?</h2><p class="lead" style="margin-top:12px">Recibe una cotización personalizada.</p></div><div class="btn-row"><a class="btn btn-primary" href={waLink(`Hola Alpamayo, vi el proyecto ${d.titulo} y quiero cotizar algo similar.`)} target="_blank" rel="noopener">Cotizar</a><a class="btn btn-secondary" href={`/proyectos/${next.id}`}>Siguiente: {next.data.titulo}</a></div></div></section>
+  <div class="lb" data-lb hidden role="dialog" aria-modal="true" aria-label="Galería"><button class="lx" aria-label="Cerrar" data-x>×</button><button class="ln prev" aria-label="Anterior" data-prev>‹</button><img alt="" data-img /><button class="ln next" aria-label="Siguiente" data-next>›</button></div>
+  <script define:vars={{ fotos: await Promise.all(galeria.map(async (x) => x.src.src)) }}>
+    document.addEventListener('astro:page-load', () => {
+      const lb = document.querySelector('[data-lb]'); if (!lb) return; const im = lb.querySelector('[data-img]'); let i = 0;
+      const show = (n) => { i = (n + fotos.length) % fotos.length; im.src = fotos[i]; };
+      const open = (n) => { show(n); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('[data-x]').focus(); };
+      const close = () => { lb.hidden = true; document.body.style.overflow = ''; };
+      document.querySelectorAll('.gal .gi').forEach((b) => b.addEventListener('click', () => open(Number(b.dataset.i))));
+      lb.querySelector('[data-x]').onclick = close; lb.querySelector('[data-prev]').onclick = () => show(i - 1); lb.querySelector('[data-next]').onclick = () => show(i + 1);
+      lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+      addEventListener('keydown', (e) => { if (lb.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') show(i + 1); if (e.key === 'ArrowLeft') show(i - 1); });
+      const ba = document.querySelector('[data-ba]');
+      if (ba) { const r = ba.querySelector('input'); const bb = ba.querySelector('.bb'); const set = (v) => { bb.style.clipPath = `inset(0 ${100 - v}% 0 0)`; }; r.addEventListener('input', () => set(r.value)); set(50);
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { let done = false; new IntersectionObserver(([e], o) => { if (e.isIntersecting && !done) { done = true; o.disconnect(); let t = 0; const id = setInterval(() => { t += 1; const v = 50 + Math.sin(t / 8) * 22 * (1 - t / 50); r.value = v; set(v); if (t >= 50) { clearInterval(id); r.value = 50; set(50); } }, 30); } }, { threshold: 0.6 }).observe(ba); } }
+    });
+  </script>
+  <style>
+    .pd { padding: calc(var(--header-h) + 40px) 0 56px; background: linear-gradient(180deg, #e9eff2, #fff); } .back { font-size: 14px; color: var(--al-ink-muted); text-decoration: none; display: inline-block; margin-bottom: 28px; padding: 8px 0; } .hd { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; } .tx { display: grid; gap: 20px; justify-items: start; } h1 { font-size: clamp(34px, 4.4vw, 56px); }
+    .cover { border-radius: var(--r-card); overflow: hidden; aspect-ratio: 4/3; } .cover :global(img) { width: 100%; height: 100%; object-fit: cover; }
+    .two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: start; } .body { margin-top: 18px; font-size: 19px; line-height: 1.65; color: #2d363b; max-width: 62ch; } .ft { padding: 28px; } dl { margin: 18px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 12px 20px; font-size: 15px; } dt { color: var(--al-ink-muted); } dd { margin: 0; }
+    .gi { border: 0; padding: 0; background: var(--al-page); border-radius: var(--r-card); overflow: hidden; aspect-ratio: 4/3; cursor: zoom-in; display: block; } div.gi { cursor: default; } .gi :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms var(--ease); } button.gi:hover :global(img) { transform: scale(1.04); }
+    .gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .ba { position: relative; aspect-ratio: 16/10; border-radius: var(--r-card); overflow: hidden; max-width: 1000px; } .ba :global(img) { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; } .bb { position: absolute; inset: 0; } .ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; } .bl { position: absolute; top: 14px; padding: 4px 10px; background: rgba(20,24,27,.75); color: #fff; font-size: 12px; border-radius: 99px; } .bl.l { left: 14px; } .bl.r { right: 14px; }
+    .cta2 { display: flex; justify-content: space-between; gap: 32px; align-items: center; flex-wrap: wrap; }
+    .lb { position: fixed; inset: 0; z-index: 90; background: rgba(20,24,27,.94); display: grid; place-items: center; } .lb[hidden] { display: none; } .lb img { max-width: 92vw; max-height: 88vh; border-radius: 6px; } .lb button { position: absolute; background: rgba(255,255,255,.12); color: #fff; border: 0; width: 48px; height: 48px; border-radius: 50%; font-size: 28px; } .lx { top: 20px; right: 20px; } .prev { left: 20px; } .next { right: 20px; }
+    @media (max-width: 900px) { .hd, .two { grid-template-columns: 1fr; gap: 32px; } }
+  </style>
+</BaseLayout>
