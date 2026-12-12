@@ -1,15 +1,14 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ThreadNode from '../components/ui/ThreadNode.astro';
 import BandCta from '../components/ui/BandCta.astro';
+import Alliance from '../components/ui/Alliance.astro';
 import { empresa, waLink } from '../data/empresa';
 import { img } from '../data/images';
 import '../styles/pages/about.css';
 
 const anios = new Date().getFullYear() - empresa.fundada;
-const series = (await getCollection('series')).length;
 const hitos = [
   { cuando: String(empresa.fundada), t: 'Nace Alpamayo', d: `${empresa.fundadores} abren un taller de instalación de ventanas en Huaraz.` },
   { cuando: 'Con los años', t: 'De taller a distribuidor', d: 'El taller crece y empieza a abastecer a otros vidrieros e instaladores de la región.' },
@@ -64,7 +63,7 @@ const taller = [
     <ThreadNode n="01" label="Historia" />
     <div class="wrap">
       <div class="head"><p class="eyebrow">Historia</p><h2 class="h2">{anios} años en el rubro.</h2></div>
-      <div class="mline" data-loop aria-hidden="true"><span class="mfill"></span></div>
+      <div class="mline" aria-hidden="true"><span class="mfill"></span></div>
       <ol class="hitos">
         {hitos.map((h) => <li class="ms"><span class="msdot" aria-hidden="true"></span><span class="mono">{h.cuando}</span><b>{h.t}</b><span class="p">{h.d}</span></li>)}
       </ol>
@@ -112,11 +111,7 @@ const taller = [
 
   <section class="sec edu" id="edu">
     <ThreadNode n="04" label="Aliado" />
-    <div class="wrap ally">
-      <div class="logo"><Image src={img('edu/edu-holding.png')} alt="EDU Holding Group" width={150} densities={[2]} /></div>
-      <div class="atx"><span class="mono">Aliado oficial · desde 2026</span><b>Distribuimos la línea de aluminio de EDU Holding Group en Áncash.</b></div>
-      <a class="btng" href="/productos#aluminio">Ver las {series} series →</a>
-    </div>
+    <div class="wrap ally"><Alliance /></div>
   </section>
 
   <section class="sec">
@@ -182,11 +177,7 @@ const taller = [
   .strip .imgpane { flex: 1; height: 380px; }
   .note { margin-top: 20px; font-size: 13px; color: var(--al-ink-faint); text-align: center; }
   .edu { background: rgba(255,255,255,.5); scroll-margin-top: 90px; }
-  .ally { display: flex; align-items: center; gap: 56px; flex-wrap: wrap; padding-top: 72px; padding-bottom: 72px; }
-  .logo { display: flex; align-items: center; justify-content: center; width: 220px; height: 140px; background: var(--al-surface); border: 1px solid var(--al-line); border-radius: 12px; }
-  .atx { flex: 1; min-width: min(360px, 100%); display: flex; flex-direction: column; gap: 12px; }
-  .atx .mono { font-size: 13px; color: var(--al-ink-muted); }
-  .atx b { font-size: 32px; line-height: 1.15; letter-spacing: -.02em; }
+  .ally { padding-top: 88px; padding-bottom: 88px; }
   :global(.no-motion) .team :global(.timg), :global(.no-motion) .team :global(.tmeta) { opacity: 1; transform: none; }
   @media (max-width: 1024px) {
     .hero { grid-template-columns: 1fr; gap: 40px; }

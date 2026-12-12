@@ -3,7 +3,6 @@
 .zbtn:hover{border-color:var(--al-line-strong)}
 .zbtn.on{background:var(--al-surface);border-color:var(--al-ink);box-shadow:0 16px 32px rgba(29,35,39,.08)}
 .droad{position:relative;height:4px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--al-line-strong) 0 18px,transparent 18px 30px)}
-.dtruck{position:absolute;top:-8px;left:0;width:20px;height:20px;border-radius:50%;background:var(--al-brand);box-shadow:0 0 0 6px rgba(236,20,32,.15),0 0 20px rgba(236,20,32,.5);animation:dtruck 7s cubic-bezier(.45,0,.25,1) infinite}
-@keyframes dtruck{0%{left:0}25%{left:calc(25% - 10px)}50%{left:calc(50% - 10px)}75%{left:calc(75% - 10px)}95%,100%{left:calc(100% - 20px)}}
+.dtruck{position:absolute;top:-8px;left:calc((100% - 20px) * var(--p,1));width:20px;height:20px;border-radius:50%;background:var(--al-brand);box-shadow:0 0 0 6px rgba(236,20,32,.15),0 0 20px rgba(236,20,32,.5)}
 .dstep{display:flex;flex-direction:column;gap:10px}
 .dico{width:64px;height:64px;border-radius:16px;background:var(--al-surface);border:1px solid var(--al-line);display:flex;align-items:center;justify-content:center;margin-bottom:8px;box-shadow:0 12px 24px rgba(29,35,39,.06)}

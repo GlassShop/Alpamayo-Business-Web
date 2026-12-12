@@ -17,7 +17,7 @@ const obras = (await getCollection('proyectos'))
       </div>
       <a class="outline" href="/proyectos">Ver todos los proyectos</a>
     </div>
-    <div class="panes">
+    <div class="panes" data-reveal="panes">
       <div class="pane solid" aria-hidden="true"></div>
       {obras.map(({ id, data: { panel } }, i) => (
         <article class:list={['pane', 'photo', { open: i === 0 }]} style={`animation-delay:${0.2 + i * 0.15}s`}>

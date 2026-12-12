@@ -49,7 +49,7 @@ const stats = [
     </div>
   </div>
   <ul class="stats">
-    {stats.map(([n, t]) => <li><b>{n}</b><span>{t}</span></li>)}
+    {stats.map(([n, t]) => <li><b data-reveal={n === `${cifras.series.valor} series` && cifras.series.animar ? 'count' : undefined}>{n}</b><span>{t}</span></li>)}
   </ul>
 </section>
 

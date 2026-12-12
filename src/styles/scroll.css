@@ -1,0 +1,28 @@
+/* Estados del sistema de scroll. Los estados ocultos solo existen con JavaScript y con movimiento. */
+@keyframes reveal-up { from { opacity: 0; transform: translateY(24px); } }
+@keyframes reveal-clip { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+html.js:not(.no-motion) [data-reveal='up']:not(.is-in),
+html.js:not(.no-motion) [data-reveal='stagger']:not(.is-in) > * { opacity: 0; }
+html.js:not(.no-motion) [data-reveal='up'].is-in { animation: reveal-up .9s var(--ease-out) backwards; }
+html.js:not(.no-motion) [data-reveal='stagger'].is-in > * { animation: reveal-up .9s var(--ease-out) calc(var(--i, 0) * 70ms) backwards; }
+html.js:not(.no-motion) [data-reveal='clip']:not(.is-in) > :is(img, picture) { clip-path: inset(0 0 100% 0); }
+html.js:not(.no-motion) [data-reveal='clip'].is-in > :is(img, picture) { animation: reveal-clip .9s var(--ease-out) backwards; }
+/* Los paños inclinados esperan en su primer fotograma hasta que se ven. */
+html.js:not(.no-motion) [data-reveal='panes']:not(.is-in) > .pane { animation-play-state: paused; }
+
+/* Hilo rojo */
+.thr-fill { position: absolute; left: 0; width: 1px; background: var(--al-brand); transform: scaleY(0); transform-origin: top; }
+.thr-node.is-past i { background: color-mix(in srgb, var(--al-brand) 35%, var(--al-surface)); }
+.thr-node.is-active i { background: var(--al-brand); }
+.thr-node.is-active b, .thr-node.is-active em { color: var(--al-ink); }
+.thr-node i { transition: background-color .25s; }
+
+/* Pasos aún no alcanzados: atenuados, pero siempre legibles. */
+html.js:not(.no-motion) :is(.tl-item, .ms, .dstep) { opacity: .5; transition: opacity .35s ease, transform .35s var(--ease-out); }
+html.js:not(.no-motion) :is(.tl-item, .ms, .dstep).on { opacity: 1; }
+html.js:not(.no-motion) .tl-item.on { transform: translateX(6px); }
+.tl-node { transition: background-color .25s, border-color .25s, box-shadow .25s; }
+.tl-item.on .tl-node { background: var(--al-brand); border-color: var(--al-brand); box-shadow: 0 0 0 7px rgba(236,20,32,.15); }
+html.js:not(.no-motion) .ms:not(.on) .msdot { border-color: var(--al-line-strong); box-shadow: none; }
+.ms.on .msdot { background: var(--al-brand); }

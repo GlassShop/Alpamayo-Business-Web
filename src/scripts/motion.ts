@@ -24,9 +24,13 @@ onPage(() => {
 
   const pause = new IntersectionObserver(
     (entries) => entries.forEach((e) => e.target.classList.toggle('offscreen', !e.isIntersecting)),
-    { rootMargin: '100px' },
+    { rootMargin: '0px 0px -15% 0px' },
   );
-  document.querySelectorAll('[data-loop]').forEach((el) => pause.observe(el));
+  // En pausa desde el inicio: nada corre antes de que se vea.
+  document.querySelectorAll('[data-loop]').forEach((el) => {
+    el.classList.add('offscreen');
+    pause.observe(el);
+  });
 
   const wa = document.querySelector('[data-wa]');
   const footer = document.querySelector('footer');

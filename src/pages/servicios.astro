@@ -109,7 +109,7 @@ const proceso = [
         <div><p class="eyebrow">Fabricación e instalación</p><h2 class="h2">De la medida a la obra terminada.</h2></div>
         <a class="btng" href="/proyectos">Ver proyectos →</a>
       </div>
-      <div class="panes">
+      <div class="panes" data-reveal="panes">
         {obras.map((o, i) => (
           <div class="pane photo" style={`animation-delay:${0.1 + i * 0.15}s`}>
             <Image src={img(o.foto)} alt={o.t} widths={[400, 900]} sizes="(max-width: 1024px) 70vw, 420px" />
@@ -118,7 +118,7 @@ const proceso = [
           </div>
         ))}
       </div>
-      <ol class="proceso" data-loop>
+      <ol class="proceso">
         {proceso.map((p, i) => <li class="pstep"><span class="mono">{String(i + 1).padStart(2, '0')}</span><b>{p.t}</b><em>{p.d}</em></li>)}
       </ol>
     </div>
@@ -199,11 +199,7 @@ const proceso = [
   .pane.photo .short { position: absolute; left: 34px; bottom: 24px; transform: skewX(14deg); opacity: 1; font-weight: 600; font-size: 17px; white-space: nowrap; }
   .proceso { margin-top: 64px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--al-line); }
   .pstep { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 26px 24px 0 0; }
-  .pstep::before { content: ''; position: absolute; top: -2px; left: 0; height: 2px; width: 0; background: var(--al-brand); animation: pfill 6s ease infinite; }
-  .pstep:nth-child(2)::before { animation-delay: 1.2s; }
-  .pstep:nth-child(3)::before { animation-delay: 2.4s; }
-  .pstep:nth-child(4)::before { animation-delay: 3.6s; }
-  @keyframes pfill { 0% { width: 0; } 20%, 90% { width: 100%; } 100% { width: 100%; opacity: 0; } }
+  .pstep::before { content: ''; position: absolute; top: -2px; left: 0; height: 2px; width: calc(100% * var(--p, 1)); background: var(--al-brand); }
   .pstep span { font-size: 13px; color: var(--al-primary); }
   .pstep b { font-size: 22px; }
   .pstep em { font-style: normal; font-size: 15px; color: var(--al-ink-muted); }

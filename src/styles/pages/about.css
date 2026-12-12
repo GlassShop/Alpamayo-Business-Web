@@ -1,7 +1,6 @@
 /* Portado de design/fuente/Nosotros. */
 .mline{position:relative;height:2px;background:var(--al-line);margin-bottom:28px}
-.mfill{position:absolute;left:0;top:0;height:2px;width:0;background:var(--al-brand);animation:mfill 8s cubic-bezier(.4,0,.2,1) infinite}
-@keyframes mfill{0%{width:0}70%,92%{width:100%}100%{width:100%;opacity:0}}
+.mfill{position:absolute;left:0;top:0;height:2px;width:calc(100% * var(--p,1));background:var(--al-brand)}
 .ms{position:relative;display:flex;flex-direction:column;gap:10px;padding-top:6px;transition:transform .4s}
 .ms:hover{transform:translateY(-6px)}
 .msdot{position:absolute;top:-37px;left:0;width:14px;height:14px;border-radius:50%;background:var(--al-surface);border:2px solid var(--al-brand);box-sizing:border-box;box-shadow:0 0 0 6px rgba(236,20,32,.1)}

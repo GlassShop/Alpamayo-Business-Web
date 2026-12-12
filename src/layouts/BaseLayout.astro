@@ -45,7 +45,7 @@ const local = {
   <body>
     <a class="skip" href="#main">Saltar al contenido</a>
     <div class="page">
-      {thread && <span class="thr" style={`top:${thread.top}px;bottom:${thread.bottom}px`} aria-hidden="true" data-loop><span class="thr-dot" /></span>}
+      {thread && <span class="thr" style={`top:${thread.top}px;bottom:${thread.bottom}px`} aria-hidden="true"><span class="thr-fill" /></span>}
       <Header overlay={overlay} />
       <main id="main">
         <slot />
