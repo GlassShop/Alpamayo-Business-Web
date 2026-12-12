@@ -6,7 +6,6 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { onPage } from './motion';
-import '../styles/scroll.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
