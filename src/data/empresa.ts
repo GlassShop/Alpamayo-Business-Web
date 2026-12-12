@@ -12,8 +12,12 @@ export const empresa = {
   region: 'Áncash',
   // [PENDIENTE: horario real del almacén]. Mientras no exista no se publica.
   horario: null as string | null,
-  // [PENDIENTE: URLs reales de redes]. Solo se muestran las que existan.
-  redes: [] as { nombre: string; url: string }[],
+  // Sin URL, el logo se muestra pero no enlaza. [PENDIENTE: URLs de Facebook y TikTok]
+  redes: [
+    { nombre: 'Facebook', url: '' },
+    { nombre: 'Instagram', url: 'https://www.instagram.com/vidrieria_alpamayo' },
+    { nombre: 'TikTok', url: '' },
+  ],
   pagos: ['BCP', 'BBVA', 'Interbank', 'Banco de la Nación', 'Yape', 'Plin'],
   equipo: [
     { nombre: 'Yrma Giraldo', cargo: 'Fundadora y directora', foto: 'yrma-giraldo', grupo: 'direccion' },

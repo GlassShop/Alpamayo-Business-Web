@@ -11,8 +11,13 @@ const iconos: Record<string, string> = {
   Facebook: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.8l.4-3.2h-3.2V7.7c0-.9.3-1.6 1.6-1.6h1.7V3.2c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3V13h2.8v8z"/></svg>',
   Instagram: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg>',
   TikTok: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M15 3h3c.2 2 1.6 3.6 3.5 3.9v3c-1.3 0-2.500-.4-3.5-1.1v6.3a5.9 5.9 0 1 1-5.9-5.9c.3 0 .6 0 .9.1v3.1a2.900 2.900 0 1 0 2 2.800z"/></svg>',
+  Gmail: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 19V6l8.5 7 8.5-7v13h-3.5v-8.5L12 14.5l-5-4V19z"/></svg>',
 };
-const redes = [{ nombre: 'WhatsApp', url: waLink(MENSAJE_COTIZAR), svg: wa }, ...empresa.redes.map((r) => ({ ...r, svg: iconos[r.nombre] ?? r.nombre }))];
+const redes = [
+  { nombre: 'WhatsApp', url: waLink(MENSAJE_COTIZAR), svg: wa },
+  ...empresa.redes.map((r) => ({ ...r, svg: iconos[r.nombre]! })),
+  { nombre: 'Gmail', url: `mailto:${empresa.correo}`, svg: iconos.Gmail! },
+];
 ---
 <footer class="ftr">
   <div class="stripe" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -22,7 +27,13 @@ const redes = [{ nombre: 'WhatsApp', url: waLink(MENSAJE_COTIZAR), svg: wa }, ..
       <p class="claim">Vidrio y aluminio por mayor desde {empresa.fundada}.</p>
       <p class="desc">Distribuidor en Huaraz para toda Áncash. Aliado oficial de EDU Holding Group.</p>
       <div class="social">
-        {redes.map((r) => <a class="fs" href={r.url} target="_blank" rel="noopener" aria-label={r.nombre}><Fragment set:html={r.svg} /></a>)}
+        {redes.map((r) =>
+          r.url ? (
+            <a class="fs" href={r.url} target={r.url.startsWith('http') ? '_blank' : undefined} rel="noopener" aria-label={r.nombre}><Fragment set:html={r.svg} /></a>
+          ) : (
+            <span class="fs off" role="img" aria-label={`${r.nombre} (enlace pendiente)`}><Fragment set:html={r.svg} /></span>
+          ),
+        )}
       </div>
     </div>
     {cols.map((c) => (
@@ -62,7 +73,9 @@ const redes = [{ nombre: 'WhatsApp', url: waLink(MENSAJE_COTIZAR), svg: wa }, ..
   .about { display: flex; flex-direction: column; gap: 20px; }
   .claim { font-weight: 600; font-size: 18px; color: var(--al-ink); line-height: 1.35; }
   .desc { font-size: 15px; line-height: 1.6; max-width: 320px; }
-  .social { display: flex; gap: 10px; }
+  .social { display: flex; flex-wrap: wrap; gap: 10px; }
+  .social :global(svg) { width: 18px; height: 18px; }
+  .social .off:hover { background: var(--al-surface); border-color: var(--al-line-strong); color: var(--al-ink); transform: none; }
   .col { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
   .head { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--al-ink-faint); }
   .tel { color: var(--al-ink); font-weight: 600; }
