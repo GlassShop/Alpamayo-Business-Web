@@ -1,0 +1,30 @@
+export const empresa = {
+  nombre: 'Vidriería Alpamayo',
+  fundada: 1995,
+  fundadora: 'Yrma Giraldo',
+  frase: 'Distribuidor mayorista de vidrio y aluminio para toda Áncash, con sede en Huaraz desde 1995.',
+  telefono: '+51 960 389 601',
+  whatsapp: '51960389601',
+  correo: 'vidrieriaalpamayo@gmail.com',
+  taller: 'Jr. Lucar y Torre 414, Huaraz',
+  almacen: 'Los Libertadores 235, Huaraz',
+  ciudad: 'Huaraz',
+  region: 'Áncash',
+  // [PENDIENTE: horario real del almacén]. Mientras no exista no se publica.
+  horario: null as string | null,
+  // [PENDIENTE: URLs reales de redes]. Solo se muestran las que existan.
+  redes: [] as { nombre: string; url: string }[],
+  pagos: ['BCP', 'BBVA', 'Interbank', 'Banco de la Nación', 'Yape', 'Plin'],
+  equipo: [
+    { nombre: 'Yrma Giraldo', cargo: 'Fundadora y directora', foto: 'yrma-giraldo' },
+    { nombre: 'Jorge Giraldo', cargo: 'Jefe de proyectos', foto: 'jorge-giraldo' },
+    { nombre: 'Jorge Guillen', cargo: 'Responsable técnico', foto: 'jorge-guillen' },
+    { nombre: 'Yuri Guillen', cargo: 'Responsable comercial', foto: 'yuri-guillen' },
+  ],
+};
+
+/** Enlace de WhatsApp con mensaje prellenado. */
+export function waLink(mensaje: string): string {
+  return `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+}
+export const MENSAJE_COTIZAR = 'Hola Alpamayo, quiero cotizar por mayor.';
