@@ -60,19 +60,19 @@ const caja = (r: { x: number; y: number; w: number; h: number }, W: number, H: n
           <div class="under">
             <dl class="counters">
               <div><dt>Planchas</dt><dd><s>{planchas.antes}</s> <b data-count-from={planchas.antes} data-count-to={planchas.despues}>{planchas.despues}</b></dd></div>
-              <div><dt>Piezas</dt><dd><b data-count-from="0" data-count-to={piezas}>{piezas}</b></dd></div>
-              <div><dt>Merma</dt><dd><s>{merma.antes} %</s> <b data-count-from={merma.antes} data-count-to={merma.despues} data-unit=" %">{merma.despues} %</b></dd></div>
+              <div><dt>Piezas</dt><dd><b>{piezas}</b></dd></div>
+              <div><dt>Merma total</dt><dd><s>{merma.antes} %</s> <b data-count-from={merma.antes} data-count-to={merma.despues} data-unit=" %">{merma.despues} %</b></dd></div>
             </dl>
             <div class="ticket">
-              <p><strong>Vidriería Alpamayo</strong> · Plan de corte</p>
+              <p><strong>Vidriería Alpamayo</strong> · Plan de corte<span>Plancha {muestra.numero} de {planchas.despues}</span></p>
               <dl>
-                <div><dt>Plancha</dt><dd>{PLANCHA.ancho} × {PLANCHA.alto} cm</dd></div>
-                <div><dt>Piezas</dt><dd>{muestra.piezas.length} de {piezas}</dd></div>
-                <div><dt>Merma</dt><dd>{muestra.merma} %</dd></div>
+                <div><dt>Medida</dt><dd>{PLANCHA.ancho} × {PLANCHA.alto} cm</dd></div>
+                <div><dt>Piezas aquí</dt><dd>{muestra.piezas.length} de {piezas}</dd></div>
+                <div><dt>Merma de esta plancha</dt><dd>{muestra.merma} %</dd></div>
               </dl>
             </div>
           </div>
-          <p class="note">Ejemplo calculado con una lista de {piezas} piezas. Se muestra la plancha {muestra.numero} de {planchas.despues}.</p>
+          <p class="note">Ejemplo calculado con una lista de {piezas} piezas. La merma total suma las {planchas.despues} planchas.</p>
         </div>
       );
     })}
@@ -130,6 +130,7 @@ const caja = (r: { x: number; y: number; w: number; h: number }, W: number, H: n
   .counters s { font-weight: 400; font-size: 22px; color: var(--al-ink-faint); margin-right: 4px; }
   .ticket { background: var(--al-surface); border: 1px solid var(--al-line); border-radius: var(--r-card); box-shadow: 0 18px 36px rgba(29,35,39,.1); min-width: 230px; opacity: var(--t); transform: translateY(calc((1 - var(--t)) * 14px)); }
   .ticket p { padding: 9px 14px; border-bottom: 1px solid var(--al-line); font-size: 13px; }
+  .ticket p span { display: block; font: 400 12px var(--mono); color: var(--al-ink-muted); }
   .ticket dl { margin: 0; padding: 8px 14px 10px; font: 400 12.5px var(--mono); }
   .ticket dl div { display: flex; justify-content: space-between; gap: 18px; padding: 2px 0; }
   .ticket dt { color: var(--al-ink-muted); }
