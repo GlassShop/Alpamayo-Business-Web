@@ -27,6 +27,12 @@ const forma = [
   { t: 'Cortado a tu medida', d: 'Vidrio por pie² o plancha entera, y optimización de tus propias planchas.' },
   { t: 'Llegamos a tu obra', d: 'Mismo día en Huaraz y Carhuaz, 24–48 h al resto de Áncash.' },
 ];
+const fotosHito = [
+  { foto: img('equipo/jorge-guillen.jpg'), alt: 'Jorge Guillen, fundador', pos: '50% 12%' },
+  { foto: img('taller/taller-corte-perfiles.jpg'), alt: 'Corte de perfiles en el taller' },
+  { foto: img('edu/ventanal-hermeti-k.jpg'), alt: 'Ventanal de la línea Hermeti-K' },
+  { foto: img('equipo/equipo-tienda.jpg'), alt: 'El equipo frente a la tienda en Huaraz' },
+];
 const taller = [
   { foto: 'taller/taller-corte-perfiles.jpg', alt: 'Corte de perfiles en el taller' },
   { foto: 'taller/obra-andamio.jpg', alt: 'Instalación en obra' },
@@ -46,7 +52,7 @@ const taller = [
     <ThreadNode n="01" label="Historia" />
     <div class="wrap">
       <div class="head"><p class="eyebrow">Historia</p><h2 class="h2">{anios} años en el rubro.</h2></div>
-      <StepRow pasos={hitos.map((h) => ({ n: h.cuando, t: h.t, d: h.d }))} />
+      <StepRow pasos={hitos.map((h, i) => ({ n: h.cuando, t: h.t, d: h.d, ...fotosHito[i] }))} />
     </div>
   </section>
 
