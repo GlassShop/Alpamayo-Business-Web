@@ -37,7 +37,9 @@
       }
     ],
     "tipologias": false,
-    "corte45": false
+    "corte45": false,
+    "foto": "stock/ventana-proyectante-1.jpg",
+    "fotoNota": "Foto referencial"
   },
   "perfiles": [
     {

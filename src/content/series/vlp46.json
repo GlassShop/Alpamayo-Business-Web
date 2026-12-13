@@ -22,5 +22,26 @@
       "p": "¿Cómo la cotizo?",
       "r": "Mándanos por WhatsApp las medidas del vano, el tipo de apertura y el color. Te respondemos en menos de 24 horas con precio y plazo."
     }
-  ]
+  ],
+  "ficha": {
+    "etiqueta": "Ventana practicable",
+    "subtitulo": "Batiente u oscilobatiente.",
+    "texto": "Abre batiente, oscilante u oscilobatiente, en versión normal para vidrio de 6 a 8 mm o insulada hasta 22 mm.",
+    "claves": [
+      {
+        "valor": "6–8 mm",
+        "texto": "versión normal"
+      },
+      {
+        "valor": "22 mm",
+        "texto": "insulado, máximo"
+      },
+      {
+        "valor": "3",
+        "texto": "formas de abrir"
+      }
+    ],
+    "foto": "stock/ventana-oscilobatiente.jpg",
+    "fotoNota": "Foto referencial"
+  }
 }

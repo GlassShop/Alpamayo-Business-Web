@@ -35,7 +35,7 @@ const series = defineCollection({
     pdf: z.object({ desde: z.number(), hasta: z.number() }).optional(),
     /** Portada de la ficha; si falta, se arma con los datos generales. */
     ficha: z
-      .object({ etiqueta: z.string(), subtitulo: z.string(), texto: z.string(), claves: z.array(z.object({ valor: z.string(), texto: z.string() })), foto: z.string().optional(), perfilPortada: z.string().optional(), tipologias: z.boolean().default(false), corte45: z.boolean().default(false), calculadora: z.boolean().default(false) })
+      .object({ etiqueta: z.string(), subtitulo: z.string(), texto: z.string(), claves: z.array(z.object({ valor: z.string(), texto: z.string() })), foto: z.string().optional(), fotoNota: z.string().optional(), perfilPortada: z.string().optional(), tipologias: z.boolean().default(false), corte45: z.boolean().default(false), calculadora: z.boolean().default(false) })
       .optional(),
     /** Trazado real de los perfiles (mm) para el visor 3D. */
     perfiles3d: z

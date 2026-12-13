@@ -20,7 +20,7 @@ const es = (v?: number) => String(v ?? '—').replace('.', ',');
       <p class="p">Dibujos del catálogo del fabricante, en milímetros. Para el vidriero que arma, y para el ingeniero que especifica.</p>
     </div>
 
-    {tres && <ProfileViewer perfiles={tres} colores={colores} fotoMadera={d.abre === 'corrediza'} texto={`Un tramo de perfil con la sección del catálogo. Gíralo para ver sus cámaras y canales${d.abre === 'corrediza' ? '; el color cambia junto con la ventana de abajo.' : ' y cambia el acabado.'}`} />}
+    {tres && <ProfileViewer perfiles={tres} colores={colores} fotoMadera={d.abre === 'corrediza' && d.tipo === 'ventana'} texto={`Un tramo de perfil con la sección del catálogo. Gíralo para ver sus cámaras y canales; el color cambia junto con el dibujo de abajo.`} />}
 
     <ul class="cards">
       {d.perfiles.map((p) => (

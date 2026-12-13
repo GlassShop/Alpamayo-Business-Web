@@ -8,14 +8,17 @@ const { n, serie } = Astro.props;
 const d = serie.data;
 const colores = d.acabados.map((id) => ({ id, ...acabados[id]! }));
 const numeros = ['', 'Un color', 'Dos colores', 'Tres colores', 'Cuatro colores', 'Cinco colores', 'Seis colores'];
-/* La hoja dibujada es corrediza: solo acompaña a las series de ese tipo (ventana o mampara). */
-const corrediza = d.abre === 'corrediza';
-const medida = d.tipo === 'ventana' ? ' · 150 × 120 cm' : '';
+/* Cada serie ve el color sobre su propio tipo de vano. */
+const tipo = d.tipo === 'muro-cortina' ? 'muro'
+  : d.abre === 'corrediza' ? (d.tipo === 'mampara' ? 'mampara' : 'ventana')
+  : d.tipo === 'puerta' && d.abre === 'batiente' ? 'puerta'
+  : d.abre === 'proyectante' ? 'proyectante' : null;
+const medidas = { ventana: 'C/C · 150 × 120 cm', mampara: 'C/C', puerta: 'Una hoja', proyectante: 'Fijo y proyectante', muro: 'Muro cortina' };
 ---
 <section class="sec">
   <ThreadNode n={n} label="Acabados" />
-  <div class:list={['wrap', 'grid', { sola: !corrediza }]} data-finishes>
-    {corrediza && <WindowScene color={colores[0]!.color} nombre={colores[0]!.nombre} caption={`${d.corto} · C/C${medida}`} modelo={d.corto} />}
+  <div class:list={['wrap', 'grid', { sola: !tipo }]} data-finishes>
+    {tipo && <WindowScene tipo={tipo} plafon={serie.id === '35'} color={colores[0]!.color} nombre={colores[0]!.nombre} caption={`${d.corto} · ${medidas[tipo]}`} modelo={d.corto} />}
     <div class="tx">
       <p class="eyebrow">Acabados</p>
       <h2 class="h2">{colores.length === 1 ? 'Un solo acabado.' : `${numeros[colores.length] ?? 'Colores'}. Elige el tuyo.`}</h2>

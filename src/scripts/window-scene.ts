@@ -4,7 +4,7 @@ export function setFinish(root: ParentNode, finish: { id: string; color: string;
   if (!scene) return;
   scene.style.setProperty('--prof', finish.color);
   scene.classList.toggle('wood', finish.id === 'maderacor');
-  scene.setAttribute('aria-label', `Ventana corrediza VT-62 en ${finish.name}`);
+  scene.setAttribute('aria-label', `${scene.dataset.label} en ${finish.name}`);
   const label = scene.querySelector('[data-color-name]');
   if (label) label.textContent = finish.name;
 }

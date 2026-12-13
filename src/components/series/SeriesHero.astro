@@ -12,6 +12,9 @@ const perfil = d.perfiles.find((p) => p.codigo === f?.perfilPortada);
 const claves = f?.claves ?? [];
 const pdf = d.pdf && d.pdf.desde > 0 ? `/fichas/serie-${serie.id}.pdf` : null;
 const conArte = !!(f?.foto || perfil);
+const foto = f?.foto ? img(f.foto) : null;
+/** Las fotos verticales llevan un marco vertical, para no cortar la puerta o la mampara. */
+const vertical = !!foto && foto.height > foto.width;
 /** Sin foto ni perfil del catálogo, la cabecera dibuja cómo abre la serie. */
 const artes = import.meta.glob<string>('../products/art/serie-*.svg', { query: '?raw', import: 'default', eager: true });
 const trazo = conArte ? null : artes[`../products/art/serie-${serie.id}.svg`]?.replace(/<(rect|path|line|circle) /g, '<$1 pathLength="1" ');
@@ -44,11 +47,11 @@ const trazo = conArte ? null : artes[`../products/art/serie-${serie.id}.svg`]?.r
       </div>
     )}
     {conArte && (
-      <div class:list={['art', { 'solo-perfil': !f?.foto, 'solo-foto': !perfil }]} data-loop>
-        {f?.foto && (
+      <div class:list={['art', { 'solo-perfil': !f?.foto, 'solo-foto': !perfil, vertical }]} data-loop>
+        {foto && (
           <div class="gp foto">
-            <Image src={img(f.foto)} alt={perfil ? `${d.uso} ${d.corto} instalada` : 'Pérgola de perfiles Maderacor'} widths={[500, 538, 1000]} sizes="(max-width: 720px) 100vw, 520px" loading="eager" />
-            <span>Foto: catálogo EDU Holding</span>
+            <Image src={foto} alt={serie.id === 'maderacor' ? 'Pérgola de perfiles Maderacor' : `${d.uso}: foto de ${d.corto}`} widths={[500, 538, 1000]} sizes="(max-width: 720px) 100vw, 520px" loading="eager" />
+            <span>{f?.fotoNota ?? 'Foto: catálogo EDU Holding'}</span>
           </div>
         )}
         {perfil?.imagen && (
@@ -112,11 +115,14 @@ const trazo = conArte ? null : artes[`../products/art/serie-${serie.id}.svg`]?.r
   .solo-perfil .stripes span { height: 72px; width: 14px; }
   .solo-foto { height: 480px; }
   .solo-foto .stripes { display: none; }
-  @media (max-width: 1024px) { .hero { grid-template-columns: 1fr; gap: 40px; } .art { height: 520px; } .foto { height: 360px; } }
+  .vertical, .vertical.solo-foto { height: 620px; }
+  .vertical .foto { width: min(400px, 82%); height: 590px; }
+  .vertical.solo-foto .foto { right: 50%; transform: translateX(50%); }
+  @media (max-width: 1024px) { .hero { grid-template-columns: 1fr; gap: 40px; } .art { height: 520px; } .foto { height: 360px; } .vertical .foto { height: 490px; } }
   @media (max-width: 720px) {
     .claves { grid-template-columns: 1fr; }
     .sub { font-size: 24px; }
-    .art { height: 440px; } .solo-perfil { height: 420px; } .solo-perfil .card-perfil { padding: 20px; } .solo-perfil .card-perfil img { height: 240px; } .solo-foto { height: 300px; } .foto { height: 280px; } .card-perfil { width: 200px; padding: 16px; } .card-perfil img { height: 130px; } .stripes { bottom: 30px; }
+    .art { height: 440px; } .solo-perfil { height: 420px; } .solo-perfil .card-perfil { padding: 20px; } .solo-perfil .card-perfil img { height: 240px; } .solo-foto { height: 300px; } .foto { height: 280px; } .vertical, .vertical.solo-foto { height: 460px; } .vertical .foto { height: 420px; } .card-perfil { width: 200px; padding: 16px; } .card-perfil img { height: 130px; } .stripes { bottom: 30px; }
     .actions a { width: 100%; justify-content: center; }
   }
 </style>

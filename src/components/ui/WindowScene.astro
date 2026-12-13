@@ -1,24 +1,75 @@
 ---
-/** Ventana corrediza dibujada en CSS; con Maderacor muestra la foto real del catálogo. */
+/** Vano dibujado en CSS (ventana, mampara, puerta, proyectante o muro cortina) que toma el color elegido. */
 import { Image } from 'astro:assets';
 import { img } from '../../data/images';
-interface Props { color: string; nombre: string; caption: string; modelo?: string }
-const { color, nombre, caption, modelo = 'VT-62' } = Astro.props;
+interface Props { color: string; nombre: string; caption: string; modelo?: string; tipo?: 'ventana' | 'mampara' | 'puerta' | 'proyectante' | 'muro'; plafon?: boolean }
+const { color, nombre, caption, modelo = 'VT-62', tipo = 'ventana', plafon = false } = Astro.props;
+const que = { ventana: 'Ventana corrediza', mampara: 'Mampara corrediza', puerta: 'Puerta batiente', proyectante: 'Ventana proyectante', muro: 'Muro cortina' }[tipo];
 const vista = img('obras/varias/vista-huaraz.jpg');
 ---
-<div class="wscene" role="img" aria-label={`Ventana corrediza ${modelo} en ${nombre}`} data-loop style={`--prof:${color};--view:url(${vista.src})`}>
-  <div class="wlight"></div>
-  <div class="wreveal">
-    <div class="wf prof">
-      <div class="sash back prof"><div class="glass" style="background-position: 0% 50%"><span class="shine wshine"></span></div><span class="hdl r prof"></span></div>
-      <div class="sash front prof"><div class="glass" style="background-position: 100% 50%"><span class="shine wshine" style="animation-delay: -2.4s"></span></div><span class="hdl l prof"></span></div>
+<div class:list={['wscene', tipo]} role="img" aria-label={`${que} ${modelo} en ${nombre}`} data-label={`${que} ${modelo}`} data-loop style={`--prof:${color};--view:url(${vista.src})`}>
+  {tipo === 'ventana' && (<Fragment>
+    <div class="wlight"></div>
+    <div class="wreveal">
+      <div class="wf prof">
+        <div class="sash back prof"><div class="glass" style="background-position: 0% 50%"><span class="shine wshine"></span></div><span class="hdl r prof"></span></div>
+        <div class="sash front prof"><div class="glass" style="background-position: 100% 50%"><span class="shine wshine" style="animation-delay: -2.4s"></span></div><span class="hdl l prof"></span></div>
+      </div>
     </div>
-  </div>
-  <div class="wsill"></div>
-  <div class="md">
-    <Image src={img('edu/maderacor-catalogo.jpg')} alt="Ventana corrediza Maderacor, foto del catálogo EDU Holding" />
-    <span>Maderacor · foto real del catálogo EDU</span>
-  </div>
+    <div class="wsill"></div>
+  </Fragment>)}
+  {tipo === 'mampara' && (<Fragment>
+    <div class="wlight"></div>
+    <div class="piso"></div>
+    <div class="wreveal alto">
+      <div class="wf prof">
+        <div class="hueco"></div>
+        <div class="sash back prof"><div class="glass" style="background-position: 0% 50%"><span class="shine wshine"></span></div></div>
+        <div class="sash front prof corre"><div class="glass" style="background-position: 100% 50%"><span class="shine wshine" style="animation-delay: -2.4s"></span></div><span class="hdl l largo prof"></span></div>
+      </div>
+    </div>
+  </Fragment>)}
+  {tipo === 'puerta' && (<Fragment>
+    <div class="wlight"></div>
+    <div class="piso"></div>
+    <div class="vano">
+      <div class="marco prof">
+        <div class="hueco"></div>
+        <div class="giro">
+          <div class="hoja prof">
+            <div class="glass" style="background-position: 50% 50%"><span class="shine wshine"></span></div>
+            {plafon && <div class="plafon prof"></div>}
+            <span class="manija"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Fragment>)}
+  {tipo === 'proyectante' && (<Fragment>
+    <div class="wlight"></div>
+    <div class="wreveal">
+      <div class="wf prof">
+        <div class="sash prof"><div class="glass" style="background-position: 0% 50%"><span class="shine wshine"></span></div></div>
+        <div class="nave">
+          <div class="hueco"></div>
+          <div class="sash prof empuja"><div class="glass" style="background-position: 100% 50%"><span class="shine wshine" style="animation-delay: -2.4s"></span></div><span class="hdl abajo prof"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wsill"></div>
+  </Fragment>)}
+  {tipo === 'muro' && (<Fragment>
+    <div class="fachada prof">
+      {Array.from({ length: 12 }, (_, i) => <div class="pano" style={`background-position: ${(i % 4) * 33.3}% ${Math.floor(i / 4) * 50}%`}></div>)}
+    </div>
+    <div class="vereda"></div>
+  </Fragment>)}
+  {tipo === 'ventana' && (
+    <div class="md">
+      <Image src={img('edu/maderacor-catalogo.jpg')} alt="Ventana corrediza Maderacor, foto del catálogo EDU Holding" />
+      <span>Maderacor · foto real del catálogo EDU</span>
+    </div>
+  )}
   <span class="caption"><span data-caption>{caption}</span> · <span data-color-name>{nombre}</span></span>
 </div>
 <style>
@@ -30,5 +81,38 @@ const vista = img('obras/varias/vista-huaraz.jpg');
   .md img { max-width: 78%; max-height: 78%; object-fit: contain; mask-image: radial-gradient(ellipse 70% 68% at 50% 52%, #000 72%, transparent 100%); }
   .md span { position: absolute; left: 20px; top: 18px; font-family: var(--mono); font-size: 12px; color: var(--al-ink-muted); background: rgba(255,255,255,.85); padding: 5px 9px; border-radius: 4px; }
   .caption { position: absolute; left: 24px; bottom: 18px; z-index: 5; font-family: var(--mono); font-size: 13px; color: var(--al-ink-muted); }
+  /* Vanos hasta el piso */
+  .piso { position: absolute; left: 0; right: 0; bottom: 0; height: 14%; background: repeating-linear-gradient(90deg, rgba(90,60,30,.16) 0 1px, transparent 1px 74px), linear-gradient(180deg, #b89674, #d3b594 45%, #c4a17c); box-shadow: inset 0 9px 12px -8px rgba(50,35,20,.5); }
+  .wreveal.alto { left: 7%; right: 7%; top: 8%; bottom: 14%; border-bottom-width: 0; }
+  .hueco { position: absolute; inset: 10px; background: var(--view) center / cover; box-shadow: inset 0 0 18px rgba(20,40,50,.28); }
+  .mampara .wf { padding: 10px 10px 12px; }
+  .mampara .sash { padding: 9px; }
+  .mampara .sash .glass { background-size: 205% 100%; }
+  .corre { animation: corre 9s cubic-bezier(.65,0,.35,1) infinite; }
+  .hdl.largo { height: 110px; top: 42%; }
+  @keyframes corre { 0%, 18% { transform: none; } 42%, 68% { transform: translateX(-72%); } 92%, 100% { transform: none; } }
+
+  .vano { position: absolute; left: 50%; top: 8%; bottom: 14%; width: min(268px, 62%); transform: translateX(-50%); box-shadow: 0 0 0 10px #d9d3ca, 0 0 0 11px rgba(90,80,70,.18); }
+  .marco { position: absolute; inset: 0; padding: 12px 12px 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 1px 0 0 rgba(255,255,255,.35), inset -1px 0 0 rgba(0,0,0,.25); }
+  .marco .hueco { inset: 12px 12px 0; }
+  .giro { position: relative; height: 100%; perspective: 900px; }
+  .hoja { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 14px; padding: 18px; transform-origin: left center; box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset -1px 0 0 rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.2); animation: abre 9s cubic-bezier(.65,0,.35,1) infinite; }
+  .hoja .glass { flex: 1; height: auto; background-size: cover; }
+  .plafon { flex: none; height: 30%; box-shadow: inset 0 2px 5px rgba(0,0,0,.35), inset 0 -1px 0 rgba(255,255,255,.4), 0 0 0 1px rgba(0,0,0,.25); }
+  .manija { position: absolute; right: 8px; top: 52%; width: 40px; height: 8px; border-radius: 4px; background: linear-gradient(180deg, #f4f5f6, #8d9398); box-shadow: 1px 3px 5px rgba(0,0,0,.45); }
+  @keyframes abre { 0%, 18% { transform: none; } 42%, 68% { transform: rotateY(52deg); } 92%, 100% { transform: none; } }
+
+  .nave { position: relative; flex: 1; display: flex; perspective: 900px; }
+  .nave .hueco { inset: 0; }
+  .empuja { transform-origin: center top; animation: empuja 8s cubic-bezier(.65,0,.35,1) infinite; }
+  .proyectante .wf > .sash { margin-right: 6px; }
+  .hdl.abajo { left: 50%; top: auto; bottom: 2px; width: 52px; height: 7px; margin-left: -26px; }
+  @keyframes empuja { 0%, 18% { transform: none; box-shadow: 0 0 0 1px rgba(0,0,0,.2); } 42%, 68% { transform: rotateX(-30deg); box-shadow: 0 22px 26px rgba(0,0,0,.32); } 92%, 100% { transform: none; } }
+
+  .wscene.muro { background: linear-gradient(180deg, #cfe0ee, #eef3f7 70%); }
+  .fachada { position: absolute; left: 10%; right: 10%; top: 9%; bottom: 13%; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); gap: 7px; padding: 7px; box-shadow: 0 30px 40px -18px rgba(30,40,50,.45); }
+  .pano { position: relative; background-image: linear-gradient(125deg, rgba(255,255,255,.4), rgba(255,255,255,0) 38%, rgba(20,60,90,.25)), var(--view); background-size: cover, 400% 300%; box-shadow: inset 0 0 0 1px #1b1d1f, inset 0 0 14px rgba(10,30,50,.35); }
+  .vereda { position: absolute; left: 0; right: 0; bottom: 0; height: 13%; background: linear-gradient(180deg, #a9adb0, #c8cbcd); }
+  :global(.no-motion) .corre { transform: translateX(-45%); }
   @media (max-width: 720px) { .wscene { height: 380px; } .caption { font-size: 12px; left: 14px; right: 14px; } }
 </style>
