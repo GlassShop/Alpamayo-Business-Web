@@ -1,0 +1,104 @@
+---
+/**
+ * Proyectos: una obra a gran formato, como en una revista. Cambia sola cada 6 s; la barra marca el tiempo.
+ * Se detiene con el cursor encima y fuera de pantalla.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { img } from '../../data/images';
+import HeroHead from './HeroHead.astro';
+interface Props { obras: CollectionEntry<'proyectos'>[] }
+const { obras } = Astro.props;
+const dos = (n: number) => String(n).padStart(2, '0');
+---
+<section class="hy" data-loop data-obras>
+  <div class="container hy-in">
+    <div class="tx">
+      <HeroHead pagina="Proyectos" eyebrow="Obras ejecutadas" lines={['Obras en', 'Áncash.']} />
+      <slot />
+      <div class="fichas" aria-live="off">
+        {obras.map((p, i) => (
+          <dl class:list={['ficha', { on: i === 0 }]} data-ficha>
+            <div><dt>Obra</dt><dd>{p.data.obra.titulo}</dd></div>
+            <div><dt>Lugar</dt><dd>{p.data.obra.lugar}</dd></div>
+            <div><dt>Tipo</dt><dd>{p.data.obra.categoria}</dd></div>
+          </dl>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="foto">
+    <div class="slides">
+      {obras.map((p, i) => (
+        <a class:list={['slide', { on: i === 0 }]} href={`/proyectos/${p.id}`} aria-label={`Ver el proyecto ${p.data.obra.titulo}`} data-slide>
+          <Image src={img(p.data.obra.foto)} alt={p.data.obra.alt} widths={[700, 1100, 1600]} sizes="(max-width: 1024px) 100vw, 1000px" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
+        </a>
+      ))}
+    </div>
+    <div class="cuenta">
+      <span class="mono"><b data-n>01</b> / {dos(obras.length)}</span>
+      <span class="barra" aria-hidden="true"><i data-barra></i></span>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { onPage } from '../../scripts/motion';
+  onPage(() => {
+    const hero = document.querySelector<HTMLElement>('[data-obras]');
+    if (!hero || document.documentElement.classList.contains('no-motion')) return;
+    const slides = [...hero.querySelectorAll<HTMLElement>('[data-slide]')];
+    const fichas = [...hero.querySelectorAll<HTMLElement>('[data-ficha]')];
+    const barra = hero.querySelector<HTMLElement>('[data-barra]')!;
+    let at = 0;
+    // La barra lleva el tiempo: al llenarse, pasa a la siguiente (así las pausas salen solas).
+    const next = () => {
+      const antes = at;
+      at = (at + 1) % slides.length;
+      slides.forEach((s, i) => { s.classList.toggle('on', i === at); s.classList.toggle('saliendo', i === antes); });
+      fichas.forEach((f, i) => f.classList.toggle('on', i === at));
+      hero.querySelector('[data-n]')!.textContent = String(at + 1).padStart(2, '0');
+      barra.style.animationName = 'none';
+      barra.getBoundingClientRect();
+      barra.style.animationName = '';
+    };
+    barra.addEventListener('animationend', next);
+    return () => barra.removeEventListener('animationend', next);
+  });
+</script>
+
+<style>
+  .hy { position: relative; z-index: 1; overflow: hidden; }
+  .hy-in { display: grid; grid-template-columns: 4fr 8fr; align-items: center; min-height: 640px; }
+  .tx { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; min-width: 0; padding-block: 32px; }
+  .tx > :global(.lead) { font-size: 17px; }
+  .fichas { display: grid; width: 100%; margin-top: 12px; }
+  .ficha { grid-area: 1 / 1; margin: 0; border-top: 1px solid var(--al-line-strong); font: 400 13px var(--mono); opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; }
+  .ficha.on { opacity: 1; visibility: visible; transition: opacity .8s ease .4s, visibility 0s; }
+  .ficha div { display: grid; grid-template-columns: 64px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--al-line); }
+  .ficha dt { color: var(--al-ink-muted); }
+  .ficha dd { margin: 0; color: var(--al-ink); }
+  /* A sangre por la derecha; solo el borde izquierdo lleva el ángulo de los paños. */
+  .foto { position: absolute; top: 20px; bottom: 20px; right: 0; left: calc((100% - min(var(--container), 100% - var(--gutter) * 2)) / 2 + min(var(--container), 100% - var(--gutter) * 2) / 3); clip-path: polygon(150px 0, 100% 0, 100% 100%, 0 100%); background: var(--al-hover); }
+  .slides { position: absolute; inset: 0; }
+  .slide { position: absolute; inset: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity 1.2s ease, visibility 0s 1.2s; }
+  .slide.on { opacity: 1; visibility: visible; transition: opacity 1.2s ease, visibility 0s; }
+  .slide :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .cuenta { position: absolute; z-index: 2; right: 24px; bottom: 24px; display: flex; flex-direction: column; gap: 8px; padding: 10px 14px; border-radius: 8px; background: rgba(255,255,255,.92); font-size: 13px; color: var(--al-ink-muted); pointer-events: none; }
+  .cuenta b { font-weight: 600; color: var(--al-ink); }
+  .barra { display: block; width: 120px; height: 2px; background: var(--al-line); overflow: hidden; }
+  .barra i { display: block; height: 100%; background: var(--al-brand); transform-origin: left; }
+  :global(html.no-motion) .barra { display: none; }
+  :global(html.js:not(.no-motion)) .barra i { animation: llena 6s linear both; }
+  :global(html.js:not(.no-motion)) .slide:is(.on, :global(.saliendo)) :global(img) { animation: acerca 7.4s linear both; }
+  .slides:hover ~ .cuenta .barra i, .slides:hover :global(img) { animation-play-state: paused; }
+  @keyframes llena { from { transform: scaleX(0); } }
+  @keyframes acerca { to { scale: 1.03; } }
+  @media (max-width: 1024px) {
+    .hy-in { grid-template-columns: 1fr; min-height: 0; }
+    .tx { padding-block: 40px 28px; }
+    .foto { position: relative; inset: auto; height: 300px; clip-path: none; margin-bottom: 24px; }
+    .slide :global(img) { animation: none !important; }
+  }
+  @media (max-width: 720px) { .foto { height: 280px; } .cuenta { right: 12px; bottom: 12px; } }
+</style>
