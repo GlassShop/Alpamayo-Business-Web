@@ -143,22 +143,28 @@ const tabs = [
   <section class="sec" id="accesorios">
     <ThreadNode n="03" label="Accesorios" />
     <div class="wrap">
-      <div class="acc">
-        <div class="photo">
-          <Image src={img('productos/manija-real.jpg')} alt="Manija y cerradura de una puerta de aluminio en Shilla" class="accimg" widths={[520, 1040]} sizes="(max-width: 1024px) 100vw, 520px" />
-          <span>Manija y cerradura · obra en Shilla</span>
-        </div>
-        <div class="atx">
-          <p class="eyebrow">Accesorios</p>
-          <h2 class="h2">Todo lo que lleva la carpintería.</h2>
-          <ul class="agrid">
-            {accesorios.map((a, i) => <li class="card2"><span class="num">{String(i + 1).padStart(2, '0')}</span><b>{a.nombre}</b><span class="p">{a.uso}</span></li>)}
-          </ul>
-          <div class="conv" id="convencional">
-            <b>Aluminio convencional</b>
-            <div class="chips">{convencional.map((c) => <span class="chip2">{c}</span>)}</div>
-          </div>
-        </div>
+      <div class="head">
+        <div><p class="eyebrow">Accesorios</p><h2 class="h2">Todo lo que lleva la carpintería.</h2></div>
+        <p class="p">Lo que necesitas para armar y mantener tus puertas y ventanas. <a href="/legal/creditos">Fotos referenciales</a>.</p>
+      </div>
+      <ul class="agrid">
+        {accesorios.map((a) => (
+          <li class="card2">
+            <div class="afoto">
+              <Image src={img(`stock/acc-${a.nombre.toLowerCase()}.jpg`)} alt={a.alt} widths={[360, 720]} sizes="(max-width: 720px) 50vw, 240px" />
+              {a.ilustracion && <span>Ilustración</span>}
+            </div>
+            <div class="abody">
+              <b>{a.nombre}</b>
+              <span class="p">{a.uso}</span>
+              <a class="lnk" href={waLink(`Hola Alpamayo, quiero cotizar ${a.nombre.toLowerCase()}. Para: `)} target="_blank" rel="noopener" aria-label={`Pedir ${a.nombre.toLowerCase()} por WhatsApp`}>Pedir →</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div class="conv" id="convencional">
+        <b>Aluminio convencional</b>
+        <div class="chips">{convencional.map((c) => <span class="chip2">{c}</span>)}</div>
       </div>
       <div class="cert">
         <span class="seal" aria-hidden="true">EU</span>
@@ -279,17 +285,17 @@ const tabs = [
   .scard:hover .sico :global([stroke='#ec1420']) { animation: nudge .9s var(--ease-out); }
   @keyframes nudge { 40% { opacity: .35; translate: 3px 0; } }
 
-  .acc { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
-  .photo { position: relative; height: 520px; border-radius: 20px; overflow: hidden; border: 1px solid var(--al-line); }
-  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .photo span { position: absolute; left: 20px; bottom: 18px; font-family: var(--mono); font-size: 12px; color: var(--al-surface); background: rgba(20,24,27,.55); padding: 5px 9px; border-radius: 4px; }
-  .atx { display: flex; flex-direction: column; gap: 26px; }
-  .agrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .agrid li { padding: 24px; display: flex; flex-direction: column; gap: 8px; }
-  .num { width: 40px; height: 40px; border-radius: 10px; background: #fdecec; color: var(--al-ink-muted); display: flex; align-items: center; justify-content: center; font: 600 14px var(--mono); }
-  .agrid b { font-size: 19px; margin-top: 6px; }
-  .agrid .p { font-size: 15px; }
-  .conv { display: flex; flex-direction: column; gap: 12px; padding-top: 10px; }
+  .agrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .agrid li { overflow: hidden; display: flex; flex-direction: column; }
+  .afoto { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--al-hover); }
+  .afoto img { width: 100%; height: 100%; object-fit: cover; transition: scale .5s var(--ease-out); }
+  .agrid li:hover .afoto img { scale: 1.05; }
+  .afoto span { position: absolute; left: 10px; bottom: 10px; padding: 4px 8px; border-radius: 4px; font: 400 11px var(--mono); background: rgba(255,255,255,.9); color: var(--al-ink-muted); }
+  .abody { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 18px 18px 20px; flex: 1; }
+  .abody b { font-size: 19px; }
+  .abody .p { font-size: 14px; flex: 1; }
+  .abody .lnk { min-height: 32px; display: inline-flex; align-items: center; text-decoration: none; }
+  .conv { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--al-line); }
   .conv b { font-size: 18px; }
   .conv .chip2 { font-size: 14px; padding: 9px 14px; }
   .conv .chips { gap: 8px; }
@@ -301,14 +307,16 @@ const tabs = [
   .seal { flex: none; width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--al-ink); display: flex; align-items: center; justify-content: center; font: 700 12px var(--mono); }
 
   @media (max-width: 1024px) {
-    .acc { grid-template-columns: 1fr; }
+    .agrid { grid-template-columns: repeat(3, 1fr); }
     .glass-grid, .series-grid { grid-template-columns: repeat(2, 1fr); }
     .fgrid { grid-template-columns: repeat(3, 1fr); }
   }
   @media (max-width: 720px) {
     .name { left: 10px; font-size: 13px; }
     .tabs { border-radius: 16px; }
-    .extra, .agrid { grid-template-columns: 1fr; }
+    .extra { grid-template-columns: 1fr; }
+    .agrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .abody { padding: 14px 12px 16px; }
     .glass-grid, .series-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .gbody { padding: 14px 12px 16px; gap: 8px; }
     .gbody h3 { font-size: 18px; }
@@ -320,7 +328,6 @@ const tabs = [
     .bottom { flex-wrap: wrap; }
     .stats { gap: 24px; }
     .finishes { padding: 24px 16px; }
-    .photo { height: 340px; }
     .cert { flex-direction: column; align-items: flex-start; }
     .actions a { width: 100%; justify-content: center; }
   }
