@@ -1,0 +1,61 @@
+---
+/** Contacto: la portada más simple. Un mensaje que se escribe solo y el botón para enviarlo. */
+import { waLink } from '../../data/empresa';
+import HeroHead from './HeroHead.astro';
+const mensaje = 'Hola Alpamayo, quiero cotizar por mayor.';
+---
+<section class="hc">
+  <div class="container hc-in">
+    <div class="tx">
+      <HeroHead pagina="Contacto" eyebrow="Pedidos por mayor" lines={['Cotiza por', 'mayor.']} />
+      <slot />
+    </div>
+    <div class="chat" data-chat>
+      <div class="burbuja">
+        <p><span class="sombra">{mensaje}</span><span class="vivo" aria-hidden="true">{mensaje}</span></p>
+        <span class="meta mono"><span data-hora>ahora</span><svg width="18" height="11" viewBox="0 0 18 11" aria-hidden="true"><path d="M1 6l3 3 6-8M7 8l1 1 8-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+      </div>
+      <a class="btnr enviar" href={waLink(mensaje)} target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { onPage } from '../../scripts/motion';
+  // Se escribe una sola vez; luego aparecen el doble check y el botón.
+  onPage(() => {
+    const chat = document.querySelector<HTMLElement>('[data-chat]');
+    if (!chat) return;
+    chat.querySelector('[data-hora]')!.textContent = new Date().toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
+    if (document.documentElement.classList.contains('no-motion')) return;
+    const el = chat.querySelector<HTMLElement>('.vivo')!;
+    const texto = el.textContent!;
+    el.textContent = '';
+    chat.classList.add('escribiendo');
+    let n = 0;
+    let timer = window.setTimeout(function escribe() {
+      el.textContent = texto.slice(0, ++n);
+      if (n < texto.length) timer = window.setTimeout(escribe, 45);
+      else timer = window.setTimeout(() => chat.classList.remove('escribiendo'), 300);
+    }, 900);
+    return () => { clearTimeout(timer); el.textContent = texto; chat.classList.remove('escribiendo'); };
+  });
+</script>
+
+<style>
+  .hc { position: relative; z-index: 1; }
+  .hc-in { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; min-height: 560px; padding-block: 48px; }
+  .tx { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; min-width: 0; }
+  .chat { display: flex; flex-direction: column; align-items: flex-end; gap: 20px; width: 100%; max-width: 440px; justify-self: end; }
+  .burbuja { background: var(--al-surface); border: 1px solid var(--al-line); border-radius: 18px 18px 4px 18px; padding: 20px 22px 12px; box-shadow: 0 20px 44px rgba(29,35,39,.07); }
+  .burbuja p { display: grid; font-size: 22px; line-height: 1.45; }
+  .burbuja p span { grid-area: 1 / 1; }
+  .sombra { visibility: hidden; }
+  .meta { display: flex; justify-content: flex-end; align-items: center; gap: 6px; padding-top: 8px; font-size: 12px; color: var(--al-ink-muted); }
+  .meta svg { color: #8b949b; transition: opacity .25s; }
+  .enviar { transition: opacity .35s ease, translate .35s var(--ease-out), background-color .2s; }
+  .escribiendo .meta svg { opacity: 0; }
+  .escribiendo .enviar { opacity: 0; translate: 0 8px; visibility: hidden; }
+  @media (max-width: 1024px) { .hc-in { grid-template-columns: 1fr; gap: 32px; min-height: 0; padding-block: 40px; } .chat { justify-self: start; } }
+  @media (max-width: 720px) { .burbuja p { font-size: 18px; } .enviar { width: 100%; justify-content: center; } }
+</style>
