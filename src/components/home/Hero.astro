@@ -82,10 +82,11 @@ const stats = [
   .clear::before { background: rgba(230,238,241,.18); }
   .clear::after { border: 1px solid var(--al-glass-edge); box-shadow: inset 1px 1px 0 #fff; }
   /* Se deshace la inclinación dentro del paño para que la montaña no se deforme. */
-  .view { position: absolute; top: 0; bottom: 0; left: -90px; right: -90px; transform: skewX(14deg); }
+  /* El borde derecho de la foto queda junto al del paño: así entra la cumbre completa. */
+  .view { position: absolute; top: 0; bottom: 0; left: -90px; right: -70px; transform: skewX(14deg); }
   .slow { position: absolute; top: -110px; bottom: 0; left: 0; right: 0; }
-  .view :global(img) { position: absolute; top: -10px; left: -10px; width: calc(100% + 20px); height: calc(100% + 20px); max-width: none; object-fit: cover; object-position: 88% 0; transform: translate(calc(var(--tx, 0) * -18px), calc(var(--ty, 0) * -18px)); transition: transform .5s var(--ease-out); }
-  .slow :global(img) { top: 100px; height: calc(100% - 90px); }
+  .view :global(img) { position: absolute; top: -10px; left: -10px; width: calc(100% + 20px); height: calc(100% + 20px); max-width: none; object-fit: cover; object-position: 100% 0; transform: translate(calc(var(--tx, 0) * -18px), calc(var(--ty, 0) * -18px)); transition: transform .5s var(--ease-out); }
+  .slow :global(img) { top: 108px; height: calc(100% - 98px); }
   .glint { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.35) 50%, transparent 60%); transform: translateX(100%); animation: glint 1.4s var(--ease-out) .3s 1 both; }
   @keyframes glint { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
   .thin { width: 84px; height: 420px; margin-top: 120px; background: rgba(255,255,255,.18); backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,.7); animation-delay: -6s; }
@@ -121,7 +122,7 @@ const stats = [
     .red { width: 36px; height: 232px; margin-top: 28px; }
     .clear { width: 220px; height: 280px; }
     .thin { width: 30px; height: 196px; margin-top: 56px; }
-    .view { left: -46px; right: -46px; }
+    .view { left: -46px; right: -30px; }
     .slow { top: 0; }
     .slow :global(img) { top: -10px; height: calc(100% + 20px); }
     .actions, .actions a { width: 100%; }
