@@ -1,7 +1,7 @@
 ---
 /**
- * Proyectos: una obra a gran formato, como en una revista. Cambia sola cada 6 s; la barra marca el tiempo.
- * Se detiene con el cursor encima y fuera de pantalla.
+ * Proyectos: una obra a gran formato, como en una revista. Cambia sola cada 6 s y las miniaturas permiten
+ * elegir; la barra de la actual marca el tiempo. Solo se detiene fuera de pantalla.
  */
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
@@ -9,7 +9,6 @@ import { img } from '../../data/images';
 import HeroHead from './HeroHead.astro';
 interface Props { obras: CollectionEntry<'proyectos'>[] }
 const { obras } = Astro.props;
-const dos = (n: number) => String(n).padStart(2, '0');
 ---
 <section class="hy" data-loop data-obras>
   <div class="container hy-in">
@@ -35,9 +34,13 @@ const dos = (n: number) => String(n).padStart(2, '0');
         </a>
       ))}
     </div>
-    <div class="cuenta">
-      <span class="mono"><b data-n>01</b> / {dos(obras.length)}</span>
-      <span class="barra" aria-hidden="true"><i data-barra></i></span>
+    <div class="minis">
+      {obras.map((p, i) => (
+        <button type="button" class:list={['mini', { on: i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Ver ${p.data.obra.titulo}`} data-mini>
+          <Image src={img(p.data.obra.foto)} alt="" width={160} height={112} loading="eager" />
+          <span class="barra" aria-hidden="true"><i></i></span>
+        </button>
+      ))}
     </div>
   </div>
 </section>
@@ -46,24 +49,27 @@ const dos = (n: number) => String(n).padStart(2, '0');
   import { onPage } from '../../scripts/motion';
   onPage(() => {
     const hero = document.querySelector<HTMLElement>('[data-obras]');
-    if (!hero || document.documentElement.classList.contains('no-motion')) return;
+    // Con «reducir movimiento» no hay avance solo (no hay barra animada), pero las miniaturas sí funcionan.
+    if (!hero) return;
     const slides = [...hero.querySelectorAll<HTMLElement>('[data-slide]')];
     const fichas = [...hero.querySelectorAll<HTMLElement>('[data-ficha]')];
-    const barra = hero.querySelector<HTMLElement>('[data-barra]')!;
+    const minis = [...hero.querySelectorAll<HTMLButtonElement>('[data-mini]')];
     let at = 0;
-    // La barra lleva el tiempo: al llenarse, pasa a la siguiente (así las pausas salen solas).
-    const next = () => {
+    const show = (i: number) => {
+      if (i === at) return;
       const antes = at;
-      at = (at + 1) % slides.length;
-      slides.forEach((s, i) => { s.classList.toggle('on', i === at); s.classList.toggle('saliendo', i === antes); });
-      fichas.forEach((f, i) => f.classList.toggle('on', i === at));
-      hero.querySelector('[data-n]')!.textContent = String(at + 1).padStart(2, '0');
-      barra.style.animationName = 'none';
-      barra.getBoundingClientRect();
-      barra.style.animationName = '';
+      at = i;
+      slides.forEach((x, n) => { x.classList.toggle('on', n === at); x.classList.toggle('saliendo', n === antes); });
+      fichas.forEach((f, n) => f.classList.toggle('on', n === at));
+      // Al recibir `on`, la barra de la miniatura empieza desde cero.
+      minis.forEach((m, n) => { m.classList.toggle('on', n === at); m.setAttribute('aria-pressed', String(n === at)); });
     };
-    barra.addEventListener('animationend', next);
-    return () => barra.removeEventListener('animationend', next);
+    minis.forEach((m, i) => m.addEventListener('click', () => show(i)));
+    // La barra lleva el tiempo: al llenarse, pasa a la siguiente (así las pausas salen solas).
+    const next = () => show((at + 1) % slides.length);
+    const llena = (e: AnimationEvent) => { if ((e.target as HTMLElement).parentElement?.classList.contains('barra')) next(); };
+    hero.addEventListener('animationend', llena);
+    return () => hero.removeEventListener('animationend', llena);
   });
 </script>
 
@@ -84,14 +90,16 @@ const dos = (n: number) => String(n).padStart(2, '0');
   .slide { position: absolute; inset: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity 1.2s ease, visibility 0s 1.2s; }
   .slide.on { opacity: 1; visibility: visible; transition: opacity 1.2s ease, visibility 0s; }
   .slide :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .cuenta { position: absolute; z-index: 2; right: 24px; bottom: 24px; display: flex; flex-direction: column; gap: 8px; padding: 10px 14px; border-radius: 8px; background: rgba(255,255,255,.92); font-size: 13px; color: var(--al-ink-muted); pointer-events: none; }
-  .cuenta b { font-weight: 600; color: var(--al-ink); }
-  .barra { display: block; width: 120px; height: 2px; background: var(--al-line); overflow: hidden; }
-  .barra i { display: block; height: 100%; background: var(--al-brand); transform-origin: left; }
-  :global(html.no-motion) .barra { display: none; }
-  :global(html.js:not(.no-motion)) .barra i { animation: llena 6s linear both; }
+  .minis { position: absolute; z-index: 2; right: 20px; bottom: 20px; display: flex; gap: 8px; padding: 8px; border-radius: 12px; background: rgba(255,255,255,.92); }
+  .mini { display: flex; flex-direction: column; gap: 6px; width: 80px; padding: 0; border: 0; background: none; cursor: pointer; transition: transform .16s var(--ease-out); }
+  .mini:active { transform: scale(.97); }
+  .mini :global(img) { display: block; width: 100%; height: 56px; object-fit: cover; border-radius: 6px; opacity: .7; transition: opacity .2s ease; }
+  .mini.on :global(img), .mini:hover :global(img), .mini:focus-visible :global(img) { opacity: 1; }
+  .barra { display: block; height: 3px; border-radius: 2px; background: var(--al-line); overflow: hidden; }
+  .barra i { display: block; height: 100%; background: var(--al-brand); transform: scaleX(0); transform-origin: left; }
+  .mini.on .barra i { transform: none; }
+  :global(html.js:not(.no-motion)) .mini.on .barra i { animation: llena 6s linear both; }
   :global(html.js:not(.no-motion)) .slide:is(.on, :global(.saliendo)) :global(img) { animation: acerca 7.4s linear both; }
-  .slides:hover ~ .cuenta .barra i, .slides:hover :global(img) { animation-play-state: paused; }
   @keyframes llena { from { transform: scaleX(0); } }
   @keyframes acerca { to { scale: 1.03; } }
   @media (max-width: 1024px) {
@@ -100,5 +108,10 @@ const dos = (n: number) => String(n).padStart(2, '0');
     .foto { position: relative; inset: auto; height: 300px; clip-path: none; margin-bottom: 24px; }
     .slide :global(img) { animation: none !important; }
   }
-  @media (max-width: 720px) { .foto { height: 280px; } .cuenta { right: 12px; bottom: 12px; } }
+  @media (max-width: 720px) {
+    .foto { height: 280px; }
+    .minis { left: 12px; right: 12px; bottom: 12px; gap: 6px; padding: 6px; }
+    .mini { flex: 1; width: auto; min-width: 0; }
+    .mini :global(img) { height: 44px; }
+  }
 </style>
