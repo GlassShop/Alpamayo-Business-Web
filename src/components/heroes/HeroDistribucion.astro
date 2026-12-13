@@ -1,0 +1,105 @@
+---
+/**
+ * Distribución: el mapa de Áncash es la portada. Desde el almacén de Huaraz se dibujan las rutas
+ * y, al llegar cada una, aparecen la ciudad y su plazo. Usa el mismo mapa que la sección de zonas.
+ */
+import AncashMap from '../home/art/AncashMap.astro';
+import HeroHead from './HeroHead.astro';
+---
+<section class="hd" data-loop data-mapa>
+  <div class="dmap"><AncashMap /></div>
+  <div class="velo" aria-hidden="true"></div>
+  <div class="container hd-in">
+    <div class="tx">
+      <HeroHead pagina="Distribución" eyebrow="Reparto desde Huaraz" lines={['Nosotros vamos', 'a tu obra.']} />
+      <slot />
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { onPage } from '../../scripts/motion';
+
+  onPage(() => {
+    const hero = document.querySelector<HTMLElement>('[data-mapa]');
+    if (!hero) return;
+    const mapa = hero.querySelector<HTMLElement>('.dmap')!;
+    const name = (c: SVGGElement) => c.querySelector('.m-name')?.textContent ?? '';
+    const cities = [...mapa.querySelectorAll<SVGGElement>('.m-city')];
+    const routes = [...mapa.querySelectorAll<SVGPathElement>('.m-route')];
+    // Cada ruta termina en su ciudad: así se enlazan.
+    const routeOf = new Map<SVGGElement, SVGPathElement>();
+    routes.forEach((r, i) => {
+      const [x, y] = r.getAttribute('d')!.trim().split(/[\sA-Za-z]+/).slice(-2).map(Number);
+      const city = cities.find((c) => {
+        const dot = c.querySelector('.m-dot')!;
+        return Math.hypot(Number(dot.getAttribute('cx')) - x!, Number(dot.getAttribute('cy')) - y!) < 4;
+      });
+      const delay = 0.6 + i * 0.12;
+      r.style.animationDelay = `${delay}s`;
+      if (city) {
+        routeOf.set(city, r);
+        city.style.setProperty('--d', `${delay + 0.9}s`);
+      }
+    });
+    mapa.classList.add('listo');
+    cities.filter((c) => ['Carhuaz', 'Chimbote', 'Huarmey', 'Sihuas', 'Huari'].includes(name(c))).forEach((c) => c.setAttribute('data-clave', ''));
+    // Al pasar sobre una ciudad se marca su ruta.
+    cities.forEach((c) => {
+      const route = routeOf.get(c);
+      const set = (on: boolean) => { route?.classList.toggle('hot', on); c.classList.toggle('hot', on); };
+      c.addEventListener('pointerenter', () => set(true));
+      c.addEventListener('pointerleave', () => set(false));
+      c.setAttribute('aria-label', `${name(c)}: ${c.querySelector('.m-tip text')?.textContent}`);
+    });
+
+    if (document.documentElement.classList.contains('no-motion')) return;
+    // Al bajar, el mapa se aleja y se desvanece hacia la sección de zonas.
+    const media = gsap.matchMedia();
+    media.add('(min-width: 721px)', () => {
+      gsap.to(mapa, { scale: 0.96, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.3 } });
+    });
+    return () => media.revert();
+  });
+</script>
+
+<style>
+  .hd { position: relative; z-index: 1; overflow: hidden; background: var(--al-page); }
+  .hd-in { position: relative; display: flex; align-items: center; min-height: 660px; padding-block: 48px; pointer-events: none; }
+  .tx { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; max-width: 560px; pointer-events: auto; }
+  .dmap { position: absolute; inset: 0 0 0 36%; }
+  .tx :global(.actions) { display: flex; gap: 12px; flex-wrap: wrap; }
+  .dmap :global(svg) { width: 100%; height: 100%; overflow: visible; }
+  .velo { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--al-page) 0%, var(--al-page) 30%, rgba(246,247,248,.8) 41%, rgba(246,247,248,0) 52%), linear-gradient(180deg, transparent 82%, var(--al-page)); }
+
+  /* Línea fina; el rojo queda para Huaraz y la ruta señalada. */
+  .dmap :global(.m-route) { stroke: var(--al-ink); stroke-opacity: .45; stroke-width: .9; animation: mdraw 1.1s var(--ease-out) forwards; transition: stroke .2s, stroke-width .2s; }
+  .dmap :global(.m-route.hot) { stroke: var(--al-brand); stroke-opacity: 1; stroke-width: 2.2; }
+  .dmap :global(:is(.m-truck)) { display: none; }
+  .dmap :global(.m-dot) { fill: var(--al-ink); }
+  .dmap :global(.m-city.hot .m-name) { fill: var(--al-ink); font-weight: 600; }
+  .dmap :global(.m-name) { font-size: 9.5px; fill: var(--al-ink); }
+  /* El plazo se ve siempre, bajo el nombre de la ciudad. */
+  .dmap :global(.m-tip) { opacity: 1; transform: translateY(-9px); }
+  .dmap :global(.m-tip rect) { display: none; }
+  .dmap :global(.m-tip text) { font: 400 7.5px var(--mono); fill: var(--al-ink-muted); }
+  .dmap :global(.m-pulse) { animation: mpulse 1.8s ease-out .2s 1 both; }
+
+  :global(html.js:not(.no-motion)) .dmap :global(:is(.m-name, .m-tip)) { opacity: 0; }
+  :global(html.js:not(.no-motion)) .dmap:global(.listo) :global(:is(.m-name, .m-tip)) { animation: plazo-llega .4s var(--ease-out) var(--d, .6s) forwards; }
+  @keyframes plazo-llega { to { opacity: 1; } }
+
+  @media (max-width: 1024px) {
+    .hd { display: flex; flex-direction: column; }
+    .hd-in { order: 0; min-height: 0; padding-block: 40px 16px; }
+    .dmap { position: relative; inset: auto; order: 1; height: 300px; margin-bottom: 24px; }
+    .velo { display: none; }
+  }
+  /* En celular el dibujo es pequeño: solo se nombran las ciudades de referencia. */
+  @media (max-width: 720px) {
+    .dmap :global(:is(.m-tip, .m-name, .m-peak, .m-range, .m-sea)) { display: none; }
+    .dmap :global(.m-city:is([data-clave]) .m-name) { display: block; font-size: 17px; }
+    .dmap :global(.m-hubt) { font-size: 20px; }
+  }
+</style>
