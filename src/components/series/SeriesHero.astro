@@ -44,18 +44,18 @@ const trazo = conArte ? null : artes[`../products/art/serie-${serie.id}.svg`]?.r
       </div>
     )}
     {conArte && (
-      <div class="art" data-loop>
+      <div class:list={['art', { 'solo-perfil': !f?.foto, 'solo-foto': !perfil }]} data-loop>
         {f?.foto && (
           <div class="gp foto">
-            <Image src={img(f.foto)} alt={`Ventana ${d.corto} instalada`} widths={[500, 538]} loading="eager" />
+            <Image src={img(f.foto)} alt={perfil ? `${d.uso} ${d.corto} instalada` : 'Pérgola de perfiles Maderacor'} widths={[500, 538, 1000]} sizes="(max-width: 720px) 100vw, 520px" loading="eager" />
             <span>Foto: catálogo EDU Holding</span>
           </div>
         )}
         {perfil?.imagen && (
           <div class="gp card-perfil">
-            <Image src={img(perfil.imagen)} alt={`Perfil ${perfil.codigo}`} height={200} densities={[2]} loading="eager" />
+            <Image src={img(perfil.imagen)} alt={`Perfil ${perfil.codigo}`} height={f?.foto ? 200 : 340} densities={[2]} loading="eager" />
             <div><b>{perfil.nombre.replace(' monolítico', '')}</b><span class="mono">{perfil.codigo}</span></div>
-            <span class="mono dims">{perfil.ancho} × {perfil.alto} mm · escala 1:1</span>
+            <span class="mono dims">{String(perfil.ancho).replace('.', ',')} × {String(perfil.alto).replace('.', ',')} mm</span>
           </div>
         )}
         <div class="stripes" aria-hidden="true"><span></span><span></span></div>
@@ -104,11 +104,19 @@ const trazo = conArte ? null : artes[`../products/art/serie-${serie.id}.svg`]?.r
   .stripes { position: absolute; right: 30px; bottom: 60px; display: flex; gap: 10px; transform: skewX(-14deg); }
   .stripes span { width: 26px; height: 130px; background: var(--al-brand); }
   .stripes span + span { background: var(--al-aluminio); opacity: .6; }
+  /* Sin foto del catálogo, el perfil ocupa toda la portada. */
+  .solo-perfil { height: 560px; }
+  .solo-perfil .card-perfil { inset: 20px 0 20px 0; width: auto; display: flex; flex-direction: column; justify-content: center; padding: 36px; }
+  .solo-perfil .card-perfil img { height: 340px; width: 100%; object-fit: contain; }
+  .solo-perfil .stripes { z-index: 1; right: 32px; top: 44px; bottom: auto; opacity: .9; }
+  .solo-perfil .stripes span { height: 72px; width: 14px; }
+  .solo-foto { height: 480px; }
+  .solo-foto .stripes { display: none; }
   @media (max-width: 1024px) { .hero { grid-template-columns: 1fr; gap: 40px; } .art { height: 520px; } .foto { height: 360px; } }
   @media (max-width: 720px) {
     .claves { grid-template-columns: 1fr; }
     .sub { font-size: 24px; }
-    .art { height: 440px; } .foto { height: 280px; } .card-perfil { width: 200px; padding: 16px; } .card-perfil img { height: 130px; } .stripes { bottom: 30px; }
+    .art { height: 440px; } .solo-perfil { height: 420px; } .solo-perfil .card-perfil { padding: 20px; } .solo-perfil .card-perfil img { height: 240px; } .solo-foto { height: 300px; } .foto { height: 280px; } .card-perfil { width: 200px; padding: 16px; } .card-perfil img { height: 130px; } .stripes { bottom: 30px; }
     .actions a { width: 100%; justify-content: center; }
   }
 </style>

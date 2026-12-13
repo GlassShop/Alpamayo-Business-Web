@@ -1,0 +1,96 @@
+---
+/** Tipologías de la puerta batiente, tal como las muestra el catálogo: se abren solas, una tras otra. */
+const tipos = [
+  { id: 'B', hojas: ['B'], t: 'Una hoja batiente', d: 'La puerta simple: bisagras a un lado y manija al otro.' },
+  { id: 'F/B', hojas: ['F', 'B'], t: 'Un fijo y una batiente', d: 'La puerta con un paño fijo al costado, que deja pasar más luz.' },
+  { id: 'F/B/F', hojas: ['F', 'B', 'F'], t: 'Batiente entre dos fijos', d: 'La puerta al centro, con un paño fijo a cada lado.' },
+  { id: 'F/B/B/F', hojas: ['F', 'B', 'D', 'F'], t: 'Doble hoja entre fijos', d: 'Dos batientes al centro para ingresos anchos, con fijos a los lados.' },
+];
+/** `B` lleva las bisagras a la izquierda; `D`, a la derecha. */
+const dibujo = (hojas: string[]) => {
+  const ancho = hojas.length === 1 ? 176 : 150;
+  const x0 = (640 - ancho * hojas.length) / 2;
+  return hojas.map((h, i) => ({ h, x: x0 + i * ancho, w: ancho }));
+};
+const paso = (i: number) => `--delay:${i * 4 - 16}s`;
+---
+<div class="grid" data-batientes data-loop>
+  <div class="tx">
+    <p class="eyebrow">Tipologías</p>
+    <h2 class="h2">Elige cómo se arma.</h2>
+    <div class="pills" role="group" aria-label="Tipología">
+      {tipos.map((t, i) => <button type="button" class="tpill pill" style={paso(i)} data-tipo={i}>{t.id}<i style={paso(i)}></i></button>)}
+    </div>
+    <div class="texts">
+      {tipos.map((t, i) => <div class="texto" style={paso(i)}><h3 class="h3">{t.t}</h3><p class="p">{t.d}</p></div>)}
+    </div>
+    <div class="legend"><span><b class="mono">F</b> paño fijo</span><span><b class="mono">B</b> hoja batiente</span></div>
+  </div>
+  <div class="stagebox">
+    <svg viewBox="0 0 640 380" role="img" aria-label="Las cuatro tipologías de la puerta: una hoja, fijo y batiente, batiente entre fijos y doble hoja entre fijos">
+      {tipos.map((t, i) => {
+        const panos = dibujo(t.hojas);
+        const x = panos[0]!.x;
+        const w = panos.length * panos[0]!.w;
+        return (
+          <g class="cfg" style={paso(i)}>
+            <rect x={x - 8} y="6" width={w + 16} height="368" fill="#f4f5f6" stroke="#1d2327" stroke-width="4" />
+            {panos.map((p) => p.h === 'F' ? (
+              <g>
+                <rect x={p.x + 3} y="18" width={p.w - 6} height="344" fill="rgba(159,180,189,.16)" stroke="#1d2327" stroke-width="2.5" />
+                <text x={p.x + p.w / 2} y="204" text-anchor="middle" class="f">F</text>
+              </g>
+            ) : (
+              <g class="hoja" style={`${paso(i)};transform-origin:${p.h === 'B' ? p.x + 3 : p.x + p.w - 3}px 190px;--giro:${p.h === 'B' ? -5 : 5}deg`}>
+                <rect x={p.x + 3} y="18" width={p.w - 6} height="344" fill="#c9d3d8" stroke="#1d2327" stroke-width="8" />
+                <path d={p.h === 'B' ? `M${p.x + 8} 24L${p.x + p.w - 10} 190L${p.x + 8} 356` : `M${p.x + p.w - 8} 24L${p.x + 10} 190L${p.x + p.w - 8} 356`} fill="none" stroke="#1d2327" stroke-width="1.5" stroke-dasharray="7 6" opacity=".45" />
+                <path d={p.h === 'B' ? `M${p.x + p.w - 22} 190h-30` : `M${p.x + 22} 190h30`} stroke="#ec1420" stroke-width="7" stroke-linecap="round" />
+              </g>
+            ))}
+          </g>
+        );
+      })}
+    </svg>
+    <div class="foot"><span>Vista exterior · las hojas se abren solas</span><span>Corte 45°</span></div>
+  </div>
+</div>
+<script>
+  import { onPage } from '../../scripts/motion';
+  // Un clic en una pastilla salta a esa tipología: cada una dura 4 s del ciclo de 16 s.
+  onPage(() => {
+    const root = document.querySelector('[data-batientes]');
+    root?.querySelectorAll<HTMLButtonElement>('[data-tipo]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const at = Number(b.dataset.tipo) * 4000 + 1800;
+        root.getAnimations({ subtree: true }).forEach((a) => (a.currentTime = at));
+      }),
+    );
+  });
+</script>
+<style>
+  .grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: center; }
+  .tx { display: flex; flex-direction: column; gap: 22px; }
+  .pills { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pill { cursor: pointer; background: var(--al-surface); animation: tb-pill 16s linear var(--delay) infinite; }
+  .pill i { width: 0; animation: tb-barra 16s linear var(--delay) infinite; }
+  .texts { display: grid; min-height: 130px; }
+  .texto { grid-area: 1 / 1; opacity: 0; animation: tb-ver 16s linear var(--delay) infinite; }
+  .h3 { font-size: 32px; }
+  .texts p { margin-top: 12px; }
+  .legend { display: flex; gap: 22px; font-size: 14px; color: var(--al-ink-muted); padding-top: 6px; }
+  .legend b { color: var(--al-ink); }
+  .stagebox { padding: 36px; border-radius: 20px; background: rgba(255,255,255,.8); border: 1px solid var(--al-line); box-shadow: 0 30px 60px rgba(29,35,39,.08); }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .f { font: 600 40px IBM Plex Sans, sans-serif; fill: #9aa1a7; }
+  .cfg { opacity: 0; animation: tb-ver 16s linear var(--delay) infinite; }
+  .hoja { animation: tb-abrir 16s cubic-bezier(.65,0,.35,1) var(--delay) infinite; }
+  .foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; font-family: var(--mono); font-size: 12px; color: var(--al-ink-faint); }
+  @keyframes tb-ver { 0% { opacity: 0; } 2%, 23% { opacity: 1; } 25%, 100% { opacity: 0; } }
+  @keyframes tb-pill { 0%, 24.9% { background: var(--al-ink); border-color: var(--al-ink); color: var(--al-surface); } 25%, 100% { background: var(--al-surface); border-color: var(--al-line-strong); color: var(--al-ink); } }
+  @keyframes tb-barra { 0% { width: 0; } 24.9% { width: 100%; } 25%, 100% { width: 0; } }
+  @keyframes tb-abrir { 0%, 5% { transform: none; } 11%, 19% { transform: scaleX(.6) skewY(var(--giro)); } 24%, 100% { transform: none; } }
+  /* Sin movimiento: solo la primera tipología. */
+  :global(.no-motion) .cfg:first-of-type, :global(.no-motion) .texto:first-child { opacity: 1; }
+  @media (max-width: 1024px) { .grid { grid-template-columns: 1fr; gap: 40px; } }
+  @media (max-width: 720px) { .stagebox { padding: 16px; } .foot span + span { display: none; } }
+</style>

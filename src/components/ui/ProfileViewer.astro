@@ -4,8 +4,8 @@ import { Image } from 'astro:assets';
 import { img } from '../../data/images';
 interface Perfil { code: string; name: string; dims: string; serie?: { id: string; corto: string }; [k: string]: unknown }
 interface Color { id: string; nombre: string; color: string; params?: unknown }
-interface Props { perfiles: Perfil[]; colores: Color[]; texto: string; amplio?: boolean }
-const { perfiles, colores, texto, amplio = false } = Astro.props;
+interface Props { perfiles: Perfil[]; colores: Color[]; texto: string; amplio?: boolean; fotoMadera?: boolean }
+const { perfiles, colores, texto, amplio = false, fotoMadera = true } = Astro.props;
 const primero = perfiles[0]!;
 ---
 <div class:list={['viewer', { amplio }]} data-viewer data-profiles={JSON.stringify(perfiles)}>
@@ -17,10 +17,12 @@ const primero = perfiles[0]!;
     </div>
     <span class="chipg" data-hint title="Arrastra para girar"><span aria-hidden="true">↔</span> Girar</span>
     <span class="real">Sección real del catálogo EDU · corte recto</span>
-    <div class="md">
-      <Image src={img('edu/maderacor-catalogo.jpg')} alt="Ventana corrediza Maderacor, foto del catálogo EDU Holding" />
-      <span>Maderacor · foto real del catálogo EDU</span>
-    </div>
+    {fotoMadera && (
+      <div class="md">
+        <Image src={img('edu/maderacor-catalogo.jpg')} alt="Ventana corrediza Maderacor, foto del catálogo EDU Holding" />
+        <span>Maderacor · foto real del catálogo EDU</span>
+      </div>
+    )}
   </div>
   <div class="panel">
     <div class="name" aria-live="polite">
@@ -78,7 +80,7 @@ const primero = perfiles[0]!;
       mark(swatches, b);
       viewer.setFinish(params(b));
       root.querySelector('[data-finish-name]')!.textContent = b.dataset.name!;
-      root.classList.toggle('wood', b.dataset.finish === 'maderacor');
+      root.classList.toggle('wood', b.dataset.finish === 'maderacor' && !!root.querySelector('.md'));
     };
     document.addEventListener('series:finish', onFinish);
     root.querySelectorAll<HTMLButtonElement>('[data-turn]').forEach((b) => b.addEventListener('click', () => viewer.turn(Number(b.dataset.turn))));

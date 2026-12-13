@@ -25,7 +25,7 @@ const secciones = [
   d.ficha?.tipologias && 'tipologias',
   d.perfiles.length > 0 && 'perfiles',
   d.acabados.length > 0 && 'acabados',
-  d.formulas && 'cortes',
+  d.ficha?.calculadora && d.formulas && 'cortes',
   d.comparar && 'comparar',
   d.faq.length > 0 && 'dudas',
   'cotiza',
@@ -38,7 +38,7 @@ const n = (id: string) => String(secciones.indexOf(id) + 1).padStart(2, '0');
   thread={{ top: 900, bottom: 560 }}
 >
   <SeriesHero serie={serie} />
-  {secciones.includes('tipologias') && <Typologies n={n('tipologias')} />}
+  {secciones.includes('tipologias') && <Typologies n={n('tipologias')} serie={serie} />}
   {secciones.includes('perfiles') && <Profiles n={n('perfiles')} serie={serie} />}
   {secciones.includes('acabados') && <Finishes n={n('acabados')} serie={serie} />}
   {secciones.includes('cortes') && <Calculator n={n('cortes')} serie={serie} />}

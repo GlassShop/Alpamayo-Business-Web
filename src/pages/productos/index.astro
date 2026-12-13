@@ -23,8 +23,8 @@ const marcas = ['Todas', 'Euro', 'Hermeti-K', 'Maderacor', 'Otras'].map((m) => (
   n: m === 'Todas' ? series.length : series.filter((s) => marcaDe(s.data.marca) === m).length,
 }));
 const colores = Object.entries(acabados);
-/** Series que tienen la sección del catálogo para verla en 3D. */
-const con3d = series.filter((s) => s.data.perfiles3d);
+/** El visor de Productos muestra la VT-62; cada serie tiene el suyo en su ficha. */
+const con3d = series.filter((s) => s.id === 'vt-62' && s.data.perfiles3d);
 const perfiles3d = con3d.flatMap((s) => s.data.perfiles3d!.map((p) => ({ ...p, serie: { id: s.id, corto: s.data.corto } })));
 const colores3d = (con3d[0]?.data.acabados ?? []).map((id) => ({ id, ...acabados[id]!, params: con3d[0]!.data.acabados3d?.[id] }));
 const altVidrio: Record<string, string> = {

@@ -2,11 +2,11 @@
 /** Ventana corrediza dibujada en CSS; con Maderacor muestra la foto real del catálogo. */
 import { Image } from 'astro:assets';
 import { img } from '../../data/images';
-interface Props { color: string; nombre: string; caption: string }
-const { color, nombre, caption } = Astro.props;
+interface Props { color: string; nombre: string; caption: string; modelo?: string }
+const { color, nombre, caption, modelo = 'VT-62' } = Astro.props;
 const vista = img('obras/varias/vista-huaraz.jpg');
 ---
-<div class="wscene" role="img" aria-label={`Ventana corrediza VT-62 en ${nombre}`} data-loop style={`--prof:${color};--view:url(${vista.src})`}>
+<div class="wscene" role="img" aria-label={`Ventana corrediza ${modelo} en ${nombre}`} data-loop style={`--prof:${color};--view:url(${vista.src})`}>
   <div class="wlight"></div>
   <div class="wreveal">
     <div class="wf prof">

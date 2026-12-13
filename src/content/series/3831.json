@@ -1,7 +1,732 @@
 {
-  "marca": "Euro", "nombre": "Serie 3831", "corto": "3831", "uso": "Ventana proyectante económica", "tipo": "ventana", "abre": "proyectante", "orden": 4,
+  "marca": "Euro",
+  "nombre": "Serie 3831",
+  "corto": "3831",
+  "uso": "Ventana proyectante económica",
+  "tipo": "ventana",
+  "abre": "proyectante",
+  "orden": 4,
   "resumen": "Ventana proyectante económica de la línea Euro.",
   "paraQue": "Ventana proyectante económica de la línea Euro.",
-  "acabados": ["euro-mate","negro-mate","euro-white","euro-black"],
-  "pdf": { "desde": 16, "hasta": 17 }
+  "acabados": [
+    "negro-mate",
+    "euro-black",
+    "maderacor"
+  ],
+  "pdf": {
+    "desde": 16,
+    "hasta": 17
+  },
+  "ficha": {
+    "etiqueta": "Proyectante económica",
+    "subtitulo": "Ventana proyectante.",
+    "perfilPortada": "173",
+    "texto": "Ventana que abre hacia afuera desde la parte baja. Es la proyectante de entrada de la línea Euro.",
+    "claves": [
+      {
+        "valor": "38 mm",
+        "texto": "ancho del marco"
+      },
+      {
+        "valor": "6 mm",
+        "texto": "vidrio"
+      },
+      {
+        "valor": "6",
+        "texto": "perfiles en catálogo"
+      }
+    ],
+    "tipologias": false,
+    "corte45": false
+  },
+  "perfiles": [
+    {
+      "codigo": "173",
+      "nombre": "Marco",
+      "ancho": 38,
+      "alto": 31,
+      "imagen": "series/3831/perfil-173.png"
+    },
+    {
+      "codigo": "172",
+      "nombre": "Marco",
+      "ancho": 38,
+      "alto": 31,
+      "imagen": "series/3831/perfil-172.png"
+    },
+    {
+      "codigo": "416",
+      "nombre": "Nave",
+      "ancho": 38,
+      "alto": 37.8,
+      "imagen": "series/3831/perfil-416.png"
+    },
+    {
+      "codigo": "176",
+      "nombre": "Marco nave",
+      "ancho": 38,
+      "alto": 46.4,
+      "imagen": "series/3831/perfil-176.png"
+    },
+    {
+      "codigo": "177",
+      "nombre": "Junquillo",
+      "ancho": 29.6,
+      "alto": 17.6,
+      "imagen": "series/3831/perfil-177.png"
+    },
+    {
+      "codigo": "292",
+      "nombre": "Divisor",
+      "ancho": 38,
+      "alto": 48,
+      "imagen": "series/3831/perfil-292.png"
+    }
+  ],
+  "perfiles3d": [
+    {
+      "code": "173",
+      "name": "Marco",
+      "dims": "38 × 31 mm",
+      "w": 38,
+      "h": 31.08,
+      "len": 240,
+      "sign": 1,
+      "polys": [
+        [
+          [
+            2.28,
+            0
+          ],
+          [
+            3.11,
+            0.61
+          ],
+          [
+            2.98,
+            0.96
+          ],
+          [
+            3.11,
+            2.06
+          ],
+          [
+            2.76,
+            2.32
+          ],
+          [
+            2.32,
+            2.32
+          ],
+          [
+            1.97,
+            1.93
+          ],
+          [
+            1.93,
+            1.14
+          ],
+          [
+            1.31,
+            1.09
+          ],
+          [
+            1.05,
+            1.36
+          ],
+          [
+            1.05,
+            2.28
+          ],
+          [
+            0.92,
+            2.36
+          ],
+          [
+            1.05,
+            4.25
+          ],
+          [
+            0.88,
+            4.6
+          ],
+          [
+            1.05,
+            4.77
+          ],
+          [
+            1.09,
+            5.78
+          ],
+          [
+            1.88,
+            5.78
+          ],
+          [
+            1.93,
+            5.12
+          ],
+          [
+            2.36,
+            4.6
+          ],
+          [
+            2.76,
+            4.6
+          ],
+          [
+            3.11,
+            4.95
+          ],
+          [
+            2.98,
+            5.38
+          ],
+          [
+            3.11,
+            6.3
+          ],
+          [
+            2.5,
+            6.87
+          ],
+          [
+            1.53,
+            6.87
+          ],
+          [
+            1.23,
+            7.18
+          ],
+          [
+            1.23,
+            17.86
+          ],
+          [
+            1.4,
+            18.08
+          ],
+          [
+            7.14,
+            18.12
+          ],
+          [
+            7.35,
+            17.86
+          ],
+          [
+            7.35,
+            15.37
+          ],
+          [
+            7.53,
+            15.19
+          ],
+          [
+            10.16,
+            15.15
+          ],
+          [
+            10.51,
+            15.5
+          ],
+          [
+            10.51,
+            16.15
+          ],
+          [
+            10.2,
+            16.5
+          ],
+          [
+            8.58,
+            16.64
+          ],
+          [
+            8.58,
+            16.99
+          ],
+          [
+            8.76,
+            17.07
+          ],
+          [
+            8.67,
+            17.73
+          ],
+          [
+            10.11,
+            18.08
+          ],
+          [
+            13.48,
+            17.95
+          ],
+          [
+            13.53,
+            18.12
+          ],
+          [
+            36.77,
+            18.12
+          ],
+          [
+            36.82,
+            16.59
+          ],
+          [
+            35.07,
+            16.68
+          ],
+          [
+            34.54,
+            16.02
+          ],
+          [
+            34.54,
+            15.19
+          ],
+          [
+            35.94,
+            15.1
+          ],
+          [
+            36.25,
+            14.84
+          ],
+          [
+            36.86,
+            15.1
+          ],
+          [
+            37.87,
+            14.97
+          ],
+          [
+            38,
+            15.32
+          ],
+          [
+            37.87,
+            15.76
+          ],
+          [
+            37.87,
+            29.42
+          ],
+          [
+            38,
+            30.91
+          ],
+          [
+            37.82,
+            31.08
+          ],
+          [
+            36.25,
+            31.08
+          ],
+          [
+            35.77,
+            30.69
+          ],
+          [
+            35.77,
+            30.25
+          ],
+          [
+            35.99,
+            29.9
+          ],
+          [
+            36.56,
+            29.86
+          ],
+          [
+            36.82,
+            29.59
+          ],
+          [
+            36.82,
+            19.44
+          ],
+          [
+            36.69,
+            19.35
+          ],
+          [
+            28.06,
+            19.35
+          ],
+          [
+            27.97,
+            19.18
+          ],
+          [
+            27.67,
+            19.35
+          ],
+          [
+            10.24,
+            19.35
+          ],
+          [
+            10.11,
+            19.18
+          ],
+          [
+            9.81,
+            19.35
+          ],
+          [
+            1.4,
+            19.35
+          ],
+          [
+            1.23,
+            19.53
+          ],
+          [
+            1.23,
+            29.64
+          ],
+          [
+            2.1,
+            30.08
+          ],
+          [
+            2.1,
+            30.73
+          ],
+          [
+            1.62,
+            31.08
+          ],
+          [
+            0.22,
+            31.08
+          ],
+          [
+            0,
+            30.86
+          ],
+          [
+            0,
+            18.47
+          ],
+          [
+            0.18,
+            18.34
+          ],
+          [
+            0,
+            18.04
+          ],
+          [
+            0,
+            0.26
+          ],
+          [
+            0.22,
+            0.04
+          ]
+        ]
+      ]
+    },
+    {
+      "code": "416",
+      "name": "Nave",
+      "dims": "38 × 37,8 mm",
+      "w": 38,
+      "h": 37.87,
+      "len": 240,
+      "sign": 1,
+      "polys": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            2.2,
+            0
+          ],
+          [
+            2.59,
+            0.53
+          ],
+          [
+            2.95,
+            0.57
+          ],
+          [
+            2.95,
+            1.94
+          ],
+          [
+            2.68,
+            2.29
+          ],
+          [
+            2.11,
+            2.29
+          ],
+          [
+            1.89,
+            2.07
+          ],
+          [
+            1.85,
+            1.28
+          ],
+          [
+            1.63,
+            1.06
+          ],
+          [
+            1.19,
+            1.06
+          ],
+          [
+            1.01,
+            1.28
+          ],
+          [
+            1.01,
+            2.29
+          ],
+          [
+            0.84,
+            2.46
+          ],
+          [
+            1.01,
+            2.68
+          ],
+          [
+            1.01,
+            4.22
+          ],
+          [
+            0.79,
+            4.44
+          ],
+          [
+            1.01,
+            4.79
+          ],
+          [
+            1.01,
+            5.81
+          ],
+          [
+            1.23,
+            6.03
+          ],
+          [
+            1.85,
+            5.85
+          ],
+          [
+            1.89,
+            5.01
+          ],
+          [
+            2.07,
+            4.79
+          ],
+          [
+            2.64,
+            4.79
+          ],
+          [
+            2.95,
+            5.01
+          ],
+          [
+            2.95,
+            6.33
+          ],
+          [
+            2.2,
+            7.08
+          ],
+          [
+            1.23,
+            7.08
+          ],
+          [
+            1.01,
+            7.3
+          ],
+          [
+            1.01,
+            17.86
+          ],
+          [
+            1.28,
+            18.16
+          ],
+          [
+            36.55,
+            18.16
+          ],
+          [
+            36.77,
+            17.86
+          ],
+          [
+            36.77,
+            15.75
+          ],
+          [
+            36.99,
+            15.53
+          ],
+          [
+            37.34,
+            15.66
+          ],
+          [
+            37.82,
+            15.53
+          ],
+          [
+            38,
+            15.75
+          ],
+          [
+            38,
+            28.41
+          ],
+          [
+            38,
+            37.74
+          ],
+          [
+            37.87,
+            37.87
+          ],
+          [
+            0,
+            37.87
+          ]
+        ],
+        [
+          [
+            1.32,
+            19.4
+          ],
+          [
+            1.01,
+            19.7
+          ],
+          [
+            1.01,
+            36.42
+          ],
+          [
+            1.19,
+            36.64
+          ],
+          [
+            14.47,
+            36.72
+          ],
+          [
+            14.56,
+            36.94
+          ],
+          [
+            27.58,
+            36.94
+          ],
+          [
+            27.66,
+            36.72
+          ],
+          [
+            36.24,
+            36.72
+          ],
+          [
+            36.77,
+            36.5
+          ],
+          [
+            36.77,
+            19.62
+          ],
+          [
+            36.46,
+            19.4
+          ]
+        ]
+      ]
+    }
+  ],
+  "acabados3d": {
+    "negro-mate": {
+      "rgb": [
+        44,
+        47,
+        50
+      ],
+      "gloss": 16,
+      "spec": 0.16
+    },
+    "euro-black": {
+      "rgb": [
+        24,
+        26,
+        28
+      ],
+      "gloss": 60,
+      "spec": 0.38
+    },
+    "maderacor": {
+      "rgb": [
+        128,
+        84,
+        50
+      ],
+      "gloss": 8,
+      "spec": 0.04,
+      "wood": true
+    }
+  },
+  "faq": [
+    {
+      "p": "¿Cómo abre?",
+      "r": "Es proyectante: la nave se empuja hacia afuera desde abajo, con manija."
+    },
+    {
+      "p": "¿En qué colores viene?",
+      "r": "En negro mate, euro black y Maderacor, según el catálogo del fabricante."
+    },
+    {
+      "p": "¿Cómo la cotizo?",
+      "r": "Mándanos por WhatsApp las medidas del vano, cuántos paños quieres y el color. Te respondemos en menos de 24 horas con precio y plazo."
+    }
+  ],
+  "comparar": {
+    "titulo": "3831 o Serie 42.",
+    "esta": {
+      "texto": "La proyectante económica, para baños, cocinas y paños pequeños.",
+      "puntos": [
+        "Marco de 38 mm",
+        "Vidrio de 6 mm",
+        "Tres acabados"
+      ]
+    },
+    "otra": {
+      "serie": "42",
+      "texto": "Proyectante con perfiles más robustos y junquillo para vidrio insulado.",
+      "puntos": [
+        "Marco de 42,2 mm",
+        "Admite insulado",
+        "Más colores"
+      ]
+    }
+  }
 }

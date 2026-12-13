@@ -1,7 +1,54 @@
 {
-  "marca": "Maderacor", "nombre": "Perfiles Maderacor", "corto": "Maderacor", "uso": "Perfiles tacto madera", "tipo": "perfiles", "abre": "fija", "orden": 10,
+  "marca": "Maderacor",
+  "nombre": "Perfiles Maderacor",
+  "corto": "Maderacor",
+  "uso": "Perfiles tacto madera",
+  "tipo": "perfiles",
+  "abre": "fija",
+  "orden": 10,
   "resumen": "Perfiles de aluminio con acabado de tacto madera, en pintura electrostática.",
   "paraQue": "Perfiles de aluminio con acabado de tacto madera, en pintura electrostática.",
-  "acabados": ["maderacor"],
-  "pdf": { "desde": 33, "hasta": 36 }
+  "acabados": [
+    "maderacor"
+  ],
+  "pdf": {
+    "desde": 33,
+    "hasta": 36
+  },
+  "ficha": {
+    "etiqueta": "Aluminio tacto madera",
+    "subtitulo": "Perfiles tacto madera.",
+    "foto": "edu/maderacor-pergola.jpg",
+    "texto": "Aluminio con acabado de tacto madera en pintura electrostática, en tonos Caoba y Duna, con versiones para luz LED.",
+    "claves": [
+      {
+        "valor": "Caoba · Duna",
+        "texto": "tonos del catálogo"
+      },
+      {
+        "valor": "LED",
+        "texto": "versión con canal de luz"
+      },
+      {
+        "valor": "10 años",
+        "texto": "en el mercado"
+      }
+    ],
+    "tipologias": false,
+    "corte45": false
+  },
+  "faq": [
+    {
+      "p": "¿Qué tonos hay?",
+      "r": "El catálogo muestra Caoba y Duna, cada uno también en versión LED."
+    },
+    {
+      "p": "¿Para qué se usa?",
+      "r": "Ventanas, pérgolas, celosías, fachadas y revestimientos interiores, como en las fotos del catálogo."
+    },
+    {
+      "p": "¿Cómo la cotizo?",
+      "r": "Mándanos por WhatsApp las medidas, el uso (por ejemplo pérgola o ventana) y el color. Te respondemos en menos de 24 horas con precio y plazo."
+    }
+  ]
 }

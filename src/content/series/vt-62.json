@@ -147,7 +147,7 @@
     "foto": "edu/vt62-catalogo.jpg",
     "perfilPortada": "6003",
     "tipologias": true,
-    "corte45": true
+    "corte45": true, "calculadora": true
   },
   "perfiles3d": [
     {

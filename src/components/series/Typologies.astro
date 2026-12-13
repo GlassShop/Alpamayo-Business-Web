@@ -1,8 +1,12 @@
 ---
+import type { CollectionEntry } from 'astro:content';
 import Art from './art/Typologies.astro';
+import Batientes from './TypologiesBatiente.astro';
 import ThreadNode from '../ui/ThreadNode.astro';
-interface Props { n: string }
-const { n } = Astro.props;
+interface Props { n: string; serie: CollectionEntry<'series'> }
+const { n, serie } = Astro.props;
+const batiente = serie.data.abre === 'batiente';
+const corte45 = serie.data.ficha?.corte45;
 const tipos = [
   { id: 'C/C', anim: ['tq23', 'tq24', 'tq20'], t: 'Dos hojas corredizas', d: 'Las dos hojas se abren. La más común en dormitorios y salas.' },
   { id: 'F/C', anim: ['tq25', 'tq26', 'tq21'], t: 'Un fijo y una corrediza', d: 'Una hoja fija y otra que corre. Más hermética y económica.' },
@@ -13,6 +17,7 @@ const ciclo = (name: string) => `animation:${name} 15s linear infinite`;
 <section class="sec">
   <ThreadNode n={n} label="Tipologías" />
   <div class="wrap">
+    {batiente ? <Batientes /> : (
     <div class="grid" data-types data-loop>
       <div class="tx">
         <p class="eyebrow">Tipologías</p>
@@ -27,9 +32,10 @@ const ciclo = (name: string) => `animation:${name} 15s linear infinite`;
       </div>
       <div class="stagebox">
         <Art />
-        <div class="foot"><span>Vista interior · se arma sola, una tipología tras otra</span><span>Corte 45°</span></div>
+        <div class="foot"><span>Vista interior · se arma sola, una tipología tras otra</span>{corte45 && <span>Corte 45°</span>}</div>
       </div>
     </div>
+    )}
   </div>
 </section>
 <script>

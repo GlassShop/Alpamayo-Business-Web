@@ -1,34 +1,1028 @@
 {
-  "marca": "Euro", "nombre": "Serie Básica 20", "corto": "20", "uso": "Ventana corrediza", "tipo": "ventana",
-  "abre": "corrediza", "orden": 1,
+  "marca": "Euro",
+  "nombre": "Serie Básica 20",
+  "corto": "20",
+  "uso": "Ventana corrediza",
+  "tipo": "ventana",
+  "abre": "corrediza",
+  "orden": 1,
   "resumen": "La ventana corrediza económica de la línea Euro: doble riel, vidrio de 4 mm.",
   "paraQue": "Ventanas corredizas de dos hojas en viviendas y obras donde se busca una solución sencilla y de buen precio.",
   "cuandoConviene": "Serie 20 para ventanas económicas; VT-62 cuando se necesita aislamiento térmico y acústico.",
   "vidrio": "Vidrio de 4 mm con burlete p/4 mm. También se usa vidrio de 5,5 y 6 mm con burlete p/6 mm.",
-  "datos": ["Ventana corrediza de doble riel", "Solo ventana: no se usa para mamparas", "Perfiles anodizados o con pintura electrostática"],
-  "acabados": ["euro-mate", "negro-mate", "euro-white", "euro-black"],
+  "datos": [
+    "Ventana corrediza de doble riel",
+    "Solo ventana: no se usa para mamparas",
+    "Perfiles anodizados o con pintura electrostática"
+  ],
+  "acabados": [
+    "euro-mate",
+    "negro-mate",
+    "euro-white",
+    "euro-black"
+  ],
   "perfiles": [
-    { "codigo": "2001", "nombre": "Doble riel superior", "ancho": 61, "alto": 22 },
-    { "codigo": "2002", "nombre": "Doble riel inferior", "ancho": 61, "alto": 19 },
-    { "codigo": "2004", "nombre": "Zócalo superior de hoja", "ancho": 17, "alto": 38 },
-    { "codigo": "2005", "nombre": "Zócalo inferior de hoja", "ancho": 17, "alto": 48 },
-    { "codigo": "2010", "nombre": "Parante de hoja", "ancho": 20, "alto": 44 },
-    { "codigo": "2011", "nombre": "Traslapo", "ancho": 26.4, "alto": 27 },
-    { "codigo": "2009", "nombre": "Jamba", "ancho": 63, "alto": 18.2 },
-    { "codigo": "2021", "nombre": "Adaptador de hoja", "ancho": 30.4, "alto": 20.8 }
+    {
+      "codigo": "2001",
+      "nombre": "Doble riel superior",
+      "ancho": 61,
+      "alto": 22,
+      "imagen": "series/20/perfil-2001.png"
+    },
+    {
+      "codigo": "2002",
+      "nombre": "Doble riel inferior",
+      "ancho": 61,
+      "alto": 19,
+      "imagen": "series/20/perfil-2002.png"
+    },
+    {
+      "codigo": "2004",
+      "nombre": "Cabezal de hoja",
+      "ancho": 17,
+      "alto": 38,
+      "imagen": "series/20/perfil-2004.png"
+    },
+    {
+      "codigo": "2005",
+      "nombre": "Zócalo de hoja",
+      "ancho": 17,
+      "alto": 48,
+      "imagen": "series/20/perfil-2005.png"
+    },
+    {
+      "codigo": "2010",
+      "nombre": "Parante de hoja",
+      "ancho": 20,
+      "alto": 44,
+      "imagen": "series/20/perfil-2010.png"
+    },
+    {
+      "codigo": "2011",
+      "nombre": "Traslapo",
+      "ancho": 26.4,
+      "alto": 27,
+      "imagen": "series/20/perfil-2011.png"
+    },
+    {
+      "codigo": "2009",
+      "nombre": "Jamba",
+      "ancho": 63,
+      "alto": 18.2,
+      "imagen": "series/20/perfil-2009.png"
+    },
+    {
+      "codigo": "2021",
+      "nombre": "Adaptador de hoja",
+      "ancho": 30.4,
+      "alto": 20.8,
+      "imagen": "series/20/perfil-2021.png"
+    }
   ],
   "formulas": {
     "piezas": [
-      { "pieza": "2001 Riel superior", "cant": 1, "largo": "B-12" },
-      { "pieza": "2002 Riel inferior", "cant": 1, "largo": "B-12" },
-      { "pieza": "2009 Jamba", "cant": 2, "largo": "A" },
-      { "pieza": "2004 Zócalo superior de hoja", "cant": 2, "largo": "B/2-1" },
-      { "pieza": "2005 Zócalo inferior de hoja", "cant": 2, "largo": "B/2-2" },
-      { "pieza": "2010 Parante de hoja", "cant": 2, "largo": "A-28" },
-      { "pieza": "2011 Traslapo", "cant": 2, "largo": "A-28" }
+      {
+        "pieza": "2001 Riel superior",
+        "cant": 1,
+        "largo": "B-12"
+      },
+      {
+        "pieza": "2002 Riel inferior",
+        "cant": 1,
+        "largo": "B-12"
+      },
+      {
+        "pieza": "2009 Jamba",
+        "cant": 2,
+        "largo": "A"
+      },
+      {
+        "pieza": "2004 Zócalo superior de hoja",
+        "cant": 2,
+        "largo": "B/2-1"
+      },
+      {
+        "pieza": "2005 Zócalo inferior de hoja",
+        "cant": 2,
+        "largo": "B/2-2"
+      },
+      {
+        "pieza": "2010 Parante de hoja",
+        "cant": 2,
+        "largo": "A-28"
+      },
+      {
+        "pieza": "2011 Traslapo",
+        "cant": 2,
+        "largo": "A-28"
+      }
     ],
-    "vidrio": { "cant": 2, "ancho": "B/2-53", "alto": "A-102", "nota": "Vidrio de 4 mm" }
+    "vidrio": {
+      "cant": 2,
+      "ancho": "B/2-53",
+      "alto": "A-102",
+      "nota": "Vidrio de 4 mm"
+    }
   },
-  "pdf": { "desde": 10, "hasta": 11 },
-  "faq": [{ "p": "¿Cuántas hojas lleva?", "r": "La calculadora usa el caso del plano: dos hojas corredizas. Para más hojas o hojas fijas, cotiza con nosotros y te armamos el cálculo." }]
+  "pdf": {
+    "desde": 10,
+    "hasta": 11
+  },
+  "faq": [
+    {
+      "p": "¿Qué vidrio lleva?",
+      "r": "Vidrio de 4 mm con burlete para 4 mm. También admite 5,5 y 6 mm con burlete para 6 mm."
+    },
+    {
+      "p": "¿Sirve para mampara?",
+      "r": "No. La Serie 20 es solo para ventana; para mamparas usamos la Serie 25 o la MP-80."
+    },
+    {
+      "p": "¿En qué colores viene?",
+      "r": "En euro mate, negro mate, euro white y euro black, según el catálogo del fabricante."
+    },
+    {
+      "p": "¿Cómo la cotizo?",
+      "r": "Mándanos por WhatsApp las medidas del vano, la tipología (por ejemplo C/C) y el color. Te respondemos en menos de 24 horas con precio y plazo."
+    }
+  ],
+  "ficha": {
+    "etiqueta": "Serie económica",
+    "subtitulo": "Ventana corredera.",
+    "perfilPortada": "2005",
+    "tipologias": true,
+    "texto": "La ventana corrediza de la línea Euro: doble riel, hojas sobre garruchas y cierre automático.",
+    "claves": [
+      {
+        "valor": "4 mm",
+        "texto": "vidrio base"
+      },
+      {
+        "valor": "5,5 y 6 mm",
+        "texto": "con burlete p/6"
+      },
+      {
+        "valor": "8",
+        "texto": "perfiles en catálogo"
+      }
+    ],
+    "corte45": false
+  },
+  "perfiles3d": [
+    {
+      "code": "2005",
+      "name": "Zócalo de hoja",
+      "dims": "17 × 48 mm",
+      "w": 17,
+      "h": 39.4,
+      "len": 190,
+      "sign": 1,
+      "polys": [
+        [
+          [
+            0.21,
+            0
+          ],
+          [
+            4.97,
+            0
+          ],
+          [
+            5.18,
+            0.21
+          ],
+          [
+            5.18,
+            0.98
+          ],
+          [
+            4.97,
+            1.2
+          ],
+          [
+            1.58,
+            1.2
+          ],
+          [
+            1.41,
+            1.37
+          ],
+          [
+            1.46,
+            11.43
+          ],
+          [
+            8.31,
+            11.52
+          ],
+          [
+            15.46,
+            11.43
+          ],
+          [
+            15.63,
+            11.09
+          ],
+          [
+            15.63,
+            1.5
+          ],
+          [
+            15.42,
+            1.2
+          ],
+          [
+            11.9,
+            1.2
+          ],
+          [
+            11.69,
+            0.98
+          ],
+          [
+            11.69,
+            0.21
+          ],
+          [
+            11.9,
+            0
+          ],
+          [
+            16.61,
+            0
+          ],
+          [
+            16.7,
+            0.17
+          ],
+          [
+            16.96,
+            0.04
+          ],
+          [
+            16.83,
+            0.21
+          ],
+          [
+            16.83,
+            38.41
+          ],
+          [
+            17,
+            38.92
+          ],
+          [
+            16.83,
+            39.01
+          ],
+          [
+            16.83,
+            39.4
+          ],
+          [
+            16.66,
+            39.4
+          ],
+          [
+            16.61,
+            39.27
+          ],
+          [
+            15.67,
+            39.27
+          ],
+          [
+            15.5,
+            38.92
+          ],
+          [
+            13.7,
+            38.92
+          ],
+          [
+            13.57,
+            38.8
+          ],
+          [
+            13.62,
+            36.53
+          ],
+          [
+            14.52,
+            36.57
+          ],
+          [
+            14.6,
+            37.38
+          ],
+          [
+            14.86,
+            37.73
+          ],
+          [
+            15.37,
+            37.73
+          ],
+          [
+            15.63,
+            37.34
+          ],
+          [
+            15.59,
+            32.93
+          ],
+          [
+            15.37,
+            32.54
+          ],
+          [
+            14.86,
+            32.54
+          ],
+          [
+            14.6,
+            32.84
+          ],
+          [
+            14.56,
+            33.7
+          ],
+          [
+            13.62,
+            33.74
+          ],
+          [
+            13.53,
+            31.86
+          ],
+          [
+            13.62,
+            31.39
+          ],
+          [
+            15.42,
+            31.52
+          ],
+          [
+            15.63,
+            31.13
+          ],
+          [
+            15.63,
+            23.38
+          ],
+          [
+            15.63,
+            12.97
+          ],
+          [
+            15.42,
+            12.68
+          ],
+          [
+            11.22,
+            12.72
+          ],
+          [
+            11.48,
+            14.6
+          ],
+          [
+            11.13,
+            15.72
+          ],
+          [
+            10.41,
+            16.61
+          ],
+          [
+            9.76,
+            16.61
+          ],
+          [
+            9.46,
+            16.36
+          ],
+          [
+            9.46,
+            15.63
+          ],
+          [
+            9.98,
+            14.99
+          ],
+          [
+            10.11,
+            14.17
+          ],
+          [
+            9.98,
+            13.66
+          ],
+          [
+            9.25,
+            12.85
+          ],
+          [
+            8.82,
+            12.68
+          ],
+          [
+            8.09,
+            12.72
+          ],
+          [
+            7.41,
+            13.02
+          ],
+          [
+            7.07,
+            13.4
+          ],
+          [
+            6.77,
+            14.09
+          ],
+          [
+            6.81,
+            14.69
+          ],
+          [
+            7.54,
+            15.89
+          ],
+          [
+            7.54,
+            16.23
+          ],
+          [
+            7.19,
+            16.61
+          ],
+          [
+            6.42,
+            16.61
+          ],
+          [
+            5.74,
+            15.72
+          ],
+          [
+            5.4,
+            14.69
+          ],
+          [
+            5.48,
+            14.3
+          ],
+          [
+            5.35,
+            14.09
+          ],
+          [
+            5.52,
+            13.87
+          ],
+          [
+            5.52,
+            13.4
+          ],
+          [
+            5.74,
+            13.19
+          ],
+          [
+            5.65,
+            12.72
+          ],
+          [
+            1.46,
+            12.72
+          ],
+          [
+            1.41,
+            31.3
+          ],
+          [
+            1.63,
+            31.52
+          ],
+          [
+            3.3,
+            31.39
+          ],
+          [
+            3.47,
+            31.6
+          ],
+          [
+            3.51,
+            32.54
+          ],
+          [
+            3.47,
+            33.49
+          ],
+          [
+            3.25,
+            33.74
+          ],
+          [
+            2.36,
+            33.74
+          ],
+          [
+            2.23,
+            32.76
+          ],
+          [
+            1.97,
+            32.54
+          ],
+          [
+            1.46,
+            32.72
+          ],
+          [
+            1.41,
+            37.13
+          ],
+          [
+            1.54,
+            37.68
+          ],
+          [
+            2.01,
+            37.73
+          ],
+          [
+            2.27,
+            37.47
+          ],
+          [
+            2.36,
+            36.53
+          ],
+          [
+            3.25,
+            36.53
+          ],
+          [
+            3.47,
+            36.78
+          ],
+          [
+            3.51,
+            38.54
+          ],
+          [
+            3.25,
+            38.92
+          ],
+          [
+            1.5,
+            38.92
+          ],
+          [
+            1.37,
+            39.27
+          ],
+          [
+            0,
+            39.4
+          ],
+          [
+            0,
+            0.21
+          ]
+        ]
+      ]
+    },
+    {
+      "code": "2001",
+      "name": "Doble riel superior",
+      "dims": "61 × 22 mm",
+      "w": 61,
+      "h": 22.29,
+      "len": 240,
+      "sign": 1,
+      "polys": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0.88,
+            0.13
+          ],
+          [
+            1.18,
+            0.35
+          ],
+          [
+            1.4,
+            1.18
+          ],
+          [
+            29.58,
+            1.18
+          ],
+          [
+            29.84,
+            0.88
+          ],
+          [
+            29.89,
+            0.31
+          ],
+          [
+            30.15,
+            0.13
+          ],
+          [
+            30.76,
+            0.18
+          ],
+          [
+            31.07,
+            0.53
+          ],
+          [
+            31.25,
+            1.18
+          ],
+          [
+            59.46,
+            1.18
+          ],
+          [
+            59.73,
+            0.92
+          ],
+          [
+            59.77,
+            0.31
+          ],
+          [
+            60.08,
+            0.13
+          ],
+          [
+            60.69,
+            0.22
+          ],
+          [
+            61,
+            0.09
+          ],
+          [
+            60.87,
+            0.35
+          ],
+          [
+            60.96,
+            18.69
+          ],
+          [
+            60.39,
+            19.09
+          ],
+          [
+            59.73,
+            18.74
+          ],
+          [
+            59.73,
+            2.5
+          ],
+          [
+            59.51,
+            2.28
+          ],
+          [
+            43.05,
+            2.33
+          ],
+          [
+            43.01,
+            15.84
+          ],
+          [
+            43.71,
+            16.68
+          ],
+          [
+            43.75,
+            17.2
+          ],
+          [
+            43.71,
+            17.69
+          ],
+          [
+            43.18,
+            18.61
+          ],
+          [
+            43.18,
+            19.44
+          ],
+          [
+            43.67,
+            20.19
+          ],
+          [
+            44.24,
+            20.54
+          ],
+          [
+            44.94,
+            20.67
+          ],
+          [
+            45.99,
+            20.19
+          ],
+          [
+            46.56,
+            19.31
+          ],
+          [
+            46.56,
+            18.61
+          ],
+          [
+            45.86,
+            17.29
+          ],
+          [
+            45.99,
+            16.54
+          ],
+          [
+            46.87,
+            15.97
+          ],
+          [
+            47.48,
+            15.97
+          ],
+          [
+            47.79,
+            16.15
+          ],
+          [
+            48.14,
+            16.72
+          ],
+          [
+            48.23,
+            20.14
+          ],
+          [
+            48.14,
+            21.42
+          ],
+          [
+            46.12,
+            21.99
+          ],
+          [
+            46.25,
+            22.29
+          ],
+          [
+            44.37,
+            22.29
+          ],
+          [
+            42.96,
+            21.81
+          ],
+          [
+            41.56,
+            21.37
+          ],
+          [
+            41.6,
+            2.5
+          ],
+          [
+            41.38,
+            2.24
+          ],
+          [
+            19.53,
+            2.28
+          ],
+          [
+            19.31,
+            2.55
+          ],
+          [
+            19.35,
+            21.37
+          ],
+          [
+            16.33,
+            22.29
+          ],
+          [
+            15.62,
+            22.29
+          ],
+          [
+            12.59,
+            21.37
+          ],
+          [
+            12.55,
+            18.12
+          ],
+          [
+            12.81,
+            16.54
+          ],
+          [
+            13.38,
+            16.02
+          ],
+          [
+            14.09,
+            15.97
+          ],
+          [
+            14.53,
+            16.19
+          ],
+          [
+            14.92,
+            16.94
+          ],
+          [
+            14.92,
+            17.6
+          ],
+          [
+            14.39,
+            18.61
+          ],
+          [
+            14.39,
+            19.4
+          ],
+          [
+            14.83,
+            20.14
+          ],
+          [
+            15.4,
+            20.54
+          ],
+          [
+            15.97,
+            20.67
+          ],
+          [
+            16.54,
+            20.54
+          ],
+          [
+            17.2,
+            20.14
+          ],
+          [
+            17.51,
+            19.35
+          ],
+          [
+            17.73,
+            19.22
+          ],
+          [
+            17.55,
+            18.21
+          ],
+          [
+            17.03,
+            17.38
+          ],
+          [
+            17.03,
+            16.81
+          ],
+          [
+            17.91,
+            15.84
+          ],
+          [
+            17.86,
+            2.46
+          ],
+          [
+            17.6,
+            2.24
+          ],
+          [
+            1.32,
+            2.28
+          ],
+          [
+            1.23,
+            8.6
+          ],
+          [
+            1.1,
+            8.73
+          ],
+          [
+            1.27,
+            9
+          ],
+          [
+            1.23,
+            18.69
+          ],
+          [
+            1.01,
+            18.96
+          ],
+          [
+            0.39,
+            19.09
+          ],
+          [
+            0,
+            18.69
+          ],
+          [
+            0,
+            0.31
+          ],
+          [
+            0.13,
+            0.26
+          ]
+        ]
+      ]
+    }
+  ],
+  "acabados3d": {
+    "euro-mate": {
+      "rgb": [
+        178,
+        180,
+        183
+      ],
+      "gloss": 34,
+      "spec": 0.55
+    },
+    "negro-mate": {
+      "rgb": [
+        44,
+        47,
+        50
+      ],
+      "gloss": 16,
+      "spec": 0.16
+    },
+    "euro-white": {
+      "rgb": [
+        236,
+        236,
+        232
+      ],
+      "gloss": 40,
+      "spec": 0.22
+    },
+    "euro-black": {
+      "rgb": [
+        24,
+        26,
+        28
+      ],
+      "gloss": 60,
+      "spec": 0.38
+    }
+  },
+  "comparar": {
+    "titulo": "Serie 20 o VT-62.",
+    "esta": {
+      "texto": "La ventana corrediza Euro, la opción estándar para la mayoría de vanos. Buena relación entre precio y acabado.",
+      "puntos": [
+        "Ventana corrediza clásica",
+        "Vidrio de 4 a 6 mm",
+        "Acabados anodizados y pintados"
+      ]
+    },
+    "otra": {
+      "serie": "vt-62",
+      "texto": "Serie europea termoacústica, para cuando quieras aislar frío y ruido o usar vidrio insulado.",
+      "puntos": [
+        "Corte a 45° y cantos redondeados",
+        "Laminado o insulado hasta 25 mm"
+      ]
+    }
+  }
 }

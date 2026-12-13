@@ -1,6 +1,26 @@
 {
-  "marca": "Por confirmar", "nombre": "Serie VLP46", "corto": "VLP46", "uso": "Ventana batiente u oscilobatiente", "tipo": "ventana", "abre": "batiente", "orden": 11,
+  "marca": "Por confirmar",
+  "nombre": "Serie VLP46",
+  "corto": "VLP46",
+  "uso": "Ventana batiente u oscilobatiente",
+  "tipo": "ventana",
+  "abre": "batiente",
+  "orden": 11,
   "resumen": "Ventana practicable: batiente, oscilante u oscilobatiente, en versión normal (vidrio de 6 a 8 mm) o insulada (hasta 22 mm).",
   "paraQue": "Ventana practicable: batiente, oscilante u oscilobatiente, en versión normal (vidrio de 6 a 8 mm) o insulada (hasta 22 mm).",
-  "acabados": []
+  "acabados": [],
+  "faq": [
+    {
+      "p": "¿Cómo puede abrir?",
+      "r": "Batiente, oscilante u oscilobatiente."
+    },
+    {
+      "p": "¿Qué vidrio admite?",
+      "r": "La versión normal, de 6 a 8 mm; la versión insulada, hasta 22 mm."
+    },
+    {
+      "p": "¿Cómo la cotizo?",
+      "r": "Mándanos por WhatsApp las medidas del vano, el tipo de apertura y el color. Te respondemos en menos de 24 horas con precio y plazo."
+    }
+  ]
 }

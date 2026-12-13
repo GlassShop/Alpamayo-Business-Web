@@ -8,16 +8,17 @@ const { n, serie } = Astro.props;
 const d = serie.data;
 const colores = d.acabados.map((id) => ({ id, ...acabados[id]! }));
 const numeros = ['', 'Un color', 'Dos colores', 'Tres colores', 'Cuatro colores', 'Cinco colores', 'Seis colores'];
-/* La ventana dibujada es corrediza: solo acompaña a las series de ese tipo. */
-const corrediza = d.abre === 'corrediza' && d.tipo === 'ventana';
+/* La hoja dibujada es corrediza: solo acompaña a las series de ese tipo (ventana o mampara). */
+const corrediza = d.abre === 'corrediza';
+const medida = d.tipo === 'ventana' ? ' · 150 × 120 cm' : '';
 ---
 <section class="sec">
   <ThreadNode n={n} label="Acabados" />
   <div class:list={['wrap', 'grid', { sola: !corrediza }]} data-finishes>
-    {corrediza && <WindowScene color={colores[0]!.color} nombre={colores[0]!.nombre} caption={`${d.corto} · C/C · 150 × 120 cm`} />}
+    {corrediza && <WindowScene color={colores[0]!.color} nombre={colores[0]!.nombre} caption={`${d.corto} · C/C${medida}`} modelo={d.corto} />}
     <div class="tx">
       <p class="eyebrow">Acabados</p>
-      <h2 class="h2">{numeros[colores.length] ?? 'Colores'}. Elige el tuyo.</h2>
+      <h2 class="h2">{colores.length === 1 ? 'Un solo acabado.' : `${numeros[colores.length] ?? 'Colores'}. Elige el tuyo.`}</h2>
       <div class="list" role="group" aria-label="Acabado">
         {colores.map((c, i) => (
           <button type="button" class:list={['colbtn', { on: i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'} data-col={c.id} data-color={c.color} data-name={c.nombre}>
@@ -51,6 +52,7 @@ const corrediza = d.abre === 'corrediza' && d.tipo === 'ventana';
 <style>
   .grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
   .grid.sola { grid-template-columns: 1fr; }
+  .sola .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
   .tx { display: flex; flex-direction: column; gap: 22px; }
   .list { display: flex; flex-direction: column; gap: 8px; }
   .colbtn:focus-visible { outline: 2px solid var(--al-ink); }
