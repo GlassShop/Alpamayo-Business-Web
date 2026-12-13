@@ -11,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 /** Qué entra con cada variante. Lo que ya está a la vista al cargar no se toca. */
 const REVEAL: Record<string, string> = {
-  up: 'main .eyebrow, main .h2, .home-kicker, .home-title, .home-text, .how .intro, .preview',
+  up: 'main .eyebrow, main .h2, .home-kicker, .home-title, .home-text, .buy .intro, .preview',
   stagger: '.home-wrap .grid, .glass-grid, .series-grid, .fgrid, .agrid, .forma, ul.cards, .faqs, .others, .list .grid, .thumbs, .dstats',
   clip: '.imgpane, .shot, .viewer, .pfeat .pimg, .pcard2 .pimg, .card .photo, .pickup .photo, .frame',
 };
@@ -78,11 +78,11 @@ function reveal() {
  * Deja fija en pantalla la primera de las cajas que quepa entera, mientras el scroll avanza los pasos.
  * Se suelta cuando el último paso ya se completó. Si ninguna cabe, no fija nada.
  */
-function pin(boxes: (HTMLElement | null)[], steps: number, apply: (p: number) => void, undo: (() => void)[]) {
+function pin(boxes: (HTMLElement | null)[], steps: number, apply: (p: number) => void, undo: (() => void)[], paso = 0.3) {
   const box = boxes.find((b) => b && b.offsetHeight <= innerHeight - 8);
   if (!box) return false;
   const top = Math.max(0, Math.round((innerHeight - box.offsetHeight) / 2));
-  const travel = Math.round(innerHeight * 0.3 * steps);
+  const travel = Math.round(innerHeight * paso * steps);
   const wrap = document.createElement('div');
   wrap.style.display = 'flow-root';
   const space = document.createElement('div');
@@ -100,52 +100,48 @@ function pin(boxes: (HTMLElement | null)[], steps: number, apply: (p: number) =>
   return true;
 }
 
-/** Líneas de tiempo: la línea se llena y cada paso se enciende cuando lo alcanza. */
+/** "Cómo comprar": la sección queda fija y el número grande cambia de 01 a 03. Solo en escritorio. */
+function buy() {
+  const el = document.querySelector<HTMLElement>('[data-buy]');
+  if (!el) return;
+  const nums = each('.bnum', el);
+  const steps = each('.bstep', el);
+  const undo: (() => void)[] = [];
+  // Fijo, cada paso aparece por su cambio de número: el `reveal` de celular no se usa.
+  el.classList.add('pinned');
+  steps.forEach((s) => s.removeAttribute('data-reveal'));
+  const off = () => {
+    el.classList.remove('pinned');
+    steps.forEach((s) => s.setAttribute('data-reveal', ''));
+  };
+  const apply = (p: number) => {
+    el.style.setProperty('--p', String(p));
+    const at = Math.min(steps.length - 1, Math.floor(p * steps.length));
+    [nums, steps].forEach((list) => list.forEach((o, i) => { o.classList.toggle('on', i === at); o.classList.toggle('before', i < at); }));
+  };
+  if (!pin([el], steps.length, apply, undo, 0.7)) return off();
+  apply(0);
+  return () => {
+    undo.forEach((f) => f());
+    off();
+  };
+}
+
+/** Pasos en fila: la línea de cada uno se llena y su número se enciende al alcanzarlo. */
 function timelines() {
   const undo: (() => void)[] = [];
-  const wrapOf = (el: Element) => el.closest('section')!.querySelector<HTMLElement>('.wrap');
-
-  const steps = document.querySelector<HTMLElement>('.tl');
-  if (steps) {
-    const items = each('.tl-item', steps);
-    const apply = (p: number) => {
-      steps.style.setProperty('--p', String(p));
-      const reach = p * (steps.offsetHeight - 134);
-      items.forEach((it) => it.classList.toggle('on', p > 0.001 && reach >= it.offsetTop - items[0]!.offsetTop - 2));
-    };
-    if (!pin([steps.closest<HTMLElement>('.how'), steps], items.length, apply, undo)) scrub(steps, 'top 70%', 'bottom 40%', apply);
-  }
-
-  const history = document.querySelector<HTMLElement>('.hitos');
-  if (history) {
-    const line = document.querySelector<HTMLElement>('.mline')!;
-    const items = each('.ms', history);
-    const wide = () => line.offsetWidth > 0;
-    const apply = (p: number) => {
-      line.style.setProperty('--p', String(p));
-      items.forEach((it, i) => it.classList.toggle('on', p > 0.001 && p >= (wide() ? (it.offsetLeft - items[0]!.offsetLeft) / line.offsetWidth : i / items.length)));
-    };
-    if (!pin([wrapOf(history), history], items.length, apply, undo)) scrub(history, 'top 80%', () => (wide() ? 'top 35%' : 'bottom 55%'), apply);
-  }
-
-  const route = document.querySelector<HTMLElement>('.dsteps');
-  if (route) {
-    const road = document.querySelector<HTMLElement>('.droad')!;
-    const items = each('.dstep', route);
-    const apply = (p: number) => {
-      road.style.setProperty('--p', String(p));
-      items.forEach((it, i) => it.classList.toggle('on', p > 0.001 && p >= i / items.length));
-    };
-    if (!pin([wrapOf(route), route], items.length, apply, undo)) scrub(route, 'top 80%', () => (road.offsetWidth > 0 ? 'top 35%' : 'bottom 55%'), apply);
-  }
-
-  const process = document.querySelector<HTMLElement>('.proceso');
-  if (process) {
-    const items = each('.pstep', process);
-    const apply = (p: number) => items.forEach((it, i) => it.style.setProperty('--p', String(gsap.utils.clamp(0, 1, p * items.length - i))));
-    if (!pin([wrapOf(process), process.closest<HTMLElement>('.fabpin'), process], items.length, apply, undo)) scrub(process, 'top 85%', 'top 45%', apply);
-  }
-
+  each('.srow').forEach((row) => {
+    const items = each('.sstep', row);
+    const apply = (p: number) =>
+      items.forEach((it, i) => {
+        const q = gsap.utils.clamp(0, 1, p * items.length - i);
+        it.style.setProperty('--p', String(q));
+        it.classList.toggle('on', q > 0.001);
+      });
+    const wrap = row.closest('section')!.querySelector<HTMLElement>('.wrap');
+    const wide = matchMedia('(min-width: 721px)').matches;
+    if (!pin([wrap, row.closest<HTMLElement>('.fabpin'), row], items.length, apply, undo)) scrub(row, 'top 80%', wide ? 'top 35%' : 'bottom 60%', apply);
+  });
   return () => undo.forEach((f) => f());
 }
 
@@ -281,6 +277,7 @@ onPage(() => {
     });
   });
   // Las secciones fijas van primero: cambian el alto de la página y lo demás se mide después.
+  media.add('(min-width: 1024px)', buy);
   media.add('(min-width: 721px)', timelines);
   media.add('(max-width: 720px)', timelines);
   media.add('(min-width: 1381px)', thread);

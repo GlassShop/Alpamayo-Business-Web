@@ -5,6 +5,7 @@ import TitleLines from '../components/ui/TitleLines.astro';
 import ThreadNode from '../components/ui/ThreadNode.astro';
 import BandCta from '../components/ui/BandCta.astro';
 import GlassHero from '../components/ui/GlassHero.astro';
+import StepRow from '../components/ui/StepRow.astro';
 import CutScene from '../components/ui/CutScene.astro';
 import Faq from '../components/ui/Faq.astro';
 import { faqServicios } from '../data/faq';
@@ -26,8 +27,8 @@ const obras = [
 const proceso = [
   { t: 'Medición', d: 'Vamos a la obra' },
   { t: 'Propuesta', d: 'Serie, vidrio y precio' },
-  { t: 'Fabricación', d: 'En nuestro taller' },
-  { t: 'Instalación', d: 'Con nuestro equipo' },
+  { t: 'Fabricación', d: 'En nuestro taller', foto: img('taller/taller-corte-perfiles.jpg'), alt: 'Corte de perfiles en el taller' },
+  { t: 'Instalación', d: 'Con nuestro equipo', foto: img('taller/obra-andamio.jpg'), alt: 'Instalación desde un andamio' },
 ];
 ---
 <BaseLayout
@@ -98,9 +99,7 @@ const proceso = [
           </div>
         ))}
       </div>
-      <ol class="proceso">
-        {proceso.map((p, i) => <li class="pstep"><span class="mono">{String(i + 1).padStart(2, '0')}</span><b>{p.t}</b><em>{p.d}</em></li>)}
-      </ol>
+      <div class="pasos"><StepRow pasos={proceso} /></div>
       </div>
     </div>
   </section>
@@ -122,6 +121,7 @@ const proceso = [
 </BaseLayout>
 
 <style>
+  .pasos { margin-top: 56px; }
   .tiles { padding-top: 0; }
   /* La línea de corte cruza el paño una vez: el láser deja la cota. */
   .corte { position: absolute; z-index: 3; left: 0; right: 0; top: 58%; }
@@ -182,12 +182,6 @@ const proceso = [
   .pane img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .pane .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,24,27,0) 45%, rgba(20,24,27,.8)); opacity: 1; }
   .pane.photo .short { position: absolute; left: 34px; bottom: 24px; transform: skewX(14deg); opacity: 1; font-weight: 600; font-size: 17px; white-space: nowrap; }
-  .proceso { margin-top: 64px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--al-line); }
-  .pstep { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 26px 24px 0 0; }
-  .pstep::before { content: ''; position: absolute; top: -2px; left: 0; height: 2px; width: calc(100% * var(--p, 1)); background: var(--al-brand); }
-  .pstep span { font-size: 13px; color: var(--al-primary); }
-  .pstep b { font-size: 22px; }
-  .pstep em { font-style: normal; font-size: 15px; color: var(--al-ink-muted); }
 
   .faqs { display: grid; grid-template-columns: 380px 1fr; gap: 72px; align-items: start; }
   .faqs > div:first-child { display: flex; flex-direction: column; gap: 16px; }
@@ -205,7 +199,6 @@ const proceso = [
     .frame { height: 360px; }
     .ms3 { left: 12px; right: 12px; bottom: 12px; padding: 10px 12px; font-size: 13px; }
     .ex { display: none; }
-    .proceso { grid-template-columns: 1fr 1fr; row-gap: 24px; }
     .start { align-self: stretch; justify-content: center; }
   }
 </style>

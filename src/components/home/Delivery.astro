@@ -1,9 +1,9 @@
 ---
 import AncashMap from './art/AncashMap.astro';
 import ThreadNode from '../ui/ThreadNode.astro';
-import { empresa } from '../../data/empresa';
+import { empresa, waLink, MENSAJE_COTIZAR } from '../../data/empresa';
 const pasos = [
-  { t: 'Cotiza', d: 'Envíanos tu lista por WhatsApp: tipo de vidrio, perfiles, medidas y provincia.', pills: [`WhatsApp · ${empresa.telefono}`] },
+  { t: 'Cotiza', d: 'Envíanos tu lista por WhatsApp: tipo de vidrio, perfiles, medidas y provincia.', pills: [`WhatsApp · ${empresa.telefono}`], wa: true },
   { t: 'Confirma', d: 'Te respondemos en menos de 24 horas con disponibilidad, precio y plazo. Pagas como prefieras.', pills: ['Transferencia BCP', 'BBVA', 'Interbank', 'Yape', 'Plin'] },
   { t: 'Recibe', d: 'Recoges en el almacén o te lo llevamos a tu obra, en cualquier provincia de Áncash.', pills: ['Mismo día · Huaraz y Carhuaz', '24–48 h · resto de Áncash'] },
 ];
@@ -27,25 +27,29 @@ const pasos = [
         <span class="foot">Mapa esquemático · ubicaciones aproximadas</span>
       </div>
     </div>
-    <div class="how">
+    <div class="buy" data-buy>
       <div class="intro">
         <p class="home-kicker">Cómo comprar</p>
         <h3>De tu lista a tu obra, en 3 pasos.</h3>
         <p class="home-text">Todo por WhatsApp: cotizas, confirmas y te lo llevamos.</p>
       </div>
-      <div class="tl">
-        <span class="tl-track" aria-hidden="true"></span><span class="tl-fill" aria-hidden="true"></span>
-        {pasos.map((p, i) => (
-          <div class={`tl-item s${i + 1}`}>
-            <span class="tl-node" aria-hidden="true"></span>
-            <span class="tl-num" aria-hidden="true">0{i + 1}</span>
-            <div class="step">
+      <div class="bstage">
+        {/* En escritorio, un solo número enorme que cambia con el scroll. */}
+        <div class="bside" aria-hidden="true">
+          <div class="bnums">{pasos.map((_, i) => <span class:list={['bnum', { on: i === 0 }]}>0{i + 1}</span>)}</div>
+          <div class="bbar">{pasos.map((_, i) => <i style={`--i:${i}`}></i>)}</div>
+        </div>
+        <ol class="bsteps">
+          {pasos.map((p, i) => (
+            <li class:list={['bstep', { on: i === 0 }]} data-reveal>
+              <span class="mnum" aria-hidden="true">0{i + 1}</span>
               <h4>{p.t}</h4>
               <p>{p.d}</p>
               <ul>{p.pills.map((x) => <li class="tl-pill">{x}</li>)}</ul>
-            </div>
-          </div>
-        ))}
+              {p.wa && <a class="cta" href={waLink(MENSAJE_COTIZAR)} target="_blank" rel="noopener">Escribir por WhatsApp</a>}
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
   </div>
@@ -64,14 +68,34 @@ const pasos = [
   .map :global(.art) { display: block; position: relative; width: 100%; height: auto; }
   .watermark { position: absolute; right: 28px; top: 22px; font-weight: 700; font-size: 56px; letter-spacing: .08em; color: #f0f1f2; }
   .foot { position: absolute; left: 28px; bottom: 18px; font-size: 12px; }
-  .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 72px; align-items: start; border-top: 1px solid var(--al-line); padding-top: 96px; }
-  .intro { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 40px; }
-  h3 { font-weight: 600; font-size: clamp(34px, 3.9vw, 56px); line-height: 1.02; letter-spacing: -.03em; }
-  .intro .home-text { font-size: 18px; max-width: 440px; }
-  .step { display: flex; flex-direction: column; gap: 10px; }
+  @media (max-width: 900px) { .stack { gap: 72px; } }
+  @media (max-width: 720px) { .map { padding: 12px; } .foot { position: static; font-size: 12px; } .buy { padding-top: 56px; } }
+
+  .buy { display: flex; flex-direction: column; gap: 56px; border-top: 1px solid var(--al-line); padding-top: 96px; }
+  .intro { display: flex; flex-direction: column; gap: 18px; }
+  h3 { margin: 0; font-weight: 600; font-size: clamp(34px, 3.9vw, 56px); line-height: 1.02; letter-spacing: -.03em; }
+  .intro .home-text { font-size: 18px; max-width: 520px; }
+  .bside { display: none; }
+  .bsteps { display: flex; flex-direction: column; gap: 64px; margin: 0; padding: 0; }
+  .bstep { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .mnum { font-weight: 500; font-size: 96px; line-height: .9; letter-spacing: -.04em; color: var(--al-ink); }
   h4 { margin: 0; font-weight: 600; font-size: 30px; letter-spacing: -.01em; }
-  .step p { font-size: 17px; line-height: 1.55; color: var(--al-ink-muted); max-width: 460px; }
-  .step ul { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
-  @media (max-width: 900px) { .intro { position: static; } .stack { gap: 72px; } }
-  @media (max-width: 720px) { .map { padding: 12px; } .foot { position: static; font-size: 12px; } .how { padding-top: 56px; gap: 40px; } .tl { padding-left: 56px; gap: 40px; } .tl-node { left: -56px; } .tl-track, .tl-fill { left: 15px; } .tl-num { left: -20px; top: -16px; } }
+  .bstep p { font-size: 17px; line-height: 1.55; color: var(--al-ink-muted); max-width: 480px; }
+  .bstep ul { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+
+  /* Fijo (solo escritorio y con movimiento): scroll.ts añade `.pinned` y marca el paso actual. */
+  .buy.pinned { gap: 40px; padding-block: 48px 24px; }
+  .buy.pinned .bstage { display: grid; grid-template-columns: .9fr 1.1fr; gap: 72px; align-items: start; }
+  .buy.pinned .bside { display: flex; flex-direction: column; gap: 28px; }
+  .buy.pinned .bnums, .buy.pinned .bsteps { display: grid; }
+  .buy.pinned .bnum, .buy.pinned .bstep { grid-area: 1 / 1; opacity: 0; translate: 0 56px; visibility: hidden; transition: opacity .6s var(--ease-out), translate .6s var(--ease-out), visibility 0s .6s; }
+  .buy.pinned .bstep { padding-top: 26px; }
+  .buy.pinned .before { translate: 0 -56px; }
+  .buy.pinned .bnum.on, .buy.pinned .bstep.on { opacity: 1; translate: 0 0; visibility: visible; transition: opacity .6s var(--ease-out), translate .6s var(--ease-out), visibility 0s; }
+  .buy.pinned .bstep.on { transition-delay: 80ms, 80ms, 80ms; }
+  .bnum { font-weight: 500; font-size: 220px; line-height: .9; letter-spacing: -.04em; color: var(--al-ink); }
+  .bbar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 320px; }
+  .bbar i { position: relative; height: 3px; overflow: hidden; background: var(--al-line); }
+  .bbar i::after { content: ''; position: absolute; inset: 0; background: var(--al-brand); transform: scaleX(clamp(0, calc(var(--p, 0) * 3 - var(--i)), 1)); transform-origin: left; }
+  .buy.pinned .mnum { display: none; }
 </style>

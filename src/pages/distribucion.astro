@@ -4,6 +4,7 @@ import TitleLines from '../components/ui/TitleLines.astro';
 import ThreadNode from '../components/ui/ThreadNode.astro';
 import BandCta from '../components/ui/BandCta.astro';
 import GlassHero from '../components/ui/GlassHero.astro';
+import StepRow from '../components/ui/StepRow.astro';
 import Faq from '../components/ui/Faq.astro';
 import Visit from '../components/home/Visit.astro';
 import { img } from '../data/images';
@@ -23,10 +24,10 @@ const plazos = [
   { lugar: 'Huarmey', plazo: '24–48 h', x: 36, y: 76, d: 3 },
 ];
 const pasos = [
-  { t: 'Confirmas tu pedido', d: 'Te mandamos precio, plazo y costo de envío. Pagas por transferencia, Yape o Plin.', ico: 'M4 12l5 5L20 6' },
-  { t: 'Preparamos todo', d: 'Cortamos el vidrio, juntamos perfiles y accesorios, y lo preparamos para el viaje.', ico: 'M3 8l9-5 9 5v8l-9 5-9-5Z M3 8l9 5 9-5 M12 13v8' },
-  { t: 'Sale a tu provincia', d: 'En Huaraz y Carhuaz con nuestro reparto; al resto, con transportista de ruta.', ico: 'M2 6h12v10H2Z M14 10h4l3 3v3h-7 M6 19a2 2 0 1 0 0-.1 M17 19a2 2 0 1 0 0-.1' },
-  { t: 'Llega a tu obra', d: 'Te avisamos cuando sale y cuando llega. O recoges en el almacén.', ico: 'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z M12 12.5a2.5 2.5 0 1 0 0-.1' },
+  { t: 'Confirmas tu pedido', d: 'Te mandamos precio, plazo y costo de envío. Pagas por transferencia, Yape o Plin.' },
+  { t: 'Preparamos todo', d: 'Cortamos el vidrio, juntamos perfiles y accesorios, y lo preparamos para el viaje.', foto: img('taller/taller-corte-perfiles.jpg'), alt: 'Corte de perfiles en el taller' },
+  { t: 'Sale a tu provincia', d: 'En Huaraz y Carhuaz con nuestro reparto; al resto, con transportista de ruta.' },
+  { t: 'Llega a tu obra', d: 'Te avisamos cuando sale y cuando llega. O recoges en el almacén.', foto: img('equipo/equipo-tienda.jpg'), alt: 'La tienda de Vidriería Alpamayo en Huaraz' },
 ];
 ---
 <BaseLayout
@@ -81,18 +82,8 @@ const pasos = [
   <section class="sec">
     <ThreadNode n="02" label="Envío" />
     <div class="wrap">
-      <div class="head"><p class="eyebrow">Cómo llega</p><h2 class="h2">De nuestro almacén a tu obra.</h2></div>
-      <div class="droad" aria-hidden="true"><span class="dtruck"></span></div>
-      <ol class="dsteps">
-        {pasos.map((p, i) => (
-          <li class="dstep">
-            <div class="dico" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24"><path d={p.ico} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
-            <span class="mono">{String(i + 1).padStart(2, '0')}</span>
-            <b>{p.t}</b>
-            <span class="p">{p.d}</span>
-          </li>
-        ))}
-      </ol>
+      <div class="head pasos"><p class="eyebrow">Cómo llega</p><h2 class="h2">De nuestro almacén a tu obra.</h2></div>
+      <StepRow pasos={pasos} />
     </div>
   </section>
 
@@ -162,6 +153,7 @@ const pasos = [
 </script>
 
 <style>
+  .head.pasos { margin-bottom: 40px; }
   /* Portada: el mapa en línea fina sobre vidrio esmerilado. */
   .rutas { position: absolute; z-index: 3; inset: 0; transform: skewX(6deg); display: flex; align-items: center; justify-content: center; background: rgba(248,249,250,.86); backdrop-filter: blur(10px); clip-path: inset(0 -40px); }
   .plano { position: relative; height: 94%; aspect-ratio: 582 / 650; max-width: 92%; }
@@ -201,11 +193,6 @@ const pasos = [
   .watermark { position: absolute; right: 30px; top: 22px; font-weight: 700; font-size: 64px; letter-spacing: .08em; color: #f0f1f2; }
   .foot { position: absolute; left: 32px; bottom: 16px; font-size: 12px; color: var(--al-ink-faint); }
   .head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 48px; }
-  .dsteps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 32px; }
-  .dstep .mono { font-size: 13px; color: var(--al-ink-muted); }
-  .dstep b { font-size: 24px; }
-  .dstep .p { font-size: 16px; }
-  .dico { color: var(--al-brand); }
   .photo { position: relative; border-radius: 20px; overflow: hidden; min-height: 490px; display: flex; align-items: flex-end; padding: 36px; color: var(--al-surface); }
   .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
   .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,24,27,0) 35%, rgba(20,24,27,.85)); }
@@ -216,19 +203,10 @@ const pasos = [
   .faqs > div:first-child { display: flex; flex-direction: column; gap: 16px; }
   @media (max-width: 1024px) {
     .zonas, .faqs { grid-template-columns: 1fr; gap: 32px; }
-    .dsteps { grid-template-columns: 1fr 1fr; }
-    .droad { display: none; }
     .stats { flex-wrap: wrap; gap: 24px; }
   }
   @media (max-width: 720px) {
-    .dsteps { grid-template-columns: 1fr; gap: 18px; margin-top: 24px; }
     /* Icono al costado: así los cuatro pasos caben en una pantalla. */
-    .dstep { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; row-gap: 4px; }
-    .dstep > :not(.dico) { grid-column: 2; }
-    .dstep .dico { grid-column: 1; grid-row: 1 / span 3; width: 40px; height: 40px; }
-    .dico svg { width: 22px; height: 22px; }
-    .dstep b { font-size: 20px; }
-    .dstep .p { font-size: 15px; }
     .map { padding: 12px; }
     .watermark { font-size: 32px; right: 14px; top: 12px; }
     .foot { position: static; display: block; margin-top: 8px; }

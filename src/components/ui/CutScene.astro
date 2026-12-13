@@ -27,7 +27,7 @@ const caja = (r: { x: number; y: number; w: number; h: number }, W: number, H: n
     <h2 class={tipo.titulo}>Trae tu plancha. La aprovechamos al máximo.</h2>
     <p class={tipo.texto}>{texto}</p>
     <ol class="steps">
-      {pasos.map((p, i) => <li><span class="n" aria-hidden="true">{i + 1}</span><div><b>{p.t}</b><span>{p.d}</span></div></li>)}
+      {pasos.map((p, i) => <li><span class="n" aria-hidden="true">0{i + 1}</span><div><b>{p.t}</b><span>{p.d}</span></div></li>)}
     </ol>
     <a class="cta" href={waLink('Hola Alpamayo, quiero optimizar el corte de mi plancha. Mis medidas son: ')} target="_blank" rel="noopener">Enviar mis medidas por WhatsApp</a>
   </div>
@@ -84,7 +84,7 @@ const caja = (r: { x: number; y: number; w: number; h: number }, W: number, H: n
   .col { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; }
   .steps { display: flex; flex-direction: column; gap: 18px; margin: 0; }
   .steps li { display: flex; gap: 16px; align-items: flex-start; }
-  .steps .n { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--al-line-strong); display: flex; align-items: center; justify-content: center; font: 600 14px var(--mono); }
+  .steps .n { flex: none; width: 56px; font-size: 38px; font-weight: 500; line-height: 1.1; letter-spacing: -.04em; color: var(--al-ink); }
   .steps b { display: block; font-size: 17px; }
   .steps li div span { font-size: 15px; color: var(--al-ink-muted); }
 

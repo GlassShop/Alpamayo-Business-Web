@@ -19,10 +19,3 @@ html.js:not(.no-motion) [data-reveal='panes']:not(.is-in) > .pane { animation-pl
 .thr-node i { transition: background-color .25s; }
 
 /* Pasos aún no alcanzados: atenuados, pero siempre legibles. */
-html.js:not(.no-motion) :is(.tl-item, .ms, .dstep) { opacity: .5; transition: opacity .35s ease, transform .35s var(--ease-out); }
-html.js:not(.no-motion) :is(.tl-item, .ms, .dstep).on { opacity: 1; }
-html.js:not(.no-motion) .tl-item.on { transform: translateX(6px); }
-.tl-node { transition: background-color .25s, border-color .25s, box-shadow .25s; }
-.tl-item.on .tl-node { background: var(--al-brand); border-color: var(--al-brand); box-shadow: 0 0 0 7px rgba(236,20,32,.15); }
-html.js:not(.no-motion) .ms:not(.on) .msdot { border-color: var(--al-line-strong); box-shadow: none; }
-.ms.on .msdot { background: var(--al-brand); }

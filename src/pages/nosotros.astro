@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ThreadNode from '../components/ui/ThreadNode.astro';
 import BandCta from '../components/ui/BandCta.astro';
 import GlassHero from '../components/ui/GlassHero.astro';
+import StepRow from '../components/ui/StepRow.astro';
 import Alliance from '../components/ui/Alliance.astro';
 import { empresa, waLink } from '../data/empresa';
 import { img } from '../data/images';
@@ -12,7 +13,7 @@ import '../styles/pages/about.css';
 const anios = new Date().getFullYear() - empresa.fundada;
 const hitos = [
   { cuando: String(empresa.fundada), t: 'Nace Alpamayo', d: `${empresa.fundadores} abren un taller de instalación de ventanas en Huaraz.` },
-  { cuando: 'Con los años', t: 'De taller a distribuidor', d: 'El taller crece y empieza a abastecer a otros vidrieros e instaladores de la región.' },
+  { cuando: '…', t: 'De taller a distribuidor', d: 'El taller crece y empieza a abastecer a otros vidrieros e instaladores de la región.' },
   { cuando: '2026', t: 'Alianza con EDU Holding', d: 'Pasamos a distribuir toda la línea de aluminio de EDU Holding Group: Euro, Hermeti-K y Maderacor.' },
   { cuando: 'Hoy', t: 'Toda Áncash', d: 'Dos sedes en Huaraz y entregas a las 20 provincias de la región.' },
 ];
@@ -54,10 +55,7 @@ const taller = [
     <ThreadNode n="01" label="Historia" />
     <div class="wrap">
       <div class="head"><p class="eyebrow">Historia</p><h2 class="h2">{anios} años en el rubro.</h2></div>
-      <div class="mline" aria-hidden="true"><span class="mfill"></span></div>
-      <ol class="hitos">
-        {hitos.map((h) => <li class="ms"><span class="msdot" aria-hidden="true"></span><span class="mono">{h.cuando}</span><b>{h.t}</b><span class="p">{h.d}</span></li>)}
-      </ol>
+      <StepRow pasos={hitos.map((h) => ({ n: h.cuando, t: h.t, d: h.d }))} />
     </div>
   </section>
 
@@ -142,10 +140,6 @@ const taller = [
   .head.row { flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: 40px; }
   .head.row > div { display: flex; flex-direction: column; gap: 14px; }
   .head.row > p { max-width: 380px; }
-  .hitos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
-  .hitos .mono { font-size: 14px; color: var(--al-ink-muted); }
-  .hitos b { font-size: 24px; letter-spacing: -.01em; }
-  .hitos .p { font-size: 16px; }
   .team { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .group h3 { font-weight: 500; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--al-ink-muted); padding-bottom: 12px; border-bottom: 1px solid var(--al-line-strong); margin-bottom: 18px; }
   .group ul { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -169,14 +163,11 @@ const taller = [
   .ally { padding-top: 88px; padding-bottom: 88px; }
   :global(.no-motion) .team :global(.timg), :global(.no-motion) .team :global(.tmeta) { opacity: 1; transform: none; }
   @media (max-width: 1024px) {
-    .hitos, .forma { grid-template-columns: 1fr 1fr; }
-    .mline, .msdot { display: none; }
     .team { grid-template-columns: 1fr; gap: 40px; }
     .strip { overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 30px 12px; }
     .strip .imgpane { flex: 0 0 min(340px, 72vw); height: 300px; scroll-snap-align: center; }
   }
   @media (max-width: 720px) {
-    .hitos, .forma { grid-template-columns: 1fr; }
     .group ul { gap: 12px; }
     .team :global(.timg) { height: 240px; }
     .tmeta b { font-size: 17px; }

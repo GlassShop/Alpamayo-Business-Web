@@ -1,0 +1,43 @@
+---
+/**
+ * Pasos o hitos en fila: número grande, una línea que se llena en rojo al activarse, título y texto.
+ * En celular van en columna. Sin iconos.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+interface Paso { n?: string; t: string; d: string; foto?: ImageMetadata; alt?: string }
+interface Props { pasos: Paso[] }
+const { pasos } = Astro.props;
+---
+<ol class="srow" style={`--n:${pasos.length}`}>
+  {pasos.map((p, i) => (
+    <li class="sstep">
+      <span class="sn">{p.n ?? String(i + 1).padStart(2, '0')}</span>
+      <span class="sline" aria-hidden="true"></span>
+      <b>{p.t}</b>
+      <span class="sd">{p.d}</span>
+      {p.foto && (
+        <span class="imgpane sthumb">
+          <Image src={p.foto} alt={p.alt ?? ''} widths={[280, 560]} sizes="260px" />
+        </span>
+      )}
+    </li>
+  ))}
+</ol>
+<style>
+  .srow { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 28px; margin: 0; padding: 0; }
+  .sstep { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .sn { font-weight: 500; font-size: 72px; line-height: 1; letter-spacing: -.04em; color: var(--al-ink); transition: color .35s ease; white-space: nowrap; }
+  :global(html.js:not(.no-motion)) .sstep:not(.on) .sn { color: var(--al-ink-faint); }
+  .sline { position: relative; height: 2px; margin: 8px 0 10px; background: var(--al-line); }
+  .sline::after { content: ''; position: absolute; inset: 0; background: var(--al-brand); transform: scaleX(var(--p, 1)); transform-origin: left; }
+  b { font-size: 22px; letter-spacing: -.01em; }
+  .sd { font-size: 15px; line-height: 1.55; color: var(--al-ink-muted); }
+  .sthumb { display: block; height: 116px; margin: 12px 12px 0; }
+  @media (max-width: 1024px) { .srow { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 720px) {
+    .srow { grid-template-columns: 1fr; gap: 36px; }
+    .sn { font-size: 64px; }
+    .sthumb { height: 130px; margin-inline: 18px; }
+  }
+</style>
