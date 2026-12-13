@@ -50,10 +50,17 @@ const proceso = [
     <ThreadNode n="02" label="Visita" />
     <div class="wrap visit">
       <div class="frame" data-loop>
-        <Image src={img('productos/vidrio-real.jpg')} alt="Ventanal instalado en Shilla" widths={[640, 1300]} sizes="(max-width: 1024px) 100vw, 650px" />
-        <span class="dim"></span>
-        <div class="ms1" aria-hidden="true"><i></i><i></i><span>1800 mm</span></div>
-        <div class="ms2" aria-hidden="true"><i></i><i></i><span>1200</span></div>
+        {/* El lienzo tiene la proporción de la foto: las medidas caen sobre los bordes del vano a cualquier tamaño. */}
+        <div class="lienzo">
+          <Image src={img('obras/shilla-mamparas/transformation/inside-05.jpg')} alt="Vano sin ventana en una obra de Shilla, listo para medir" widths={[800, 1300, 1800]} sizes="(max-width: 720px) 640px, 900px" />
+          <div aria-hidden="true">
+            <span class="vano"></span>
+            <div class="cota ancho arriba"><span>2400 mm</span></div>
+            <div class="cota ancho abajo"><span>2398</span></div>
+            <div class="cota alto izq"><span>1850</span></div>
+            <div class="cota alto der"><span>1852</span></div>
+          </div>
+        </div>
         <div class="ms3"><span class="dot"></span><span>Recomendado: VT-62 · F/C · laminado 6,38 mm</span><span class="ex">ejemplo</span></div>
       </div>
       <div class="col">
@@ -114,29 +121,40 @@ const proceso = [
   .visit .col { gap: 22px; }
   .stats { display: flex; gap: 36px; padding: 6px 0; flex-wrap: wrap; }
 
-  .frame { position: relative; height: 470px; background: var(--al-ink); border-radius: 20px; overflow: hidden; border: 1px solid var(--al-line); box-shadow: 0 30px 60px rgba(29,35,39,.08); }
-  .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
-  .dim { position: absolute; inset: 0; background: rgba(20,24,27,.18); }
-  .ms1 { position: absolute; left: 4%; right: 22%; top: 9%; height: 2px; background: var(--al-brand); box-shadow: 0 0 0 1px rgba(255,255,255,.4); }
-  .ms1 i { position: absolute; left: 0; top: -7px; width: 2px; height: 16px; background: var(--al-brand); }
-  .ms1 i + i { left: auto; right: 0; }
-  .ms1 span { position: absolute; left: 50%; top: -16px; transform: translateX(-50%); white-space: nowrap; background: var(--al-brand); color: var(--al-surface); font: 600 14px var(--mono); padding: 6px 10px; border-radius: 4px; }
-  .ms2 { position: absolute; right: 16%; top: 16%; bottom: 30%; width: 2px; background: var(--al-surface); }
-  .ms2 i { position: absolute; top: 0; left: -7px; height: 2px; width: 16px; background: var(--al-surface); }
-  .ms2 i + i { top: auto; bottom: 0; }
-  .ms2 span { position: absolute; top: 50%; left: 12px; transform: translateY(-50%); background: var(--al-surface); color: var(--al-ink); font: 600 14px var(--mono); padding: 6px 10px; border-radius: 4px; }
-  .ms3 { position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,.94); border-radius: 10px; padding: 14px 18px; font-size: 15px; font-weight: 500; }
+  .frame { container-type: size; position: relative; height: 470px; background: var(--al-ink); border-radius: 20px; overflow: hidden; border: 1px solid var(--al-line); box-shadow: 0 30px 60px rgba(29,35,39,.08); }
+  .lienzo { position: absolute; left: 50%; top: 50%; width: max(100cqw, 100cqh * 1600 / 902); aspect-ratio: 1600 / 902; translate: -50% -50%; }
+  .lienzo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* El vano de la foto: de 31,7 % a 64,4 % a lo ancho y de 34,1 % a 78,9 % a lo alto. */
+  .vano { position: absolute; left: 31.7%; right: 35.6%; top: 34.1%; bottom: 21.1%; border: 2px dashed var(--al-surface); outline: 1px solid rgba(20,24,27,.45); }
+  .cota { position: absolute; --c: var(--al-brand); background: var(--c); box-shadow: 0 0 0 1px rgba(255,255,255,.75); }
+  .cota::before, .cota::after { content: ''; position: absolute; background: var(--c); }
+  .cota span { position: absolute; left: 50%; top: 50%; translate: -50% -50%; white-space: nowrap; background: var(--c); color: var(--al-surface); font: 600 13px var(--mono); padding: 4px 8px; border-radius: 4px; }
+  .ancho { left: 31.7%; right: 35.6%; height: 2px; }
+  .ancho::before, .ancho::after { top: -7px; width: 2px; height: 16px; }
+  .ancho::before { left: 0; }
+  .ancho::after { right: 0; }
+  .arriba { top: 29.6%; }
+  .abajo { top: 83.4%; }
+  .alto { --c: var(--al-ink); top: 34.1%; bottom: 21.1%; width: 2px; }
+  .alto::before, .alto::after { left: -7px; height: 2px; width: 16px; }
+  .alto::before { top: 0; }
+  .alto::after { bottom: 0; }
+  .izq { left: 28.4%; }
+  .der { left: 67.4%; }
+  .ms3 { position: absolute; left: 24px; right: 24px; top: 22px; display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,.94); border-radius: 10px; padding: 14px 18px; font-size: 15px; font-weight: 500; }
   .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--al-brand); }
   .ex { margin-left: auto; font: 400 12px var(--mono); color: var(--al-ink-faint); }
-  .ms1 { animation: trazo-x 7s var(--ease-out) infinite backwards; transform-origin: left; }
-  .ms2 { animation: trazo-y 7s var(--ease-out) .9s infinite backwards; transform-origin: top; }
-  .ms1 span, .ms2 span { animation: cifra 7s ease .6s infinite backwards; }
-  .ms2 span { animation-delay: 1.5s; }
-  .ms3 { animation: nota 7s var(--ease-out) 2.2s infinite backwards; }
-  @keyframes trazo-x { 0% { scale: 0 1; opacity: 1; } 12%, 86% { scale: 1 1; opacity: 1; } 93%, 100% { scale: 1 1; opacity: 0; } }
-  @keyframes trazo-y { 0% { scale: 1 0; opacity: 1; } 12%, 76% { scale: 1 1; opacity: 1; } 83%, 100% { scale: 1 1; opacity: 0; } }
-  @keyframes cifra { 0% { opacity: 0; } 8%, 80% { opacity: 1; } 90%, 100% { opacity: 0; } }
-  @keyframes nota { 0% { opacity: 0; translate: 0 12px; } 8%, 64% { opacity: 1; translate: 0 0; } 72%, 100% { opacity: 0; } }
+  /* La visita en orden: contorno, ancho, alto y recomendación. */
+  .vano { animation: paso 8s var(--ease-out) infinite backwards; }
+  .arriba { animation: trazo-ancho 8s var(--ease-out) infinite backwards; }
+  .abajo { animation: trazo-ancho 8s var(--ease-out) .35s infinite backwards; }
+  .izq { animation: trazo-alto 8s var(--ease-out) infinite backwards; }
+  .der { animation: trazo-alto 8s var(--ease-out) .35s infinite backwards; }
+  .ms3 { animation: nota 8s var(--ease-out) infinite backwards; }
+  @keyframes paso { 0% { opacity: 0; } 6%, 88% { opacity: 1; } 94%, 100% { opacity: 0; } }
+  @keyframes trazo-ancho { 0%, 8% { opacity: 0; clip-path: inset(-30px 50% -30px 50%); } 9% { opacity: 1; } 19%, 88% { opacity: 1; clip-path: inset(-30px -30px -30px -30px); } 94%, 100% { opacity: 0; clip-path: inset(-30px -30px -30px -30px); } }
+  @keyframes trazo-alto { 0%, 25% { opacity: 0; clip-path: inset(0 -40px 100% -40px); } 26% { opacity: 1; } 36%, 88% { opacity: 1; clip-path: inset(-30px -40px -30px -40px); } 94%, 100% { opacity: 0; clip-path: inset(-30px -40px -30px -40px); } }
+  @keyframes nota { 0%, 44% { opacity: 0; translate: 0 -12px; } 51%, 88% { opacity: 1; translate: 0 0; } 94%, 100% { opacity: 0; translate: 0 0; } }
   .ul { font-size: 16px; gap: 10px; list-style: disc; padding-left: 18px; display: flex; flex-direction: column; }
 
   .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: 44px; }
@@ -160,8 +178,8 @@ const proceso = [
   }
   @media (max-width: 720px) {
     .frame { height: 360px; }
-    .ms3 { left: 12px; right: 12px; bottom: 12px; padding: 10px 12px; font-size: 13px; }
-    .ex { display: none; }
+    .ms3 { left: 12px; right: 12px; top: 12px; padding: 10px 12px; font-size: 13px; }
+    .cota span { font-size: 11px; padding: 3px 5px; }
     .start { align-self: stretch; justify-content: center; }
   }
 </style>
