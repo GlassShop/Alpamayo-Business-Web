@@ -1052,22 +1052,27 @@
     }
   ],
   "comparar": {
-    "titulo": "Serie 42 o 3831.",
-    "esta": {
-      "texto": "La proyectante con perfiles más robustos, para fachadas y paños más grandes.",
-      "puntos": [
-        "Marco de 42,2 mm",
-        "Junquillo para insulado",
-        "Cinco acabados"
-      ]
-    },
-    "otra": {
-      "serie": "3831",
-      "texto": "La proyectante económica, para baños, cocinas y paños pequeños.",
-      "puntos": [
-        "Marco de 38 mm",
-        "Vidrio de 6 mm"
-      ]
-    }
+    "serie": "3831"
+  },
+  "decidir": {
+    "eligela": "Quieres una proyectante más firme o con vidrio insulado.",
+    "apertura": "Proyectante",
+    "vidrio": "6 mm o insulado",
+    "corte": "45°",
+    "favor": [
+      "Perfil más robusto",
+      "Junquillo para vidrio insulado",
+      "Más colores para elegir"
+    ],
+    "ojo": [
+      "Cuesta más que la 3831",
+      "Abre hacia afuera: no conviene sobre pasos angostos"
+    ],
+    "donde": [
+      "Fachadas",
+      "Dormitorios",
+      "Oficinas",
+      "Paños combinados con fijos"
+    ]
   }
 }

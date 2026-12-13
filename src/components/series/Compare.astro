@@ -4,38 +4,125 @@ import { waLink } from '../../data/empresa';
 import ThreadNode from '../ui/ThreadNode.astro';
 interface Props { n: string; serie: CollectionEntry<'series'> }
 const { n, serie } = Astro.props;
-const d = serie.data;
-const c = d.comparar!;
-const otra = (await getEntry('series', c.otra.serie))!;
-const nombreOtra = `Serie ${otra.data.corto}`;
+const otra = (await getEntry('series', serie.data.comparar!.serie))!;
+const dos = [serie, otra].map((s) => ({ id: s.id, d: s.data, c: s.data.decidir!, nombre: `Serie ${s.data.corto}` }));
+const [a, b] = dos as [(typeof dos)[number], (typeof dos)[number]];
+
+/** Lo que se pone frente a frente. Cuando las dos coinciden, la fila se ve atenuada. */
+const filas = [
+  { t: 'Apertura', v: dos.map((s) => s.c.apertura) },
+  { t: 'Vidrio que admite', v: dos.map((s) => s.c.vidrio) },
+  { t: 'Corte de armado', v: dos.map((s) => s.c.corte) },
+  ...(dos.some((s) => s.c.hoja) ? [{ t: 'Hoja máxima', v: dos.map((s) => s.c.hoja ?? 'El catálogo no la indica') }] : []),
+  { t: 'Acabados', v: dos.map((s) => String(s.d.acabados.length)) },
+];
 ---
 <section class="sec">
   <ThreadNode n={n} label="Comparar" />
   <div class="wrap">
-    <div class="head"><p class="eyebrow">¿Cuál me conviene?</p><h2 class="h2">{c.titulo}</h2></div>
-    <div class="two">
-      <article class="card2 main">
-        <header><b>{d.corto}</b><span class="chip2">{d.marca}</span></header>
-        <p class="p">{c.esta.texto}</p>
-        <ul class="ul">{c.esta.puntos.map((p) => <li>{p}</li>)}</ul>
-        <a class="lnk" href={waLink(`Hola Alpamayo, quiero cotizar la serie ${d.corto}.`)} target="_blank" rel="noopener">Cotizar {d.corto} →</a>
-      </article>
-      <article class="card2">
-        <header><b>{nombreOtra}</b><span class="chip2">{otra.data.marca}</span></header>
-        <p class="p">{c.otra.texto}</p>
-        <ul class="ul">{c.otra.puntos.map((p) => <li>{p}</li>)}</ul>
-        <a class="lnk" href={`/series/${otra.id}`}>Ver {nombreOtra} →</a>
-      </article>
+    <div class="head">
+      <p class="eyebrow">¿Cuál me conviene?</p>
+      <h2 class="h2">{a.d.corto} o {b.d.corto}.</h2>
+      <p class="p">Las dos frente a frente, con lo bueno y lo que conviene saber antes de pedir.</p>
     </div>
+
+    <table class="vs">
+      <thead>
+        <tr>
+          <td></td>
+          {dos.map((s, i) => (
+            <th scope="col" class:list={['col', { esta: i === 0 }]}>
+              <span class="nom"><b>{s.d.corto}</b><span class="chip2">{i === 0 ? 'Estás viendo' : s.d.marca}</span></span>
+              <span class="si"><small>Elígela si…</small>{s.c.eligela}</span>
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {filas.map((f) => (
+          <tr class:list={{ igual: f.v[0] === f.v[1] }}>
+            <th scope="row">{f.t}</th>
+            {f.v.map((v, i) => <td class:list={['col', { esta: i === 0 }]}>{v}</td>)}
+          </tr>
+        ))}
+        <tr class="alto">
+          <th scope="row">A favor</th>
+          {dos.map((s, i) => <td class:list={['col', { esta: i === 0 }]}><ul class="favor">{s.c.favor.map((x) => <li>{x}</li>)}</ul></td>)}
+        </tr>
+        <tr class="alto">
+          <th scope="row">Tenlo en cuenta</th>
+          {dos.map((s, i) => <td class:list={['col', { esta: i === 0 }]}><ul class="ojo">{s.c.ojo.map((x) => <li>{x}</li>)}</ul></td>)}
+        </tr>
+        <tr class="alto">
+          <th scope="row">Dónde queda mejor</th>
+          {dos.map((s, i) => <td class:list={['col', { esta: i === 0 }]}><ul class="donde">{s.c.donde.map((x) => <li>{x}</li>)}</ul></td>)}
+        </tr>
+        <tr class="fin">
+          <td></td>
+          {dos.map((s, i) => (
+            <td class:list={['col', { esta: i === 0 }]}>
+              <a class={i === 0 ? 'btnr' : 'btng'} href={waLink(`Hola Alpamayo, quiero cotizar la serie ${s.d.corto}.`)} target="_blank" rel="noopener">Cotizar {s.d.corto}</a>
+              {i === 1 && <a class="lnk" href={`/series/${s.id}`}>Ver {s.nombre} →</a>}
+            </td>
+          ))}
+        </tr>
+      </tbody>
+    </table>
   </div>
 </section>
 <style>
   .head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  article { padding: 36px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
-  article.main { border: 2px solid var(--al-ink); }
-  header { align-self: stretch; display: flex; justify-content: space-between; align-items: center; }
-  header b { font-size: 34px; }
-  .ul { list-style: disc; }
-  @media (max-width: 720px) { .two { grid-template-columns: 1fr; } article { padding: 24px; } }
+  .head .p { max-width: 520px; }
+  .vs { display: block; border-radius: 20px; background: rgba(255,255,255,.82); border: 1px solid var(--al-line); box-shadow: 0 30px 60px rgba(29,35,39,.07); overflow: hidden; }
+  thead, tbody { display: block; }
+  tr { display: grid; grid-template-columns: 220px 1fr 1fr; }
+  th, td { display: block; text-align: left; padding: 16px 28px; font-weight: 400; min-width: 0; }
+  tbody tr { border-top: 1px solid var(--al-line); }
+  tbody th { font: 500 12px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--al-ink-faint); padding-top: 19px; }
+  td { font-size: 15px; line-height: 1.5; }
+  .col { border-left: 1px solid var(--al-line); }
+  .col.esta { background: var(--al-surface); box-shadow: inset 2px 0 0 var(--al-ink), inset -2px 0 0 var(--al-ink); }
+  thead .col { padding-top: 28px; padding-bottom: 24px; display: flex; flex-direction: column; gap: 16px; }
+  thead .esta { box-shadow: inset 2px 0 0 var(--al-ink), inset -2px 0 0 var(--al-ink), inset 0 3px 0 var(--al-brand); }
+  .fin .esta { box-shadow: inset 2px 0 0 var(--al-ink), inset -2px 0 0 var(--al-ink), inset 0 -2px 0 var(--al-ink); }
+  .nom { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .nom b { font-size: 36px; font-weight: 600; letter-spacing: -.02em; }
+  .si { display: flex; flex-direction: column; gap: 6px; font-size: 18px; line-height: 1.4; font-weight: 500; }
+  .si small { font: 500 12px var(--mono); color: var(--al-ink-faint); }
+  .igual td { color: var(--al-ink-faint); }
+  .alto td, .alto th { padding-top: 22px; padding-bottom: 22px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .favor, .ojo { display: flex; flex-direction: column; gap: 9px; }
+  .favor li, .ojo li { position: relative; padding-left: 28px; }
+  .favor li::before, .ojo li::before { position: absolute; left: 0; top: 2px; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: 700 11px var(--mono); }
+  .favor li::before { content: '✓'; background: var(--al-ink); color: var(--al-surface); }
+  .ojo li::before { content: '!'; border: 1.5px solid var(--al-brand); color: var(--al-brand); box-sizing: border-box; }
+  .donde { display: flex; flex-wrap: wrap; gap: 8px; }
+  .donde li { font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--al-line-strong); background: var(--al-surface); }
+  .fin td { padding-top: 22px; padding-bottom: 26px; }
+  .fin td.col { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  @media (max-width: 900px) {
+    tr { grid-template-columns: 1fr 1fr; }
+    tr > td:not(.col) { display: none; }
+    tbody th { grid-column: 1 / -1; padding: 14px 16px 0; }
+    th, td { padding: 12px 16px; }
+    .col:first-of-type { border-left: 0; }
+    thead .col:first-of-type { border-left: 0; }
+    .alto td { padding-top: 12px; }
+    /* En el celular las etiquetas cortan las columnas: la serie actual se marca con un fondo. */
+    .col.esta, .fin .esta { box-shadow: none; background: rgba(236,20,32,.04); }
+    thead .esta { box-shadow: inset 0 3px 0 var(--al-brand); }
+    tbody th { padding-bottom: 2px; }
+  }
+  @media (max-width: 560px) {
+    td { font-size: 13px; }
+    th, td { padding-left: 12px; padding-right: 12px; }
+    .nom b { font-size: 26px; }
+    .si { font-size: 14px; }
+    .favor li, .ojo li { padding-left: 22px; }
+    .favor li::before, .ojo li::before { width: 15px; height: 15px; font-size: 9px; }
+    .donde li { font-size: 12px; padding: 4px 9px; }
+    .fin td.col a { width: 100%; justify-content: center; text-align: center; }
+    .fin .btnr, .fin .btng { padding-left: 8px; padding-right: 8px; font-size: 13px; }
+  }
 </style>

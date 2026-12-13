@@ -993,22 +993,28 @@
     }
   ],
   "comparar": {
-    "titulo": "PB-71 o Serie 35.",
-    "esta": {
-      "texto": "Puerta europea termoacústica, para accesos donde importa el aislamiento.",
-      "puntos": [
-        "Corte a 45°",
-        "Laminado de 6,38 a 8,38 mm",
-        "Seis acabados"
-      ]
-    },
-    "otra": {
-      "serie": "35",
-      "texto": "La puerta batiente Euro, para interiores y accesos de uso diario.",
-      "puntos": [
-        "Bastidor tubular",
-        "Vidrio de 6 mm o plafón"
-      ]
-    }
+    "serie": "35"
+  },
+  "decidir": {
+    "eligela": "Es una puerta principal o hacia la calle.",
+    "apertura": "Batiente",
+    "vidrio": "Laminado 6,38–8,38 mm",
+    "corte": "45°",
+    "favor": [
+      "Más sólida y con mejor acabado",
+      "El vidrio laminado protege si se rompe",
+      "Aísla mejor"
+    ],
+    "ojo": [
+      "Cuesta más que la Serie 35",
+      "Cada hoja llega hasta 1 × 3 m"
+    ],
+    "donde": [
+      "Ingresos principales",
+      "Locales comerciales",
+      "Salidas a terraza",
+      "Oficinas"
+    ],
+    "hoja": "1 × 3 m"
   }
 }

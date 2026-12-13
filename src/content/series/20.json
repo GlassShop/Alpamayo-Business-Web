@@ -1009,22 +1009,28 @@
     }
   },
   "comparar": {
-    "titulo": "Serie 20 o VT-62.",
-    "esta": {
-      "texto": "La ventana corrediza Euro, la opción estándar para la mayoría de vanos. Buena relación entre precio y acabado.",
-      "puntos": [
-        "Ventana corrediza clásica",
-        "Vidrio de 4 a 6 mm",
-        "Acabados anodizados y pintados"
-      ]
-    },
-    "otra": {
-      "serie": "vt-62",
-      "texto": "Serie europea termoacústica, para cuando quieras aislar frío y ruido o usar vidrio insulado.",
-      "puntos": [
-        "Corte a 45° y cantos redondeados",
-        "Laminado o insulado hasta 25 mm"
-      ]
-    }
+    "serie": "vt-62"
+  },
+  "decidir": {
+    "eligela": "Quieres una ventana corrediza que cumpla, cuidando el presupuesto.",
+    "apertura": "Corrediza",
+    "vidrio": "4, 5,5 o 6 mm",
+    "corte": "90°",
+    "favor": [
+      "La opción económica",
+      "Armado sencillo, con cortes rectos",
+      "Sirve para la mayoría de vanos"
+    ],
+    "ojo": [
+      "No admite vidrio insulado",
+      "Aísla menos el frío y el ruido",
+      "Es solo ventana, no mampara"
+    ],
+    "donde": [
+      "Cocinas",
+      "Depósitos",
+      "Ambientes interiores",
+      "Obras con presupuesto ajustado"
+    ]
   }
 }

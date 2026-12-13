@@ -1513,22 +1513,27 @@
     }
   ],
   "comparar": {
-    "titulo": "MP-80 o Serie 25.",
-    "esta": {
-      "texto": "Mampara europea termoacústica, para vanos grandes donde importa aislar frío y ruido.",
-      "puntos": [
-        "Corte a 45° y cantos redondeados",
-        "Laminado o insulado hasta 25 mm",
-        "Riel doble o triple"
-      ]
-    },
-    "otra": {
-      "serie": "25",
-      "texto": "La mampara corredera Euro, para accesos sin exigencia térmica.",
-      "puntos": [
-        "Doble riel",
-        "Vidrio de 6 mm"
-      ]
-    }
+    "serie": "25"
+  },
+  "decidir": {
+    "eligela": "Quieres una mampara grande que aísle.",
+    "apertura": "Corrediza",
+    "vidrio": "Laminado 8,38–10,38 mm o insulado hasta 25 mm",
+    "corte": "45°",
+    "favor": [
+      "Hojas de gran formato",
+      "Aísla frío y ruido",
+      "Riel doble o triple"
+    ],
+    "ojo": [
+      "Cuesta más que la Serie 25",
+      "El vidrio grueso pesa más: conviene definirlo en la visita"
+    ],
+    "donde": [
+      "Salas con vista",
+      "Terrazas y jardines",
+      "Balcones hacia la calle"
+    ],
+    "hoja": "1,5 × 3 m"
   }
 }

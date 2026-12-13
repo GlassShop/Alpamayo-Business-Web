@@ -776,21 +776,27 @@
     }
   ],
   "comparar": {
-    "titulo": "Serie 35 o PB-71.",
-    "esta": {
-      "texto": "La puerta batiente Euro, para interiores y accesos de uso diario.",
-      "puntos": [
-        "Bastidor tubular",
-        "Vidrio de 6 mm o plafón"
-      ]
-    },
-    "otra": {
-      "serie": "pb-71",
-      "texto": "Puerta europea termoacústica con corte a 45° y vidrio laminado.",
-      "puntos": [
-        "Hojas de hasta 1 × 3 m",
-        "Laminado de 6,38 a 8,38 mm"
-      ]
-    }
+    "serie": "pb-71"
+  },
+  "decidir": {
+    "eligela": "Buscas una puerta de aluminio práctica para el día a día.",
+    "apertura": "Batiente",
+    "vidrio": "6 mm, o plafón",
+    "corte": "45° y 90°",
+    "favor": [
+      "Económica y liviana",
+      "Permite vidrio o plafón",
+      "Fácil de reparar por piezas"
+    ],
+    "ojo": [
+      "Aísla menos que la PB-71",
+      "No está pensada para vidrio laminado grueso ni insulado"
+    ],
+    "donde": [
+      "Baños",
+      "Cocinas",
+      "Oficinas y divisiones interiores",
+      "Puertas de servicio"
+    ]
   }
 }

@@ -1149,23 +1149,26 @@
     }
   ],
   "comparar": {
-    "titulo": "Serie 25 o MP-80.",
-    "esta": {
-      "texto": "La mampara corredera Euro, para accesos a balcones y terrazas sin exigencia térmica.",
-      "puntos": [
-        "Doble riel",
-        "Vidrio de 6 mm",
-        "Seis acabados"
-      ]
-    },
-    "otra": {
-      "serie": "mp-80",
-      "texto": "Mampara europea termoacústica, para vanos grandes donde importa aislar frío y ruido.",
-      "puntos": [
-        "Corte a 45°",
-        "Hojas de hasta 1,5 × 3 m",
-        "Laminado o insulado hasta 25 mm"
-      ]
-    }
+    "serie": "mp-80"
+  },
+  "decidir": {
+    "eligela": "Necesitas una mampara corrediza sin exigencia térmica.",
+    "apertura": "Corrediza",
+    "vidrio": "6 mm",
+    "corte": "90°",
+    "favor": [
+      "Más económica que una europea",
+      "Sirve como mampara y como ventana",
+      "Perfiles más altos que los de la Serie 20"
+    ],
+    "ojo": [
+      "Vidrio de 6 mm, sin insulado",
+      "Aísla poco frente a calles ruidosas o noches frías"
+    ],
+    "donde": [
+      "Salidas a patios y terrazas",
+      "Divisiones interiores",
+      "Locales comerciales"
+    ]
   }
 }

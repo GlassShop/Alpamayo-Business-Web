@@ -562,23 +562,27 @@
       "spec": 0.3
     }
   },
-  "comparar": {
-    "titulo": "VT-62 o Serie 20.",
-    "esta": {
-      "texto": "Serie europea termoacústica. Elígela cuando quieras aislar frío y ruido, o usar vidrio insulado de hasta 25 mm.",
-      "puntos": [
-        "Corte a 45° y cantos redondeados",
-        "Laminado 6,38–10,38 mm o insulado",
-        "Seis acabados, incluido Grafito Europeo"
-      ]
-    },
-    "otra": {
-      "serie": "20",
-      "texto": "La ventana corrediza Euro, la opción estándar para la mayoría de vanos. Buena relación entre precio y acabado.",
-      "puntos": [
-        "Ventana corrediza clásica",
-        "Acabados anodizados y pintados"
-      ]
-    }
+  "comparar": {"serie": "20"},
+  "decidir": {
+    "eligela": "El frío o el ruido de la calle te molestan.",
+    "apertura": "Corrediza",
+    "vidrio": "Laminado 6,38–10,38 mm o insulado hasta 25 mm",
+    "corte": "45°",
+    "favor": [
+      "Aísla mejor el frío y el ruido",
+      "Admite vidrio insulado",
+      "Cantos redondeados, mejor acabado"
+    ],
+    "ojo": [
+      "Cuesta más que la Serie 20",
+      "Cada hoja llega hasta 1,2 × 2,4 m"
+    ],
+    "donde": [
+      "Dormitorios",
+      "Salas hacia la calle",
+      "Oficinas",
+      "Hoteles"
+    ],
+    "hoja": "1,2 × 2,4 m"
   }
 }

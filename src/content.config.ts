@@ -42,8 +42,10 @@ const series = defineCollection({
       .array(z.object({ code: z.string(), name: z.string(), dims: z.string(), w: z.number(), h: z.number(), len: z.number(), sign: z.number(), polys: z.array(z.array(z.tuple([z.number(), z.number()]))) }))
       .optional(),
     acabados3d: z.record(z.string(), z.object({ rgb: z.tuple([z.number(), z.number(), z.number()]), gloss: z.number(), spec: z.number(), wood: z.boolean().optional() })).optional(),
-    comparar: z
-      .object({ titulo: z.string(), esta: z.object({ texto: z.string(), puntos: z.array(z.string()) }), otra: z.object({ serie: z.string(), texto: z.string(), puntos: z.array(z.string()) }) })
+    /** La serie con la que se compara; cada una aporta sus datos en `decidir`. */
+    comparar: z.object({ serie: z.string() }).optional(),
+    decidir: z
+      .object({ eligela: z.string(), apertura: z.string(), vidrio: z.string(), corte: z.string(), hoja: z.string().optional(), favor: z.array(z.string()), ojo: z.array(z.string()), donde: z.array(z.string()) })
       .optional(),
     orden: z.number(),
     faq: z.array(z.object({ p: z.string(), r: z.string() })).default([]),

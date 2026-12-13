@@ -712,23 +712,28 @@
     }
   ],
   "comparar": {
-    "titulo": "3831 o Serie 42.",
-    "esta": {
-      "texto": "La proyectante económica, para baños, cocinas y paños pequeños.",
-      "puntos": [
-        "Marco de 38 mm",
-        "Vidrio de 6 mm",
-        "Tres acabados"
-      ]
-    },
-    "otra": {
-      "serie": "42",
-      "texto": "Proyectante con perfiles más robustos y junquillo para vidrio insulado.",
-      "puntos": [
-        "Marco de 42,2 mm",
-        "Admite insulado",
-        "Más colores"
-      ]
-    }
+    "serie": "42"
+  },
+  "decidir": {
+    "eligela": "Quieres ventilar un vano pequeño gastando poco.",
+    "apertura": "Proyectante",
+    "vidrio": "6 mm",
+    "corte": "45°",
+    "favor": [
+      "La proyectante más económica",
+      "Abierta, protege algo de la lluvia",
+      "Ligera y sencilla"
+    ],
+    "ojo": [
+      "Perfil más angosto, para paños pequeños",
+      "Sin opción de vidrio insulado",
+      "Menos colores"
+    ],
+    "donde": [
+      "Baños",
+      "Cocinas",
+      "Lavanderías",
+      "Ventanas altas"
+    ]
   }
 }
