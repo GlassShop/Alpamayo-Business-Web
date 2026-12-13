@@ -1,10 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import TitleLines from '../components/ui/TitleLines.astro';
 import ThreadNode from '../components/ui/ThreadNode.astro';
 import BandCta from '../components/ui/BandCta.astro';
-import GlassHero from '../components/ui/GlassHero.astro';
+import HeroServicios from '../components/heroes/HeroServicios.astro';
 import StepRow from '../components/ui/StepRow.astro';
 import CutScene from '../components/ui/CutScene.astro';
 import Faq from '../components/ui/Faq.astro';
@@ -36,15 +35,14 @@ const proceso = [
   description="Optimizamos y cortamos tu vidrio, medimos en obra y fabricamos e instalamos ventanas, mamparas y fachadas en Áncash."
   thread={{ top: 900, bottom: 560 }}
 >
-  <GlassHero foto={img('taller/taller-corte-perfiles.jpg')} alt="Corte de un perfil de aluminio en el taller de Alpamayo" encuadre="45% 55%">
-          <nav class="crumb fade-in" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <b>Servicios</b></nav>
-          <h1 class="h1"><TitleLines lines={['Cortamos,', 'optimizamos', 'y fabricamos.']} /></h1>
-        <p class="lead fade-in">Además de vender por mayor, ponemos el taller a tu servicio: aprovechamos al máximo tu vidrio, medimos en obra y fabricamos e instalamos.</p>
-    <div class="corte" slot="vivo" aria-hidden="true"><i class="trazo"></i><i class="laser"></i><span class="mono">214 cm</span></div>
-    <div class="wrap tiles rise d3" slot="debajo">
+  <section class="sec">
+    <HeroServicios>
+      <p class="lead fade-in">Además de vender por mayor, ponemos el taller a tu servicio: aprovechamos al máximo tu vidrio, medimos en obra y fabricamos e instalamos.</p>
+    </HeroServicios>
+    <div class="wrap tiles rise d3">
         {mosaicos.map((m, i) => (
           <a class="card2 stile" href={`#${m.id}`}>
-            <Image src={img(m.foto)} alt="" widths={[400, 800]} sizes="(max-width: 720px) 100vw, 400px" loading="eager" />
+            <Image src={img(m.foto)} alt="" widths={[400, 800]} sizes="(max-width: 720px) 100vw, 400px" />
             <span class="veil"></span>
             <span class="num">{String(i + 1).padStart(2, '0')}</span>
             <span class="go" aria-hidden="true">↓</span>
@@ -53,7 +51,7 @@ const proceso = [
           </a>
         ))}
     </div>
-  </GlassHero>
+  </section>
 
   <section class="sec" id="corte">
     <ThreadNode n="01" label="Corte" />
@@ -122,15 +120,7 @@ const proceso = [
 
 <style>
   .pasos { margin-top: 56px; }
-  .tiles { padding-top: 0; }
-  /* La línea de corte cruza el paño una vez: el láser deja la cota. */
-  .corte { position: absolute; z-index: 3; left: 0; right: 0; top: 58%; }
-  .trazo { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--al-brand); transform-origin: left; animation: traza 1.8s var(--ease-in-out, ease-in-out) 1s both; }
-  .laser { position: absolute; top: -4px; left: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--al-brand); box-shadow: 0 0 0 5px rgba(236,20,32,.2), 0 0 16px 6px rgba(236,20,32,.5); animation: recorre 1.8s var(--ease-in-out, ease-in-out) 1s both; }
-  .corte span { position: absolute; left: 50%; top: 12px; translate: -50% 0; transform: skewX(14deg); white-space: nowrap; font-size: 14px; font-weight: 600; color: var(--al-ink); background: var(--al-surface); padding: 5px 10px; border-radius: 4px; box-shadow: 0 8px 18px rgba(29,35,39,.2); animation: aparece .5s var(--ease-out) 2.6s both; }
-  @keyframes traza { from { scale: 0 1; } }
-  @keyframes recorre { from { left: -5px; opacity: 1; } 92% { opacity: 1; } to { left: calc(100% - 5px); opacity: 0; } }
-  @keyframes aparece { from { opacity: 0; translate: -50% 8px; } }
+  .tiles { padding-top: 8px; }
   section[id] { scroll-margin-top: 90px; }
   .crumb a { text-decoration: none; }
   .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }

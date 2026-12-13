@@ -227,3 +227,6 @@ html.js:not(.no-motion) [data-reveal='band'].is-in .stripes span:nth-child(3) { 
 
 /* Sin movimiento, las rutas del mapa se ven ya trazadas. */
 .no-motion .m-route { stroke-dashoffset: 0; }
+
+/* Plancha de vidrio: la de la escena de corte y la de la portada de Servicios. */
+.vidrio { background: linear-gradient(135deg, rgba(220,232,236,.55), rgba(240,246,248,.35)); border: 1px solid var(--al-glass-edge); box-shadow: inset 1px 1px 0 #fff; }
