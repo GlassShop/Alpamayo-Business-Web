@@ -118,7 +118,7 @@ a:hover{color:var(--al-primary)}
 .h3{margin:0;font-weight:600;font-size:28px;line-height:1.15;letter-spacing:-.01em}
 .lead{margin:0;font-size:20px;line-height:1.6;color:var(--al-ink-muted)}
 .p{margin:0;font-size:17px;line-height:1.6;color:var(--al-ink-muted)}
-.wrap{max-width:1280px;margin:0 auto;padding:96px 48px;position:relative}
+.wrap{max-width:1336px;margin:0 auto;padding:96px 48px;position:relative}
 .dot{color:var(--al-brand)}
 .card2{background:var(--al-surface);border:1px solid var(--al-line);border-radius:16px;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .3s}
 .card2:hover{transform:translateY(-6px);box-shadow:0 28px 56px rgba(29,35,39,.12);border-color:var(--al-line-strong)}

@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ThreadNode from '../../components/ui/ThreadNode.astro';
 import BandCta from '../../components/ui/BandCta.astro';
-import GlassHero from '../../components/ui/GlassHero.astro';
+import HeroProductos from '../../components/heroes/HeroProductos.astro';
 import ProfileViewer from '../../components/ui/ProfileViewer.astro';
 import { acabados } from '../../data/acabados';
 import { accesorios, convencional } from '../../data/accesorios';
@@ -29,11 +29,6 @@ const perfiles3d = con3d.flatMap((s) => s.data.perfiles3d!.map((p) => ({ ...p, s
 const colores3d = (con3d[0]?.data.acabados ?? []).map((id) => ({ id, ...acabados[id]!, params: con3d[0]!.data.acabados3d?.[id] }));
 const detalle: Record<string, string> = { maderacor: 'Hermeti-K', 'grafito-europeo': 'Hermeti-K · Nuevo' };
 
-const paneles = [
-  { foto: 'productos/vidrio-real.jpg', t: 'Vidrio', href: '#vidrio' },
-  { foto: 'productos/perfil-real.jpg', t: 'Aluminio', href: '#aluminio' },
-  { foto: 'productos/manija-real.jpg', t: 'Accesorios', href: '#accesorios' },
-];
 const tabs = [
   { id: 'vidrio', t: 'Vidrio' },
   { id: 'aluminio', t: 'Aluminio' },
@@ -46,21 +41,18 @@ const tabs = [
   description="Catálogo mayorista de vidrio, las series de aluminio de EDU Holding y accesorios. Huaraz, Áncash."
   thread={{ top: 700, bottom: 560 }}
 >
-  <GlassHero trio={paneles.map((p) => ({ fotos: [{ src: img(p.foto), alt: p.t }], href: p.href, nombre: p.t }))}>
-        <nav class="crumb rise" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <b>Productos</b></nav>
-        <p class="eyebrow rise d1"><i aria-hidden="true"></i>Catálogo mayorista</p>
-        <h1 class="h1 rise d2">Todo para tu obra, en stock en Huaraz.</h1>
-        <p class="lead rise d3">Vidrio por pie² o en plancha entera, las {series.length} series de aluminio de EDU Holding y los accesorios para cada una. Lista pública y lista para vidrieros.</p>
-        <div class="actions rise d3">
-          <a class="btnr" href={waLink('Hola Alpamayo, quiero la lista de precios.')} target="_blank" rel="noopener">Pedir lista de precios</a>
-          <a class="btng" href="#aluminio">Ver las {series.length} series ↓</a>
-        </div>
-        <div class="stats rise d4">
-          <div class="stat r"><b>{vidrios.length}</b><span>tipos de vidrio</span></div>
-          <div class="stat"><b data-reveal="count">{series.length}</b><span>series de aluminio</span></div>
-          <div class="stat"><b>{colores.length}</b><span>acabados</span></div>
-        </div>
-  </GlassHero>
+  <HeroProductos>
+    <p class="lead fade-in">Vidrio por pie² o en plancha entera, las {series.length} series de aluminio de EDU Holding y los accesorios para cada una. Lista pública y lista para vidrieros.</p>
+    <div class="actions fade-in">
+      <a class="btnr" href={waLink('Hola Alpamayo, quiero la lista de precios.')} target="_blank" rel="noopener">Pedir lista de precios</a>
+      <a class="btng" href="#aluminio">Ver las {series.length} series ↓</a>
+    </div>
+    <div class="stats fade-in">
+      <div class="stat r"><b>{vidrios.length}</b><span>tipos de vidrio</span></div>
+      <div class="stat"><b data-reveal="count">{series.length}</b><span>series de aluminio</span></div>
+      <div class="stat"><b>{colores.length}</b><span>acabados</span></div>
+    </div>
+  </HeroProductos>
 
   <div class="catalog">
     <div class="wrap tabs-wrap">

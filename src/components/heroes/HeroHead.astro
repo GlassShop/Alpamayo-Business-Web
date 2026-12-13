@@ -1,0 +1,13 @@
+---
+/** Lo común a todas las portadas interiores: ruta, eyebrow en Plex Mono y título por líneas. */
+import TitleLines from '../ui/TitleLines.astro';
+interface Props { pagina: string; eyebrow: string; lines: string[] }
+const { pagina, eyebrow, lines } = Astro.props;
+---
+<nav class="crumb fade-in" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <b>{pagina}</b></nav>
+<p class="eyebrow fade-in">{eyebrow}</p>
+<h1 class="htitle"><TitleLines lines={lines} /></h1>
+<style>
+  .eyebrow { margin-top: 4px; }
+  .htitle { margin: 0; font-weight: 600; font-size: clamp(42px, 4.8vw, 70px); line-height: 1; letter-spacing: -.035em; }
+</style>
