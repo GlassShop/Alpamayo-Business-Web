@@ -14,8 +14,15 @@ const rgb = (c: number[]) => `rgb(${c[0]},${c[1]},${c[2]})`;
 export function createViewer(canvas: HTMLCanvasElement, profile: Profile, finish: Finish) {
   const g = canvas.getContext('2d')!;
   const still = document.documentElement.classList.contains('no-motion');
-  let yaw = -0.75;
-  let pitch = 0.38;
+  /** Ángulo en diagonal con el que se presenta el perfil, igual en todas las páginas. */
+  const YAW = -0.75;
+  const PITCH = 0.38;
+  let yaw = YAW;
+  let pitch = PITCH;
+  /** Se mece alrededor de la diagonal hasta que alguien lo gira. */
+  let free = !still;
+  let time = 0;
+  let fit = { key: '', scale: 1, x: 0, y: 0 };
   let drag: { x: number; y: number; yaw: number; pitch: number } | null = null;
   let last = performance.now();
   let raf = 0;
@@ -24,6 +31,30 @@ export function createViewer(canvas: HTMLCanvasElement, profile: Profile, finish
   const light = norm([-0.45, 0.75, 0.55]);
   const light2 = norm([0.7, 0.2, 0.6]);
   const half = norm([light[0], light[1], light[2] + 1]);
+
+  const SWAY = 0.3;
+  const rotation = (yw: number, pt: number) => {
+    const cyw = Math.cos(yw), syw = Math.sin(yw), cp = Math.cos(pt), sp = Math.sin(pt);
+    return (x: number, y: number, z: number): V3 => {
+      const x1 = x * cyw + z * syw, z1 = -x * syw + z * cyw;
+      return [x1, y * cp - z1 * sp, y * sp + z1 * cp];
+    };
+  };
+  /** Caja que ocupa el perfil ya proyectado (escala 1, con `y` hacia abajo). */
+  function box(yw: number, pt: number) {
+    const rot = rotation(yw, pt);
+    const b = { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity };
+    for (const poly of profile.polys)
+      for (const [px, py] of poly)
+        for (const z of [-profile.len / 2, profile.len / 2]) {
+          const v = rot(px - profile.w / 2, py - profile.h / 2, z);
+          const k = 1150 / (700 - v[2]);
+          const x = v[0] * k, y = -v[1] * k;
+          b.x0 = Math.min(b.x0, x); b.x1 = Math.max(b.x1, x);
+          b.y0 = Math.min(b.y0, y); b.y1 = Math.max(b.y1, y);
+        }
+    return b;
+  }
 
   function draw() {
     const dpr = Math.min(2, devicePixelRatio || 1);
@@ -45,33 +76,36 @@ export function createViewer(canvas: HTMLCanvasElement, profile: Profile, finish
     const P = profile;
     const cx = P.w / 2;
     const cy = P.h / 2;
-    const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-    const rot = (x: number, y: number, z: number): V3 => {
-      const x1 = x * cyw + z * syw, z1 = -x * syw + z * cyw;
-      return [x1, y * cp - z1 * sp, y * sp + z1 * cp];
-    };
+    const rot = rotation(yaw, pitch);
     const camZ = 700;
-    // Encuadre al 85 %: se mide con los radios que ocupa el perfil en cualquier ángulo, así nunca toca el borde.
-    const ancho = Math.hypot(P.w / 2, P.len / 2);
-    const alto = Math.hypot(ancho, P.h / 2);
-    const cerca = 1150 / (camZ - alto);
-    const scale = (0.85 * Math.min(W / 2 / ancho, H / 2 / alto)) / (0.62 * cerca);
+    // Encuadre: el perfil ocupa el 70 % del recuadro en la diagonal. Se mide una vez por perfil y tamaño.
+    const key = `${P.w},${P.h},${P.len},${W},${H}`;
+    if (fit.key !== key) {
+      const boxes = [-SWAY, 0, SWAY].map((d) => box(YAW + d, PITCH));
+      const x0 = Math.min(...boxes.map((b) => b.x0)), x1 = Math.max(...boxes.map((b) => b.x1));
+      const y0 = Math.min(...boxes.map((b) => b.y0)), y1 = Math.max(...boxes.map((b) => b.y1));
+      fit = { key, scale: 0.7 * Math.min(W / (x1 - x0), H / (y1 - y0)), x: (x0 + x1) / 2, y: (y0 + y1) / 2 };
+    }
+    // Al girarlo a mano puede verse más largo: entonces se reduce lo justo para no tocar los bordes.
+    const now = box(yaw, pitch);
+    const scale = Math.min(fit.scale, (0.45 * W) / Math.max(fit.x - now.x0, now.x1 - fit.x), (0.45 * H) / Math.max(fit.y - now.y0, now.y1 - fit.y));
     const proj = (v: V3): [number, number] => {
       const k = 1150 / (camZ - v[2]);
-      return [W / 2 + v[0] * scale * k * 0.62, H / 2 - v[1] * scale * k * 0.62];
+      return [W / 2 + (v[0] * k - fit.x) * scale, H / 2 + (-v[1] * k - fit.y) * scale];
     };
 
-    // sombra en el piso
-    const sh = g.createRadialGradient(W / 2, H * 0.8, 0, W / 2, H * 0.8, W * 0.36);
+    // sombra en el piso, justo debajo del perfil
+    const floor = Math.min(H * 0.92, H / 2 + (now.y1 - fit.y) * scale + 6);
+    const sh = g.createRadialGradient(W / 2, floor, 0, W / 2, floor, W * 0.36);
     sh.addColorStop(0, 'rgba(29,35,39,.20)');
     sh.addColorStop(1, 'rgba(29,35,39,0)');
     g.save();
-    g.translate(W / 2, H * 0.8);
+    g.translate(W / 2, floor);
     g.scale(1, 0.18);
-    g.translate(-W / 2, -H * 0.8);
+    g.translate(-W / 2, -floor);
     g.fillStyle = sh;
     g.beginPath();
-    g.arc(W / 2, H * 0.8, W * 0.36, 0, Math.PI * 2);
+    g.arc(W / 2, floor, W * 0.36, 0, Math.PI * 2);
     g.fill();
     g.restore();
 
@@ -142,7 +176,10 @@ export function createViewer(canvas: HTMLCanvasElement, profile: Profile, finish
   function loop(t: number) {
     const dt = Math.min(0.05, (t - last) / 1000);
     last = t;
-    if (!drag && !still) yaw += dt * 0.35;
+    if (free && !drag) {
+      time += dt;
+      yaw = YAW + Math.sin(time * 0.7) * SWAY;
+    }
     draw();
     if (visible) raf = requestAnimationFrame(loop);
   }
@@ -155,6 +192,7 @@ export function createViewer(canvas: HTMLCanvasElement, profile: Profile, finish
   io.observe(canvas);
 
   const down = (e: PointerEvent) => {
+    free = false;
     drag = { x: e.clientX, y: e.clientY, yaw, pitch };
     canvas.setPointerCapture(e.pointerId);
   };
@@ -171,9 +209,9 @@ export function createViewer(canvas: HTMLCanvasElement, profile: Profile, finish
   canvas.addEventListener('pointercancel', up);
 
   return {
-    setProfile(p: Profile) { profile = p; draw(); },
+    setProfile(p: Profile) { profile = p; fit.key = ''; draw(); },
     setFinish(f: Finish) { finish = f; draw(); },
-    turn(dx: number) { yaw += dx; draw(); },
+    turn(dx: number) { free = false; yaw += dx; draw(); },
     destroy() { io.disconnect(); cancelAnimationFrame(raf); },
   };
 }
