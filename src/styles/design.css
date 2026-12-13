@@ -222,7 +222,7 @@ html.js:not(.no-motion) [data-reveal='band'].is-in .stripes span:nth-child(3) { 
 @keyframes glint { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 
 /* Sobre el fondo fuera de foco, el texto secundario va más oscuro para cumplir AA. */
-.gtx, .hero .copy, .hero .stats { --al-ink-muted: #3f474e; --al-ink-faint: #454d54; }
+.gtx { --al-ink-muted: #3f474e; --al-ink-faint: #454d54; }
 .gtx :is(.lead, .crumb, .crumb a, .eyebrow, .stat span) { color: var(--al-ink-muted); }
 
 /* Sin movimiento, las rutas del mapa se ven ya trazadas. */
