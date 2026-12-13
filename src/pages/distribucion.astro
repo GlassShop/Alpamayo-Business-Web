@@ -4,21 +4,21 @@ import { img } from '../data/images';
 import ThreadNode from '../components/ui/ThreadNode.astro';
 import BandCta from '../components/ui/BandCta.astro';
 import HeroDistribucion from '../components/heroes/HeroDistribucion.astro';
+import Tablero from '../components/distribution/Tablero.astro';
 import StepRow from '../components/ui/StepRow.astro';
 import Faq from '../components/ui/Faq.astro';
 import Visit from '../components/home/Visit.astro';
-import AncashMap from '../components/home/art/AncashMap.astro';
-import { grupos } from '../data/zonas';
 import { faqDistribucion } from '../data/faq';
+import { grupos } from '../data/zonas';
 import { waLink } from '../data/empresa';
 import '../styles/pages/home.css';
 import '../styles/pages/distribution.css';
 
 const provincias = grupos.reduce((n, g) => n + g.destinos.length, 0);
 const pasos = [
-  { t: 'Confirmas tu pedido', d: 'Te mandamos precio, plazo y costo de envío. Pagas por transferencia, Yape o Plin.' },
+  { t: 'Confirmas tu pedido', d: 'Te mandamos precio, plazo y costo de envío. Pagas por transferencia, Yape o Plin.', foto: img('stock/pedido.jpg'), alt: 'Pedido desde el celular' },
   { t: 'Preparamos todo', d: 'Cortamos el vidrio, juntamos perfiles y accesorios, y lo preparamos para el viaje.', foto: img('taller/taller-corte-perfiles.jpg'), alt: 'Corte de perfiles en el taller' },
-  { t: 'Sale a tu provincia', d: 'En Huaraz y Carhuaz con nuestro reparto; al resto, con transportista de ruta.' },
+  { t: 'Sale a tu provincia', d: 'En Huaraz y Carhuaz con nuestro reparto; al resto, con transportista de ruta.', foto: img('stock/camino.jpg'), alt: 'Camino de sierra en Áncash' },
   { t: 'Llega a tu obra', d: 'Te avisamos cuando sale y cuando llega. O recoges en el almacén.', foto: img('equipo/equipo-tienda.jpg'), alt: 'La tienda de Vidriería Alpamayo en Huaraz' },
 ];
 ---
@@ -31,34 +31,14 @@ const pasos = [
     <p class="lead fade-in">Salimos del almacén de Huaraz a las {provincias} provincias de Áncash. Tú pides por WhatsApp; nosotros nos encargamos de que llegue.</p>
     <div class="actions fade-in">
       <a class="btnr" href={waLink('Hola Alpamayo, quiero cotizar un envío a mi provincia: ')} target="_blank" rel="noopener">Cotizar mi envío</a>
-      <a class="btng" href="#zonas">Elige tu zona ↓</a>
+      <a class="btng" href="#destinos">Busca tu destino ↓</a>
     </div>
   </HeroDistribucion>
 
   <section class="sec">
-    <ThreadNode n="01" label="Zonas" />
-    <div class="wrap zonas" id="zonas" data-zones>
-      <div class="col">
-        <p class="eyebrow">Zonas de entrega</p>
-        <h2 class="h2">Elige tu zona.</h2>
-        <div class="list">
-          {grupos.map((g, i) => (
-            <button type="button" class:list={['zbtn', { on: i === 0 }]} aria-expanded={i === 0 ? 'true' : 'false'} data-zone={g.destinos.map((d) => d.nombre).join('|')}>
-              <span class="zhead"><b>{g.nombre}</b><span class="mono">{g.destinos.length} destinos</span></span>
-              <span class="zbody">
-                <span class="ztext">{g.texto}</span>
-                <span class="towns">{g.destinos.map((d) => `${d.nombre} · ${d.plazo}`).join(' · ')}</span>
-                <span class="cost">Costo de envío: se cotiza según destino y volumen.</span>
-              </span>
-            </button>
-          ))}
-        </div>
-      </div>
-      <div class="map" data-loop>
-        <span class="watermark" aria-hidden="true">ÁNCASH</span>
-        <AncashMap />
-        <span class="foot">Mapa esquemático · ubicaciones aproximadas</span>
-      </div>
+    <ThreadNode n="01" label="Destinos" />
+    <div class="wrap" id="destinos">
+      <Tablero />
     </div>
   </section>
 
@@ -88,82 +68,12 @@ const pasos = [
   </section>
 </BaseLayout>
 
-<script>
-  import { onPage } from '../scripts/motion';
-  onPage(() => {
-    const root = document.querySelector('[data-zones]');
-    if (!root) return;
-    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-zone]')];
-    const cities = [...root.querySelectorAll<SVGGElement>('.m-city')];
-    const name = (c: SVGGElement) => c.querySelector('.m-name')?.textContent ?? '';
-    // Cada ruta termina en su ciudad: así se sabe cuál es cuál.
-    const routes = [...root.querySelectorAll<SVGPathElement>('.m-route')];
-    const cityOf = new Map(routes.map((r) => {
-      const [x, y] = r.getAttribute('d')!.trim().split(/[\sA-Za-z]+/).slice(-2).map(Number);
-      const c = cities.find((c) => {
-        const dot = c.querySelector('.m-dot')!;
-        return Math.hypot(Number(dot.getAttribute('cx')) - x!, Number(dot.getAttribute('cy')) - y!) < 4;
-      });
-      return [r, c ? name(c) : ''] as const;
-    }));
-    const select = (b: HTMLButtonElement) => {
-      buttons.forEach((o) => { o.classList.toggle('on', o === b); o.setAttribute('aria-expanded', String(o === b)); });
-      const towns = b.dataset.zone!.split('|');
-      cities.forEach((c) => {
-        const on = towns.includes(name(c));
-        c.classList.toggle('on', on);
-        c.classList.toggle('off', !on);
-      });
-      // Las rutas de la zona se vuelven a trazar desde Huaraz.
-      let n = 0;
-      routes.forEach((r) => {
-        const on = towns.includes(cityOf.get(r)!);
-        r.classList.toggle('dim', !on);
-        r.style.animationName = 'none';
-        r.getBoundingClientRect();
-        r.style.animationName = '';
-        r.style.animationDelay = on ? `${n++ * 0.09}s` : '0s';
-      });
-    };
-    buttons.forEach((b) => b.addEventListener('click', () => select(b)));
-    // Tocar una ciudad del mapa abre su zona.
-    cities.forEach((c) => c.addEventListener('click', () => {
-      const b = buttons.find((b) => b.dataset.zone!.split('|').includes(name(c)));
-      if (b) select(b);
-    }));
-    if (buttons[0]) select(buttons[0]);
-  });
-</script>
-
 <style>
   .head.pasos { margin-bottom: 40px; }
   .crumb a { text-decoration: none; }
   .lead { max-width: 560px; }
   .stats { display: flex; gap: 44px; }
-  .zonas { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start; }
-  .col { display: flex; flex-direction: column; gap: 20px; }
-  .col .h2, .faqs h2 { font-size: clamp(32px, 3.4vw, 48px); }
-  .list { display: flex; flex-direction: column; gap: 10px; }
-  .zbtn:focus-visible { outline: 2px solid var(--al-ink); outline-offset: 2px; }
-  .zhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .zhead b { font-size: 20px; }
-  .zhead .mono { font-size: 13px; color: var(--al-ink-faint); }
-  .zbody { display: none; }
-  .zbtn.on .zbody { display: block; animation: rise .5s cubic-bezier(.2,.7,.2,1) both; }
-  .ztext { display: block; font-size: 15px; color: var(--al-ink-muted); margin: 8px 0 14px; }
-  .towns { display: block; }
-  .cost { display: block; margin-top: 12px; font-size: 13px; color: var(--al-ink-muted); }
-  .map { position: relative; border-radius: 20px; background: rgba(255,255,255,.85); border: 1px solid var(--al-line); padding: 28px 32px 40px; overflow: hidden; box-shadow: 0 30px 60px rgba(29,35,39,.08); }
-  .map :global(svg) { display: block; position: relative; width: 100%; max-width: none; height: auto; }
-  .map :global(.m-city) { transition: opacity .3s; }
-  .map :global(.m-city.off) { opacity: .35; }
-  .map :global(.m-city.off:hover) { opacity: 1; }
-  .map :global(.m-city.on .m-dot) { fill: var(--al-brand); }
-  .map :global(.m-route) { transition: opacity .3s; }
-  .map :global(.m-route.dim) { opacity: .25; }
-  .map :global(.m-city.on .m-name) { font-weight: 600; }
-  .watermark { position: absolute; right: 30px; top: 22px; font-weight: 700; font-size: 64px; letter-spacing: .08em; color: #f0f1f2; }
-  .foot { position: absolute; left: 32px; bottom: 16px; font-size: 12px; color: var(--al-ink-faint); }
+  .faqs h2 { font-size: clamp(32px, 3.4vw, 48px); }
   .head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 48px; }
   .photo { position: relative; border-radius: 20px; overflow: hidden; min-height: 490px; display: flex; align-items: flex-end; padding: 36px; color: var(--al-surface); }
   .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
@@ -174,14 +84,10 @@ const pasos = [
   .faqs { display: grid; grid-template-columns: 380px 1fr; gap: 72px; align-items: start; }
   .faqs > div:first-child { display: flex; flex-direction: column; gap: 16px; }
   @media (max-width: 1024px) {
-    .zonas, .faqs { grid-template-columns: 1fr; gap: 32px; }
+    .faqs { grid-template-columns: 1fr; gap: 32px; }
     .stats { flex-wrap: wrap; gap: 24px; }
   }
   @media (max-width: 720px) {
-    /* Icono al costado: así los cuatro pasos caben en una pantalla. */
-    .map { padding: 12px; }
-    .watermark { font-size: 32px; right: 14px; top: 12px; }
-    .foot { position: static; display: block; margin-top: 8px; }
     .photo { min-height: 320px; padding: 24px; }
   }
 </style>

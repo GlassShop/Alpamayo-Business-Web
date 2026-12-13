@@ -1,4 +1,1 @@
 /* Portado de design/fuente/Distribucion. */
-.zbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;padding:20px 22px;border-radius:14px;border:1px solid var(--al-line);background:rgba(255,255,255,.7);transition:all .3s}
-.zbtn:hover{border-color:var(--al-line-strong)}
-.zbtn.on{background:var(--al-surface);border-color:var(--al-ink);box-shadow:0 16px 32px rgba(29,35,39,.08)}

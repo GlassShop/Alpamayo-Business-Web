@@ -213,7 +213,6 @@ html.js:not(.no-motion) [data-reveal='band'].is-in .stripes span:nth-child(3) { 
   :is(.btnr, .btng, .cta, .outline, .btn, .tabbtn, .chipsel, .p3b):active { translate: 0 0; }
   :is(a, button):hover .flecha { translate: 5px 0; }
   :is(a, button):hover .flecha.baja { translate: 0 4px; }
-  .zbtn:hover { translate: 4px 0; }
   .faq-q:hover span { background: var(--al-ink); border-color: var(--al-ink); color: var(--al-surface); }
 }
 

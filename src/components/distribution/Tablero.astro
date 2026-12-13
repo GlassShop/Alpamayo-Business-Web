@@ -1,0 +1,168 @@
+---
+/**
+ * Tablero de repartos: los 20 destinos con cómo llega y en cuánto, buscables y filtrables.
+ * Cada fila arma el pedido por WhatsApp con el destino y lo que se va a llevar.
+ */
+import { grupos } from '../../data/zonas';
+import { waLink } from '../../data/empresa';
+
+const filas = grupos.flatMap((g) => g.destinos.map((d) => ({ ...d, zona: g.nombre, propio: d.plazo === 'Mismo día' })))
+  .sort((a, b) => Number(b.propio) - Number(a.propio));
+const cargas = ['Vidrio', 'Aluminio', 'Accesorios'];
+const enlace = (destino: string) => waLink(`Hola Alpamayo, quiero cotizar un envío a ${destino}.`);
+const propios = filas.filter((f) => f.propio).length;
+---
+<div class="tablero" data-tablero>
+  <div class="cab">
+    <div>
+      <p class="eyebrow">Destinos y plazos</p>
+      <h2 class="h2">¿A dónde lo llevamos?</h2>
+    </div>
+    <p class="resumen"><b>{propios}</b> con reparto propio el mismo día · <b>{filas.length - propios}</b> con transportista en 24–48 h</p>
+  </div>
+
+  <div class="panel">
+    <div class="controles">
+      <label class="buscar">
+        <span>Busca tu destino</span>
+        <input type="search" placeholder="Caraz, Huarmey, Pomabamba…" autocomplete="off" data-q />
+      </label>
+      <fieldset>
+        <legend>Qué necesitas llevar</legend>
+        {cargas.map((c) => <button type="button" class="chip" aria-pressed="false" data-carga={c.toLowerCase()}>{c}</button>)}
+      </fieldset>
+    </div>
+    <div class="zonas-f" role="group" aria-label="Filtrar por zona">
+      <button type="button" class="chip" aria-pressed="true" data-zona="">Toda Áncash <small>{filas.length}</small></button>
+      {grupos.map((g) => <button type="button" class="chip" aria-pressed="false" data-zona={g.nombre}>{g.nombre} <small>{g.destinos.length}</small></button>)}
+    </div>
+
+    <table>
+      <caption class="sr">Destinos de reparto en Áncash, forma de envío y plazo</caption>
+      <thead>
+        <tr>
+          <th scope="col">Destino</th>
+          <th scope="col" class="c-zona">Zona</th>
+          <th scope="col" class="c-via">Cómo llega</th>
+          <th scope="col">Plazo</th>
+          <th scope="col" class="c-eje" aria-hidden="true"><span>Hoy</span><span>24 h</span><span>48 h</span></th>
+          <th scope="col"><span class="sr">Cotizar</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {filas.map((f) => (
+          <tr data-fila={f.nombre} data-z={f.zona}>
+            <th scope="row">{f.nombre}</th>
+            <td class="c-zona">{f.zona}</td>
+            <td class="c-via">{f.propio ? 'Reparto propio' : 'Transportista de ruta'}</td>
+            <td class="mono plazo">{f.plazo}</td>
+            <td class="c-eje" aria-hidden="true"><span class:list={['tramo', { propio: f.propio }]}></span></td>
+            <td class="c-ir"><a href={enlace(f.nombre)} target="_blank" rel="noopener" data-ir={f.nombre}>Cotizar<span class="sr"> envío a {f.nombre}</span> <span class="flecha">→</span></a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="vacio" hidden data-vacio>No está en la lista. <a href={waLink('Hola Alpamayo, ¿llegan a mi zona? Estoy en: ')} target="_blank" rel="noopener">Escríbenos tu ubicación</a> y te lo confirmamos.</p>
+    <p class="nota">El costo de envío se cotiza según destino y volumen.</p>
+  </div>
+</div>
+
+<script>
+  import { onPage } from '../../scripts/motion';
+  import { waLink } from '../../data/empresa';
+
+  onPage(() => {
+    const root = document.querySelector<HTMLElement>('[data-tablero]');
+    if (!root) return;
+    const q = root.querySelector<HTMLInputElement>('[data-q]')!;
+    const filas = [...root.querySelectorAll<HTMLTableRowElement>('[data-fila]')];
+    const zonas = [...root.querySelectorAll<HTMLButtonElement>('[data-zona]')];
+    const cargas = [...root.querySelectorAll<HTMLButtonElement>('[data-carga]')];
+    const limpio = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+    let zona = '';
+
+    const filtrar = () => {
+      const texto = limpio(q.value);
+      let n = 0;
+      filas.forEach((f) => {
+        const ve = (!zona || f.dataset.z === zona) && limpio(f.dataset.fila!).includes(texto);
+        f.hidden = !ve;
+        if (ve) n++;
+      });
+      root.querySelector<HTMLElement>('[data-vacio]')!.hidden = n > 0;
+    };
+    const elegir = (z: string) => {
+      zona = z;
+      zonas.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.zona === z)));
+      filtrar();
+    };
+    const pedido = () => {
+      const lista = cargas.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.carga);
+      const que = lista.length ? ` Necesito llevar ${lista.join(', ')}.` : '';
+      root.querySelectorAll<HTMLAnchorElement>('[data-ir]').forEach((a) => { a.href = waLink(`Hola Alpamayo, quiero cotizar un envío a ${a.dataset.ir}.${que}`); });
+    };
+
+    q.addEventListener('input', filtrar);
+    zonas.forEach((b) => b.addEventListener('click', () => elegir(b.dataset.zona!)));
+    cargas.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); pedido(); }));
+    // Tocar una ciudad en el mapa de la portada lleva a su fila.
+    document.querySelectorAll<SVGGElement>('[data-mapa] .m-city').forEach((c) => c.addEventListener('click', () => {
+      const nombre = c.querySelector('.m-name')?.textContent;
+      const fila = filas.find((f) => f.dataset.fila === nombre);
+      if (!fila) return;
+      q.value = '';
+      elegir('');
+      filas.forEach((f) => f.classList.toggle('marcada', f === fila));
+      fila.scrollIntoView({ block: 'center', behavior: document.documentElement.classList.contains('no-motion') ? 'auto' : 'smooth' });
+    }));
+  });
+</script>
+
+<style>
+  .cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 32px; }
+  .cab > div { display: flex; flex-direction: column; gap: 14px; }
+  .h2 { font-size: clamp(32px, 3.4vw, 48px); }
+  .resumen { font-size: 15px; color: var(--al-ink-muted); }
+  .resumen b { color: var(--al-ink); }
+  .panel { background: var(--al-surface); border: 1px solid var(--al-line); border-radius: 20px; padding: 28px 32px 24px; box-shadow: 0 30px 60px rgba(29,35,39,.08); }
+  .controles { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: flex-end; }
+  .buscar { display: flex; flex-direction: column; gap: 8px; flex: 1 1 280px; max-width: 420px; font-size: 13px; font-weight: 600; }
+  .buscar input { font: inherit; font-size: 16px; font-weight: 400; height: 48px; padding: 0 16px; border: 1px solid var(--al-line-strong); border-radius: 10px; background: var(--al-surface); color: var(--al-ink); }
+  .buscar input:focus-visible { outline: 2px solid var(--al-ink); outline-offset: 2px; }
+  fieldset { border: 0; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+  legend { font-size: 13px; font-weight: 600; margin-bottom: 8px; padding: 0; }
+  .chip { font: inherit; font-size: 14px; font-weight: 500; min-height: 40px; padding: 0 16px; border: 1px solid var(--al-line-strong); border-radius: 999px; background: var(--al-surface); color: var(--al-ink); cursor: pointer; transition: background-color .2s, color .2s, border-color .2s, transform .16s var(--ease-out); }
+  .chip[aria-pressed='true'] { background: var(--al-ink); border-color: var(--al-ink); color: var(--al-surface); }
+  .chip:active { transform: scale(.97); }
+  .chip small { font-family: var(--mono); font-size: 11px; opacity: .65; margin-left: 4px; }
+  .zonas-f { display: flex; gap: 8px; flex-wrap: wrap; margin: 24px 0 12px; padding-top: 24px; border-top: 1px solid var(--al-line); }
+  table { width: 100%; border-collapse: collapse; }
+  thead th { font: 500 12px var(--mono); text-align: left; color: var(--al-ink-muted); padding: 14px 12px 10px; border-bottom: 1px solid var(--al-line-strong); }
+  tbody th, tbody td { padding: 0 12px; height: 52px; text-align: left; border-bottom: 1px solid var(--al-line); font-size: 14px; }
+  tbody th { font-size: 17px; font-weight: 600; }
+  tbody tr { transition: background-color .2s; }
+  tbody tr:hover, tbody tr.marcada { background: var(--al-page); }
+  .c-zona, .c-via { color: var(--al-ink-muted); }
+  .plazo { white-space: nowrap; }
+  .c-eje { width: 24%; }
+  thead .c-eje span { display: inline-block; width: 50%; }
+  thead .c-eje span:last-child { width: 0; transform: translateX(-4ch); white-space: nowrap; }
+  td.c-eje { background: linear-gradient(90deg, var(--al-line) 1px, transparent 1px) 12px 0 / calc((100% - 24px) / 2) 100% repeat-x; }
+  .tramo { display: block; height: 6px; border-radius: 3px; margin-left: 50%; background: var(--al-ink); }
+  .tramo.propio { margin-left: 0; width: 14%; background: var(--al-brand); }
+  .c-ir { text-align: right; white-space: nowrap; }
+  .c-ir a { display: inline-flex; gap: 6px; align-items: center; min-height: 40px; font-weight: 600; color: var(--al-ink); text-decoration: none; }
+  .c-ir a:hover { color: var(--al-brand); }
+  .flecha { display: inline-block; transition: translate .2s var(--ease-out); }
+  .vacio { padding: 24px 12px; font-size: 15px; }
+  .nota { margin-top: 16px; font-size: 13px; color: var(--al-ink-muted); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 1024px) { .c-eje, .c-via { display: none; } }
+  @media (max-width: 720px) {
+    .panel { padding: 18px 14px; }
+    .c-zona { display: none; }
+    thead th, tbody th, tbody td { padding-inline: 6px; }
+    .zonas-f { flex-wrap: nowrap; overflow-x: auto; }
+    .zonas-f .chip { flex: none; }
+  }
+</style>
