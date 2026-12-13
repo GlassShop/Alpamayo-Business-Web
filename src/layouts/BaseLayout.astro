@@ -63,6 +63,14 @@ const local = {
 </html>
 <style is:global>
   .page { position: relative; background: var(--stage-bg); overflow: clip; }
+  /* El encabezado queda quieto y por encima de la página que sale y de la que entra. Las dos capturas se
+     suman: lo que no cambia no se mueve, y el color (claro u oscuro) cambia al ritmo de la portada. */
+  ::view-transition-group(cabecera) { z-index: 100; animation: none; }
+  ::view-transition-image-pair(cabecera) { isolation: isolate; }
+  ::view-transition-old(cabecera) { animation: cabecera-sale .28s linear .08s both; mix-blend-mode: plus-lighter; }
+  ::view-transition-new(cabecera) { animation: cabecera-entra .28s linear .08s both; mix-blend-mode: plus-lighter; }
+  @keyframes cabecera-sale { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes cabecera-entra { from { opacity: 0; } to { opacity: 1; } }
   .wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 56px; height: 56px; border-radius: 50%; background: var(--al-primary); color: var(--al-on-primary); display: grid; place-items: center; box-shadow: var(--shadow-float); transition: transform .2s var(--ease-out), opacity .2s, background .16s; }
   .wa-float:hover { background: var(--al-primary-hover); color: var(--al-on-primary); transform: translateY(-3px); }
   .wa-float svg { width: 28px; height: 28px; }

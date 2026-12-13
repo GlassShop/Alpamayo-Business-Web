@@ -14,7 +14,7 @@ const links = [
 ];
 const on = (href: string) => path.startsWith(href) || (href === '/productos' && path.startsWith('/series'));
 ---
-<header class:list={['site-hdr', overlay ? 'overlay' : 'hdr']}>
+<header class:list={['site-hdr', overlay ? 'overlay' : 'hdr']} transition:name="cabecera">
   <div class="hdr-in">
     <a class="home" href="/" aria-label="Vidriería Alpamayo, inicio"><Brand /></a>
     <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu" data-burger><span></span><span></span></button>
@@ -30,10 +30,10 @@ const on = (href: string) => path.startsWith(href) || (href === '/productos' && 
   .site-hdr { position: relative; z-index: 20; }
   .overlay { position: absolute; inset: 0 0 auto 0; }
   .hdr-in { max-width: calc(var(--container) + var(--gutter) * 2); padding-inline: var(--gutter); }
-  .overlay .hdr-in { margin: 0 auto; padding-block: 24px; display: flex; align-items: center; gap: 36px; }
+  .site-hdr .hdr-in { margin: 0 auto; padding-block: 24px; display: flex; align-items: center; gap: 36px; }
   .home { text-decoration: none; }
   .menu { display: flex; align-items: center; gap: 36px; margin-left: auto; }
-  .overlay .nav { gap: 30px; }
+  .site-hdr .nav { gap: 30px; }
   .quote { background: var(--al-primary); color: var(--al-on-primary); text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 22px; border-radius: 6px; transition: background .2s; }
   .quote:hover { background: var(--al-primary-hover); color: var(--al-on-primary); }
   .burger { display: none; }
@@ -45,7 +45,7 @@ const on = (href: string) => path.startsWith(href) || (href === '/productos' && 
     .burger[aria-expanded='true'] span:last-child { transform: translateY(-4px) rotate(-45deg); }
     .menu { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--gutter) 24px; background: var(--al-surface); border-bottom: 1px solid var(--al-line); box-shadow: var(--shadow-float); visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .2s var(--ease-out), transform .2s var(--ease-out), visibility .2s; }
     .menu.open { visibility: visible; opacity: 1; transform: none; }
-    .menu .nav { display: grid; gap: 0; margin: 0; font-size: 18px; }
+    .site-hdr .menu .nav { display: grid; gap: 0; margin: 0; font-size: 18px; }
     .menu .nav a { padding: 14px 0; border-bottom: 1px solid var(--al-line); box-shadow: none; }
     .quote { margin-top: 20px; padding-block: 16px; text-align: center; font-size: 17px; }
   }
