@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ThreadNode from '../components/ui/ThreadNode.astro';
 import BandCta from '../components/ui/BandCta.astro';
-import GlassHero from '../components/ui/GlassHero.astro';
+import HeroNosotros from '../components/heroes/HeroNosotros.astro';
 import StepRow from '../components/ui/StepRow.astro';
 import Alliance from '../components/ui/Alliance.astro';
 import { empresa, waLink } from '../data/empresa';
@@ -38,18 +38,9 @@ const taller = [
   description={`De un taller en Huaraz a toda Áncash. Conoce al equipo de Vidriería Alpamayo, ${anios} años en el rubro.`}
   thread={{ top: 1000, bottom: 560 }}
 >
-  <GlassHero foto={img('equipo/equipo-tienda.jpg')} alt="Equipo de Vidriería Alpamayo frente a la tienda en Huaraz" panos={1} sesgo={6} encuadre="50% 72%">
-        <nav class="crumb rise" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <b>Nosotros</b></nav>
-        <p class="eyebrow rise d1"><i aria-hidden="true"></i>Huaraz · desde {empresa.fundada}</p>
-        <h1 class="h1 rise d2">De un taller en Huaraz a toda Áncash.</h1>
-        <p class="lead rise d3">Empezamos instalando ventanas en Huaraz. Hoy abastecemos de vidrio y aluminio a vidrieros, constructoras e ingenieros de las 20 provincias de la región.</p>
-        <div class="stats rise d4">
-          <div class="stat r"><b>{empresa.fundada}</b><span>año de fundación</span></div>
-          <div class="stat"><b data-reveal="count">{anios} años</b><span>en el rubro</span></div>
-          <div class="stat"><b>2 sedes</b><span>en Huaraz</span></div>
-        </div>
-    <span class="anio mono" slot="detras" aria-hidden="true" data-parallax="0.1">{empresa.fundada}</span>
-  </GlassHero>
+  <HeroNosotros>
+    <p class="lead fade-in">Empezamos instalando ventanas en Huaraz. Hoy abastecemos de vidrio y aluminio a vidrieros, constructoras e ingenieros de las 20 provincias de la región.</p>
+  </HeroNosotros>
 
   <section class="sec">
     <ThreadNode n="01" label="Historia" />
@@ -128,10 +119,6 @@ const taller = [
 </script>
 
 <style>
-  .eyebrow { display: flex; align-items: center; gap: 10px; }
-  /* El año de fundación, detrás del paño. */
-  .anio { position: absolute; z-index: 0; top: -70px; left: -48px; font-size: clamp(110px, 15vw, 220px); font-weight: 600; line-height: 1; color: var(--al-ink); opacity: .08; }
-  @media (max-width: 720px) { .anio { top: -48px; left: 8px; } }
   .crumb a { text-decoration: none; }
   .eyebrow i { width: 12px; height: 20px; background: var(--al-brand); transform: skewX(-14deg); }
   .lead { max-width: 540px; }
