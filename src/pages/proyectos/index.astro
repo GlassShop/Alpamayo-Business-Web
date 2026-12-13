@@ -55,6 +55,7 @@ const d = destacado!.data.obra;
       <div class="grid">
         {resto.map((p) => <div data-obra={p.data.obra.categoria}><ProjectCard proyecto={p} /></div>)}
       </div>
+      <button type="button" class="btng mas" data-mas hidden>Ver más proyectos</button>
     </div>
   </section>
 
@@ -70,14 +71,36 @@ const d = destacado!.data.obra;
   import { onPage, appear } from '../../scripts/motion';
   onPage(() => {
     const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-cat]')];
+    const items = [...document.querySelectorAll<HTMLElement>('[data-obra]')];
+    const mas = document.querySelector<HTMLButtonElement>('[data-mas]');
+    if (!mas) return;
+    const TOPE = 3;
+    let cat = 'Todas';
+    let todas = false;
+    // Se ven las tres primeras del filtro; el botón muestra el resto sin recargar.
+    const pintar = () => {
+      const del = items.filter((el) => cat === 'Todas' || el.dataset.obra === cat);
+      const vistas = todas ? del : del.slice(0, TOPE);
+      items.forEach((el) => (el.hidden = !vistas.includes(el)));
+      mas.hidden = vistas.length === del.length;
+      mas.textContent = `Ver más proyectos (${del.length - vistas.length})`;
+      return vistas;
+    };
+    pintar();
     buttons.forEach((b) =>
       b.addEventListener('click', () => {
         buttons.forEach((o) => { o.classList.toggle('on', o === b); o.setAttribute('aria-pressed', String(o === b)); });
-        const items = [...document.querySelectorAll<HTMLElement>('[data-obra]')];
-        items.forEach((el) => (el.hidden = b.dataset.cat !== 'Todas' && el.dataset.obra !== b.dataset.cat));
-        appear(items);
+        cat = b.dataset.cat!;
+        todas = false;
+        appear(pintar());
       }),
     );
+    mas.addEventListener('click', () => {
+      todas = true;
+      const nuevas = pintar().slice(TOPE);
+      appear(nuevas);
+      nuevas[0]?.querySelector('a')?.focus({ preventScroll: true });
+    });
   });
 </script>
 
@@ -87,7 +110,8 @@ const d = destacado!.data.obra;
   .filters { display: flex; gap: 10px; flex-wrap: wrap; padding-top: 32px; padding-bottom: 0; }
   .filters span { opacity: .55; margin-left: 8px; }
   .list { padding-top: 24px; display: flex; flex-direction: column; gap: 24px; }
-  [data-obra][hidden] { display: none; }
+  .list [data-obra][hidden], .list .mas[hidden] { display: none; }
+  .mas { align-self: center; margin-top: 8px; cursor: pointer; }
   .pimg { position: relative; overflow: hidden; min-height: 520px; }
   .pimg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .ftx { padding: 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; justify-content: center; }
