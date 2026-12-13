@@ -1,22 +1,17 @@
 ---
-/**
- * Fondo de portada: la misma foto del paño, fuera de foco, como vista a través del vidrio.
- * Se genera a 64 px de ancho y se agranda con CSS, así casi no pesa.
- * Con varias fotos, la que lleva `.on` es la que se ve (cambia junto con los paños).
- */
-import type { ImageMetadata } from 'astro';
-import { getImage } from 'astro:assets';
-interface Props { src: ImageMetadata | ImageMetadata[] }
-const fotos = [Astro.props.src].flat();
-const minis = await Promise.all(fotos.map((src) => getImage({ src, width: 64, format: 'webp' })));
+/** Fondo de las portadas interiores: el mismo de la de Inicio (Huaraz fuera de foco, con su velo). */
+import { Image } from 'astro:assets';
+import { img } from '../../data/images';
 ---
 <div class="backdrop" aria-hidden="true">
-  {minis.map((m, i) => <img class:list={['bgzoom', { on: i === 0 }]} src={m.src} alt="" decoding="async" data-fondo={i} />)}
+  <Image class="bg bgzoom" src={img('obras/varias/huaraz-fondo.jpg')} alt="" widths={[800, 1280, 1540]} sizes="100vw" loading="eager" />
+  <div class="veil"></div>
+  <div class="fade"></div>
 </div>
 <style>
   .backdrop { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-  img { position: absolute; inset: -80px; width: calc(100% + 160px); height: calc(100% + 160px); max-width: none; object-fit: cover; filter: blur(40px); opacity: 0; transition: opacity 1.4s ease; }
-  img.on { opacity: .34; }
-  /* Velo hacia el texto y degradado abajo, para que se lea con buen contraste. */
-  .backdrop::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, var(--al-page) 96%), linear-gradient(90deg, rgba(248,249,250,.55), rgba(248,249,250,0) 65%); }
+  .bg { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); max-width: none; object-fit: cover; object-position: center 30%; }
+  .veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(248,249,250,.97) 0%, rgba(248,249,250,.9) 38%, rgba(248,249,250,.45) 70%, rgba(248,249,250,.18) 100%); }
+  .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 260px; background: linear-gradient(180deg, rgba(246,247,248,0), #f6f7f8); }
+  @media (max-width: 720px) { .veil { background: linear-gradient(180deg, rgba(248,249,250,.96), rgba(248,249,250,.82)); } }
 </style>

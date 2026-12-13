@@ -1,6 +1,6 @@
 ---
 /**
- * Portada interior con el lenguaje de la de Inicio: fondo fuera de foco, paños de vidrio inclinados,
+ * Portada interior con el lenguaje de la de Inicio: el mismo fondo, paños de vidrio inclinados,
  * el paño rojo del logo, inclinación con el mouse y parallax.
  *
  * - `foto`: un paño grande con esa foto (y `panos` paños secundarios).
@@ -17,7 +17,6 @@ interface Pano { fotos: Foto[]; href?: string; nombre?: string }
 interface Props {
   foto?: ImageMetadata;
   alt?: string;
-  fondo?: ImageMetadata;
   panos?: number;
   trio?: Pano[];
   /** Inclinación en grados: menor cuando la foto no admite recorte (equipo, mapa). */
@@ -27,14 +26,13 @@ interface Props {
   zoom?: number;
   ancho?: 'normal' | 'amplio';
 }
-const { foto, alt = '', fondo, panos = 2, trio, sesgo = 14, encuadre = '50% 50%', zoom = 1, ancho = 'normal' } = Astro.props;
+const { foto, alt = '', panos = 2, trio, sesgo = 14, encuadre = '50% 50%', zoom = 1, ancho = 'normal' } = Astro.props;
 const rota = trio && trio[0]!.fotos.length > 1;
 const total = trio?.[0]?.fotos.length ?? 1;
-const fondos = fondo ?? (trio ? (rota ? trio[0]!.fotos.map((f) => f.src) : trio[0]!.fotos[0]!.src) : foto!);
 const dos = (n: number) => String(n).padStart(2, '0');
 ---
 <section class="ghero" data-glass-hero data-loop>
-  <HeroBackdrop src={fondos} />
+  <HeroBackdrop />
   <div class:list={['wrap', 'gh', ancho]}>
     <div class="gtx"><slot /></div>
 
@@ -98,7 +96,6 @@ const dos = (n: number) => String(n).padStart(2, '0');
       at = (at + 1) % total;
       // Todos los paños avanzan a la vez: cada uno tiene su propio orden de fotos.
       panes.forEach((p) => p.querySelectorAll('[data-foto]').forEach((f, k) => f.classList.toggle('on', k === at)));
-      hero.querySelectorAll('[data-fondo]').forEach((f, k) => f.classList.toggle('on', k === at));
       stage.querySelector('[data-n]')!.textContent = String(at + 1).padStart(2, '0');
     }, 5000);
     return () => clearInterval(timer);
