@@ -1,60 +1,258 @@
 ---
 /**
- * Productos: las tres líneas, cada una con su foto grande y lo que incluye.
- * Sin adornos: la foto y el nombre llevan a su sección.
+ * Productos: una ventana corrediza en despiece. Marco, hojas, vidrio y accesorios se separan y se
+ * vuelven a armar: las tres líneas en un solo objeto.
  */
-import { Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import { img } from '../../data/images';
 import HeroHead from './HeroHead.astro';
+interface Props { tipos: number; series: number }
+const { tipos, series } = Astro.props;
 
-interface Linea { t: string; d: string; dato: string; href: string; foto: string; alt: string; pos?: string }
-interface Props { lineas: Linea[] }
-const { lineas } = Astro.props;
+/** Rectángulo hueco: la silueta de un perfil armado (`fill-rule: evenodd`). */
+const aro = (x: number, y: number, w: number, h: number, g: number) =>
+  `M${x} ${y}h${w}v${h}h${-w}z M${x + g} ${y + g}v${h - 2 * g}h${w - 2 * g}v${-(h - 2 * g)}z`;
+/** Las cuatro caras de un perfil cortado a 45°: cada una recibe la luz distinto. */
+const caras = (x: number, y: number, w: number, h: number, g: number) => [
+  { c: 'arriba', d: `M${x} ${y}h${w}l${-g} ${g}h${2 * g - w}z` },
+  { c: 'der', d: `M${x + w} ${y}v${h}l${-g} ${-g}v${2 * g - h}z` },
+  { c: 'abajo', d: `M${x + w} ${y + h}h${-w}l${g} ${-g}h${w - 2 * g}z` },
+  { c: 'izq', d: `M${x} ${y + h}v${-h}l${g} ${g}v${h - 2 * g}z` },
+];
+/** Profundidad de cada perfil: láminas apiladas a 1 px. */
+const fondo = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
+const marco = { x: 0, y: 0, w: 360, h: 320, g: 21 };
+/** La hoja derecha se dibuja primero: la izquierda corre por delante. */
+const hojas = [{ x: 170, id: 'movil' }, { x: 24, id: 'fija' }].map((h) => ({ ...h, y: 23, w: 166, h: 274, g: 16 }));
+const silueta = (p: { x: number; y: number; w: number; h: number; g: number }) => aro(p.x, p.y, p.w, p.h, p.g);
+const reflejo = (await getImage({ src: img('marca/alpamayo.jpg'), width: 700, format: 'webp' })).src;
+const lineas = [
+  { id: 'aluminio', t: 'Aluminio', d: `Marco y hojas · ${series} series` },
+  { id: 'vidrio', t: 'Vidrio', d: `${tipos} tipos, cortado a medida` },
+  { id: 'accesorios', t: 'Accesorios', d: 'Manija, cierre, garruchas y felpas' },
+];
 ---
 <section class="hp">
-  <div class="container">
-    <div class="intro">
-      <div class="tx"><HeroHead pagina="Productos" eyebrow="Catálogo mayorista" lines={['Todo para tu obra,', 'en stock en Huaraz.']} /></div>
-      <div class="lado"><slot /></div>
+  <div class="container hp-in">
+    <div class="tx">
+      <HeroHead pagina="Productos" eyebrow="Catálogo mayorista" lines={['Todo para tu', 'obra, en stock', 'en Huaraz.']} />
+      <slot />
     </div>
-    <ul class="lineas">
-      {lineas.map((l, i) => (
-        <li class="fade-in" style={`--i:${i}`}>
-          <a href={l.href}>
-            <span class="foto">
-              <Image src={img(l.foto)} alt={l.alt} widths={[420, 780, 1200]} sizes="(max-width: 720px) 100vw, 400px" loading="eager" fetchpriority={i === 0 ? 'high' : undefined} style={l.pos ? `object-position:${l.pos}` : undefined} />
-            </span>
-            <span class="pie"><b>{l.t}</b><span class="dato mono">{l.dato}</span></span>
-            <span class="d">{l.d}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+
+    <div class="despiece fade-in" data-despiece data-loop>
+      <svg class="defs" aria-hidden="true">
+        <defs>
+          {[['arriba', 0, 1, ['#f4f5f6', '#c9cbce', '#eceef0', '#a9acb0']], ['abajo', 0, 1, ['#8b8e92', '#c4c6c9', '#9fa2a6', '#d4d6d9']], ['izq', 1, 0, ['#e3e5e7', '#b9bcbf', '#dfe1e3', '#9ea1a5']], ['der', 1, 0, ['#85888c', '#b4b7ba', '#94979b', '#c6c8cb']]].map(([id, x2, y2, c]) => (
+            <linearGradient id={`dp-${id}`} x1="0" y1="0" x2={String(x2)} y2={String(y2)}>
+              {(c as string[]).map((color, i) => <stop offset={[0, 0.34, 0.62, 1][i]} stop-color={color} />)}
+            </linearGradient>
+          ))}
+          <linearGradient id="dp-vidrio" x1="0" y1="0" x2=".7" y2="1">
+            <stop offset="0" stop-color="#7fb4c4" stop-opacity=".42" /><stop offset=".5" stop-color="#e8f6f8" stop-opacity=".2" /><stop offset="1" stop-color="#4f8a9c" stop-opacity=".46" />
+          </linearGradient>
+          <linearGradient id="dp-brillo" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="0" /><stop offset=".5" stop-color="#fff" stop-opacity=".55" /><stop offset="1" stop-color="#fff" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="dp-negro" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#15171a" /><stop offset=".35" stop-color="#5c6167" /><stop offset=".55" stop-color="#2b2f33" /><stop offset="1" stop-color="#101214" />
+          </linearGradient>
+          <radialGradient id="dp-rueda" cx=".38" cy=".34" r=".75">
+            <stop offset="0" stop-color="#8d9297" /><stop offset=".55" stop-color="#3a3e43" /><stop offset="1" stop-color="#17191b" />
+          </radialGradient>
+        </defs>
+      </svg>
+
+      <div class="lienzo" role="img" aria-label="Ventana corrediza en despiece: marco y hojas de aluminio, vidrios y accesorios">
+        <span class="sombra" aria-hidden="true"></span>
+        <div class="ventana">
+          <div class="capa c1" data-de="aluminio">
+            {fondo(20).map((n) => <svg viewBox="0 0 360 320" class="canto" style={`--n:${n}`}><path d={silueta(marco)} /></svg>)}
+            <svg viewBox="0 0 360 320">
+              {caras(0, 0, 360, 320, 21).map((f) => <path class="cara" d={f.d} fill={`url(#dp-${f.c})`} />)}
+              <path class="ranura" d={`${aro(6, 6, 348, 308, 1)} ${aro(15, 15, 330, 290, 1)}`} />
+              <path class="riel" d="M22 27h316M22 33h316M22 287h316M22 293h316" />
+            </svg>
+            <span class="nombre">Marco</span>
+          </div>
+
+          <div class="capa c2" data-de="aluminio">
+            {fondo(12).map((n) => (
+              <svg viewBox="0 0 360 320" class="canto" style={`--n:${n}`}>{hojas.map((h) => <g class={h.id}><path d={silueta(h)} /></g>)}</svg>
+            ))}
+            <svg viewBox="0 0 360 320">
+              {hojas.map((h) => (
+                <g class={h.id}>
+                  {caras(h.x, h.y, h.w, h.h, h.g).map((f) => <path class="cara" d={f.d} fill={`url(#dp-${f.c})`} />)}
+                  <path class="ranura" d={aro(h.x + 5, h.y + 5, h.w - 10, h.h - 10, 1)} />
+                  <path class="jebe" d={aro(h.x + h.g - 3, h.y + h.g - 3, h.w - 2 * h.g + 6, h.h - 2 * h.g + 6, 3.5)} />
+                </g>
+              ))}
+            </svg>
+            <span class="nombre">Hojas</span>
+          </div>
+
+          <div class="capa c3" data-de="vidrio">
+            {fondo(4).map((n) => (
+              <svg viewBox="0 0 360 320" class="filo" style={`--n:${n}`}>{hojas.map((h) => <g class={h.id}><rect x={h.x + 14} y={h.y + 14} width={h.w - 28} height={h.h - 28} /></g>)}</svg>
+            ))}
+            <svg viewBox="0 0 360 320">
+              {hojas.map((h) => (
+                <g class={h.id}>
+                  <clipPath id={`dp-clip-${h.id}`}><rect x={h.x + 14} y={h.y + 14} width={h.w - 28} height={h.h - 28} /></clipPath>
+                  <g clip-path={`url(#dp-clip-${h.id})`}>
+                    <image href={reflejo} x="24" y="23" width="312" height="274" preserveAspectRatio="xMidYMid slice" opacity=".34" />
+                    <rect x={h.x} y={h.y} width={h.w} height={h.h} fill="url(#dp-vidrio)" />
+                    <path fill="url(#dp-brillo)" d={`M${h.x + 14} ${h.y + 150}L${h.x + 120} ${h.y}h34L${h.x + 14} ${h.y + 208}z`} />
+                    <path fill="url(#dp-brillo)" opacity=".6" d={`M${h.x + 40} ${h.y + h.h}L${h.x + h.w} ${h.y + 70}v30L${h.x + 62} ${h.y + h.h}z`} />
+                  </g>
+                  <rect class="borde-v" x={h.x + 14} y={h.y + 14} width={h.w - 28} height={h.h - 28} />
+                </g>
+              ))}
+            </svg>
+            <span class="nombre">Vidrio</span>
+          </div>
+
+          <div class="capa c4" data-de="accesorios">
+            <svg viewBox="0 0 360 320">
+              <rect class="guia" x="1" y="1" width="358" height="318" />
+              <g class="oculto">
+                <path class="felpa" d="M31 36v248M180 36v248M188 36v248M329 36v248" />
+                {[58, 140, 220, 302].map((x) => (
+                  <g>
+                    <path fill="url(#dp-izq)" stroke="#6f7377" stroke-width=".8" d={`M${x - 20} 281h40v9l-6 7h-28l-6-7z`} />
+                    <circle cx={x} cy="299" r="11" fill="url(#dp-rueda)" />
+                    <circle cx={x} cy="299" r="4" fill="url(#dp-arriba)" />
+                    <circle cx={x - 13} cy="286" r="1.8" fill="#55595e" /><circle cx={x + 13} cy="286" r="1.8" fill="#55595e" />
+                  </g>
+                ))}
+              </g>
+              <g class="herraje">
+                <rect x="177" y="126" width="11" height="14" rx="2" fill="url(#dp-negro)" />
+                <rect x="177" y="190" width="11" height="14" rx="2" fill="url(#dp-negro)" />
+                <rect x="170" y="112" width="11" height="106" rx="5.5" fill="url(#dp-negro)" />
+                <circle cx="180" cy="240" r="8" fill="url(#dp-rueda)" />
+                <circle cx="180" cy="240" r="5" fill="url(#dp-izq)" />
+                <path class="ojo" d="M180 236v8" />
+              </g>
+            </svg>
+            <span class="nombre">Accesorios</span>
+          </div>
+        </div>
+      </div>
+
+      <ul class="lineas">
+        {lineas.map((l) => (
+          <li><a href={`#${l.id}`} data-linea={l.id}><b>{l.t}</b><span>{l.d}</span></a></li>
+        ))}
+      </ul>
+    </div>
   </div>
 </section>
 
+<script>
+  import { onPage } from '../../scripts/motion';
+  onPage(() => {
+    const root = document.querySelector<HTMLElement>('[data-despiece]');
+    if (!root) return;
+    const links = [...root.querySelectorAll<HTMLAnchorElement>('[data-linea]')];
+    let detenida = false;
+    // Al señalar una línea, la ventana se abre y solo queda encendida esa parte.
+    const foco = (id?: string) => {
+      detenida = !!id;
+      if (id) { root.dataset.foco = id; root.classList.remove('armada'); }
+      else delete root.dataset.foco;
+    };
+    links.forEach((a) => {
+      a.addEventListener('pointerenter', () => foco(a.dataset.linea));
+      a.addEventListener('focus', () => foco(a.dataset.linea));
+      a.addEventListener('pointerleave', () => foco());
+      a.addEventListener('blur', () => foco());
+    });
+    if (document.documentElement.classList.contains('no-motion')) return;
+
+    // Abierta unos 3 s; armada 4,6 s, con la hoja que se desliza. En bucle mientras se ve.
+    let timer = 0;
+    const paso = () => {
+      if (!detenida && !root.classList.contains('offscreen')) root.classList.toggle('armada');
+      timer = window.setTimeout(paso, root.classList.contains('armada') ? 4600 : 3400);
+    };
+    timer = window.setTimeout(paso, 2600);
+    return () => clearTimeout(timer);
+  });
+</script>
+
 <style>
-  .hp { position: relative; z-index: 1; padding-block: 36px 24px; }
-  .intro { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: end; margin-bottom: 32px; }
-  .tx { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0; }
-  .lado { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
-  .lado :global(.actions) { display: flex; gap: 12px; flex-wrap: wrap; }
-  .lineas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 0; padding: 0; list-style: none; }
-  .lineas li { animation-delay: calc(.25s + var(--i) * 70ms); min-width: 0; }
-  a { display: block; color: var(--al-ink); text-decoration: none; }
-  .foto { display: block; height: 340px; overflow: hidden; border-radius: 12px; background: var(--al-hover); }
-  .foto :global(img) { width: 100%; height: 100%; object-fit: cover; transition: scale .7s var(--ease-out); }
-  .pie { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 16px; margin-top: 0; }
-  .pie b { font-size: 26px; letter-spacing: -.015em; }
-  .dato { font-size: 13px; color: var(--al-ink-muted); text-align: right; }
-  .d { display: block; font-size: 15px; line-height: 1.55; color: var(--al-ink-muted); padding-top: 6px; }
-  @media (hover: hover) and (pointer: fine) { a:hover .foto :global(img) { scale: 1.04; } }
-  a:active .foto { scale: .99; }
-  a:focus-visible { outline: 2px solid var(--al-ink); outline-offset: 6px; border-radius: 12px; }
-  @media (max-width: 1024px) { .intro { grid-template-columns: 1fr; gap: 20px; } .foto { height: 260px; } }
+  .hp { position: relative; z-index: 1; overflow: hidden; }
+  .hp-in { display: grid; grid-template-columns: 5fr 7fr; gap: 32px; align-items: center; min-height: 660px; padding-block: 24px; }
+  .tx { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; min-width: 0; }
+  .tx :global(.actions) { display: flex; gap: 12px; flex-wrap: wrap; }
+  .despiece { display: flex; flex-direction: column; gap: 20px; min-width: 0; --s: 1; }
+  .defs { position: absolute; width: 0; height: 0; }
+
+  .lienzo { position: relative; height: 500px; perspective: 2200px; }
+  .ventana { position: absolute; left: 50%; top: 50%; width: 360px; height: 320px; margin: -160px 0 0 -180px; transform-style: preserve-3d; transform: scale(calc(var(--s) * 1.08)) rotateX(-9deg) rotateY(34deg); transition: transform 1.1s cubic-bezier(.77,0,.175,1); }
+  .armada .ventana { transform: scale(calc(var(--s) * 1.4)) rotateX(-9deg) rotateY(34deg); }
+  .capa { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 1.1s cubic-bezier(.77,0,.175,1); }
+  .capa svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: opacity .3s ease; }
+  .c1 { transform: translateZ(-255px); }
+  .c2 { transform: translateZ(-85px); }
+  .c3 { transform: translateZ(85px); }
+  .c4 { transform: translateZ(255px); }
+  .armada .c1 { transform: translateZ(4px); }
+  .armada .c2 { transform: translateZ(0); }
+  .armada .c3 { transform: translateZ(-6px); }
+  .armada .c4 { transform: translateZ(9px); }
+
+  .capa .canto { transform: translateZ(calc(var(--n) * -1px)); }
+  .canto path { fill: #777b80; fill-rule: evenodd; }
+  .canto:nth-of-type(even) path { fill: #84888d; }
+  .capa .filo { transform: translateZ(calc(var(--n) * -1px)); }
+  .filo rect { fill: rgba(86,150,160,.14); stroke: rgba(62,128,138,.6); stroke-width: 1; }
+  .cara { stroke: #777b80; stroke-width: .7; stroke-linejoin: round; }
+  .ranura { fill: rgba(60,64,69,.45); fill-rule: evenodd; }
+  .riel { fill: none; stroke: #7d8186; stroke-width: 2; }
+  .jebe { fill: #1d2023; fill-rule: evenodd; }
+  .borde-v { fill: none; stroke: rgba(48,110,122,.75); stroke-width: 1.2; }
+  .guia { fill: none; stroke: var(--al-ink-faint); stroke-width: 1; stroke-dasharray: 4 6; opacity: .55; transition: opacity .4s; }
+  .felpa { fill: none; stroke: #55595e; stroke-width: 3; stroke-dasharray: 1 1.6; }
+  .ojo { stroke: #222528; stroke-width: 2; }
+  .herraje { filter: drop-shadow(3px 4px 3px rgba(20,24,27,.35)); }
+  /* Armada, lo que va por dentro de la hoja deja de verse. */
+  .oculto, .guia { transition: opacity .5s ease .4s; }
+  .armada .oculto, .armada .guia { opacity: 0; }
+  /* La hoja derecha se corre y vuelve, como al usarla. */
+  .armada :global(.movil) { animation: corre 3s cubic-bezier(.6,0,.3,1) 1.3s both; }
+  @keyframes corre { 0%, 100% { transform: translateX(0); } 35%, 65% { transform: translateX(-78px); } }
+
+  .sombra { position: absolute; left: 50%; bottom: 8px; width: 520px; height: 46px; margin-left: -260px; border-radius: 50%; background: radial-gradient(closest-side, rgba(29,35,39,.26), transparent); transform: scale(var(--s)); transition: transform 1.1s cubic-bezier(.77,0,.175,1); }
+  .armada .sombra { transform: scale(calc(var(--s) * .8)); }
+
+  .nombre { position: absolute; left: 0; top: -30px; font: 500 13px var(--mono); padding: 4px 9px; border-radius: 4px; background: var(--al-surface); border: 1px solid var(--al-line-strong); white-space: nowrap; transition: opacity .35s ease; }
+  .armada .nombre { opacity: 0; }
+
+  .despiece[data-foco='aluminio'] .capa:not([data-de='aluminio']) svg,
+  .despiece[data-foco='vidrio'] .capa:not([data-de='vidrio']) svg,
+  .despiece[data-foco='accesorios'] .capa:not([data-de='accesorios']) svg { opacity: .1; }
+  /* La profundidad son muchas láminas: atenuadas se sumarían, así que se ocultan. */
+  .despiece[data-foco='aluminio'] .capa:not([data-de='aluminio']) :is(.canto, .filo),
+  .despiece[data-foco='vidrio'] .capa:not([data-de='vidrio']) :is(.canto, .filo),
+  .despiece[data-foco='accesorios'] .capa:not([data-de='accesorios']) :is(.canto, .filo) { opacity: 0; }
+
+  .lineas { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--al-line-strong); }
+  .lineas a { position: relative; display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 16px 16px 4px 0; color: var(--al-ink); text-decoration: none; }
+  .lineas a::before { content: ''; position: absolute; left: 0; right: 16px; top: -2px; height: 3px; background: var(--al-ink); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease-out); }
+  .lineas a:hover::before, .lineas a:focus-visible::before { transform: scaleX(1); }
+  .lineas b { font-size: 20px; letter-spacing: -.01em; }
+  .lineas span { font-size: 13px; line-height: 1.45; color: var(--al-ink-muted); }
+
+  @media (max-width: 1180px) { .despiece { --s: .84; } }
+  @media (max-width: 1024px) { .hp-in { grid-template-columns: 1fr; min-height: 0; padding-block: 40px 24px; } .despiece { --s: 1; } }
   @media (max-width: 720px) {
-    .hp { padding-top: 32px; }
-    .lineas { grid-template-columns: 1fr; gap: 28px; }
-    .foto { height: 240px; }
+    .despiece { --s: .52; }
+    .lienzo { height: 300px; }
+    .nombre { font-size: 20px; top: -44px; }
+    .lineas { grid-template-columns: 1fr; }
+    .lineas a { padding-block: 12px; border-bottom: 1px solid var(--al-line); }
+    .lineas a::before { display: none; }
   }
 </style>

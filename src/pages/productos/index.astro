@@ -41,11 +41,7 @@ const tabs = [
   description="Catálogo mayorista de vidrio, las series de aluminio de EDU Holding y accesorios. Huaraz, Áncash."
   thread={{ top: 700, bottom: 560 }}
 >
-  <HeroProductos lineas={[
-    { t: 'Vidrio', dato: `${vidrios.length} tipos`, d: 'Templado, laminado, insulado, reflejante y más. Por pie² o en plancha entera.', href: '#vidrio', foto: 'stock/vidrio.jpg', alt: 'Planchas de vidrio en un almacén' },
-    { t: 'Aluminio', dato: `${series.length} series · ${colores.length} acabados`, d: 'La línea de EDU Holding: Euro, Hermeti-K y Maderacor, cada serie con su ficha.', href: '#aluminio', foto: 'stock/aluminio.jpg', alt: 'Corte de un perfil de aluminio' },
-    { t: 'Accesorios', dato: 'Para cada serie', d: 'Cerraduras, garruchas, felpas, jaladores y bisagras.', href: '#accesorios', foto: 'stock/accesorios.jpg', alt: 'Herraje de una ventana' },
-  ]}>
+  <HeroProductos tipos={vidrios.length} series={series.length}>
     <p class="lead fade-in">Vidrio, aluminio y accesorios en un solo proveedor. Lista pública y lista para vidrieros.</p>
     <div class="actions fade-in">
       <a class="btnr" href={waLink('Hola Alpamayo, quiero la lista de precios.')} target="_blank" rel="noopener">Pedir lista de precios</a>
