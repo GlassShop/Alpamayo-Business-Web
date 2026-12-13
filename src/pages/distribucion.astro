@@ -3,8 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import TitleLines from '../components/ui/TitleLines.astro';
 import ThreadNode from '../components/ui/ThreadNode.astro';
 import BandCta from '../components/ui/BandCta.astro';
+import GlassHero from '../components/ui/GlassHero.astro';
 import Faq from '../components/ui/Faq.astro';
 import Visit from '../components/home/Visit.astro';
+import { img } from '../data/images';
 import AncashMap from '../components/home/art/AncashMap.astro';
 import { grupos } from '../data/zonas';
 import { faqDistribucion } from '../data/faq';
@@ -13,6 +15,13 @@ import '../styles/pages/home.css';
 import '../styles/pages/distribution.css';
 
 const provincias = grupos.reduce((n, g) => n + g.destinos.length, 0);
+/** Plazos que aparecen sobre el mapa de la portada, en % del dibujo. */
+const plazos = [
+  { lugar: 'Carhuaz', plazo: 'Mismo día', x: 58, y: 42, d: 1.4 },
+  { lugar: 'Chimbote', plazo: '24–48 h', x: 17, y: 31, d: 2.2 },
+  { lugar: 'Sihuas', plazo: '24–48 h', x: 58, y: 12, d: 2.6 },
+  { lugar: 'Huarmey', plazo: '24–48 h', x: 36, y: 76, d: 3 },
+];
 const pasos = [
   { t: 'Confirmas tu pedido', d: 'Te mandamos precio, plazo y costo de envío. Pagas por transferencia, Yape o Plin.', ico: 'M4 12l5 5L20 6' },
   { t: 'Preparamos todo', d: 'Cortamos el vidrio, juntamos perfiles y accesorios, y lo preparamos para el viaje.', ico: 'M3 8l9-5 9 5v8l-9 5-9-5Z M3 8l9 5 9-5 M12 13v8' },
@@ -25,20 +34,22 @@ const pasos = [
   description="Reparto propio el mismo día en Huaraz y Carhuaz. Resto de Áncash por transportista de ruta en 24 a 48 horas. Recojo en almacén en Huaraz."
   thread={{ top: 900, bottom: 560 }}
 >
-  <section class="sec">
-    <div class="wrap hero">
+  <GlassHero fondo={img('obras/varias/vista-huaraz.jpg')} foto={img('obras/varias/vista-huaraz.jpg')} panos={1} sesgo={6}>
       <nav class="crumb fade-in" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <b>Distribución</b></nav>
-      <h1><TitleLines lines={['Nosotros vamos', 'a tu obra.']} /></h1>
-      <div class="row fade-in">
-        <p class="lead">Salimos del almacén de Huaraz a las {provincias} provincias de Áncash. Tú pides por WhatsApp; nosotros nos encargamos de que llegue.</p>
-        <div class="stats">
+      <h1 class="h1"><TitleLines lines={['Nosotros vamos', 'a tu obra.']} /></h1>
+      <p class="lead fade-in">Salimos del almacén de Huaraz a las {provincias} provincias de Áncash. Tú pides por WhatsApp; nosotros nos encargamos de que llegue.</p>
+        <div class="stats fade-in">
           <div class="stat r"><b>Mismo día</b><span>Huaraz y Carhuaz</span></div>
           <div class="stat"><b>24–48 h</b><span>resto de Áncash</span></div>
           <div class="stat"><b data-reveal="count">{provincias}</b><span>provincias</span></div>
         </div>
+    <div class="rutas" slot="vivo">
+      <div class="plano">
+        <AncashMap />
+        {plazos.map((z) => <span class="plazo" style={`left:${z.x}%;top:${z.y}%;animation-delay:${z.d}s`}><b>{z.lugar}</b>{z.plazo}</span>)}
       </div>
     </div>
-  </section>
+  </GlassHero>
 
   <section class="sec">
     <ThreadNode n="01" label="Zonas" />
@@ -151,10 +162,18 @@ const pasos = [
 </script>
 
 <style>
-  .hero { padding-top: 64px; padding-bottom: 72px; }
+  /* Portada: el mapa en línea fina sobre vidrio esmerilado. */
+  .rutas { position: absolute; z-index: 3; inset: 0; transform: skewX(6deg); display: flex; align-items: center; justify-content: center; background: rgba(248,249,250,.86); backdrop-filter: blur(10px); clip-path: inset(0 -40px); }
+  .plano { position: relative; height: 94%; aspect-ratio: 582 / 650; max-width: 92%; }
+  .plano :global(svg) { width: 100%; height: 100%; }
+  .plano :global(:is(.m-name, .m-tip, .m-peak, .m-truck, .m-sea, .m-range, .m-hubt, .m-pulse)) { display: none; }
+  .plano :global(.m-route) { stroke: var(--al-brand); stroke-opacity: .85; stroke-width: 1.8; }
+  .plano :global(.m-dot) { r: 5px; }
+  .plazo { color: var(--al-ink); position: absolute; translate: -50% -50%; display: flex; flex-direction: column; align-items: center; white-space: nowrap; font: 600 13px var(--mono); padding: 5px 9px; border-radius: 6px; background: var(--al-surface); border: 1px solid var(--al-line); box-shadow: 0 8px 18px rgba(29,35,39,.12); animation: llega .5s var(--ease-out) both; }
+  .plazo b { font: 400 11px var(--mono); color: var(--al-ink-muted); }
+  @keyframes llega { from { opacity: 0; scale: .92; } }
+  @media (max-width: 720px) { .plazo { font-size: 10px; padding: 3px 5px; } .plazo b { font-size: 9px; } }
   .crumb a { text-decoration: none; }
-  h1 { margin-top: 26px; font-weight: 600; font-size: clamp(48px, 8.9vw, 128px); line-height: .92; letter-spacing: -.045em; max-width: 1100px; }
-  .row { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: end; margin-top: 36px; }
   .lead { max-width: 560px; }
   .stats { display: flex; gap: 44px; }
   .zonas { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start; }
@@ -196,7 +215,7 @@ const pasos = [
   .faqs { display: grid; grid-template-columns: 380px 1fr; gap: 72px; align-items: start; }
   .faqs > div:first-child { display: flex; flex-direction: column; gap: 16px; }
   @media (max-width: 1024px) {
-    .row, .zonas, .pickup, .faqs { grid-template-columns: 1fr; gap: 32px; }
+    .zonas, .faqs { grid-template-columns: 1fr; gap: 32px; }
     .dsteps { grid-template-columns: 1fr 1fr; }
     .droad { display: none; }
     .stats { flex-wrap: wrap; gap: 24px; }

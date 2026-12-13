@@ -11,7 +11,7 @@ const stats = [
   [`${cifras.series.valor} series`, 'de aluminio con ficha'],
 ];
 ---
-<section class="hero" data-loop>
+<section class="hero" data-loop data-glass-hero>
   <HeroBackdrop src={img(creditos.alpamayo.archivo)} />
   <div class="panes-art" data-tilt>
     <div class="gp red" aria-hidden="true"></div>
@@ -54,18 +54,9 @@ const stats = [
 
 <script>
   import { onPage } from '../../scripts/motion';
+  import { tilt } from '../../scripts/glass';
   // La plancha de vidrio se inclina con el mouse.
-  onPage(() => {
-    const art = document.querySelector<HTMLElement>('[data-tilt]');
-    const hero = art?.parentElement;
-    if (!art || !hero || !matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
-    const move = (e: PointerEvent) => {
-      art.style.setProperty('--tx', String(e.clientX / innerWidth - 0.5));
-      art.style.setProperty('--ty', String(e.clientY / innerHeight - 0.5));
-    };
-    hero.addEventListener('pointermove', move);
-    return () => hero.removeEventListener('pointermove', move);
-  });
+  onPage(tilt);
 </script>
 
 <style>
@@ -83,8 +74,6 @@ const stats = [
   .slow { position: absolute; top: -110px; bottom: 0; left: 0; right: 0; }
   .view :global(img) { position: absolute; top: -10px; left: -10px; width: calc(100% + 20px); height: calc(100% + 20px); max-width: none; object-fit: cover; object-position: 100% 0; transform: translate(calc(var(--tx, 0) * -18px), calc(var(--ty, 0) * -18px)); transition: transform .5s var(--ease-out); }
   .slow :global(img) { top: 108px; height: calc(100% - 98px); }
-  .glint { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.35) 50%, transparent 60%); transform: translateX(100%); animation: glint 1.4s var(--ease-out) .3s 1 both; }
-  @keyframes glint { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
   .thin { width: 84px; height: 420px; margin-top: 120px; background: rgba(255,255,255,.18); backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,.7); animation-delay: -6s; }
   .copy, .stats { position: relative; z-index: 2; max-width: calc(var(--container) + var(--gutter) * 2); margin: 0 auto; padding-inline: var(--gutter); }
   .copy { padding-top: 212px; display: flex; flex-direction: column; align-items: flex-start; gap: 30px; }

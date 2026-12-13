@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TitleLines from '../../components/ui/TitleLines.astro';
 import ThreadNode from '../../components/ui/ThreadNode.astro';
+import GlassHero from '../../components/ui/GlassHero.astro';
 import BandCta from '../../components/ui/BandCta.astro';
 import ProjectCard from '../../components/ui/ProjectCard.astro';
 import { waLink } from '../../data/empresa';
@@ -17,24 +18,24 @@ const categorias = ['Todas', 'Residencial', 'Multifamiliar', 'Comercial'].map((c
   n: c === 'Todas' ? todos.length : todos.filter((p) => p.data.obra.categoria === c).length,
 }));
 const d = destacado!.data.obra;
+/** La portada muestra todas las obras: tres paños que avanzan a la vez, cada uno desde una obra distinta. */
+const deObra = (id: string) => todos.find((p) => p.id === id)!.data.obra;
+const orden = ['el-pinar', 'shilla-fachada', 'confraternidad-sur', 'plaza-de-armas', 'shilla-mamparas'].map(deObra);
+const vitrina = [0, 1, 2].map((k) => ({ fotos: orden.map((_, i) => { const o = orden[(i + k) % orden.length]!; return { src: img(o.foto), alt: o.alt }; }) }));
 ---
 <BaseLayout
   title="Proyectos en Áncash | Vidriería Alpamayo"
   description="Obras fabricadas e instaladas en Huaraz y Shilla con nuestro aluminio y nuestro vidrio."
   thread={{ top: 900, bottom: 560 }}
 >
-  <section class="sec">
-    <div class="wrap hero">
-      <div class="tx">
+  <GlassHero trio={vitrina}>
         <nav class="crumb fade-in" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <b>Proyectos</b></nav>
         <h1 class="h1"><TitleLines lines={['Obras en', 'Áncash.']} /></h1>
         <p class="lead fade-in">Además de distribuir, fabricamos e instalamos. Estas son algunas obras hechas con nuestro aluminio y nuestro vidrio.</p>
-      </div>
-      <div class="filters rise d3" role="group" aria-label="Filtrar por tipo de obra">
+      <div class="wrap filters rise d3" slot="debajo" role="group" aria-label="Filtrar por tipo de obra">
         {categorias.map((c, i) => <button type="button" class:list={['tabbtn', { on: i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'} data-cat={c.c}>{c.c}<span>{c.n}</span></button>)}
       </div>
-    </div>
-  </section>
+  </GlassHero>
 
   <section class="sec">
     <ThreadNode n="01" label="Obras" />
@@ -84,12 +85,9 @@ const d = destacado!.data.obra;
 </script>
 
 <style>
-  .hero { padding-top: 64px; padding-bottom: 56px; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: end; }
-  .tx { display: flex; flex-direction: column; gap: 24px; }
   .crumb a { text-decoration: none; }
-  h1.h1 { font-size: clamp(48px, 7.8vw, 112px); }
   .lead { max-width: 600px; }
-  .filters { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; padding-top: 0; padding-bottom: 24px; }
   .filters span { opacity: .55; margin-left: 8px; }
   .list { padding-top: 24px; display: flex; flex-direction: column; gap: 24px; }
   [data-obra][hidden] { display: none; }
@@ -103,8 +101,6 @@ const d = destacado!.data.obra;
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
   .grid > div { display: grid; }
   @media (max-width: 1024px) {
-    .hero { grid-template-columns: 1fr; gap: 24px; }
-    .filters { justify-content: flex-start; }
     .pfeat { grid-template-columns: 1fr; }
     .pimg { min-height: 360px; }
   }

@@ -222,3 +222,14 @@ html.js:not(.no-motion) [data-reveal='band'].is-in .stripes span:nth-child(3) { 
   .zbtn:hover { translate: 4px 0; }
   .faq-q:hover span { background: var(--al-ink); border-color: var(--al-ink); color: var(--al-surface); }
 }
+
+/* Portadas de vidrio: brillo diagonal que cruza el paño una sola vez al cargar. */
+.glint { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.35) 50%, transparent 60%); transform: translateX(100%); animation: glint 1.4s var(--ease-out) .3s 1 both; }
+@keyframes glint { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+/* Sobre el fondo fuera de foco, el texto secundario va más oscuro para cumplir AA. */
+.gtx, .hero .copy, .hero .stats { --al-ink-muted: #3f474e; --al-ink-faint: #454d54; }
+.gtx :is(.lead, .crumb, .crumb a, .eyebrow, .stat span) { color: var(--al-ink-muted); }
+
+/* Sin movimiento, las rutas del mapa se ven ya trazadas. */
+.no-motion .m-route { stroke-dashoffset: 0; }

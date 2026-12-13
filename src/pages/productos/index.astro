@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ThreadNode from '../../components/ui/ThreadNode.astro';
 import BandCta from '../../components/ui/BandCta.astro';
+import GlassHero from '../../components/ui/GlassHero.astro';
 import ProfileViewer from '../../components/ui/ProfileViewer.astro';
 import { acabados } from '../../data/acabados';
 import { accesorios, convencional } from '../../data/accesorios';
@@ -45,9 +46,7 @@ const tabs = [
   description="Catálogo mayorista de vidrio, las series de aluminio de EDU Holding y accesorios. Huaraz, Áncash."
   thread={{ top: 700, bottom: 560 }}
 >
-  <section class="sec">
-    <div class="wrap hero">
-      <div class="tx">
+  <GlassHero trio={paneles.map((p) => ({ fotos: [{ src: img(p.foto), alt: p.t }], href: p.href, nombre: p.t }))}>
         <nav class="crumb rise" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <b>Productos</b></nav>
         <p class="eyebrow rise d1"><i aria-hidden="true"></i>Catálogo mayorista</p>
         <h1 class="h1 rise d2">Todo para tu obra, en stock en Huaraz.</h1>
@@ -61,18 +60,7 @@ const tabs = [
           <div class="stat"><b data-reveal="count">{series.length}</b><span>series de aluminio</span></div>
           <div class="stat"><b>{colores.length}</b><span>acabados</span></div>
         </div>
-      </div>
-      <div class="panes" data-loop>
-        {paneles.map((p, i) => (
-          <a class="gp pane-p" href={p.href} style={`animation-delay:${-2.6 * i}s`}>
-            <Image src={img(p.foto)} alt={p.t} widths={[320, 640]} sizes="320px" loading="eager" />
-            <span class="veil"></span>
-            <span class="name">{p.t}</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
+  </GlassHero>
 
   <div class="catalog">
     <div class="wrap tabs-wrap">
@@ -231,19 +219,12 @@ const tabs = [
 <style>
   section[id], .conv { scroll-margin-top: 90px; }
   .catalog { position: relative; }
-  .hero { padding-top: 72px; padding-bottom: 96px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
-  .tx { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
   .crumb a { text-decoration: none; }
-  .tx .eyebrow { display: flex; align-items: center; gap: 10px; }
+  .eyebrow { display: flex; align-items: center; gap: 10px; }
   .eyebrow i { width: 12px; height: 20px; background: var(--al-brand); transform: skewX(-14deg); }
   .lead { max-width: 560px; }
   .actions { display: flex; gap: 12px; flex-wrap: wrap; }
   .stats { display: flex; gap: 44px; padding-top: 18px; flex-wrap: wrap; }
-  .panes { display: flex; gap: 20px; justify-content: center; transform: skewX(-14deg); padding-left: 40px; }
-  .pane-p { position: relative; overflow: hidden; width: 150px; height: 440px; margin-top: 50px; box-shadow: 0 30px 60px rgba(29,35,39,.16); color: var(--al-surface); }
-  .pane-p:nth-child(2) { width: 170px; height: 500px; margin-top: 0; }
-  .pane-p:nth-child(3) { width: 130px; height: 400px; margin-top: 90px; }
-  .pane-p img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: skewX(14deg) scale(1.45); }
   .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,24,27,0) 55%, rgba(20,24,27,.6)); }
   .name { position: absolute; left: 22px; bottom: 16px; transform: skewX(14deg); font-weight: 600; font-size: 15px; }
   .tabs-wrap { position: sticky; top: 10px; z-index: 12; padding-block: 0; pointer-events: none; }
@@ -320,15 +301,11 @@ const tabs = [
   .seal { flex: none; width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--al-ink); display: flex; align-items: center; justify-content: center; font: 700 12px var(--mono); }
 
   @media (max-width: 1024px) {
-    .hero, .acc { grid-template-columns: 1fr; }
+    .acc { grid-template-columns: 1fr; }
     .glass-grid, .series-grid { grid-template-columns: repeat(2, 1fr); }
     .fgrid { grid-template-columns: repeat(3, 1fr); }
-    .panes { padding-left: 30px; }
   }
   @media (max-width: 720px) {
-    .hero { padding-top: 40px; padding-bottom: 56px; }
-    .panes { gap: 12px; padding-inline: 30px; }
-    .pane-p, .pane-p:nth-child(n) { flex: 1; width: auto; height: 260px; margin-top: 0; }
     .name { left: 10px; font-size: 13px; }
     .tabs { border-radius: 16px; }
     .extra, .agrid { grid-template-columns: 1fr; }

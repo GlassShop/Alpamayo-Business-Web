@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ThreadNode from '../components/ui/ThreadNode.astro';
 import BandCta from '../components/ui/BandCta.astro';
+import GlassHero from '../components/ui/GlassHero.astro';
 import Alliance from '../components/ui/Alliance.astro';
 import { empresa, waLink } from '../data/empresa';
 import { img } from '../data/images';
@@ -36,9 +37,7 @@ const taller = [
   description={`De un taller en Huaraz a toda Áncash. Conoce al equipo de Vidriería Alpamayo, ${anios} años en el rubro.`}
   thread={{ top: 1000, bottom: 560 }}
 >
-  <section class="sec">
-    <div class="wrap hero">
-      <div class="tx">
+  <GlassHero foto={img('equipo/equipo-tienda.jpg')} alt="Equipo de Vidriería Alpamayo frente a la tienda en Huaraz" panos={1} sesgo={6} encuadre="50% 72%">
         <nav class="crumb rise" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <b>Nosotros</b></nav>
         <p class="eyebrow rise d1"><i aria-hidden="true"></i>Huaraz · desde {empresa.fundada}</p>
         <h1 class="h1 rise d2">De un taller en Huaraz a toda Áncash.</h1>
@@ -48,16 +47,8 @@ const taller = [
           <div class="stat"><b data-reveal="count">{anios} años</b><span>en el rubro</span></div>
           <div class="stat"><b>2 sedes</b><span>en Huaraz</span></div>
         </div>
-      </div>
-      <div class="art" data-loop>
-        <figure>
-          <Image src={img('equipo/equipo-tienda.jpg')} alt="Equipo de Vidriería Alpamayo frente a la tienda en Huaraz" widths={[640, 1100]} sizes="(max-width: 1024px) 100vw, 540px" loading="eager" />
-          <figcaption>Nuestro equipo, frente a la tienda en Huaraz</figcaption>
-        </figure>
-        <div class="stripes" aria-hidden="true"><span class="gp"></span><span class="gp"></span></div>
-      </div>
-    </div>
-  </section>
+    <span class="anio mono" slot="detras" aria-hidden="true" data-parallax="0.1">{empresa.fundada}</span>
+  </GlassHero>
 
   <section class="sec">
     <ThreadNode n="01" label="Historia" />
@@ -139,21 +130,14 @@ const taller = [
 </script>
 
 <style>
-  .hero { padding-top: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-  .tx { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+  .eyebrow { display: flex; align-items: center; gap: 10px; }
+  /* El año de fundación, detrás del paño. */
+  .anio { position: absolute; z-index: 0; top: -70px; left: -48px; font-size: clamp(110px, 15vw, 220px); font-weight: 600; line-height: 1; color: var(--al-ink); opacity: .08; }
+  @media (max-width: 720px) { .anio { top: -48px; left: 8px; } }
   .crumb a { text-decoration: none; }
-  .tx .eyebrow { display: flex; align-items: center; gap: 10px; }
   .eyebrow i { width: 12px; height: 20px; background: var(--al-brand); transform: skewX(-14deg); }
   .lead { max-width: 540px; }
   .stats { display: flex; flex-wrap: wrap; gap: 44px; padding-top: 12px; }
-  .art { position: relative; height: 640px; }
-  figure { position: absolute; inset: 0 40px 0 0; margin: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 40px 80px rgba(29,35,39,.18); }
-  figure :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
-  figure::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,24,27,0) 60%, rgba(20,24,27,.6)); }
-  figcaption { position: absolute; left: 24px; bottom: 20px; right: 24px; z-index: 1; color: var(--al-surface); font-size: 15px; font-weight: 500; }
-  .stripes { position: absolute; right: 0; top: 60px; display: flex; gap: 12px; transform: skewX(-14deg); }
-  .stripes span { width: 34px; height: 200px; background: var(--al-brand); }
-  .stripes span + span { background: var(--al-aluminio); opacity: .7; animation-delay: -3s; }
   .head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 44px; }
   .head.row { flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: 40px; }
   .head.row > div { display: flex; flex-direction: column; gap: 14px; }
@@ -185,8 +169,6 @@ const taller = [
   .ally { padding-top: 88px; padding-bottom: 88px; }
   :global(.no-motion) .team :global(.timg), :global(.no-motion) .team :global(.tmeta) { opacity: 1; transform: none; }
   @media (max-width: 1024px) {
-    .hero { grid-template-columns: 1fr; gap: 40px; }
-    .art { height: 480px; }
     .hitos, .forma { grid-template-columns: 1fr 1fr; }
     .mline, .msdot { display: none; }
     .team { grid-template-columns: 1fr; gap: 40px; }
@@ -194,10 +176,6 @@ const taller = [
     .strip .imgpane { flex: 0 0 min(340px, 72vw); height: 300px; scroll-snap-align: center; }
   }
   @media (max-width: 720px) {
-    .art { height: 380px; }
-    figure { right: 16px; }
-    .stripes { top: 30px; }
-    .stripes span { width: 22px; height: 130px; }
     .hitos, .forma { grid-template-columns: 1fr; }
     .group ul { gap: 12px; }
     .team :global(.timg) { height: 240px; }
