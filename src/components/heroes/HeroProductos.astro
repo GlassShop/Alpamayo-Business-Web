@@ -1,112 +1,60 @@
 ---
 /**
- * Productos: un muro cortina visto de frente. Primero se dibuja la retícula de aluminio,
- * luego se instalan los vidrios (cada uno una foto real) y un brillo cruza el muro una vez.
+ * Productos: las tres líneas, cada una con su foto grande y lo que incluye.
+ * Sin adornos: la foto y el nombre llevan a su sección.
  */
 import { Image } from 'astro:assets';
 import { img } from '../../data/images';
 import HeroHead from './HeroHead.astro';
 
-/** Posición en % del muro. `m` = lugar en el 2 × 2 de celular (sin él, no se muestra). */
-const panos = [
-  { foto: 'productos/vidrio-real.jpg', alt: 'Ventanal de vidrio instalado', t: 'Vidrio', href: '#vidrio', x: 0, y: 0, w: 41, h: 64, m: 1 },
-  { foto: 'obras/el-pinar/transformation/after/sideways.jpg', alt: 'Casa con ventanas de aluminio en El Pinar', x: 0, y: 64, w: 41, h: 36, m: 4 },
-  { foto: 'obras/shilla-fachada/transformation/inside-01.jpg', alt: 'Frente vidriado en Shilla', x: 41, y: 0, w: 29, h: 46 },
-  { foto: 'productos/perfil-real.jpg', alt: 'Perfil de aluminio de una ventana', t: 'Aluminio', href: '#aluminio', x: 41, y: 46, w: 29, h: 54, m: 2 },
-  { foto: 'productos/manija-real.jpg', alt: 'Manija de una puerta de aluminio', t: 'Accesorios', href: '#accesorios', x: 70, y: 0, w: 30, h: 100, m: 3 },
-];
-/** Perfiles: cada uno crece desde su esquina (`o`). */
-const barras = [
-  { c: 'h', s: 'left:0;top:0;width:100%', o: 'left' },
-  { c: 'h', s: 'left:0;top:100%;width:100%', o: 'right' },
-  { c: 'v', s: 'left:0;top:0;height:100%', o: 'bottom' },
-  { c: 'v', s: 'left:100%;top:0;height:100%', o: 'top' },
-  { c: 'v', s: 'left:41%;top:0;height:100%', o: 'top' },
-  { c: 'v', s: 'left:70%;top:0;height:100%', o: 'bottom' },
-  { c: 'h', s: 'left:0;top:64%;width:41%', o: 'left' },
-  { c: 'h', s: 'left:41%;top:46%;width:29%', o: 'right' },
-];
+interface Linea { t: string; d: string; dato: string; href: string; foto: string; alt: string; pos?: string }
+interface Props { lineas: Linea[] }
+const { lineas } = Astro.props;
 ---
-<section class="hp" data-loop data-muro>
-  <div class="container hp-grid">
-    <div class="tx">
-      <HeroHead pagina="Productos" eyebrow="Catálogo mayorista" lines={['Todo para tu', 'obra, en stock', 'en Huaraz.']} />
-      <slot />
+<section class="hp">
+  <div class="container">
+    <div class="intro">
+      <div class="tx"><HeroHead pagina="Productos" eyebrow="Catálogo mayorista" lines={['Todo para tu obra,', 'en stock en Huaraz.']} /></div>
+      <div class="lado"><slot /></div>
     </div>
-    <div class="muro">
-      {panos.map((p, i) => {
-        const Tag = p.href ? 'a' : 'div';
-        return (
-          <Tag class:list={['pano', { solo: !p.m }]} href={p.href} style={`--x:${p.x}%;--y:${p.y}%;--w:${p.w}%;--h:${p.h}%;--i:${i};--m:${p.m ?? 0}`}>
-            <Image src={img(p.foto)} alt={p.alt} widths={[360, 640]} sizes="(max-width: 720px) 50vw, 320px" loading="eager" fetchpriority={i === 0 ? 'high' : undefined} />
-            {p.t && <span class="tag">{p.t}</span>}
-          </Tag>
-        );
-      })}
-      {barras.map((b) => <span class={`barra ${b.c}`} style={`${b.s};transform-origin:${b.o}`} aria-hidden="true"></span>)}
-      <span class="brillo" aria-hidden="true"><i></i></span>
-    </div>
+    <ul class="lineas">
+      {lineas.map((l, i) => (
+        <li class="fade-in" style={`--i:${i}`}>
+          <a href={l.href}>
+            <span class="foto">
+              <Image src={img(l.foto)} alt={l.alt} widths={[420, 780, 1200]} sizes="(max-width: 720px) 100vw, 400px" loading="eager" fetchpriority={i === 0 ? 'high' : undefined} style={l.pos ? `object-position:${l.pos}` : undefined} />
+            </span>
+            <span class="pie"><b>{l.t}</b><span class="dato mono">{l.dato}</span></span>
+            <span class="d">{l.d}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
-<script>
-  import { onPage } from '../../scripts/motion';
-  // Las fotos se mueven apenas detrás del vidrio; el aluminio queda firme.
-  onPage(() => {
-    const hero = document.querySelector<HTMLElement>('[data-muro]');
-    if (!hero || !matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference) and (min-width: 1025px)').matches) return;
-    const move = (e: PointerEvent) => {
-      hero.style.setProperty('--mx', String(e.clientX / innerWidth - 0.5));
-      hero.style.setProperty('--my', String(e.clientY / innerHeight - 0.5));
-    };
-    hero.addEventListener('pointermove', move);
-    return () => hero.removeEventListener('pointermove', move);
-  });
-</script>
-
 <style>
-  .hp { position: relative; z-index: 1; }
-  .hp-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: center; min-height: 640px; padding-block: 28px; }
+  .hp { position: relative; z-index: 1; padding-block: 36px 24px; }
+  .intro { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: end; margin-bottom: 32px; }
   .tx { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0; }
-  .muro { --t: 7px; position: relative; height: 544px; margin: 4px; }
-  .pano { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); overflow: hidden; display: block; color: var(--al-ink); }
-  .pano :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: translate(calc(var(--mx, 0) * -10px), calc(var(--my, 0) * -10px)) scale(1.05); transition: transform .5s var(--ease-out), filter .3s; }
-  /* Velo y filo de vidrio. */
-  .pano::after { content: ''; position: absolute; inset: 0; background: rgba(230,238,241,.16); box-shadow: inset 0 0 0 4px rgba(255,255,255,.16), inset 5px 5px 0 rgba(255,255,255,.35); pointer-events: none; transition: background-color .3s; }
-  a.pano:hover::after { background: rgba(230,238,241,0); }
-  a.pano:hover :global(img) { filter: brightness(1.08); }
-  a.pano:focus-visible { outline: 3px solid var(--al-ink); outline-offset: -8px; }
-  .tag { position: absolute; z-index: 2; left: 14px; bottom: 14px; font: 500 12px var(--mono); padding: 5px 9px; border-radius: 4px; background: rgba(255,255,255,.92); transition: translate .25s var(--ease-out); }
-  a.pano:hover .tag { translate: 0 -2px; }
-  /* Aluminio Euro mate: degradado metálico, filo claro arriba e izquierda y sombra mínima abajo y derecha. */
-  .barra { position: absolute; z-index: 3; box-shadow: inset 1px 1px 0 rgba(255,255,255,.85), 1px 2px 3px rgba(29,35,39,.28); pointer-events: none; }
-  .barra.h { height: var(--t); margin: calc(var(--t) / -2) 0 0 calc(var(--t) / -2); padding-right: var(--t); box-sizing: content-box; background: linear-gradient(180deg, #d6d7d9, #b3b3b5 45%, #9d9ea1); }
-  .barra.v { width: var(--t); margin-left: calc(var(--t) / -2); background: linear-gradient(90deg, #d6d7d9, #b3b3b5 45%, #9d9ea1); }
-  .brillo { position: absolute; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; }
-  .brillo i { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.4) 50%, transparent 60%); transform: translateX(-100%); }
-
-  :global(html.js:not(.no-motion)) .barra.h { animation: crece-x .8s var(--ease-out) both; }
-  :global(html.js:not(.no-motion)) .barra.v { animation: crece-y .8s var(--ease-out) both; }
-  :global(html.js:not(.no-motion)) .pano { animation: instala .45s var(--ease-out) calc(.75s + var(--i) * 60ms) both; }
-  :global(html.js:not(.no-motion)) .brillo i { animation: cruza 1.4s var(--ease-out) 1.35s both; }
-  @keyframes crece-x { from { scale: 0 1; } }
-  @keyframes crece-y { from { scale: 1 0; } }
-  @keyframes instala { from { opacity: 0; scale: .98; } }
-  @keyframes cruza { to { transform: translateX(100%); } }
-
-  @media (max-width: 1024px) {
-    .hp-grid { grid-template-columns: 1fr; min-height: 0; gap: 36px; padding-block: 40px 48px; }
-    .muro { height: 420px; }
-  }
-  /* En celular, un muro de 2 × 2. */
+  .lado { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+  .lado :global(.actions) { display: flex; gap: 12px; flex-wrap: wrap; }
+  .lineas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 0; padding: 0; list-style: none; }
+  .lineas li { animation-delay: calc(.25s + var(--i) * 70ms); min-width: 0; }
+  a { display: block; color: var(--al-ink); text-decoration: none; }
+  .foto { display: block; height: 340px; overflow: hidden; border-radius: 12px; background: var(--al-hover); }
+  .foto :global(img) { width: 100%; height: 100%; object-fit: cover; transition: scale .7s var(--ease-out); }
+  .pie { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 16px; margin-top: 0; }
+  .pie b { font-size: 26px; letter-spacing: -.015em; }
+  .dato { font-size: 13px; color: var(--al-ink-muted); text-align: right; }
+  .d { display: block; font-size: 15px; line-height: 1.55; color: var(--al-ink-muted); padding-top: 6px; }
+  @media (hover: hover) and (pointer: fine) { a:hover .foto :global(img) { scale: 1.04; } }
+  a:active .foto { scale: .99; }
+  a:focus-visible { outline: 2px solid var(--al-ink); outline-offset: 6px; border-radius: 12px; }
+  @media (max-width: 1024px) { .intro { grid-template-columns: 1fr; gap: 20px; } .foto { height: 260px; } }
   @media (max-width: 720px) {
-    .muro { height: 280px; --t: 6px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
-    .pano { position: relative; left: 0; top: 0; width: auto; height: auto; order: var(--m); }
-    .pano.solo, .barra:nth-of-type(n) { display: none; }
-    .muro::before, .muro::after { content: ''; position: absolute; z-index: 3; background: #b3b3b5; box-shadow: inset 1px 1px 0 rgba(255,255,255,.85); }
-    .muro::before { left: calc(50% - 3px); top: 0; bottom: 0; width: 6px; }
-    .muro::after { top: calc(50% - 3px); left: 0; right: 0; height: 6px; }
-    .muro { border: 6px solid #b3b3b5; }
-    .tag { left: 8px; bottom: 8px; font-size: 11px; }
+    .hp { padding-top: 32px; }
+    .lineas { grid-template-columns: 1fr; gap: 28px; }
+    .foto { height: 240px; }
   }
 </style>

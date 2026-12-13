@@ -41,16 +41,15 @@ const tabs = [
   description="Catálogo mayorista de vidrio, las series de aluminio de EDU Holding y accesorios. Huaraz, Áncash."
   thread={{ top: 700, bottom: 560 }}
 >
-  <HeroProductos>
-    <p class="lead fade-in">Vidrio por pie² o en plancha entera, las {series.length} series de aluminio de EDU Holding y los accesorios para cada una. Lista pública y lista para vidrieros.</p>
+  <HeroProductos lineas={[
+    { t: 'Vidrio', dato: `${vidrios.length} tipos`, d: 'Templado, laminado, insulado, reflejante y más. Por pie² o en plancha entera.', href: '#vidrio', foto: 'stock/vidrio.jpg', alt: 'Planchas de vidrio en un almacén' },
+    { t: 'Aluminio', dato: `${series.length} series · ${colores.length} acabados`, d: 'La línea de EDU Holding: Euro, Hermeti-K y Maderacor, cada serie con su ficha.', href: '#aluminio', foto: 'stock/aluminio.jpg', alt: 'Corte de un perfil de aluminio' },
+    { t: 'Accesorios', dato: 'Para cada serie', d: 'Cerraduras, garruchas, felpas, jaladores y bisagras.', href: '#accesorios', foto: 'stock/accesorios.jpg', alt: 'Herraje de una ventana' },
+  ]}>
+    <p class="lead fade-in">Vidrio, aluminio y accesorios en un solo proveedor. Lista pública y lista para vidrieros.</p>
     <div class="actions fade-in">
       <a class="btnr" href={waLink('Hola Alpamayo, quiero la lista de precios.')} target="_blank" rel="noopener">Pedir lista de precios</a>
       <a class="btng" href="#aluminio">Ver las {series.length} series ↓</a>
-    </div>
-    <div class="stats fade-in">
-      <div class="stat r"><b>{vidrios.length}</b><span>tipos de vidrio</span></div>
-      <div class="stat"><b data-reveal="count">{series.length}</b><span>series de aluminio</span></div>
-      <div class="stat"><b>{colores.length}</b><span>acabados</span></div>
     </div>
   </HeroProductos>
 
