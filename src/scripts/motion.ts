@@ -10,6 +10,12 @@ export const onPage = (fn: () => void | (() => void)) => {
   });
 };
 
+// Al cambiar de página, el <html> nuevo llega sin las marcas que puso el script de la cabecera.
+document.addEventListener('astro:before-swap', (e) => {
+  const raiz = (e as Event & { newDocument: Document }).newDocument.documentElement;
+  for (const marca of ['js', 'no-motion']) raiz.classList.toggle(marca, document.documentElement.classList.contains(marca));
+});
+
 onPage(() => {
   // Se separa la flecha final para poder moverla sola.
   document.querySelectorAll<HTMLElement>('main :is(a, button)').forEach((el) => {
