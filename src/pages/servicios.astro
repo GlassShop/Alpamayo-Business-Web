@@ -11,11 +11,6 @@ import { faqServicios } from '../data/faq';
 import { waLink } from '../data/empresa';
 import { img } from '../data/images';
 
-const mosaicos = [
-  { id: 'corte', foto: 'taller/taller-corte-perfiles.jpg', t: 'Optimización de corte', d: 'Tu plancha, más piezas, menos merma.' },
-  { id: 'visita', foto: 'taller/obra-andamio.jpg', t: 'Visita técnica', d: 'Medimos el vano y te recomendamos.' },
-  { id: 'fabricacion', foto: 'taller/obra-arco-vidriado.jpg', t: 'Fabricación e instalación', d: 'Ventanas, mamparas y fachadas.' },
-];
 const obras = [
   { t: 'Ventanas', foto: 'obras/shilla-fachada/transformation/inside-01.jpg' },
   { t: 'Mamparas', foto: 'obras/shilla-mamparas/transformation/inside-02.jpg' },
@@ -24,8 +19,8 @@ const obras = [
   { t: 'Ventanales', foto: 'obras/confraternidad-sur/transformation/after/inside-01.jpg' },
 ];
 const proceso = [
-  { t: 'Medición', d: 'Vamos a la obra' },
-  { t: 'Propuesta', d: 'Serie, vidrio y precio' },
+  { t: 'Medición', d: 'Vamos a la obra', foto: img('stock/medicion.jpg'), alt: 'Medición con cinta' },
+  { t: 'Propuesta', d: 'Serie, vidrio y precio', foto: img('edu/vt62-catalogo.jpg'), alt: 'Catálogo de la serie VT-62' },
   { t: 'Fabricación', d: 'En nuestro taller', foto: img('taller/taller-corte-perfiles.jpg'), alt: 'Corte de perfiles en el taller' },
   { t: 'Instalación', d: 'Con nuestro equipo', foto: img('taller/obra-andamio.jpg'), alt: 'Instalación desde un andamio' },
 ];
@@ -35,23 +30,13 @@ const proceso = [
   description="Optimizamos y cortamos tu vidrio, medimos en obra y fabricamos e instalamos ventanas, mamparas y fachadas en Áncash."
   thread={{ top: 900, bottom: 560 }}
 >
-  <section class="sec">
-    <HeroServicios>
-      <p class="lead fade-in">Además de vender por mayor, ponemos el taller a tu servicio: aprovechamos al máximo tu vidrio, medimos en obra y fabricamos e instalamos.</p>
-    </HeroServicios>
-    <div class="wrap tiles rise d3">
-        {mosaicos.map((m, i) => (
-          <a class="card2 stile" href={`#${m.id}`}>
-            <Image src={img(m.foto)} alt="" widths={[400, 800]} sizes="(max-width: 720px) 100vw, 400px" />
-            <span class="veil"></span>
-            <span class="num">{String(i + 1).padStart(2, '0')}</span>
-            <span class="go" aria-hidden="true">↓</span>
-            <b>{m.t}</b>
-            <span class="d">{m.d}</span>
-          </a>
-        ))}
+  <HeroServicios>
+    <p class="lead fade-in">Además de vender por mayor, ponemos el taller a tu servicio: aprovechamos al máximo tu vidrio, medimos en obra y fabricamos e instalamos.</p>
+    <div class="actions fade-in">
+      <a class="btnr" href={waLink('Hola Alpamayo, quiero agendar una visita técnica.')} target="_blank" rel="noopener">Agendar una visita</a>
+      <a class="btng" href="#corte">Ver cómo cortamos ↓</a>
     </div>
-  </section>
+  </HeroServicios>
 
   <section class="sec" id="corte">
     <ThreadNode n="01" label="Corte" />
@@ -120,19 +105,8 @@ const proceso = [
 
 <style>
   .pasos { margin-top: 56px; }
-  .tiles { padding-top: 8px; }
   section[id] { scroll-margin-top: 90px; }
   .crumb a { text-decoration: none; }
-  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .stile { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; height: 300px; padding: 26px; text-decoration: none; color: var(--al-surface); background: var(--al-ink); }
-  .stile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .85; transition: transform .9s cubic-bezier(.2,.7,.2,1); }
-  .stile:hover img { transform: scale(1.06); }
-  .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,24,27,0) 30%, rgba(20,24,27,.85)); }
-  .num { position: absolute; top: 22px; left: 26px; font-family: var(--mono); font-size: 13px; background: var(--al-ink); padding: 4px 8px; border-radius: 3px; }
-  .go { position: absolute; top: 20px; right: 22px; width: 36px; height: 36px; border-radius: 50%; background: var(--al-surface); color: var(--al-ink); display: flex; align-items: center; justify-content: center; opacity: 0; translate: 0 -8px; transition: opacity .3s, translate .3s var(--ease-out); }
-  .stile:hover .go, .stile:focus-visible .go { opacity: 1; translate: none; }
-  .stile b { position: relative; font-size: 24px; }
-  .stile .d { position: relative; font-size: 15px; opacity: .85; margin-top: 6px; }
 
   .visit { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
   .col { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
@@ -184,8 +158,6 @@ const proceso = [
     .faqs { grid-template-columns: 1fr; gap: 32px; }
   }
   @media (max-width: 720px) {
-    .tiles { grid-template-columns: 1fr; }
-    .stile { height: 220px; }
     .frame { height: 360px; }
     .ms3 { left: 12px; right: 12px; bottom: 12px; padding: 10px 12px; font-size: 13px; }
     .ex { display: none; }
