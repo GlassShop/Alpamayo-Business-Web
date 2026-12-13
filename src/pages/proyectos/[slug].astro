@@ -34,7 +34,7 @@ const ficha = [
 ];
 const wa = waLink(`Hola Alpamayo, vi el proyecto "${o.titulo}" (${o.lugar}) y quiero algo así.`);
 ---
-<BaseLayout title={`${o.titulo} | Proyectos | Vidriería Alpamayo`} description={o.texto} thread={{ top: 1000, bottom: 560 }}>
+<BaseLayout overlay title={`${o.titulo} | Proyectos | Vidriería Alpamayo`} description={o.texto} thread={{ top: 1000, bottom: 560 }}>
   <section class="sec">
     <div class="cover" transition:name={`obra-${p.id}`}>
       <Image src={img(o.foto)} alt={o.alt} class="bgzoom" widths={[800, 1500, 2000]} sizes="100vw" loading="eager" />
@@ -151,10 +151,17 @@ const wa = waLink(`Hola Alpamayo, vi el proyecto "${o.titulo}" (${o.lugar}) y qu
 <style>
   .cover { position: relative; height: 720px; overflow: hidden; color: var(--al-surface); }
   .cover > img { position: absolute; inset: -30px; width: calc(100% + 60px); height: calc(100% + 60px); max-width: none; object-fit: cover; }
-  .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,24,27,.25) 0%, rgba(20,24,27,0) 30%, rgba(20,24,27,.75) 100%); }
+  .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,24,27,.72) 0, rgba(20,24,27,0) 200px, rgba(20,24,27,.75) 100%); }
   .panes-d { position: absolute; right: 80px; top: 120px; display: flex; gap: 14px; transform: skewX(-14deg); }
   .panes-d span { width: 46px; height: 240px; background: rgba(236,20,32,.85); }
   .panes-d span + span { background: rgba(255,255,255,.35); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.7); animation-delay: -3s; }
+  /* Sobre la foto, el encabezado va en blanco. */
+  :global(body:has(.cover) .site-hdr :is(.kicker, .name)) { color: var(--al-surface); }
+  :global(body:has(.cover) .site-hdr .burger span) { background: var(--al-surface); }
+  @media (min-width: 901px) {
+    :global(body:has(.cover) .site-hdr .nav a) { color: rgba(255,255,255,.86); }
+    :global(body:has(.cover) .site-hdr .nav a:is(:hover, .on)) { color: var(--al-surface); }
+  }
   .over { position: absolute; left: 0; right: 0; bottom: 0; padding-top: 0; padding-bottom: 64px; display: flex; flex-direction: column; gap: 18px; }
   .over .crumb, .over .crumb a { color: rgba(255,255,255,.75); text-decoration: none; }
   .over .crumb b { color: var(--al-surface); }
@@ -188,7 +195,7 @@ const wa = waLink(`Hola Alpamayo, vi el proyecto "${o.titulo}" (${o.lugar}) y qu
   @media (max-width: 1024px) { .obra { grid-template-columns: 1fr; gap: 32px; } .others { grid-template-columns: 1fr 1fr; } .viewer { height: 480px; } }
   @media (max-width: 720px) {
     .cover { height: 560px; }
-    .panes-d { right: 30px; top: 40px; }
+    .panes-d { right: 30px; top: 108px; }
     .panes-d span { width: 24px; height: 120px; }
     .over { padding-bottom: 32px; }
     .viewer { height: 300px; }

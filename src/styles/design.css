@@ -104,7 +104,7 @@ a:hover{color:var(--al-primary)}
 .thr-node b{font:500 11px var(--mono);color:var(--al-primary)}
 .thr-node em{font:500 11px var(--mono);font-style:normal;color:#8a9096;letter-spacing:.04em;writing-mode:vertical-rl;position:absolute;left:1px;top:24px;transform:rotate(180deg)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.hdr{position:relative;z-index:5;background:rgba(255,255,255,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--al-line)}
+.hdr{position:relative;z-index:5}
 .hdr-in{max-width:1280px;margin:0 auto;padding:18px 48px;display:flex;align-items:center;gap:36px;flex-wrap:wrap}
 .nav{display:flex;gap:28px;margin-left:auto;font-size:15px;flex-wrap:wrap}
 .nav a{color:var(--al-ink-muted);text-decoration:none;padding:6px 0;transition:color .2s,box-shadow .2s}
@@ -221,3 +221,6 @@ html.js:not(.no-motion) [data-reveal='band'].is-in .stripes span:nth-child(3) { 
 
 /* Plancha de vidrio: la de la escena de corte y la de la portada de Servicios. */
 .vidrio { background: linear-gradient(135deg, rgba(220,232,236,.55), rgba(240,246,248,.35)); border: 1px solid var(--al-glass-edge); box-shadow: inset 1px 1px 0 #fff; }
+
+/* Las portadas empiezan arriba del todo y el encabezado va encima, como en el Inicio. */
+body :is(.hp, .hd, .hs, .hy, .hn, .hc) { padding-top: 92px; }

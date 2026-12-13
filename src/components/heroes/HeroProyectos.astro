@@ -79,7 +79,7 @@ const dos = (n: number) => String(n).padStart(2, '0');
   .ficha dt { color: var(--al-ink-muted); }
   .ficha dd { margin: 0; color: var(--al-ink); }
   /* A sangre por la derecha; solo el borde izquierdo lleva el ángulo de los paños. */
-  .foto { position: absolute; top: 20px; bottom: 20px; right: 0; left: calc((100% - min(var(--container), 100% - var(--gutter) * 2)) / 2 + min(var(--container), 100% - var(--gutter) * 2) / 3); clip-path: polygon(150px 0, 100% 0, 100% 100%, 0 100%); background: var(--al-hover); }
+  .foto { position: absolute; top: 96px; bottom: 20px; right: 0; left: calc((100% - min(var(--container), 100% - var(--gutter) * 2)) / 2 + min(var(--container), 100% - var(--gutter) * 2) / 3); clip-path: polygon(150px 0, 100% 0, 100% 100%, 0 100%); background: var(--al-hover); }
   .slides { position: absolute; inset: 0; }
   .slide { position: absolute; inset: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity 1.2s ease, visibility 0s 1.2s; }
   .slide.on { opacity: 1; visibility: visible; transition: opacity 1.2s ease, visibility 0s; }
